@@ -1,0 +1,6 @@
+np_pathway,np_superclass,np_class,compound_count,plant_count,avg_qed,avg_np_score
+Terpenoids,Steroids,Stigmastane steroids,3904,238,0.455,2.639
+Polyketides,Fatty acyls,Fatty aldehydes,1331,203,0.319,1.845
+Amino acids and Peptides,Diterpenoids,Briarane diterpenoids,794,194,0.366,1.102
+Shikimates and Phenylpropanoids,Nicotinic acid alkaloids,Pyridine alkaloids,180,60,0.573,0.325
+Alkaloids,Macrolides,Zearalenones,59,73,0.587,0.051

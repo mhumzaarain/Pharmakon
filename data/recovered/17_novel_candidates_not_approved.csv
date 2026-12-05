@@ -1,0 +1,51 @@
+plant_name,genus,compound_name,mol_weight_da,alogp,hbd,hba,tpsa,qed,np_score,wound_evidence
+Avicennia marina,Avicennia,"2-[(2~{S})-4,9-dimethoxy-2,3-dihydrobenzo[f]be...",288.34,2.93,1.0,4.0,47.9,0.94,1.96,[blotch & wound]
+Hypericum perforatum,Hypericum,"2-[(2~{S})-4-methoxy-6-phenyl-2,3-dihydrobenzo...",284.35,3.44,1.0,3.0,38.7,0.94,1.55,[Anti-ecchymotic. antipyrotic. gastric anti-in...
+Avicennia marina,Avicennia,"2-[(2~{R})-4,9-dimethoxy-2,3-dihydrobenzo[f]be...",288.34,2.93,1.0,4.0,47.9,0.94,1.96,[blotch & wound]
+Portulaca oleracea,Portulaca,"3-[(2-hydroxyphenyl)methyl]-5,7-dimethoxy-chro...",314.34,2.84,1.0,5.0,65.0,0.94,1.34,"[diminish inflammation, For wounds]"
+Dioscorea communis,Dioscorea,"3,5,7-trimethoxy-9,10-dihydrophenanthren-2-ol",286.33,3.18,1.0,4.0,47.9,0.94,1.17,[Urinary anti-inflammatory [37]]
+Dioscorea communis,Dioscorea,"2,6,7-trimethoxy-9,10-dihydrophenanthren-4-ol",286.33,3.18,1.0,4.0,47.9,0.94,1.02,[Urinary anti-inflammatory [37]]
+Humulus lupulus,Humulus,"(2~{R})-2-(4-hydroxyphenyl)-5,7-dimethoxy-chro...",300.31,3.12,1.0,5.0,65.0,0.94,1.33,[Kidney inflammationsNeuro-relaxant]
+Cannabis sativa,Cannabis,"2,3,6,7-tetramethoxy-9,10-dihydrophenanthren-4-ol",316.35,3.19,1.0,5.0,57.2,0.94,1.07,[Agent containing flavonoid derivatives for tr...
+Larix decidua,Larix,"(1~{R})-1-(1,3-benzodioxol-5-ylmethyl)-6-metho...",327.38,2.90,1.0,5.0,51.2,0.94,1.03,[Expectorant Skin inflammations (remove splint...
+Pongamia pinnata,Pongamia,"(3~{R})-3-(2,4-dimethoxyphenyl)-7-hydroxy-chro...",300.31,2.77,1.0,5.0,65.0,0.94,1.18,[boiled and applied topically to cure wound an...
+Olea europaea,Olea,(~{S})-[(5~{R})-5-ethylquinuclidin-2-yl]-(4-qu...,296.41,3.39,1.0,3.0,36.4,0.94,0.63,"[Wound, Inflammation]"
+Argemone mexicana,Argemone,"(13~{a}~{S})-3,9,10-trimethoxy-6,8,13,13~{a}-t...",341.41,3.07,1.0,5.0,51.2,0.93,1.20,[Wound]
+Vachellia karroo,Vachellia,"(6~{a}~{S})-1,2,10-trimethoxy-6-methyl-5,6,6~{...",341.41,3.17,1.0,5.0,51.2,0.93,1.47,"[Wounds and myiasis, Wound]"
+Argemone mexicana,Argemone,"(6~{a}~{S})-1,2,10-trimethoxy-6-methyl-5,6,6~{...",341.41,3.17,1.0,5.0,51.2,0.93,1.47,[Wound]
+Vachellia karroo,Vachellia,"(6~{a}~{S})-1,2,10-trimethoxy-6-methyl-5,6,6~{...",341.41,3.17,1.0,5.0,51.2,0.93,1.55,"[Wounds and myiasis, Wound]"
+Symphytum officinale,Symphytum,"(13~{a}~{S})-3,9,10-trimethoxy-6,8,13,13~{a}-t...",341.41,3.07,1.0,5.0,51.2,0.93,1.20,[I: Fresh leaves (SC) for blood purification. ...
+Symphytum officinale,Symphytum,"(13~{a}~{R})-3,9,10-trimethoxy-6,8,13,13~{a}-t...",341.41,3.07,1.0,5.0,51.2,0.93,1.20,[I: Fresh leaves (SC) for blood purification. ...
+Papaver somniferum,Papaver,"(13~{a}~{R})-3,9,10-trimethoxy-6,8,13,13~{a}-t...",341.41,3.07,1.0,5.0,51.2,0.93,1.20,"[Wound, Inflammation]"
+Symphytum officinale,Symphytum,"(11~{b}~{S})-2,3,9-trimethoxy-7,11~{b},12,13-t...",341.41,3.47,1.0,5.0,51.2,0.93,0.43,[I: Fresh leaves (SC) for blood purification. ...
+Papaver somniferum,Papaver,"(13~{a}~{S})-3,9,10-trimethoxy-6,8,13,13~{a}-t...",341.41,3.07,1.0,5.0,51.2,0.93,1.20,"[Wound, Inflammation]"
+Humulus lupulus,Humulus,"5-hydroxy-6,7,8-trimethoxy-2,3-dimethyl-chrome...",280.28,2.14,1.0,6.0,78.1,0.93,1.37,[Kidney inflammationsNeuro-relaxant]
+Nandina domestica,Nandina,"(6~{a}~{S})-1,2,10-trimethoxy-6-methyl-5,6,6~{...",341.41,3.17,1.0,5.0,51.2,0.93,1.47,"[Inflammation, inflammation of lymph]"
+Pongamia pinnata,Pongamia,"(6~{a}~{S},11~{a}~{S})-3,9-dimethoxy-6,11~{a}-...",300.31,2.42,1.0,5.0,57.2,0.92,1.69,[boiled and applied topically to cure wound an...
+Ziziphus jujuba,Ziziphus,"(6~{a}~{S})-1,2-dimethoxy-5,6,6~{a},7-tetrahyd...",281.36,3.11,1.0,3.0,30.5,0.92,1.43,[Respiratory tract anti-inflammatory]
+Ziziphus jujuba,Ziziphus,"(6~{a}~{R})-1,2-dimethoxy-5,6,6~{a},7-tetrahyd...",281.36,3.11,1.0,3.0,30.5,0.92,1.43,[Respiratory tract anti-inflammatory]
+Hypericum perforatum,Hypericum,"(3~{S})-5-methoxy-2,2-dimethyl-7-phenyl-chroma...",284.36,3.44,1.0,3.0,38.7,0.92,1.50,[Anti-ecchymotic. antipyrotic. gastric anti-in...
+Peganum harmala,Peganum,"2,6-dimethoxy-4-[(2-methylthiazol-5-yl)methyl]...",265.33,2.77,1.0,5.0,51.6,0.92,-0.58,[The extraction made from the plant is externa...
+Erythrina lysistemon,Erythrina,"(2~{R},9~{R},13~{b}~{S})-2,11,12-trimethoxy-2,...",329.40,2.16,1.0,5.0,51.2,0.92,2.67,[Wounds]
+Erythrina lysistemon,Erythrina,"(2~{R},9~{S},13~{b}~{S})-2,11,12-trimethoxy-2,...",329.40,2.16,1.0,5.0,51.2,0.92,2.67,[Wounds]
+Pongamia pinnata,Pongamia,"(6~{a}~{R},11~{a}~{R})-8,9-dimethoxy-6~{a},11~...",300.31,3.02,1.0,5.0,57.2,0.92,1.91,[boiled and applied topically to cure wound an...
+Nandina domestica,Nandina,"(12~{S})-18,19-dimethoxy-5,7-dioxa-13-azapenta...",325.36,2.84,1.0,5.0,49.0,0.92,1.61,"[Inflammation, inflammation of lymph]"
+Datura stramonium,Datura,"[5-[[(2~{S},5~{R})-5-(3-furyl)-2-methyl-tetrah...",262.30,3.22,1.0,4.0,55.7,0.92,2.27,"[Wound, Dandruff and woundWound, poultice of f..."
+Ononis spinosa,Ononis,None,284.31,3.40,1.0,4.0,47.9,0.92,1.49,[in the prevention of prostate cancer]
+Papaver somniferum,Papaver,"(1~{R},9~{R},13~{R})-1,13-dimethyl-10-(2-pheny...",321.46,4.16,1.0,2.0,23.5,0.92,1.08,"[Wound, Inflammation]"
+Papaver somniferum,Papaver,"(1~{S},9~{S},13~{S})-1,13-dimethyl-10-(2-pheny...",321.46,4.16,1.0,2.0,23.5,0.92,1.08,"[Wound, Inflammation]"
+Robinia pseudoacacia,Robinia,"(6~{a}~{R},11~{a}~{R})-8,9-dimethoxy-6~{a},11~...",300.31,3.02,1.0,5.0,57.2,0.92,1.91,[Respiratory inflammations]
+Papaver somniferum,Papaver,"(6~{a}~{S})-2,11-dimethoxy-6-methyl-5,6,6~{a},...",311.38,3.16,1.0,4.0,41.9,0.92,1.40,"[Wound, Inflammation]"
+Erythrina lysistemon,Erythrina,"(2~{R},9~{R},13~{b}~{S})-2,9,12-trimethoxy-2,6...",329.40,2.51,1.0,5.0,51.2,0.92,2.89,[Wounds]
+Ziziphus jujuba,Ziziphus,"(4~{R})-10,11-dimethoxyspiro[5-azatricyclo[6.3...",297.35,2.23,1.0,4.0,47.6,0.91,1.84,[Respiratory tract anti-inflammatory]
+Ziziphus jujuba,Ziziphus,"(4~{S})-10,11-dimethoxyspiro[5-azatricyclo[6.3...",297.35,2.23,1.0,4.0,47.6,0.91,1.84,[Respiratory tract anti-inflammatory]
+Vachellia karroo,Vachellia,"(6~{a}~{S})-1,2,10-trimethoxy-5,6,6~{a},7-tetr...",327.38,2.83,2.0,5.0,60.0,0.91,1.78,"[Wounds and myiasis, Wound]"
+Avicennia marina,Avicennia,"(2~{S},3~{R})-2-(1-hydroxy-1-methyl-ethyl)-4,9...",304.34,2.42,2.0,5.0,68.2,0.91,1.83,[blotch & wound]
+Prunus persica,Prunus,(2~{S})-5-hydroxy-2-(3-hydroxy-4-methoxy-pheny...,316.31,2.82,2.0,6.0,85.2,0.91,1.41,"[Wounds, Maggot-infested wounds]"
+Hypericum perforatum,Hypericum,(2~{S})-5-hydroxy-7-methoxy-2-phenyl-chroman-4...,270.28,3.11,1.0,4.0,55.8,0.91,1.33,[Anti-ecchymotic. antipyrotic. gastric anti-in...
+Portulaca oleracea,Portulaca,"2,2-dimethyl-~{N}-[3-(2-morpholinoethoxy)pheny...",306.41,2.38,1.0,4.0,50.8,0.91,-1.91,"[diminish inflammation, For wounds]"
+Dioscorea communis,Dioscorea,"(1~{R},10~{S})-10-acetonyl-10-hydroxy-1,6-dime...",336.39,3.28,1.0,4.0,63.6,0.91,1.68,[Urinary anti-inflammatory [37]]
+Dodonaea viscosa,Dodonaea,"(2~{S})-5-hydroxy-2-(4-hydroxyphenyl)-7,8-dime...",316.31,2.82,2.0,6.0,85.2,0.91,1.73,"[Wound, Circumcision wound, wound]"
+Erythrina lysistemon,Erythrina,"(2~{R},13~{b}~{S})-2,12-dimethoxy-2,6,8,9-tetr...",299.37,2.37,1.0,4.0,41.9,0.91,2.87,[Wounds]
+Catharanthus roseus,Catharanthus,"2-[(2~{R},3~{R},12~{b}~{S})-3-ethyl-1,2,3,4,6,...",298.43,3.50,2.0,2.0,39.3,0.91,1.16,"[Cuts and wounds, Catharanthus roseus]"
+Argemone mexicana,Argemone,(1~{S})-1-[(4-hydroxyphenyl)methyl]-6-methoxy-...,299.37,2.88,2.0,4.0,52.9,0.91,1.19,[Wound]

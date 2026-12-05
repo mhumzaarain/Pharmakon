@@ -1,0 +1,78 @@
+plant_id,use_text,text_truncated,list_scope,keywords_visible,match_quality,source_tables
+abelmoschus-esculentus,[wounds],,first 3 matching uses only,wound,keyword visible,09
+achyranthes-aspera,"[Wound, and wounds, Leaf paste is applied topi...",yes,first 3 matching uses only,wound,keyword visible,06
+alcea-rosea,"[Alcea rosea L., Inflammation of liver and kid...",yes,first 3 matching uses only,inflammation;ROS,keyword visible,06
+allium-cepa,"[Antioxidant, rotten wounds, wounds]",,first 3 matching uses only,wound;antioxidant,keyword visible,11
+allium-sativum,"[leprosy, Improve blood circulationAnti-diabet...",yes,first 3 matching uses only,ROS,short keyword inside another word only,11
+aloe-vera,"[Wounds, Against burns and wounds, healing wou...",yes,first 3 matching uses only,wound,keyword visible,03;11
+apium-graveolens,"[Prostatic enlargement, Inflammation]",,first 3 matching uses only,inflammation;ROS,keyword visible,11
+argemone-mexicana,[Wound],,first 3 matching uses only,wound,keyword visible,05;06;12;16;17
+artemisia-annua,[• Inflammation (e.g.],,first 3 matching uses only,inflammation,keyword visible,08
+artemisia-argyi,"[diminish inflammation, metrorrhagia and metro...",yes,first 3 matching uses only,inflammation,keyword visible,08
+avicennia-marina,[blotch & wound],,first 3 matching uses only,wound,keyword visible,05;06;17
+beta-vulgaris,[Wound],,first 3 matching uses only,wound,keyword visible,05;11
+betula-pendula,[Reduced neuro-inflammation],,first 3 matching uses only,inflammation,keyword visible,05
+bidens-pilosa,"[Wound, Sores & Wounds, Cuts/Wounds/Scratches ...",yes,all matching uses,wound,keyword visible,03
+brassica-oleracea,"[Wound, Inflammation of the liver and kidneys]",,first 3 matching uses only,wound;inflammation,keyword visible,11
+brassica-rapa,"[Digestive system (Intestinal inflammation), N...",yes,first 3 matching uses only,inflammation,keyword visible,11
+calendula-officinalis,[ointment (esp. With home made lard) against v...,yes,all matching uses,,no keyword visible in recovered text,03
+camellia-sinensis,[antioxidant)S: 1 (E: burns)K: 1 (I: high bloo...,yes,first 3 matching uses only,antioxidant,keyword visible,11
+cannabis-sativa,[Agent containing flavonoid derivatives for tr...,yes,first 3 matching uses only,,no keyword visible in recovered text,05;06;11;12;17
+carum-carvi,[antioxidants],,first 3 matching uses only,antioxidant,keyword visible,11
+catharanthus-roseus,"[Cuts and wounds, Catharanthus roseus]",,first 3 matching uses only,wound;ROS,keyword visible,05;17
+ceratonia-siliqua,[Anti-inflammatory of the throat and digestive...,yes,all matching uses,anti-inflammatory,keyword visible,03
+cichorium-intybus,[Wound],,first 3 matching uses only,wound,keyword visible,11
+cucumis-sativus,[Antihaemorrhoidal. antivaricose. gastric anti...,yes,first 3 matching uses only,,no keyword visible in recovered text,03;11
+cucurbita-maxima,"[Wound, Prostatitis]",,first 3 matching uses only,wound;ROS,keyword visible,11
+cucurbita-pepo,[Antihelminthic. for abscesses. for skin disor...,yes,first 3 matching uses only,,no keyword visible in recovered text,11
+cyperus-rotundus,"[wound healing, Brain inflammation, Wounds]",,first 3 matching uses only,wound;wound healing;inflammation,keyword visible,12
+datura-stramonium,"[Wound, Dandruff and woundWound, poultice of f...",yes,first 3 matching uses only,wound,keyword visible,05;17
+dioscorea-communis,[Urinary anti-inflammatory [37]],,first 3 matching uses only,anti-inflammatory,keyword visible,05;06;12;17
+dodonaea-viscosa,"[Wound, Circumcision wound, wound]",,first 3 matching uses only,wound,keyword visible,08;17
+duranta-erecta,[wound healing],,first 3 matching uses only,wound;wound healing,keyword visible,08
+equisetum-arvense,"[Trouble peeing (Prostatitis), inflammationb, ...",yes,all matching uses,inflammation;ROS,keyword visible,03
+erythrina-lysistemon,[Wounds],,first 3 matching uses only,wound,keyword visible,05;08;17
+ficus-carica,"[for prostate and digestion, Wound]",,first 3 matching uses only,wound;ROS,keyword visible,11
+ficus-sycomorus,"[Gum inflammation, wounds]",,all matching uses,wound;inflammation,keyword visible,03
+glycyrrhiza-glabra,"[antiviral, anti-inflammatory]",,first 3 matching uses only,anti-inflammatory;antiviral,keyword visible,05
+helianthus-annuus,[Wounds Irregular heart problem],,first 3 matching uses only,wound,keyword visible,11
+heliotropium-bacciferum,"[Wound bleeding, wound healing]",,all matching uses,wound;wound healing,keyword visible,03
+hordeum-vulgare,[Wound],,first 3 matching uses only,wound,keyword visible,11
+humulus-lupulus,[Kidney inflammationsNeuro-relaxant],,first 3 matching uses only,inflammation,keyword visible,05;17
+hypericum-perforatum,[Anti-ecchymotic. antipyrotic. gastric anti-in...,yes,first 3 matching uses only,,no keyword visible in recovered text,05;12;17
+hypericum-perforatum,"[Anti-ecchymotic. antipyrotic. gastric anti-inflammatory. renal anti-inflammatory. vulnerary, “Kantarion” oil (macerate made by steeping fresh flowers in olive oil for 40 days in the sun) against rheumatism and wounds applied externally, inflammations]",,first 3 matching uses only,wound;anti-inflammatory;inflammation,keyword visible,16
+juglans-regia,"[Antifungal, Prostatic enlargement, Benign pro...",yes,first 3 matching uses only,antifungal;ROS,keyword visible,11
+larix-decidua,[Expectorant Skin inflammations (remove splint...,yes,first 3 matching uses only,inflammation,keyword visible,05;17
+linum-usitatissimum,[Antidiarrhoeal. buccal antiseptic. cicatrizin...,yes,first 3 matching uses only,,no keyword visible in recovered text,11
+manihot-esculenta,[Wound],,first 3 matching uses only,wound,keyword visible,08
+mentha-pulegium,[Antidiarrhoeal. antihypertensive. digestive. ...,yes,first 3 matching uses only,,no keyword visible in recovered text,08
+mentha-spicata,[Emmenagogue. for stings. intestinal anti-infl...,yes,first 3 matching uses only,,no keyword visible in recovered text,11
+musa-acuminata,[Diabetic wound (6)],,first 3 matching uses only,wound,keyword visible,11
+nandina-domestica,"[Inflammation, inflammation of lymph]",,first 3 matching uses only,inflammation,keyword visible,05;08;16;17
+olea-europaea,"[Wound, Inflammation]",,first 3 matching uses only,wound;inflammation,keyword visible,05;12;17
+ononis-spinosa,[in the prevention of prostate cancer],,first 3 matching uses only,ROS,short keyword inside another word only,05;17
+ophioglossum-vulgatum,[Root of the herb is crushed and applied to li...,yes,first 3 matching uses only,,no keyword visible in recovered text,08
+oryza-sativa,"[Wound, Intestinal inflammation)]",,first 3 matching uses only,wound;inflammation,keyword visible,08;11
+papaver-somniferum,"[Wound, Inflammation]",,first 3 matching uses only,wound;inflammation,keyword visible,05;11;12;16;17
+peganum-harmala,[The extraction made from the plant is externa...,yes,first 3 matching uses only,,no keyword visible in recovered text,05;17
+pinus-cembra,[Expectorant Wounds],,first 3 matching uses only,wound,keyword visible,08
+plantago-major,[Buccal antiseptic. external antiseptic. for a...,yes,all matching uses,,no keyword visible in recovered text,03
+plumbago-europaea,[Compress against wounds and bruises],,first 3 matching uses only,wound,keyword visible,08
+pongamia-pinnata,[boiled and applied topically to cure wound an...,yes,first 3 matching uses only,wound,keyword visible,05;17
+pongamia-pinnata,[boiled and applied topically to cure wound and gastric trouble.],,first 3 matching uses only,wound,keyword visible,16
+portulaca-oleracea,"[diminish inflammation, For wounds]",,first 3 matching uses only,wound;inflammation,keyword visible,05;06;11;17
+prunus-avium,[Anti- diabeticAnti-hypertensiveRespiratory in...,yes,first 3 matching uses only,,no keyword visible in recovered text,11;12
+prunus-domestica,[especially for wounds],,first 3 matching uses only,wound,keyword visible,11
+prunus-persica,"[Wounds, Maggot-infested wounds]",,first 3 matching uses only,wound,keyword visible,11;17
+pteropyrum-aucheri,"[wound healing, washing wounds]",,all matching uses,wound;wound healing,keyword visible,03
+robinia-pseudoacacia,[Respiratory inflammations],,first 3 matching uses only,inflammation,keyword visible,05;17
+secale-cereale,[and grease applied on wounds directly],,first 3 matching uses only,wound,keyword visible,11
+symphytum-officinale,[I: Fresh leaves (SC) for blood purification. ...,yes,first 3 matching uses only,,no keyword visible in recovered text,05;17
+symphytum-officinale,"[I: Fresh leaves (SC) for blood purification. Tea (SC) for stomach ulcers. E: Fresh pressed juice (SC) for hemostasis. Decoct (SC) for wounds. Ointment (M) for bone fractures and burns., Blood and circulatory system (Arteriosclerosis]",,first 3 matching uses only,wound;ROS,keyword visible,16
+thymus-vulgaris,[Anticatarrhal. anti-inflammatorya. buccal ant...,yes,first 3 matching uses only,anti-inflammatory,keyword visible,11
+urtica-dioica,"[skin infection and inflammations(C), skin wou...",yes,first 3 matching uses only,inflammation,keyword visible,05
+vachellia-karroo,"[Wounds and myiasis, Wound]",,first 3 matching uses only,wound,keyword visible,05;16;17
+zea-mays,[Diuretic. renal anti-inflammatory.. renal lit...,yes,first 3 matching uses only,anti-inflammatory,keyword visible,11
+ziziphus-jujuba,[Respiratory tract anti-inflammatory],,first 3 matching uses only,anti-inflammatory,keyword visible,05;09;17
+ziziphus-mauritiana,[Wounds],,first 3 matching uses only,wound,keyword visible,09
+zygophyllum-simplex,[wounds],,first 3 matching uses only,wound,keyword visible,09

@@ -1,0 +1,134 @@
+compound_id,compound_name,name_status,distinct_compounds_at_least,truncated_aliases_merged,mol_weight_da,alogp,hbd,hba,tpsa,qed,np_score,lipinski_pass,drug_match_status,approved_drug_name,drugcentral_id,ec_codes,plant_count_reported,source_tables
+C001,"(13~{a}~{S})-3,9,10-trimethoxy-6,8,13,13~{a}-tetrahydro-5~{H}-isoquinolino[3,2-a]isoquinolin-2-ol",complete,1,"(13~{a}~{S})-3,9,10-trimethoxy-6,8,13,13~{a}-t...",341.41,3.07,1.0,5.0,51.2,0.93,1.20,yes,no_match_in_old_graph,,,1.14.19.64;1.14.19.68;1.14.19.73;2.1.1.117;2.1.1.147;2.1.1.89;3.4.23.46,,05;16;17
+C002,"(1~{S})-1-[(4-hydroxyphenyl)methyl]-6-methoxy-2-methyl-3,4-dihydro-1~{H}-isoquinolin-7-ol",complete,1,(1~{S})-1-[(4-hydroxyphenyl)methyl]-6-methoxy-...,299.37,2.88,2.0,4.0,52.9,0.91,1.19,yes,no_match_in_old_graph,,,1.14.14.102;1.14.17.B1;1.14.19.66;1.21.3.3;1.5.1.27;2.1.1.140;2.1.1.337,,05;16;17
+C003,"(2~{S})-2,6-diaminohexanoic acid",complete,1,,146.19,,,,,0.46,1.45,not_recovered,not_recovered,,,,51,14
+C004,(2~{S})-2-amino-4-methylsulfanyl-butanoic acid,complete,1,,149.22,,,,,0.60,0.34,not_recovered,matched,methionine,3347,,51,09;14
+C005,(2~{S})-2-amino-5-guanidino-pentanoic acid,complete,1,,174.20,,,,,0.20,1.02,not_recovered,not_recovered,,,,51,14
+C006,(2~{S})-2-aminobutanedioic acid,complete,1,,133.10,,,,,0.45,1.08,not_recovered,not_recovered,,,,51,14
+C007,(2~{S})-2-aminopentanedioic acid,complete,1,,147.13,,,,,0.49,1.32,not_recovered,not_recovered,,,,52,14
+C008,(2~{S})-2-aminopropanoic acid,complete,1,,89.09,,,,,0.45,0.38,not_recovered,not_recovered,,,,52,14
+C009,(2~{S})-5-hydroxy-7-methoxy-2-phenyl-chroman-4-one,complete,1,(2~{S})-5-hydroxy-7-methoxy-2-phenyl-chroman-4...,270.28,3.11,1.0,4.0,55.8,0.91,1.33,yes,no_match_in_old_graph,,,1.1.1.252;3.4.21.91;3.4.23.46,,16;17
+C010,(2~{S})-pyrrolidine-2-carboxylic acid,complete,1,,115.13,,,,,0.50,0.98,not_recovered,not_recovered,,,,52,14
+C011,"(2~{S},3~{R})-2-amino-3-hydroxy-butanoic acid",complete,1,,119.12,,,,,0.43,1.17,not_recovered,not_recovered,,,,52,14
+C012,"(2~{S},3~{S})-2-amino-3-methyl-pentanoic acid",complete,1,,131.18,,,,,0.58,0.90,not_recovered,not_recovered,,,,53,14
+C013,"(6~{a}~{S})-1,2,10-trimethoxy-6-methyl-5,6,6~{a},7-tetrahydro-4~{H}-dibenzo[de,g]quinolin-11-ol",complete,1,"(6~{a}~{S})-1,2,10-trimethoxy-6-methyl-5,6,6~{...",341.41,3.17,1.0,5.0,51.2,0.93,1.47,yes,no_match_in_old_graph,,,1.14.11.32;3.1.1.7;3.4.21.26;5.6.2.1,,05;16;17
+C014,"2,3,6,7-tetramethoxy-9,10-dihydrophenanthren-4-ol",complete,1,,316.35,3.19,1.0,5.0,57.2,0.94,1.07,yes,no_match_in_old_graph,,,,,05;06;12;17
+C015,"2,6,7-trimethoxy-9,10-dihydrophenanthren-4-ol",complete,1,,286.33,3.18,1.0,4.0,47.9,0.94,1.02,yes,no_match_in_old_graph,,,,,05;06;12;17
+C016,2-aminoacetic acid,complete,1,,75.07,,,,,0.42,0.45,not_recovered,not_recovered,,,,50,14
+C017,2-hydroxyethyl(trimethyl)ammonium,complete,1,,104.17,,,,,0.48,1.44,not_recovered,not_recovered,,,,59,14
+C018,"3,4,5-trihydroxybenzoic acid",complete,1,,170.12,,,,,0.46,0.98,not_recovered,not_recovered,,,,57,14
+C019,"3,4-dihydroxybenzoic acid",complete,1,,154.12,,,,,0.52,0.74,not_recovered,not_recovered,,,,51,14
+C020,"3,5,7-trihydroxy-2-(4-hydroxyphenyl)chromen-4-one",complete,1,,286.24,,,,,0.55,1.55,not_recovered,not_recovered,,,,72,14
+C021,"3,5,7-trimethoxy-9,10-dihydrophenanthren-2-ol",complete,1,,286.33,3.18,1.0,4.0,47.9,0.94,1.17,yes,no_match_in_old_graph,,,,,05;06;12;17
+C022,"3-(3,4-dihydroxyphenyl)prop-2-enoic acid",complete,1,,180.16,,,,,0.47,1.12,not_recovered,not_recovered,,,,77,14
+C023,3-(4-hydroxy-3-methoxy-phenyl)prop-2-enoic acid,complete,1,,194.19,,,,,0.72,0.93,not_recovered,not_recovered,,,,68,14
+C024,3-(4-hydroxyphenyl)prop-2-enoic acid,complete,1,,164.16,,,,,0.65,0.84,not_recovered,not_recovered,,,,61,14
+C025,"4,5-bis(hydroxymethyl)-2-methyl-pyridin-3-ol",complete,1,,169.18,,,,,0.59,0.64,not_recovered,matched,pyridoxine,2836,,56,09;14
+C026,4-hydroxy-3-methoxy-benzoic acid,complete,1,,168.15,,,,,0.69,0.52,not_recovered,not_recovered,,,,61,14
+C027,4-hydroxybenzoic acid,complete,1,,138.12,,,,,0.61,0.38,not_recovered,not_recovered,,,,51,14
+C028,"5,7-dihydroxy-2-(4-hydroxyphenyl)chromen-4-one",complete,1,,270.24,,,,,0.63,1.36,not_recovered,not_recovered,,,,53,14
+C029,"7-methyl-3-methylene-octa-1,6-diene",complete,1,,136.24,,,,,0.41,3.26,not_recovered,not_recovered,,,,47,14
+C030,None,complete,1,,284.31,3.40,1.0,4.0,47.9,0.92,1.49,yes,no_match_in_old_graph,,,,,05;17
+C031,nicotinic acid,complete,1,,123.11,,,,,0.60,-0.71,not_recovered,matched,nicotinic acid,2835,,61,09;14
+C032,octadec-9-enoic acid,complete,1,,282.47,,,,,0.29,0.87,not_recovered,not_recovered,,,,70,14
+C033,"octadeca-9,12,15-trienoic acid",complete,1,,278.44,,,,,0.35,1.36,not_recovered,not_recovered,,,,69,14
+C034,"octadeca-9,12-dienoic acid",complete,1,,280.45,,,,,0.32,1.19,not_recovered,not_recovered,,,,81,14
+C035,palmitic acid,complete,1,,256.43,,,,,0.41,0.39,not_recovered,not_recovered,,,,55,14
+C036,~{N}-ethyl-3-phenyl-norbornan-2-amine,complete,1,,,,,,,0.82,0.41,not_recovered,matched,fencamfamin,1146,,,09
+C037,"(11~{b}~{S})-2,3,9-trimethoxy-7,11~{b},12,13-t...",truncated,1,,341.41,3.47,1.0,5.0,51.2,0.93,0.43,yes,no_match_in_old_graph,,,,,05;17
+C038,"(12~{S})-18,19-dimethoxy-5,7-dioxa-13-azapenta...",truncated,1,,325.36,2.84,1.0,5.0,49.0,0.92,1.61,yes,no_match_in_old_graph,,,,,05;17
+C039,"(13~{a}~{R})-3,9,10-trimethoxy-6,8,13,13~{a}-t...",truncated,1,,341.41,3.07,1.0,5.0,51.2,0.93,1.20,yes,no_match_in_old_graph,,,,,05;17
+C040,"(13~{a}~{S})-3,10-dimethoxy-6,8,13,13~{a}-tetr...",truncated,1,,327.38,,,,,0.89,1.26,not_recovered,not_recovered,,,,,06
+C041,"(1~{R})-1-(1,3-benzodioxol-5-ylmethyl)-6-metho...",truncated,1,,327.38,2.90,1.0,5.0,51.2,0.94,1.03,yes,no_match_in_old_graph,,,,,05;17
+C042,"(1~{R},10~{S})-10-acetonyl-10-hydroxy-1,6-dime...",truncated,1,,336.39,3.28,1.0,4.0,63.6,0.91,1.68,yes,no_match_in_old_graph,,,,,17
+C043,"(1~{R},2~{R},4~{a}~{S},4~{b}~{R},7~{S},10~{a}~...",truncated,1,,304.47,,,,,0.75,3.47,not_recovered,not_recovered,,,,,08
+C044,"(1~{R},2~{S},4~{a}~{R},4~{b}~{S},7~{R},10~{a}~...",truncated,1,,304.47,,,,,0.75,3.47,not_recovered,not_recovered,,,,,08
+C045,"(1~{R},2~{S},4~{a}~{R},4~{b}~{S},7~{S},10~{a}~...",truncated,1,,304.47,,,,,0.75,3.70,not_recovered,not_recovered,,,,,08
+C046,"(1~{R},4~{a}~{S},10~{a}~{R})-7-isopropyl-1,4~{...",truncated,1,,314.43,,,,,0.89,1.61,not_recovered,not_recovered,,,,,06
+C047,"(1~{R},9~{R},13~{R})-1,13-dimethyl-10-(2-pheny...",truncated,1,,321.46,4.16,1.0,2.0,23.5,0.92,1.08,yes,no_match_in_old_graph,,,,,05;17
+C048,"(1~{R},9~{S})-3-hydroxy-4,13-dimethoxy-17-meth...",truncated,1,,327.38,1.94,1.0,5.0,59.0,0.90,2.28,yes,not_recovered,,,,,12
+C049,(1~{S})-1-[(3-hydroxy-4-methoxy-phenyl)methyl]...,truncated,1,,329.40,2.89,2.0,5.0,62.2,0.90,1.07,yes,not_recovered,,,,,12
+C050,"(1~{S},2~{R},3~{R},4~{S},5~{S},6~{S},8~{S},9~{...",truncated,1,,421.58,,,,,0.70,3.76,not_recovered,not_recovered,,,,,08
+C051,"(1~{S},2~{R},4~{a}~{S},4~{b}~{R},7~{S},10~{a}~...",truncated,1,,304.47,,,,,0.75,3.47,not_recovered,not_recovered,,,,,08
+C052,"(1~{S},2~{S},4~{a}~{R},4~{b}~{S},7~{S},10~{a}~...",truncated,1,,318.46,,,,,0.75,3.62,not_recovered,not_recovered,,,,,08
+C053,"(1~{S},3~{R},4~{R},5~{R})-3-[(~{E})-3-(3,4-dih...",truncated,1,,354.31,,,,,0.23,2.25,not_recovered,not_recovered,,,,60,14
+C054,"(1~{S},4~{R},9~{R},10~{S},13~{S},14~{R})-14-hy...",truncated,1,,320.47,,,,,0.78,3.64,not_recovered,not_recovered,,,,,08
+C055,"(1~{S},9~{S},13~{S})-1,13-dimethyl-10-(2-pheny...",truncated,1,,321.46,4.16,1.0,2.0,23.5,0.92,1.08,yes,no_match_in_old_graph,,,,,05;17
+C056,"(2~{R})-2,5,7,8-tetramethyl-2-[(4~{R},8~{R})-4...",truncated,1,,430.72,,,,,0.36,1.50,not_recovered,not_recovered,,,,58,14
+C057,"(2~{R})-2-(4-hydroxyphenyl)-5,7-dimethoxy-chro...",truncated,1,,300.31,3.12,1.0,5.0,65.0,0.94,1.33,yes,no_match_in_old_graph,,,,,05;17
+C058,"(2~{R})-2-[(1~{S})-1,2-dihydroxyethyl]-3,4-dih...",truncated,1,,176.12,,,,,0.39,2.26,not_recovered,not_recovered,,,,65,14
+C059,(2~{R})-2-amino-3-[[(2~{R})-2-amino-2-carboxy-...,truncated,1,,240.31,,,,,0.34,0.72,not_recovered,not_recovered,,,,45,14
+C060,"(2~{R})-5,7-dihydroxy-8-methoxy-2-phenyl-chrom...",truncated,1,,286.28,2.81,2.0,5.0,76.0,0.89,1.76,yes,not_recovered,,,,,12
+C061,"(2~{R},13~{b}~{S})-2,12-dimethoxy-2,6,8,9-tetr...",truncated,1,,299.37,2.37,1.0,4.0,41.9,0.91,2.87,yes,no_match_in_old_graph,,,,,08;17
+C062,"(2~{R},3~{R},4~{S},5~{S},6~{R})-2-[(2~{S},3~{S...",truncated,1,,342.30,,,,,0.24,2.14,not_recovered,not_recovered,,,,62,14
+C063,"(2~{R},3~{R},4~{S},5~{S},6~{R})-2-[[(3~{S},8~{...",truncated,1,,576.86,,,,,0.26,2.69,not_recovered,not_recovered,,,,60,14
+C064,"(2~{R},4~{a}~{R},4~{b}~{S},7~{S},9~{S},10~{a}~...",truncated,1,,304.47,,,,,0.72,3.62,not_recovered,not_recovered,,,,,08
+C065,"(2~{R},4~{a}~{R},5~{S},6~{R},8~{a}~{R})-5-[(~{...",truncated,1,,306.49,,,,,0.75,3.63,not_recovered,not_recovered,,,,,08
+C066,"(2~{R},9~{R},13~{b}~{S})-2,11,12-trimethoxy-2,...",truncated,1,,329.40,2.16,1.0,5.0,51.2,0.92,2.67,yes,no_match_in_old_graph,,,,,05;17
+C067,"(2~{R},9~{R},13~{b}~{S})-2,12-dimethoxy-2,6,8,...",truncated,1,,315.37,,,,,0.87,3.07,not_recovered,not_recovered,,,,,08
+C068,"(2~{R},9~{R},13~{b}~{S})-2,9,12-trimethoxy-2,6...",truncated,1,,329.40,2.51,1.0,5.0,51.2,0.92,2.89,yes,no_match_in_old_graph,,,,,05;08;17
+C069,"(2~{R},9~{S},13~{b}~{S})-2,11,12-trimethoxy-2,...",truncated,1,,329.40,2.16,1.0,5.0,51.2,0.92,2.67,yes,no_match_in_old_graph,,,,,05;17
+C070,"(2~{R},9~{S},13~{b}~{S})-2,12-dimethoxy-2,6,8,...",truncated,1,,315.37,,,,,0.87,3.07,not_recovered,not_recovered,,,,,08
+C071,(2~{S})-2-[[4-[(4-hydroxy-2-imino-1~{H}-pterid...,truncated,1,,441.40,,,,,0.24,-0.48,not_recovered,not_recovered,,,,54,14
+C072,(2~{S})-2-amino-3-(1~{H}-imidazol-5-yl)propano...,truncated,1,,155.16,,,,,0.54,0.27,not_recovered,not_recovered,,,,45,14
+C073,(2~{S})-2-amino-3-(1~{H}-indol-3-yl)propanoic ...,truncated,1,,204.23,,,,,0.70,0.39,not_recovered,matched,tryptophan,2780,,52,09;14
+C074,"(2~{S})-5,7-dihydroxy-8-methoxy-2-phenyl-chrom...",truncated,1,,286.28,2.81,2.0,5.0,76.0,0.89,1.76,yes,not_recovered,,,,,12
+C075,(2~{S})-5-hydroxy-2-(3-hydroxy-4-methoxy-pheny...,truncated,1,,316.31,2.82,2.0,6.0,85.2,0.91,1.41,yes,no_match_in_old_graph,,,,,17
+C076,"(2~{S})-5-hydroxy-2-(4-hydroxyphenyl)-7,8-dime...",truncated,1,,316.31,2.82,2.0,6.0,85.2,0.91,1.73,yes,no_match_in_old_graph,,,,,17
+C077,(2~{S})-5-hydroxy-2-(4-hydroxyphenyl)-7-methox...,truncated,1,,286.28,,,,,0.89,1.50,not_recovered,not_recovered,,,,,06
+C078,"(2~{S},3~{R})-2-(1-hydroxy-1-methyl-ethyl)-4,9...",truncated,1,,304.34,2.42,2.0,5.0,68.2,0.91,1.83,yes,no_match_in_old_graph,,,,,05;17
+C079,"(2~{S},3~{R},4~{R})-3,4-bis(1,3-benzodioxol-5-...",truncated,1,,356.37,2.51,,,,0.91,1.25,not_recovered,not_recovered,,,,,05
+C080,"(2~{S},3~{S})-2-(1-hydroxy-1-methyl-ethyl)-4,9...",truncated,1,,304.34,2.42,,,,0.91,1.83,not_recovered,not_recovered,,,,,05
+C081,"(3~{R})-3-(2,4-dimethoxyphenyl)-7-hydroxy-chro...",truncated,1,,300.31,2.77,1.0,5.0,65.0,0.94,1.18,yes,no_match_in_old_graph,,,,,05;17
+C082,"(3~{S})-3-(2-hydroxy-3,4-dimethoxy-phenyl)chro...",truncated,1,,302.33,2.83,,,,0.91,1.53,not_recovered,not_recovered,,,,,05
+C083,"(3~{S})-5-methoxy-2,2-dimethyl-7-phenyl-chroma...",truncated,1,,284.36,3.44,1.0,3.0,38.7,0.92,1.50,yes,no_match_in_old_graph,,,,,05;17
+C084,"(3~{S},8~{S},9~{S},10~{R},13~{R},14~{S},17~{R}...",truncated,1,,414.72,,,,,0.44,2.68,not_recovered,matched,sitosterol,2451,,99,09;14
+C085,"(3~{S},8~{S},9~{S},10~{R},13~{R},14~{S},17~{R}...",truncated,1,,412.70,,,,,0.46,2.80,not_recovered,not_recovered,,,,71,14
+C086,"(4~{R})-10,11-dimethoxyspiro[5-azatricyclo[6.3...",truncated,1,,297.35,2.23,1.0,4.0,47.6,0.91,1.84,yes,no_match_in_old_graph,,,,,17
+C087,"(4~{R},4~{a}~{S},4~{b}~{S},8~{R},8~{a}~{S},10~...",truncated,1,,316.44,,,,,0.81,3.28,not_recovered,not_recovered,,,,,08
+C088,"(4~{S})-10,11-dimethoxyspiro[5-azatricyclo[6.3...",truncated,1,,297.35,2.23,1.0,4.0,47.6,0.91,1.84,yes,no_match_in_old_graph,,,,,17
+C089,"(4~{S},4~{a}~{R},4~{b}~{R},8~{S},8~{a}~{R},10~...",truncated,1,,316.44,,,,,0.81,3.28,not_recovered,not_recovered,,,,,08
+C090,"(4~{a}~{R},5~{S},6~{R},8~{a}~{R})-5,6,8~{a}-tr...",truncated,1,,332.44,,,,,0.79,3.51,not_recovered,not_recovered,,,,,08
+C091,"(4~{a}~{S},4~{b}~{R},6~{S},7~{R},10~{a}~{S})-6...",truncated,1,,302.46,,,,,0.73,3.61,not_recovered,not_recovered,,,,,08
+C092,"(4~{a}~{S},4~{b}~{S},7~{S},9~{S},10~{a}~{S})-9...",truncated,1,,302.46,,,,,0.73,3.75,not_recovered,not_recovered,,,,,08
+C093,"(4~{a}~{S},5~{R},6~{S},8~{R},8~{a}~{S})-5-[2-(...",truncated,1,,332.44,,,,,0.87,3.01,not_recovered,not_recovered,,,,,08
+C094,"(4~{a}~{S},5~{R},6~{S},8~{R},8~{a}~{S})-8-hydr...",truncated,1,,348.44,,,,,0.76,3.62,not_recovered,not_recovered,,,,,08
+C095,"(4~{a}~{S},5~{R},6~{S},8~{a}~{S})-5,6,8~{a}-tr...",truncated,1,,332.44,,,,,0.79,3.51,not_recovered,not_recovered,,,,,08
+C096,"(4~{a}~{S},5~{S},6~{R},8~{S},8~{a}~{R})-8-hydr...",truncated,1,,348.44,,,,,0.76,3.62,not_recovered,not_recovered,,,,,08
+C097,"(4~{a}~{S},6~{a}~{R},6~{a}~{S},6~{b}~{R},8~{a}...",truncated,1,,456.71,,,,,0.41,3.27,not_recovered,not_recovered,,,,47,14
+C098,"(5~{S},6~{R},8~{S},8~{a}~{R})-8-hydroxy-5,6,8~...",truncated,1,,348.44,,,,,0.76,3.62,not_recovered,not_recovered,,,,,08
+C099,"(6~{R},7~{R})-7-hydroxy-9-methoxy-6-phenyl-6,7...",truncated,1,,314.29,2.10,,,,0.91,1.91,not_recovered,not_recovered,,,,,05
+C100,"(6~{a}~{R})-1,2-dimethoxy-5,6,6~{a},7-tetrahyd...",truncated,1,,281.36,3.11,1.0,3.0,30.5,0.92,1.43,yes,no_match_in_old_graph,,,,,05;17
+C101,"(6~{a}~{R},11~{a}~{R})-8,9-dimethoxy-6~{a},11~...",truncated,1,,300.31,3.02,1.0,5.0,57.2,0.92,1.91,yes,no_match_in_old_graph,,,,,05;17
+C102,"(6~{a}~{S})-1,2,10-trimethoxy-5,6,6~{a},7-tetr...",truncated,1,,327.38,2.83,2.0,5.0,60.0,0.91,1.78,yes,no_match_in_old_graph,,,,,17
+C103,"(6~{a}~{S})-1,2,10-trimethoxy-6-methyl-5,6,6~{...",truncated,1,,341.41,3.17,1.0,5.0,51.2,0.93,1.55,yes,no_match_in_old_graph,,,,,05;17
+C104,"(6~{a}~{S})-1,2-dimethoxy-5,6,6~{a},7-tetrahyd...",truncated,1,,281.36,3.11,1.0,3.0,30.5,0.92,1.43,yes,no_match_in_old_graph,,,,,05;17
+C105,"(6~{a}~{S})-2,11-dimethoxy-6-methyl-5,6,6~{a},...",truncated,1,,311.38,3.16,1.0,4.0,41.9,0.92,1.40,yes,no_match_in_old_graph,,,,,05;17
+C106,"(6~{a}~{S},11~{a}~{S})-3,9-dimethoxy-6,11~{a}-...",truncated,1,,300.31,2.42,1.0,5.0,57.2,0.92,1.69,yes,no_match_in_old_graph,,,,,05;17
+C107,(~{S})-[(5~{R})-5-ethylquinuclidin-2-yl]-(4-qu...,truncated,1,,296.41,3.39,1.0,3.0,36.4,0.94,0.63,yes,no_match_in_old_graph,,,,,05;12;17
+C108,"(~{Z})-5-[(1~{S},5~{S},6~{R})-2,6-dimethyl-6-b...",truncated,1,,220.36,,,,,0.72,3.68,not_recovered,not_recovered,,,,,08
+C109,"1,3,3-trimethyl-2-[3,7,12,16-tetramethyl-18-(2...",truncated,1,,536.89,,,,,0.24,1.13,not_recovered,not_recovered,,,,72,14
+C110,"2,2-dimethyl-~{N}-[3-(2-morpholinoethoxy)pheny...",truncated,1,,306.41,2.38,1.0,4.0,50.8,0.91,-1.91,yes,no_match_in_old_graph,,,,,17
+C111,"2,3,6-trimethoxy-9,10-dihydrophenanthrene-4,5-...",truncated,1,,302.33,2.89,,,,0.91,1.18,not_recovered,not_recovered,,,,,05
+C112,"2,6-dimethoxy-4-[(2-methylthiazol-5-yl)methyl]...",truncated,1,,265.33,2.77,1.0,5.0,51.6,0.92,-0.58,yes,no_match_in_old_graph,,,,,05;17
+C113,"2-(3,4-dihydroxyphenyl)-3,5,7-trihydroxy-chrom...",truncated,1,,302.24,,,,,0.43,1.70,not_recovered,matched,quercetin,3514,,102,09;14
+C114,"2-(3,4-dihydroxyphenyl)-5,7-dihydroxy-3-[(2~{S...",truncated,1,,610.52,,,,,0.14,2.01,not_recovered,matched,rutoside,3535,,81,09;14
+C115,"2-(3,4-dihydroxyphenyl)-5,7-dihydroxy-3-[(2~{S...",truncated,2,,464.38,,,,,0.23,2.16,not_recovered,not_recovered,,,,47,14
+C116,"2-(3,4-dihydroxyphenyl)-5,7-dihydroxy-3-[(2~{S...",truncated,1,,448.38,,,,,0.28,2.17,not_recovered,not_recovered,,,,45,14
+C117,"2-(3,4-dihydroxyphenyl)-5,7-dihydroxy-chromen-...",truncated,1,,286.24,,,,,0.51,1.50,not_recovered,not_recovered,,,,66,14
+C118,2-(3-hydroxy-5-methyl-phenoxy)-5-methoxy-3-met...,truncated,1,,260.29,3.52,2.0,4.0,58.9,0.89,0.74,yes,not_recovered,,,,,12
+C119,"2-[(2~{R})-4,9-dimethoxy-2,3-dihydrobenzo[f]be...",truncated,1,,288.34,2.93,1.0,4.0,47.9,0.94,1.96,yes,no_match_in_old_graph,,,,,05;06;17
+C120,"2-[(2~{R},3~{R},12~{b}~{S})-3-ethyl-1,2,3,4,6,...",truncated,1,,298.43,3.50,2.0,2.0,39.3,0.91,1.16,yes,no_match_in_old_graph,,,,,05;17
+C121,"2-[(2~{S})-4,9-dimethoxy-2,3-dihydrobenzo[f]be...",truncated,1,,288.34,2.93,1.0,4.0,47.9,0.94,1.96,yes,no_match_in_old_graph,,,,,05;06;17
+C122,"2-[(2~{S})-4-methoxy-6-phenyl-2,3-dihydrobenzo...",truncated,1,,284.35,3.44,1.0,3.0,38.7,0.94,1.55,yes,no_match_in_old_graph,,,,,05;12;17
+C123,2-[3-[(6-imino-2-methyl-1~{H}-pyrimidin-5-yl)m...,truncated,1,,265.36,,,,,0.70,-0.14,not_recovered,matched,thiamine,2832,,55,09;14
+C124,"3,7-dimethyl-9-(2,6,6-trimethylcyclohexen-1-yl...",truncated,1,,286.46,,,,,0.66,2.61,not_recovered,not_recovered,,,,50,14
+C125,"3-[(2-hydroxyphenyl)methyl]-5,6,7-trimethoxy-c...",truncated,1,,344.36,,,,,0.90,1.38,not_recovered,not_recovered,,,,,06
+C126,"3-[(2-hydroxyphenyl)methyl]-5,7-dimethoxy-chro...",truncated,1,,314.34,2.84,1.0,5.0,65.0,0.94,1.34,yes,no_match_in_old_graph,,,,,05;17
+C127,"4-[[(1~{S})-6,7-dimethoxy-1,2,3,4-tetrahydrois...",truncated,1,,299.37,2.84,,,,0.91,1.05,not_recovered,not_recovered,,,,,05
+C128,"5,7-dihydroxy-2-(4-hydroxyphenyl)-3-[(2~{S},3~...",truncated,1,,448.38,,,,,0.28,2.07,not_recovered,not_recovered,,,,55,14
+C129,"5-hydroxy-3-[(2-hydroxyphenyl)methyl]-6,7-dime...",truncated,1,,330.34,,,,,0.90,1.64,not_recovered,not_recovered,,,,,06
+C130,"5-hydroxy-6,7,8-trimethoxy-2,3-dimethyl-chrome...",truncated,1,,280.28,2.14,1.0,6.0,78.1,0.93,1.37,yes,no_match_in_old_graph,,,,,05;17
+C131,"[(2~{R},3~{R},4~{S},5~{R},6~{S})-6-[2-(3,4-dih...",truncated,1,,491.43,,,,,0.15,2.06,not_recovered,not_recovered,,,,54,14
+C132,"[5-[[(2~{S},5~{R})-5-(3-furyl)-2-methyl-tetrah...",truncated,1,,262.30,3.22,1.0,4.0,55.7,0.92,2.27,yes,no_match_in_old_graph,,,,,05;17
+C133,"trans-(1~{S},2~{S})-2-[(dimethylamino)methyl]-...",truncated,1,,263.38,2.63,,,,0.91,0.43,not_recovered,not_recovered,,,,,05
