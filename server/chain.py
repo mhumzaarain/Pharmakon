@@ -727,6 +727,28 @@ def _no_data_lead(m: dict) -> str:
     return "No data, which is not the same as no activity"
 
 
+def _no_data_caveat(m: dict) -> str:
+    """The qualifier beside a "nothing quantitative was observed" verdict.
+
+    It branches on the same four states as the lead and the phrase, because it is
+    rendered beside them: "nobody has looked" next to "2 single-protein targets
+    tested" is two adjacent fields asserting opposite things, and only one of
+    them can be true. Every branch still refuses the inference the original
+    wording exists to block -- none of these is an absence of effect.
+    """
+    state = m["state"]
+    if state == "measured":
+        return ("a missing number is not absence of effect: somebody looked, and no record "
+                "reports a potency value")
+    if state == "records exist, none on a single protein":
+        return ("not absence of effect: the records ChEMBL holds are against targets that are "
+                "not single proteins, which this tool does not count")
+    if state == "in ChEMBL, nothing measured":
+        return ("absence of data, not absence of effect: the structure is registered in ChEMBL "
+                "and nobody has assayed it")
+    return "absence of data, not absence of effect: nobody has looked"
+
+
 def _no_data_phrase(m: dict) -> str:
     """Which kind of nothing this is. Four different claims, and not one of them
     is "no activity": never measured, not in the database, in it but never
@@ -909,7 +931,7 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                                      f"{d['lipinski_violations']} Lipinski violations"]
                                     if d["qed"] >= 0.5 else
                                     [f"QED {d['qed']} is low; shape is not promising either"]),
-            "caveats": caveats + ["absence of data, not absence of effect: nobody has looked"]}
+            "caveats": caveats + [_no_data_caveat(m)]}
 
 
 # ----------------------------------------------------------------- the result

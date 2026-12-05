@@ -143,7 +143,19 @@ def test_nothing_measured_notes_drug_like_shape_when_qed_high(compound):
     c = compound(state="no ChEMBL record", qed=0.5, viol=1, best=[])
     v = verdict(c, {})
     assert v["because"][1] == "drug-like shape: QED 0.5, 1 Lipinski violations"
+    # UPDATED in Task 5 fix round 2. This pinned one caveat for every kind of
+    # nothing, including a compound that WAS tested and whose record simply
+    # carries no number -- "nobody has looked" is false there, and it was being
+    # printed beside a headline saying the opposite. It is asserted here as the
+    # absent-from-ChEMBL case, which is the one case the old wording was right
+    # about; the distinction itself is pinned by the two tests below, so this
+    # cannot collapse back into a single string.
     assert v["caveats"] == ["absence of data, not absence of effect: nobody has looked"]
+    tested = verdict(compound(proteins_tested=2, proteins_with_potency=0,
+                              proteins_at_1uM_or_better=0, best=[]), {})
+    assert tested["verdict"] == v["verdict"] == "NOTHING MEASURED"
+    assert tested["caveats"] != v["caveats"]
+    assert "nobody has looked" not in tested["caveats"][0]
 
 
 def test_nothing_measured_notes_low_qed(compound):
@@ -517,6 +529,96 @@ def test_no_poppy_compound_that_was_tested_is_told_it_has_no_data(poppy):
             assert v["headline"].startswith("No data"), c["identifier"]
             untested += 1
     assert (tested, untested) == (33, 128)
+
+
+def test_the_caveat_agrees_with_the_headline_beside_it(compound):
+    """Fix round 2. The caveat is rendered next to the headline, so "nobody has
+    looked" beside "2 single-protein targets tested" is two adjacent fields
+    asserting opposite things. Each kind of nothing gets its own caveat, and every
+    one of them still refuses the "no activity" inference."""
+    c = compound(proteins_tested=2, proteins_with_potency=0, proteins_at_1uM_or_better=0,
+                 best=[])
+    v = verdict(c, {})
+    assert v["verdict"] == "NOTHING MEASURED"
+    assert v["caveats"] == ["a missing number is not absence of effect: somebody looked, "
+                            "and no record reports a potency value"]
+    assert "2 single-protein targets tested" in v["headline"]
+    assert "not absence of effect" in v["caveats"][0]  # the inference is still refused
+
+
+@pytest.mark.parametrize("state,caveat", [
+    ("measured",
+     "a missing number is not absence of effect: somebody looked, and no record reports a "
+     "potency value"),
+    ("no ChEMBL record",
+     "absence of data, not absence of effect: nobody has looked"),
+    ("in ChEMBL, nothing measured",
+     "absence of data, not absence of effect: the structure is registered in ChEMBL and "
+     "nobody has assayed it"),
+    ("records exist, none on a single protein",
+     "not absence of effect: the records ChEMBL holds are against targets that are not "
+     "single proteins, which this tool does not count")])
+def test_each_kind_of_nothing_gets_the_caveat_that_fits_it(compound, state, caveat):
+    c = compound(state=state, proteins_tested=2, proteins_with_potency=0,
+                 proteins_at_1uM_or_better=0, records_all=3, best=[])
+    v = verdict(c, {})
+    assert v["caveats"] == [caveat]
+    assert "absence of effect" in caveat  # four wordings, one refused inference
+
+
+def test_the_four_caveats_are_four_distinct_strings(compound):
+    """So this cannot regress into one string again."""
+    seen = set()
+    for state in ("measured", "no ChEMBL record", "in ChEMBL, nothing measured",
+                  "records exist, none on a single protein"):
+        c = compound(state=state, proteins_tested=2, proteins_with_potency=0,
+                     proteins_at_1uM_or_better=0, records_all=3, best=[])
+        seen.add(verdict(c, {})["caveats"][-1])
+    assert len(seen) == 4
+
+
+def test_no_poppy_compound_with_records_is_told_nobody_has_looked(poppy):
+    """The real split, the same way the lead clause is checked: only the 93
+    NOTHING MEASURED compounds genuinely absent from ChEMBL keep "nobody has
+    looked". The other 68 have records of some kind (33 tested with no number, 32
+    with no single-protein record, 3 registered but never assayed)."""
+    ds = poppy["drug_skeletons"]
+    looked = absent = 0
+    for c in poppy["compounds"]:
+        if not isinstance(c.get("verdict"), dict):
+            continue
+        v = verdict(c, ds)
+        if v["verdict"] != "NOTHING MEASURED":
+            continue
+        caveat = v["caveats"][-1]
+        if c["activity"]["state"] == "no ChEMBL record":
+            assert caveat == "absence of data, not absence of effect: nobody has looked"
+            absent += 1
+        else:
+            assert "nobody has looked" not in caveat, c["identifier"]
+            assert "absence of effect" in caveat, c["identifier"]
+            looked += 1
+    assert (absent, looked) == (93, 68)
+
+
+def test_the_two_tested_poppy_precursors_lead_with_the_tested_clause(poppy):
+    """The PRECURSOR lead extension is live on real data, not latent: 2 of the 5
+    were tested against a single protein with no number reported, and 1 is absent
+    from ChEMBL entirely. Both leads have to be right for the same verdict."""
+    ds = poppy["drug_skeletons"]
+    tested, untested = [], []
+    for c in poppy["compounds"]:
+        if not isinstance(c.get("verdict"), dict):
+            continue
+        v = verdict(c, ds)
+        if v["verdict"] != "PRECURSOR TO A KNOWN DRUG":
+            continue
+        (tested if c["activity"]["state"] == "measured" else untested).append(v["headline"])
+    assert len(tested) == 2 and len(untested) == 3
+    for h in tested:
+        assert h.startswith("Tested with no number reported, but its skeleton family")
+    for h in untested:
+        assert h.startswith("Nothing measured on it, but its skeleton family")
 
 
 def test_a_drug_family_is_marked_even_when_the_skeleton_evidence_is_strong(compound):
