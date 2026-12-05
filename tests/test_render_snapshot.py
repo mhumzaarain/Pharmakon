@@ -36,8 +36,11 @@ def test_render_matches_snapshot(poppy):
 
 
 def test_snapshot_is_lf_utf8_and_keeps_literal_markup():
-    # The committed data has no non-ASCII characters, so this output is pure ASCII today;
-    # decoding strictly still fails loudly if that ever changes to a mangled encoding.
+    # The committed data stopped being pure ASCII in Task 6: every stored `headline`
+    # carries an em dash (U+2014). This output is still ASCII only because render()
+    # does not print `headline` -- so do not read "ASCII" as a property of the data.
+    # Decoding strictly is what fails loudly when a non-ASCII character does reach
+    # the snapshot through a mangled encoding rather than as itself.
     text = SNAP.read_bytes().decode("utf-8")
     assert "\r" not in text
     assert "~{R}" in text  # PubChem markup is carried through verbatim, not "fixed"

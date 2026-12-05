@@ -203,28 +203,18 @@ def test_poppy_verdicts_rederive_from_stored_evidence(poppy):
     """Real data, real call: verdict() recomputed from each stored compound must
     equal the verdict stored beside it. Not a read of the stored value.
 
-    `headline` is compared separately: the committed file is schema 1 until Task 6
-    re-runs the chain, so the stored verdicts do not carry one yet. Everything
-    else must still match exactly, and every recomputed verdict must have a
-    headline -- including the 94 compounds whose stored activity dict predates
-    `aggregates` and so does not contain it.
+    The whole dict, field for field: `verdict`, `because`, `caveats` and
+    `headline`. This is the only check that a *committed* headline and a
+    *committed* caveat list are the ones verdict() computes -- every other
+    headline test runs on synthetic input. Never narrow it: a narrowed
+    comparison would let the published file drift from the code that explains it.
     """
     compounds = [c for c in poppy["compounds"] if isinstance(c.get("verdict"), dict)]
     assert len(compounds) == 259
     seen = set()
     for c in compounds:
         got = verdict(c, poppy["drug_skeletons"])
-        # NARROWED, TEMPORARILY, TO `verdict` AND `because` -- the two fields this
-        # task does not touch. `headline` is new in schema 2 and the stored
-        # verdicts have none; `caveats` gained the unconditional drug-family mark
-        # on SKELETON HAS MEASURED ACTIVITY and PROBABLY AN ASSAY ARTIFACT, which
-        # the stored file predates. TASK 6 REGENERATES THE FILE AND MUST RESTORE
-        # THE FULL `got == c["verdict"]` COMPARISON: this is the only check that a
-        # committed headline matches the one verdict() computes, and until it is
-        # restored nothing verifies the committed caveats either. The 35 synthetic
-        # tests above guard verdict() itself meanwhile.
-        assert got["verdict"] == c["verdict"]["verdict"], c["identifier"]
-        assert got["because"] == c["verdict"]["because"], c["identifier"]
+        assert got == c["verdict"], c["identifier"]
         assert got["headline"].endswith("."), c["identifier"]
         seen.add(got["verdict"])
     # NO VERDICT is absent on purpose: every database answered during the committed
@@ -237,8 +227,11 @@ def test_poppy_named_compounds(poppy):
     ds = poppy["drug_skeletons"]
     assert verdict(by_id["CNP0144618.2"], ds)["verdict"] == "APPROVED DRUG"
     assert verdict(by_id["CNP0144618.5"], ds)["verdict"] == "SKELETON HAS MEASURED ACTIVITY"
-    # papaverine: exact match, but max_phase is "3.0" (a string), so not the top tier
-    assert by_id["CNP0102713.0"]["activity"]["max_phase"] == "3.0"
+    # papaverine: exact match, but max_phase is 3.0, so not the top tier. A number,
+    # not the string ChEMBL sends: _form_stats coerces it at the boundary, and the
+    # committed file has carried numbers since Task 6 regenerated it.
+    phase = by_id["CNP0102713.0"]["activity"]["max_phase"]
+    assert phase == 3.0 and isinstance(phase, float)
     assert verdict(by_id["CNP0102713.0"], ds)["verdict"] == "MEASURED ACTIVITY, NOT A DRUG"
 
 
