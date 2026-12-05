@@ -416,19 +416,12 @@ Species buckets: `Homo sapiens` → `human`, `Rattus norvegicus` → `rat`, `Mus
 Run: `.venv/Scripts/python -m pytest tests/test_aggregates.py tests/test_measured_activity.py tests/test_verdict.py -v`
 Expected: all PASS.
 
-- [ ] **Step 5: Mark the snapshot expected-failing, so this task ends green**
+- [ ] **Step 5: Confirm the snapshot is untouched, and understand why**
 
-Widening `best` to ten records changes the CLI output, so the Task 3 snapshot now fails. It cannot be regenerated until Task 6 re-runs poppy under schema 2. Add to `test_render_matches_snapshot`:
-
-```python
-@pytest.mark.xfail(reason="snapshot regenerates in Task 6, after the schema-2 re-run",
-                   strict=True)
-```
-
-`strict=True` means the suite fails if it unexpectedly passes, so the marker cannot be left behind.
+Corrected during execution — an earlier version of this plan marked the snapshot `xfail` here. That was wrong. `measured_activity()` is called only from `run_chain()` (`chain.py:1094`), on the live path; `render()` displays the **stored** activity dict from the committed result file. So changing how activity is computed cannot change the CLI output until the result file is regenerated, which happens in Task 6.
 
 Run: `.venv/Scripts/python -m pytest tests/ -q`
-Expected: all PASS, one XFAIL. **A task must never end with a red suite** — a later reviewer cannot otherwise tell new breakage from inherited breakage.
+Expected: **all PASS, no XFAIL.** The snapshot must still match byte-for-byte. If it does not, you have changed something that reaches `render()` directly, which this task should not touch.
 
 - [ ] **Step 6: Commit**
 
@@ -499,7 +492,7 @@ Expected: all PASS except `test_render_snapshot.py`, which fails because `headli
 - [ ] **Step 5: Run the full suite**
 
 Run: `.venv/Scripts/python -m pytest tests/ -q`
-Expected: all PASS, one XFAIL (the snapshot, marked in Task 4; Task 6 removes the marker).
+Expected: **all PASS, no XFAIL.** The snapshot still matches: `headline` is added to `verdict()`'s return, and `render()` displays the stored verdict dict from the committed file, which does not carry `headline` until Task 6 regenerates it. If the snapshot fails here, you have changed `render()` itself — which belongs to Task 7, not this task.
 
 **Note for the commit message:** from this commit until Task 6 re-runs poppy, the committed result file is schema 1 and `load_result` refuses it, so the README's `python server/chain.py` fails. Say so in the message. Tests are unaffected — the `poppy` fixture reads the file with `json.loads`, not `load_result`.
 
@@ -534,7 +527,7 @@ Expected, unchanged from schema 1: `NOTHING MEASURED 161, MEASURED ACTIVITY NOT 
 
 - [ ] **Step 4: Regenerate the snapshot, read the diff**
 
-Remove the `xfail` marker added in Task 4 Step 5, then regenerate:
+**This is the task where the snapshot genuinely changes**, because the committed result file is what `render()` reads and this task rewrites it: `headline` lines appear, `best` grows from three records to ten, and `build_result`'s `referenced` protein set grows with it. There is no `xfail` marker to remove — see Task 4 Step 5. Regenerate:
 
 Run: `.venv/Scripts/python server/chain.py --show morphine,codeine,papaverine > tests/snapshots/papaver-somniferum.render.txt`
 Then `git diff` it: the only changes should be added `headline` lines and more `best` records. Any changed existing number is a bug.
