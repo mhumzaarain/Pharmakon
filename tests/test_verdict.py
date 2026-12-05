@@ -1,4 +1,6 @@
 """Pins verdict() as it behaves today, ahead of the present.py refactor."""
+import pytest
+
 from server.chain import POTENT, PROMISCUOUS_PROTEINS, VERDICTS, verdict
 
 MORPHINE_FORM = {"chembl_id": "CHEMBL70", "first_approval": 1984,
@@ -175,27 +177,52 @@ def test_outage_outranks_pains(compound):
     assert verdict(c, {})["verdict"] == "NO VERDICT"
 
 
-def test_poppy_fixture_compounds_still_get_their_verdicts(poppy):
-    """Smoke-pin against real output: the committed fixture's own verdicts."""
-    by_id = {c["identifier"]: c for c in _compounds(poppy)}
-    assert by_id["CNP0144618.2"]["verdict"]["verdict"] == "APPROVED DRUG"
-    assert by_id["CNP0144618.5"]["verdict"]["verdict"] == "SKELETON HAS MEASURED ACTIVITY"
-    # papaverine: exact match, but ChEMBL max_phase is "3.0" (a string), so not the top tier
+def test_poppy_verdicts_rederive_from_stored_evidence(poppy):
+    """Real data, real call: verdict() recomputed from each stored compound must
+    equal the verdict stored beside it. Not a read of the stored value."""
+    compounds = [c for c in poppy["compounds"] if isinstance(c.get("verdict"), dict)]
+    assert len(compounds) == 259
+    seen = set()
+    for c in compounds:
+        got = verdict(c, poppy["drug_skeletons"])
+        assert got == c["verdict"], c["identifier"]
+        seen.add(got["verdict"])
+    assert seen == set(VERDICTS)
+
+
+def test_poppy_named_compounds(poppy):
+    by_id = {c["identifier"]: c for c in poppy["compounds"]}
+    ds = poppy["drug_skeletons"]
+    assert verdict(by_id["CNP0144618.2"], ds)["verdict"] == "APPROVED DRUG"
+    assert verdict(by_id["CNP0144618.5"], ds)["verdict"] == "SKELETON HAS MEASURED ACTIVITY"
+    # papaverine: exact match, but max_phase is "3.0" (a string), so not the top tier
     assert by_id["CNP0102713.0"]["activity"]["max_phase"] == "3.0"
-    assert by_id["CNP0102713.0"]["verdict"]["verdict"] == "MEASURED ACTIVITY, NOT A DRUG"
+    assert verdict(by_id["CNP0102713.0"], ds)["verdict"] == "MEASURED ACTIVITY, NOT A DRUG"
 
 
-def _compounds(result):
-    found = []
+@pytest.mark.parametrize("phase", ["4.0", 4.0, "4", 4])
+def test_approved_drug_accepts_string_or_numeric_max_phase(compound, phase):
+    """ChEMBL gives max_phase as a string; verdict() survives on its float() call."""
+    c = compound(max_phase=phase, forms=[MORPHINE_FORM])
+    assert verdict(c, {})["verdict"] == "APPROVED DRUG"
 
-    def walk(x):
-        if isinstance(x, dict):
-            if "identifier" in x and isinstance(x.get("verdict"), dict):
-                found.append(x)
-            for v in x.values():
-                walk(v)
-        elif isinstance(x, list):
-            for v in x:
-                walk(v)
-    walk(result)
-    return found
+
+@pytest.mark.parametrize("phase", ["3.9", 3.9, "0.0"])
+def test_max_phase_below_four_in_either_type_is_not_approved(compound, phase):
+    assert verdict(compound(max_phase=phase), {})["verdict"] == "MEASURED ACTIVITY, NOT A DRUG"
+
+
+def test_approved_exact_with_no_potency_data_is_still_approved(compound):
+    c = compound(max_phase="4.0", proteins_tested=0, proteins_with_potency=0,
+                 proteins_at_1uM_or_better=0, best=[], forms=[MORPHINE_FORM])
+    v = verdict(c, {})
+    assert v["verdict"] == "APPROVED DRUG"
+    assert v["because"][0] == "ChEMBL max_phase 4.0, first approved 1984"
+
+
+def test_approved_without_first_approval_omits_the_year(compound):
+    no_year = dict(MORPHINE_FORM, first_approval=None)
+    for forms in ([no_year], []):
+        v = verdict(compound(max_phase="4.0", forms=forms), {})
+        assert v["verdict"] == "APPROVED DRUG"
+        assert v["because"][0] == "ChEMBL max_phase 4.0"
