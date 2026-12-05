@@ -658,11 +658,27 @@ Write `compound_view` and `plant_view` first; then rewrite `chain.row`, `chain.d
 Run: `.venv/Scripts/python -m pytest tests/ -v`
 Expected: all PASS, **snapshot byte-identical**. A snapshot failure here means the refactor changed user-visible output; fix the code, not the snapshot.
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 5: Commit the refactor on its own**
 
 ```bash
 git add server/present.py server/chain.py tests/test_present.py
 git commit -m "refactor: all user-visible formatting into present.py, shared with the CLI"
+```
+
+This commit must be a **pure** refactor with a byte-identical snapshot. That is the whole protective value of Task 3's work, and it is why the next step is a separate commit rather than part of this one.
+
+- [ ] **Step 6: Make the headline visible in the CLI — second commit**
+
+Found during Task 6: `render()` never references `headline`, so the self-explaining verdict sentence exists in the committed JSON for all 259 survivors and **is invisible to anyone running the tool**. Three fix rounds of Task 5's work currently reaches no reader.
+
+Now that `present.py` is the single formatting layer, print it from there, so the CLI and the page show the same sentence. Then regenerate the snapshot and **read the diff**: this is the one reviewed moment where a headline's wording meets a human eye in context.
+
+Run: `.venv/Scripts/python tests/test_render_snapshot.py --regenerate` then `git diff`.
+Expected: 259 added headline lines and nothing else. The snapshot **stops being pure ASCII here**, because every headline carries an em dash — check `tests/test_render_snapshot.py`'s comment about encoding says what is now true, in whichever direction it needs correcting.
+
+```bash
+git add server/present.py server/chain.py tests/snapshots/ tests/test_render_snapshot.py
+git commit -m "feat: the CLI prints each verdict's headline, from present.py"
 ```
 
 ---
