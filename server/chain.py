@@ -711,6 +711,22 @@ def _strongest_phrase(m: dict) -> str:
     return f"strongest pChEMBL {b['pchembl']} {how}"
 
 
+def _no_data_lead(m: dict) -> str:
+    """The clause before the dash when nothing quantitative was observed.
+
+    "No data" is a claim about what exists. "It was tested and no record carries a
+    number" is a claim about what was done, and it is not an absence of data --
+    somebody looked and the result was not reported as a value. The two cannot
+    share a lead clause, which is the whole reason this function exists: saying
+    "no data" over a tested compound contradicts the sentence's own second half
+    and is exactly the flattening this project promises never to do. Neither
+    claim is "no activity".
+    """
+    if m["state"] == "measured":
+        return "Tested, with no number reported"
+    return "No data, which is not the same as no activity"
+
+
 def _no_data_phrase(m: dict) -> str:
     """Which kind of nothing this is. Four different claims, and not one of them
     is "no activity": never measured, not in the database, in it but never
@@ -753,6 +769,18 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
 
     n, k, p = _headline_counts(m)
     counts, strongest = _counts_phrase(n, k), _strongest_phrase(m)
+
+    # The family mark is unconditional. A compound whose skeleton family already
+    # contains an approved drug is NOT a new lead even when its own evidence is
+    # the strongest in the run, because this tool exists to find compounds that
+    # are not drugs yet. Every verdict reachable with a drug-family skeleton
+    # therefore carries it, in the same words and the same field, so it cannot be
+    # stated on one verdict and quietly dropped on another. The exceptions are
+    # APPROVED DRUG, which is the drug the family is named for, and NO VERDICT,
+    # which claims nothing about the compound at all.
+    not_a_new_lead = ([f"NOT a new lead: skeleton family {skeleton} already contains an approved "
+                       f"drug ({drug_skeletons[skeleton]}), so this is a relative of a developed "
+                       f"compound, not an untouched one"] if skeleton in drug_skeletons else [])
 
     # Things that make measured activity untrustworthy, tested before it is believed.
     # Each reason carries the clause the headline ends with, so the sentence a
@@ -801,7 +829,7 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     if artifact and measured:
         return {"verdict": "PROBABLY AN ASSAY ARTIFACT",
                 "headline": f"Probable assay artifact {DASH} {counts}, {tails[0]}.",
-                "because": artifact + because, "caveats": caveats}
+                "because": artifact + because, "caveats": caveats + not_a_new_lead}
 
     phase = m.get("max_phase")
     if exact and phase is not None and float(phase) >= 4:
@@ -837,10 +865,7 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                             + (f"; {strongest}." if strongest else "."),
                 "because": because + [f"drug-like shape: QED {d['qed']}, "
                                       f"{d['lipinski_violations']} Lipinski violations"],
-                "caveats": caveats
-                + ([f"NOT a new lead: skeleton family {skeleton} already contains an approved "
-                    f"drug ({drug_skeletons[skeleton]}), so this is a relative of a developed "
-                    f"compound, not an untouched one"] if skeleton in drug_skeletons else [])
+                "caveats": caveats + not_a_new_lead
                 + ["worth investigating. Not a claim that it works."]}
 
     if strong:  # connectivity class only: skeleton level, never compound level
@@ -853,8 +878,8 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                 + [f"per form: " + "; ".join(
                     f"{f['chembl_id']}{'/' + f['pref_name'] if f['pref_name'] else ''} "
                     f"top pChEMBL {f['top_pchembl']}" for f in m["forms"])],
-                "caveats": caveats + ["cannot reach the top tier: which isomer this record "
-                                      "refers to is unknown"]}
+                "caveats": caveats + not_a_new_lead
+                + ["cannot reach the top tier: which isomer this record refers to is unknown"]}
 
     # Nothing quantitative was observed. Say exactly which kind of nothing it is:
     # tested-without-a-number is not the same as never looked at.
@@ -862,10 +887,13 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                f"carries a potency value" if tested else m["state"])
 
     if skeleton in drug_skeletons:
+        # Same distinction as below: a precursor that was tested without a number
+        # must not be described as having nothing measured on it either.
+        lead = "Tested with no number reported" if tested else "Nothing measured on it"
         return {"verdict": "PRECURSOR TO A KNOWN DRUG",
-                "headline": f"Nothing measured on it, but its skeleton family contains an "
-                            f"approved drug {DASH} {_no_data_phrase(m)}; another entry in "
-                            f"family {skeleton} is {drug_skeletons[skeleton]}.",
+                "headline": f"{lead}, but its skeleton family contains an approved drug "
+                            f"{DASH} {_no_data_phrase(m)}; another entry in family "
+                            f"{skeleton} is {drug_skeletons[skeleton]}.",
                 "because": [nothing,
                             f"another COCONUT entry in skeleton family {skeleton} is an "
                             f"approved drug: {drug_skeletons[skeleton]}"],
@@ -873,8 +901,10 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                                       "it only says the two are the same structure family"]}
 
     return {"verdict": "NOTHING MEASURED",
-            "headline": f"No data, which is not the same as no activity {DASH} "
-                        f"{_no_data_phrase(m)}.",
+            # The verdict string stays NOTHING MEASURED -- the tested/quantified/
+            # potent split above is deliberate and nothing was quantified -- but
+            # the sentence a reader sees first has to say which of the two it is.
+            "headline": f"{_no_data_lead(m)} {DASH} {_no_data_phrase(m)}.",
             "because": [nothing] + ([f"drug-like shape: QED {d['qed']}, "
                                      f"{d['lipinski_violations']} Lipinski violations"]
                                     if d["qed"] >= 0.5 else

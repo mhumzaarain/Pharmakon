@@ -199,8 +199,17 @@ def test_poppy_verdicts_rederive_from_stored_evidence(poppy):
     seen = set()
     for c in compounds:
         got = verdict(c, poppy["drug_skeletons"])
-        assert {k: v for k, v in got.items() if k != "headline"} \
-            == {k: v for k, v in c["verdict"].items() if k != "headline"}, c["identifier"]
+        # NARROWED, TEMPORARILY, TO `verdict` AND `because` -- the two fields this
+        # task does not touch. `headline` is new in schema 2 and the stored
+        # verdicts have none; `caveats` gained the unconditional drug-family mark
+        # on SKELETON HAS MEASURED ACTIVITY and PROBABLY AN ASSAY ARTIFACT, which
+        # the stored file predates. TASK 6 REGENERATES THE FILE AND MUST RESTORE
+        # THE FULL `got == c["verdict"]` COMPARISON: this is the only check that a
+        # committed headline matches the one verdict() computes, and until it is
+        # restored nothing verifies the committed caveats either. The 35 synthetic
+        # tests above guard verdict() itself meanwhile.
+        assert got["verdict"] == c["verdict"]["verdict"], c["identifier"]
+        assert got["because"] == c["verdict"]["because"], c["identifier"]
         assert got["headline"].endswith("."), c["identifier"]
         seen.add(got["verdict"])
     # NO VERDICT is absent on purpose: every database answered during the committed
@@ -456,6 +465,119 @@ def test_the_precursor_headline_names_the_family_without_claiming_a_route(compou
     assert "not one record carries a potency value" in h
     # "Precursor" is the verdict's label, not a claim about biosynthesis.
     assert "precursor" not in h.lower() and "route" not in h
+
+
+def test_tested_without_a_number_is_not_called_no_data(compound):
+    """Review I2. 33 of poppy's 161 NOTHING MEASURED compounds were tested against
+    single proteins; no record carried a potency value. "No data" is a claim about
+    what exists, and it contradicted the sentence's own second half."""
+    c = compound(proteins_tested=2, proteins_with_potency=0, proteins_at_1uM_or_better=0,
+                 best=[])
+    v = verdict(c, {})
+    assert v["verdict"] == "NOTHING MEASURED"  # the verdict string does not move
+    assert v["headline"] == ("Tested, with no number reported \u2014 2 single-protein targets "
+                            "tested and not one record carries a potency value.")
+    assert "No data" not in v["headline"]
+
+
+def test_never_looked_at_still_says_no_data(compound):
+    """The other half of I2: when the structure is not in ChEMBL at all, "no data"
+    is the accurate claim and must stay."""
+    h = verdict(compound(match="not in ChEMBL", state="no ChEMBL record"), {})["headline"]
+    assert h.startswith("No data, which is not the same as no activity \u2014")
+
+
+@pytest.mark.parametrize("state,lead", [
+    ("measured", "Tested, with no number reported"),
+    ("no ChEMBL record", "No data, which is not the same as no activity"),
+    ("in ChEMBL, nothing measured", "No data, which is not the same as no activity"),
+    ("records exist, none on a single protein", "No data, which is not the same as no activity")])
+def test_each_kind_of_nothing_gets_the_lead_that_fits_it(compound, state, lead):
+    c = compound(state=state, proteins_tested=2, proteins_with_potency=0,
+                 proteins_at_1uM_or_better=0, records_all=3, best=[])
+    assert verdict(c, {})["headline"].startswith(lead + " \u2014 ")
+
+
+def test_no_poppy_compound_that_was_tested_is_told_it_has_no_data(poppy):
+    """Over the real file: every NOTHING MEASURED compound whose records exist on
+    single proteins leads with the tested clause, and every one that has no ChEMBL
+    record leads with "No data"."""
+    ds = poppy["drug_skeletons"]
+    tested = untested = 0
+    for c in poppy["compounds"]:
+        if not isinstance(c.get("verdict"), dict):
+            continue
+        v = verdict(c, ds)
+        if v["verdict"] != "NOTHING MEASURED":
+            continue
+        if c["activity"]["state"] == "measured":
+            assert v["headline"].startswith("Tested, with no number reported"), c["identifier"]
+            tested += 1
+        else:
+            assert v["headline"].startswith("No data"), c["identifier"]
+            untested += 1
+    assert (tested, untested) == (33, 128)
+
+
+def test_a_drug_family_is_marked_even_when_the_skeleton_evidence_is_strong(compound):
+    """Review I1. The mark is unconditional: this tool exists to find compounds
+    that are not drugs yet, so strong evidence does not excuse dropping it."""
+    c = compound(identifier="CNP0144618.5", match="connectivity class",
+                 evidence_level="skeleton", forms=CONNECTIVITY_FORMS)
+    v = verdict(c, MORPHINE_FAMILY)
+    assert v["verdict"] == "SKELETON HAS MEASURED ACTIVITY"
+    assert any("NOT a new lead" in x and "morphine (CHEMBL70)" in x for x in v["caveats"])
+
+
+def test_a_drug_family_is_marked_on_a_probable_artifact(compound):
+    c = compound(identifier="CNP0144618.7", screening_only=True)
+    v = verdict(c, MORPHINE_FAMILY)
+    assert v["verdict"] == "PROBABLY AN ASSAY ARTIFACT"
+    assert any("NOT a new lead" in x and "morphine (CHEMBL70)" in x for x in v["caveats"])
+
+
+def test_the_family_mark_is_the_same_sentence_wherever_it_appears(compound):
+    """One wording, so a reader who has learned it on one verdict recognises it on
+    the next, and so no verdict can carry a weaker version of it."""
+    marks = set()
+    for kwargs in [{}, {"screening_only": True},
+                   {"match": "connectivity class", "evidence_level": "skeleton",
+                    "forms": CONNECTIVITY_FORMS}]:
+        v = verdict(compound(identifier="CNP0144618.1", **kwargs), MORPHINE_FAMILY)
+        marks |= {x for x in v["caveats"] if "NOT a new lead" in x}
+    assert len(marks) == 1
+
+
+def test_every_poppy_compound_in_a_drug_family_carries_the_mark(poppy):
+    """32 of the 259 are in a family that contains an approved drug. The 10 that
+    ARE that drug need no mark -- the family is named for them, and their headline
+    says "Approved drug". The other 22 must all name the drug somewhere."""
+    ds = poppy["drug_skeletons"]
+    marked, is_the_drug = 0, 0
+    for c in poppy["compounds"]:
+        if not isinstance(c.get("verdict"), dict):
+            continue
+        family = ds.get(c["identifier"].split(".")[0])
+        if family is None:
+            continue
+        v = verdict(c, ds)
+        if v["verdict"] == "APPROVED DRUG":
+            is_the_drug += 1
+            continue
+        assert family in " ".join([v["headline"]] + v["because"] + v["caveats"]), \
+            (c["identifier"], v["verdict"])
+        marked += 1
+    assert (marked, is_the_drug) == (22, 10)
+
+
+def test_the_poppy_verdict_tally_is_unmoved(poppy):
+    """I1 and I2 change caveats and copy only. If a verdict string moved, the
+    committed tally would disagree with the recomputed one and Task 6 would commit
+    a different distribution than the one reviewed."""
+    from collections import Counter
+    got = Counter(verdict(c, poppy["drug_skeletons"])["verdict"]
+                  for c in poppy["compounds"] if isinstance(c.get("verdict"), dict))
+    assert dict(got.most_common()) == poppy["verdict_tally"]
 
 
 def test_the_activity_fixture_keeps_aggregates_consistent_with_its_counts(activity):
