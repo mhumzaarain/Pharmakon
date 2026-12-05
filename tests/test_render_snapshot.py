@@ -1,0 +1,63 @@
+"""Golden snapshot of the CLI render. Task 7 moves render()'s strings into present.py;
+this is what catches an unintended change in what a user sees.
+
+The snapshot holds exactly the UTF-8 bytes `render()` prints, with "\n" line endings.
+Regenerate it only deliberately, after reviewing the diff, with:
+
+    .venv/Scripts/python tests/test_render_snapshot.py --regenerate
+"""
+import io
+import pathlib
+import sys
+
+import pytest
+
+SHOW = "morphine,codeine,papaverine"
+SNAP = pathlib.Path(__file__).parent / "snapshots" / "papaver-somniferum.render.txt"
+
+
+def _render_bytes(result):
+    """What render() prints, as the UTF-8 bytes main() would emit, newlines untranslated."""
+    from server.chain import render
+    buf = io.BytesIO()
+    wrapper = io.TextIOWrapper(buf, encoding="utf-8", newline="\n")
+    old, sys.stdout = sys.stdout, wrapper
+    try:
+        render(result, show=SHOW, top=20, live=False)
+        wrapper.flush()
+    finally:
+        sys.stdout = old
+    return buf.getvalue()
+
+
+def test_render_matches_snapshot(poppy):
+    # Bytes against bytes: no decoding, no newline translation, no stripping.
+    assert _render_bytes(poppy) == SNAP.read_bytes()
+
+
+def test_snapshot_is_lf_utf8_and_keeps_literal_markup():
+    # The committed data has no non-ASCII characters, so this output is pure ASCII today;
+    # decoding strictly still fails loudly if that ever changes to a mangled encoding.
+    text = SNAP.read_bytes().decode("utf-8")
+    assert "\r" not in text
+    assert "~{R}" in text  # PubChem markup is carried through verbatim, not "fixed"
+
+
+def test_render_makes_no_network_calls(poppy, capsys, monkeypatch):
+    from server.chain import render
+    monkeypatch.setattr("server.chain.fetch",
+                        lambda *a, **k: pytest.fail("render() must not fetch"))
+    render(poppy, show=SHOW, live=False)
+    assert capsys.readouterr().out
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] != ["--regenerate"]:
+        sys.exit("usage: python tests/test_render_snapshot.py --regenerate")
+    import json
+    root = pathlib.Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(root))
+    data = json.loads((root / "data/results/papaver-somniferum.json").read_text("utf-8"))
+    SNAP.parent.mkdir(exist_ok=True)
+    SNAP.write_bytes(_render_bytes(data))
+    print(f"wrote {SNAP}")

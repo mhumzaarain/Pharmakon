@@ -1,0 +1,743 @@
+QUERY  'Papaver somniferum'
+       read from a committed result file; no API calls were made   (databases answered on 2026-12-05)
+
+STEP 1  GBIF     is this an accepted plant name?
+        Papaver somniferum L.  status=ACCEPTED  rank=SPECIES  match=EXACT (confidence 99)  family=Papaveraceae
+        accepted name: Papaver somniferum   https://www.gbif.org/species/2888439
+
+STEP 2  COCONUT  which compounds are reported in it?
+        366 distinct molecules; COCONUT reports 366 rows
+        2562 rows fetched over 7 passes at [100, 99, 90, 80, 75, 60, 1]; 2196 were repeats of a molecule already returned
+        union of sweeps at page sizes [100, 99, 90, 80, 75, 60], then one row per query over all 366 rows, which added 6 more; COCONUT's row order is not stable between requests, so no single query shape returns everything
+        = 260 skeletons once stereo variants of one structure are counted together
+
+FILTER  drop primary metabolites (local rules; nothing is dropped silently)
+          32  ubiquitous: reported in >= 100 organisms                       e.g. (S)-Stylopine, Vanillic acid, 4-HYDROXYBENZOIC ACID, dopamine, CAMPESTEROL
+          29  class: sugar, polyol or small organic acid                     e.g. Scyllitol, ERYTHRITOL, 2-Butenedioic acid, Sedoheptulose, citric acid
+          23  class: aliphatic lipid (fatty acid, fatty alcohol, alkane)     e.g. 542-44-9, 13-Hpode, 7-Pentacosanone, Ginnol, (R)-nonacosan-10-ol
+          21  class: simple alpha-amino acid                                 e.g. L-aspartic acid, L-cystine, l-isoleucine, L-histidine, L-tryptophan
+           1  class: trivial small molecule or inorganic                     e.g. (^{15}N)nitrido(1^{13}C)methane
+           1  class: nucleoside, nucleotide or sugar phosphate               e.g. 5-[(aminooxy)methyl]-2-bromophenyl dihydrogen phosphate
+         259  SURVIVE and go on to drug-likeness and ChEMBL
+        organism-count distribution of all fetched: 1: 106  2-9: 124  10-49: 53  50-99: 22  100-499: 53  500+: 8
+
+RDKIT   drug-likeness computed for 259 survivors (local, no calls)
+
+STEP 3  ChEMBL   what has each survivor been tested against?
+        match to ChEMBL: {'not in ChEMBL': 94, 'exact': 118, 'connectivity class': 47}
+        245 ChEMBL forms in all; a connectivity class keeps every form, so no isomer is guessed
+        activity state:  {'no ChEMBL record': 94, 'measured': 128, 'records exist, none on a single protein': 34, 'in ChEMBL, nothing measured': 3}
+        distinct targets seen: 785, by type: {'SINGLE PROTEIN': 439, 'CELL-LINE': 160, 'ORGANISM': 113, 'PROTEIN FAMILY': 24, 'TISSUE': 15, 'PROTEIN COMPLEX': 8, 'SELECTIVITY GROUP': 8, 'PROTEIN COMPLEX GROUP': 3, 'PROTEIN-PROTEIN INTERACTION': 3, 'UNKNOWN': 3, 'PHENOTYPE': 2, 'NUCLEIC-ACID': 2, 'NO TARGET': 1, 'NON-MOLECULAR': 1, 'ADMET': 1, 'UNCHECKED': 1, 'SUBCELLULAR': 1}
+
+STEP 4  UniProt  what are those proteins, exactly?
+        439 accessions on SINGLE PROTEIN targets asked about; 439 returned
+        reviewed (SwissProt): 415; with a function annotation: 419; with Reactome pathways: 357
+        organisms the proteins come from: {'Homo sapiens': 310, 'Rattus norvegicus': 45, 'Mus musculus': 18, 'Bos taurus': 9, 'Cavia porcellus': 8, '(organism not stated)': 6, 'Sus scrofa': 3, 'Danio rerio': 3}
+        (human and non-human targets are counted separately nowhere yet -- a rat PDE10A measurement is not a human result)
+
+SIDE BY SIDE  (two separate columns; they are never combined into one number)
+compound                 COCONUT id     | DRUG-LIKENESS: computed from structure                     | ChEMBL    | evidence| MEASURED ACTIVITY: ChEMBL, single proteins only
+143-70-4                 CNP0144618.5   | QED 0.70  MW  285.3  logP   1.2  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  54 proteins,  20 with potency,  17 at <=1uM; best pChEMBL 9.85 IC50 Mu-type opioid receptor
+Morphinan-3,6.alpha.-dio CNP0144618.0   | QED 0.70  MW  285.3  logP   1.2  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  54 proteins,  20 with potency,  17 at <=1uM; best pChEMBL 9.85 IC50 Mu-type opioid receptor
+morphine                 CNP0144618.2   | QED 0.70  MW  285.3  logP   1.2  Ro5 viol 0  PAINS no  | phase 4.0 | compound|  48 proteins,  19 with potency,  16 at <=1uM; best pChEMBL 9.85 IC50 Mu-type opioid receptor
+(+)-Pentazocine          CNP0261583.3   | QED 0.83  MW  285.4  logP  3.88  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  29 proteins,  16 with potency,  15 at <=1uM; best pChEMBL 8.79 Ki Sigma non-opioid intracellular receptor 1
+4a,9-dihydroxy-3-prop-2- CNP0135844.0   | QED 0.80  MW  327.4  logP   1.3  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton| 154 proteins,  23 with potency,  14 at <=1uM; best pChEMBL 9.66 Kd Mu-type opioid receptor
+naloxone                 CNP0135844.2   | QED 0.80  MW  327.4  logP   1.3  Ro5 viol 0  PAINS no  | phase 4.0 | compound| 141 proteins,  15 with potency,  13 at <=1uM; best pChEMBL 9.66 Kd Mu-type opioid receptor
+(+)-Pentazocine          CNP0261583.1   | QED 0.83  MW  285.4  logP  3.88  Ro5 viol 0  PAINS no  | phase -   | compound|  24 proteins,  12 with potency,  11 at <=1uM; best pChEMBL 8.79 Ki Sigma non-opioid intracellular receptor 1
+papaverine               CNP0102713.0   | QED 0.68  MW  339.4  logP  3.86  Ro5 viol 0  PAINS no  | phase 3.0 | compound| 165 proteins,  39 with potency,  10 at <=1uM; best pChEMBL 8.55 Potency Nuclear receptor ROR-gamma
+l-Glaucine               CNP0233604.2   | QED 0.84  MW  355.4  logP  3.47  Ro5 viol 0  PAINS no  | phase -   | skeleton|  36 proteins,  26 with potency,   9 at <=1uM; best pChEMBL 7.37 Ki 5-hydroxytryptamine receptor 7
+buprenorphine            CNP0079857.4   | QED 0.69  MW  467.7  logP  4.41  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  22 proteins,  10 with potency,   9 at <=1uM; best pChEMBL 10.4 Ki Kappa-type opioid receptor
+pentazocine              CNP0261583.2   | QED 0.83  MW  285.4  logP  3.88  Ro5 viol 0  PAINS no  | phase -   | compound|  14 proteins,  10 with potency,   9 at <=1uM; best pChEMBL 8.66 Ki Kappa-type opioid receptor
+(no name)                CNP0186784.1   | QED 0.47  MW  180.2  logP   1.2  Ro5 viol 0  PAINS YES | phase 3.0 | compound| 106 proteins,  53 with potency,   8 at <=1uM; best pChEMBL 8.0 IC50 Matrix metalloproteinase-9
+Nalorphine               CNP0079953.2   | QED 0.82  MW  311.4  logP  1.75  Ro5 viol 0  PAINS no  | phase 2.0 | compound|  15 proteins,   6 with potency,   6 at <=1uM; best pChEMBL 9.72 Ki Mu-type opioid receptor
+(no name)                CNP0254958.1   | QED 0.66  MW  286.5  logP  5.51  Ro5 viol 1  PAINS no  | phase 4.0 | compound|  95 proteins,  15 with potency,   5 at <=1uM; best pChEMBL 8.08 Ki Retinol-binding protein 4
+Glaucine                 CNP0233604.1   | QED 0.84  MW  355.4  logP  3.47  Ro5 viol 0  PAINS no  | phase -   | compound|  12 proteins,  10 with potency,   5 at <=1uM; best pChEMBL 7.37 Ki 5-hydroxytryptamine receptor 7
+oxycodone                CNP0374793.3   | QED 0.84  MW  315.4  logP  1.05  Ro5 viol 0  PAINS no  | phase 4.0 | compound|  72 proteins,  10 with potency,   5 at <=1uM; best pChEMBL 8.05 Ki Mu-type opioid receptor
+Talwin                   CNP0261583.0   | QED 0.83  MW  285.4  logP  3.88  Ro5 viol 0  PAINS no  | phase 4.0 | compound|   8 proteins,   7 with potency,   5 at <=1uM; best pChEMBL 8.66 Ki Kappa-type opioid receptor
+5096-57-1                CNP0410168.2   | QED 0.84  MW  339.4  logP  3.09  Ro5 viol 0  PAINS no  | phase -   | compound|   8 proteins,   6 with potency,   5 at <=1uM; best pChEMBL 7.31 Ki D(1A) dopamine receptor
+(+)-Phenazocine          CNP0080158.2   | QED 0.92  MW  321.5  logP  4.16  Ro5 viol 0  PAINS no  | phase -   | compound|   5 proteins,   5 with potency,   5 at <=1uM; best pChEMBL 8.42 Ki Sigma non-opioid intracellular receptor 1
+483-34-1                 CNP0405699.1   | QED 0.93  MW  341.4  logP  3.07  Ro5 viol 0  PAINS no  | phase -   | compound|   7 proteins,   5 with potency,   5 at <=1uM; best pChEMBL 8.35 Ki D(1A) dopamine receptor
+6,7-dimethoxy-3-[(5R)-4- CNP0236036.5   | QED 0.71  MW  413.4  logP  2.88  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton| 154 proteins,  19 with potency,   4 at <=1uM; best pChEMBL 6.9 Potency Cytochrome P450 2C9
+beta-Narcotine           CNP0236036.4   | QED 0.71  MW  413.4  logP  2.88  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton| 154 proteins,  19 with potency,   4 at <=1uM; best pChEMBL 6.9 Potency Cytochrome P450 2C9
+noscapine                CNP0236036.1   | QED 0.71  MW  413.4  logP  2.88  Ro5 viol 0  PAINS no  | phase 4.0 | compound| 150 proteins,  18 with potency,   4 at <=1uM; best pChEMBL 6.9 Potency Cytochrome P450 2C9
+1,2,9,10-Tetramethoxy-6- CNP0233604.0   | QED 0.84  MW  355.4  logP  3.47  Ro5 viol 0  PAINS no  | phase -   | compound|  24 proteins,  16 with potency,   4 at <=1uM; best pChEMBL 6.75 Potency Fructose-bisphosphate aldolase
+AKOS026749937            CNP0580278.0   | QED 0.64  MW  375.9  logP  0.98  Ro5 viol 0  PAINS no  | phase 2.0 | compound|  48 proteins,  24 with potency,   3 at <=1uM; best pChEMBL 7.12 IC50 cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A
+PAPAVERINE HYDROCHLORIDE CNP0530508.0   | QED 0.64  MW  375.9  logP  4.28  Ro5 viol 0  PAINS no  | phase 2.0 | compound|  48 proteins,  24 with potency,   3 at <=1uM; best pChEMBL 7.12 IC50 cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A
+BUPRENORPHINE HYDROCHLOR CNP0079857.3   | QED 0.62  MW  504.1  logP  4.84  Ro5 viol 1  PAINS no  | phase 4.0*| skeleton|  10 proteins,   3 with potency,   3 at <=1uM; best pChEMBL 9.05 IC50 Delta-type opioid receptor
+Dihydromorphine          CNP0348443.1   | QED 0.76  MW  287.4  logP  1.42  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   3 with potency,   3 at <=1uM; best pChEMBL 9.7 Kd Mu-type opioid receptor
+PHENAZOCINE              CNP0080158.0   | QED 0.92  MW  321.5  logP  4.16  Ro5 viol 0  PAINS no  | phase 2.0 | compound|   3 proteins,   3 with potency,   3 at <=1uM; best pChEMBL 8.1 IC50 Mu-type opioid receptor
+Phenazocine, (-)-        CNP0080158.1   | QED 0.92  MW  321.5  logP  4.16  Ro5 viol 0  PAINS no  | phase -   | compound|   4 proteins,   3 with potency,   3 at <=1uM; best pChEMBL 9.7 Ki Mu-type opioid receptor
+(no name)                CNP0255341.1   | QED 0.65  MW  164.2  logP  1.49  Ro5 viol 0  PAINS no  | phase -   | compound|  40 proteins,  21 with potency,   2 at <=1uM; best pChEMBL 6.85 IC50 Aldo-keto reductase family 1 member B1
+levallorphan             CNP0276709.1   | QED 0.84  MW  283.4  logP  3.64  Ro5 viol 0  PAINS no  | phase 4.0 | compound|  32 proteins,   9 with potency,   2 at <=1uM; best pChEMBL 9.32 Ki Mu-type opioid receptor
+Scoulerine               CNP0177868.2   | QED 0.89  MW  327.4  logP  2.77  Ro5 viol 0  PAINS YES | phase -   | compound|  15 proteins,   9 with potency,   2 at <=1uM; best pChEMBL 7.5 Potency Cytochrome P450 2D6
+(no name)                CNP0235910.2   | QED 0.77  MW  208.2  logP   1.8  Ro5 viol 0  PAINS no  | phase -   | skeleton|  17 proteins,   8 with potency,   2 at <=1uM; best pChEMBL 6.35 Potency Survival motor neuron protein
+Salsolinol               CNP0367734.1   | QED 0.53  MW  179.2  logP   1.3  Ro5 viol 0  PAINS YES | phase -   | compound|  18 proteins,   8 with potency,   2 at <=1uM; best pChEMBL 6.6 Potency 3-hydroxyacyl-CoA dehydrogenase type-2
+(4~{R},4~{a}~{R},7~{R},7 CNP0247089.8   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  94 proteins,   7 with potency,   2 at <=1uM; best pChEMBL 6.98 IC50 Mu-type opioid receptor
+(no name)                CNP0186784.2   | QED 0.47  MW  180.2  logP   1.2  Ro5 viol 0  PAINS YES | phase -   | compound|  12 proteins,   7 with potency,   2 at <=1uM; best pChEMBL 7.3 Potency 3-hydroxyacyl-CoA dehydrogenase type-2
+codeine                  CNP0247089.3   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase 4.0 | compound|  94 proteins,   7 with potency,   2 at <=1uM; best pChEMBL 6.98 IC50 Mu-type opioid receptor
+HYDROCODONE              CNP0164574.1   | QED 0.79  MW  299.4  logP  1.93  Ro5 viol 0  PAINS no  | phase 4.0 | compound|  83 proteins,   7 with potency,   2 at <=1uM; best pChEMBL 8.02 Ki Mu-type opioid receptor
+Isocodeine               CNP0247089.7   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  94 proteins,   7 with potency,   2 at <=1uM; best pChEMBL 6.98 IC50 Mu-type opioid receptor
+(S)-Scoulerine           CNP0177868.1   | QED 0.89  MW  327.4  logP  2.77  Ro5 viol 0  PAINS YES | phase -   | compound|  26 proteins,   5 with potency,   2 at <=1uM; best pChEMBL 7.66 Ki D(1A) dopamine receptor
+methyl[?]diol            CNP0144618.6   | QED 0.70  MW  285.3  logP   1.2  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   3 with potency,   2 at <=1uM; best pChEMBL 9.49 Ki Mu-type opioid receptor
+(+)-Isocorypalmine       CNP0405699.2   | QED 0.93  MW  341.4  logP  3.07  Ro5 viol 0  PAINS no  | phase -   | compound|   6 proteins,   2 with potency,   2 at <=1uM; best pChEMBL 8.18 Ki D(1A) dopamine receptor
+Papaveraldine            CNP0235222.0   | QED 0.63  MW  353.4  logP   3.5  Ro5 viol 0  PAINS no  | phase -   | compound|  20 proteins,   9 with potency,   1 at <=1uM; best pChEMBL 6.09 IC50 Sentrin-specific protease 6
+Laudanosine              CNP0236332.0   | QED 0.79  MW  357.5  logP  3.49  Ro5 viol 0  PAINS no  | phase -   | compound|  16 proteins,   6 with potency,   1 at <=1uM; best pChEMBL 7.75 Potency Prelamin-A/C
+Cryptopine               CNP0370354.0   | QED 0.81  MW  369.4  logP  2.85  Ro5 viol 0  PAINS no  | phase -   | compound|   5 proteins,   3 with potency,   1 at <=1uM; best pChEMBL 7.6 Potency Cytochrome P450 2D6
+Lopac-N-7758             CNP0135844.4   | QED 0.80  MW  327.4  logP   1.3  Ro5 viol 0  PAINS no  | phase -   | compound|   7 proteins,   3 with potency,   1 at <=1uM; best pChEMBL 8.0 Potency Nuclear factor NF-kappa-B p105 subunit
+Reticulin                CNP0262911.0   | QED 0.90  MW  329.4  logP  2.89  Ro5 viol 0  PAINS no  | phase -   | skeleton|   5 proteins,   3 with potency,   1 at <=1uM; best pChEMBL 6.33 IC50 D(2) dopamine receptor
+(S)-Laudanosine          CNP0236332.1   | QED 0.79  MW  357.5  logP  3.49  Ro5 viol 0  PAINS no  | phase -   | compound|   8 proteins,   2 with potency,   1 at <=1uM; best pChEMBL 6.5 Potency Prelamin-A/C
+Isothebaine              CNP0167006.2   | QED 0.92  MW  311.4  logP  3.16  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   2 with potency,   1 at <=1uM; best pChEMBL 6.22 Ki Cholinesterase
+Meconin                  CNP0295959.0   | QED 0.67  MW  194.2  logP  1.37  Ro5 viol 0  PAINS no  | phase -   | compound|   6 proteins,   2 with potency,   1 at <=1uM; best pChEMBL 7.15 Potency Prelamin-A/C
+N-Norcodeine             CNP0215213.0   | QED 0.76  MW  285.3  logP  1.16  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   5 proteins,   2 with potency,   1 at <=1uM; best pChEMBL 7.1 Potency Microtubule-associated protein tau
+(S)-Norcoclaurine        CNP0190886.1   | QED 0.63  MW  271.3  logP  2.23  Ro5 viol 0  PAINS YES | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 6.22 EC50 Beta-2 adrenergic receptor
+Codeinone                CNP0292176.1   | QED 0.79  MW  297.4  logP  1.71  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 6.53 EC50 Mu-type opioid receptor
+delta-Tocopherol, dl-    CNP0376118.0   | QED 0.38  MW  402.7  logP  8.22  Ro5 viol 1  PAINS no  | phase -   | skeleton|   8 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 6.05 Potency Prelamin-A/C
+Morphinan-3-ol           CNP0080128.0   | QED 0.73  MW  243.3  logP  2.74  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 7.66 Ki Sigma non-opioid intracellular receptor 1
+Morphinone               CNP0139069.1   | QED 0.78  MW  283.3  logP  1.41  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 7.55 EC50 Mu-type opioid receptor
+Oripavine                CNP0276872.1   | QED 0.86  MW  297.4  logP  2.12  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 6.56 EC50 Mu-type opioid receptor
+Pseudoprotopine          CNP0221755.0   | QED 0.73  MW  353.4  logP  2.56  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 7.11 Ki Cytochrome P450 2D6
+Rel-Pentazocine          CNP0261583.4   | QED 0.83  MW  285.4  logP  3.88  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 8.05 IC50 Sigma non-opioid intracellular receptor 1
+Paradol                  CNP0299705.0   | QED 0.65  MW  278.4  logP  4.26  Ro5 viol 0  PAINS no  | phase -   | compound|   8 proteins,   6 with potency,   0 at <=1uM; best pChEMBL 5.44 IC50 Cytochrome P450 2C19
+3,6-dimethoxy-17-methyl- CNP0182162.0   | QED 0.84  MW  311.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | skeleton|   6 proteins,   3 with potency,   0 at <=1uM; best pChEMBL 5.25 EC50 Mu-type opioid receptor
+Bractavine               CNP0105683.1   | QED 0.77  MW  397.4  logP  2.95  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   3 with potency,   0 at <=1uM; best pChEMBL 5.7 Ki Acetylcholinesterase
+HEXANOIC ACID            CNP0210437.0   | QED 0.57  MW  116.2  logP  1.65  Ro5 viol 0  PAINS no  | phase -   | compound|  10 proteins,   3 with potency,   0 at <=1uM; best pChEMBL 5.05 Ki Solute carrier family 22 member 20
+Methylcodeine            CNP0104876.1   | QED 0.78  MW  313.4  logP  2.16  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   3 with potency,   0 at <=1uM; best pChEMBL 5.72 Ki Mu-type opioid receptor
+(S)-cis-N-methylcanadine CNP0524491.3   | QED 0.78  MW  354.4  logP  3.23  Ro5 viol 0  PAINS no  | phase -   | skeleton|   2 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.7 Ki Muscarinic acetylcholine receptor M4
+(S)-N-Methylcanadine     CNP0524491.2   | QED 0.78  MW  354.4  logP  3.23  Ro5 viol 0  PAINS no  | phase -   | skeleton|   2 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.7 Ki Muscarinic acetylcholine receptor M4
+17-(5-ethyl-6-methylhept CNP0389131.0   | QED 0.46  MW  412.7  logP   7.8  Ro5 viol 1  PAINS no  | phase -   | skeleton|  11 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 4.5 Potency 4'-phosphopantetheinyl transferase ffp
+Hydrocotarnine           CNP0228987.0   | QED 0.72  MW  221.3  logP  1.41  Ro5 viol 0  PAINS no  | phase -1.0| compound|   7 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.7 AC50 Cytochrome P450 1A2
+Norswertianin            CNP0232729.0   | QED 0.36  MW  260.2  logP  1.77  Ro5 viol 0  PAINS YES | phase -   | compound|   2 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.15 IC50 Maltase-glucoamylase
+phthalic acid            CNP0324589.0   | QED 0.69  MW  166.1  logP  1.08  Ro5 viol 0  PAINS no  | phase -   | compound|  11 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 4.55 Potency Aldehyde dehydrogenase 1A1
+(+)-codeine              CNP0247089.5   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 5.26 EC50 Mas-related G-protein coupled receptor member X2
+(3R)-6,7-dimethoxy-3-(4- CNP0236036.3   | QED 0.71  MW  413.4  logP  2.88  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 5.6 Potency Cytochrome P450 3A4
+(3R,6S,11S,12S,15R,16R)- CNP0224096.11  | QED 0.45  MW  426.7  logP  8.17  Ro5 viol 1  PAINS no  | phase -   | skeleton|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.38 Ki S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase
+1-[(1S,5R,13R,14S,17R)-1 CNP0501156.1   | QED 0.76  MW  327.4  logP  1.16  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.92 EC50 Mas-related G-protein coupled receptor member X2
+8-epi-Xanthatin          CNP0186265.3   | QED 0.56  MW  246.3  logP  2.59  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.3 IC50 Transcriptional activator Myb
+9,19-Cyclo-9.beta.-lanos CNP0224096.0   | QED 0.45  MW  426.7  logP  8.17  Ro5 viol 1  PAINS no  | phase -   | skeleton|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.38 Ki S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase
+Atractylenolide III      CNP0135232.3   | QED 0.53  MW  248.3  logP   2.7  Ro5 viol 0  PAINS no  | phase -   | compound|   7 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.26 IC50 Sterol O-acyltransferase 1
+Coclaurine               CNP0183208.2   | QED 0.81  MW  285.3  logP  2.54  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.85 IC50 Sodium-dependent dopamine transporter
+d-Naloxone               CNP0135844.3   | QED 0.80  MW  327.4  logP   1.3  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 5.6 IC50 NADPH oxidase 2
+Gnoscopine               CNP0236036.0   | QED 0.71  MW  413.4  logP  2.88  Ro5 viol 0  PAINS no  | phase -   | compound|   7 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.62 IC50 Bile salt export pump
+Hydrocotarnine hydrobrom CNP0491607.0   | QED 0.79  MW  302.2  logP  1.99  Ro5 viol 0  PAINS no  | phase -   | compound|  11 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.15 Potency Beta-lactamase
+Meconic acid             CNP0262708.0   | QED 0.60  MW  200.1  logP -0.26  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.75 IC50 RNA-directed RNA polymerase
+Neoprotoveratrin         CNP0210333.1   | QED 0.15  MW  809.9  logP  0.58  Ro5 viol 3  PAINS no  | phase -   | skeleton|   5 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.4 Potency Ferritin light chain
+Norcodeine               CNP0215213.1   | QED 0.76  MW  285.3  logP  1.16  Ro5 viol 0  PAINS no  | phase 2.0 | compound|   3 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.79 EC50 Mas-related G-protein coupled receptor member X2
+NORLEVORPHANOL           CNP0080128.2   | QED 0.73  MW  243.3  logP  2.74  Ro5 viol 0  PAINS no  | phase 2.0 | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.6 IC50 Solute carrier family 22 member 1
+Oprea1_490903            CNP0182162.3   | QED 0.84  MW  311.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.95 EC50 Mas-related G-protein coupled receptor member X2
+pseudo-Pelletierine      CNP0115646.1   | QED 0.52  MW  153.2  logP   1.2  Ro5 viol 0  PAINS no  | phase -   | compound|   8 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.8 Potency Mitogen-activated protein kinase 1
+Salutaridine             CNP0305859.1   | QED 0.90  MW  327.4  logP  1.94  Ro5 viol 0  PAINS no  | phase -   | compound|   5 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.49 EC50 Mu-type opioid receptor
+Sinoacutine              CNP0305859.0   | QED 0.90  MW  327.4  logP  1.94  Ro5 viol 0  PAINS no  | phase -   | skeleton|   6 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.49 EC50 Mu-type opioid receptor
+THEBAINE                 CNP0182162.1   | QED 0.84  MW  311.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 5.25 EC50 Mu-type opioid receptor
+Thebaine Alkaloid        CNP0182162.2   | QED 0.84  MW  311.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.5 Potency Lethal(3)malignant brain tumor-like protein 1
+(+)-naloxone             CNP0135844.5   | QED 0.80  MW  327.4  logP   1.3  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+(13~{a}~{R})-3,10-dimeth CNP0116055.1   | QED 0.89  MW  327.4  logP  2.77  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
+(1R,5S,13S)-10,14-dimeth CNP0182162.4   | QED 0.84  MW  311.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+(1S,13R,14S)-12-oxa-4-az CNP0080160.2   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   2 proteins,   0 with potency,   0 at <=1uM
+(1S,2S,6R,14R,15S,16R)-5 CNP0079857.5   | QED 0.69  MW  467.7  logP  4.41  Ro5 viol 0  PAINS no  | phase -   | compound|   2 proteins,   0 with potency,   0 at <=1uM
+(1~{R},2~{R},9~{R},17~{S CNP0086367.2   | QED 0.49  MW  262.4  logP  1.66  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
+(24R)-24-methylcycloart- CNP0333329.3   | QED 0.43  MW  440.8  logP  8.41  Ro5 viol 1  PAINS no  | phase -   | skeleton| records exist, none on a single protein
+(2R,3S,4S,5R,6S)-2-(hydr CNP0262538.2   | QED 0.52  MW  356.4  logP -0.47  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+(4~{S},4~{a}~{R},7~{S},7 CNP0244879.3   | QED 0.85  MW  313.4  logP  1.89  Ro5 viol 0  PAINS no  | phase -1.0*| skeleton|   3 proteins,   0 with potency,   0 at <=1uM
+(6~{a}~{R})-2,10-dimetho CNP0573149.1   | QED 0.82  MW  342.4  logP  3.01  Ro5 viol 0  PAINS no  | phase -   | skeleton|   1 proteins,   0 with potency,   0 at <=1uM
+(no name)                CNP0591585.2   | QED 0.73  MW  426.5  logP  2.79  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+(no name)                CNP0268409.1   | QED 0.73  MW  426.5  logP  3.36  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+(no name)                CNP0231232.2   | QED 0.49  MW  336.5  logP  2.63  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
+(no name)                CNP0193531.13  | QED 0.27  MW  330.5  logP  3.02  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
+(no name)                CNP0335428.1   | QED 0.65  MW  164.2  logP  1.49  Ro5 viol 0  PAINS no  | phase -   | compound|  10 proteins,   0 with potency,   0 at <=1uM
+(R)-laudanosine          CNP0236332.2   | QED 0.79  MW  357.5  logP  3.49  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+(R)-Reticuline           CNP0262911.2   | QED 0.90  MW  329.4  logP  2.89  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   0 with potency,   0 at <=1uM
+(S)-Cheilanthifoline     CNP0213823.1   | QED 0.87  MW  325.4  logP  2.79  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
+(S)-Laudanine            CNP0353044.1   | QED 0.90  MW  343.4  logP  3.19  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+(S)-N-Methylcoclaurine   CNP0181011.1   | QED 0.91  MW  299.4  logP  2.88  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+(S)-Norreticuline        CNP0345839.1   | QED 0.81  MW  315.4  logP  2.54  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+2-(3,4-dihydroxyphenyl)- CNP0212937.6   | QED 0.12  MW  626.5  logP -2.71  Ro5 viol 3  PAINS YES | phase -   | skeleton| records exist, none on a single protein
+2-[(3~{S},4~{E},6~{S},7~ CNP0544627.1   | QED 0.05  MW 1084.4  logP  7.72  Ro5 viol 3  PAINS no  | phase -   | compound| records exist, none on a single protein
+2-Hydroxyquinoline-4-car CNP0484710.0   | QED 0.71  MW  189.2  logP  1.23  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+2-hydroxyquinoline-4-car CNP0287412.0   | QED 0.71  MW  189.2  logP  1.64  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+24-methyl-5,7,18,20-tetr CNP0113394.0   | QED 0.72  MW  333.3  logP  1.48  Ro5 viol 0  PAINS no  | phase -   | compound| in ChEMBL, nothing measured
+3,26-Dihydroxycholest-5- CNP0208297.0   | QED 0.60  MW  430.6  logP  4.72  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
+3-methoxy-17-methyl-7,8- CNP0247089.0   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+4-Vinylphenol            CNP0119518.0   | QED 0.60  MW  120.2  logP  2.04  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+4747-98-2                CNP0204436.2   | QED 0.87  MW  343.4  logP  3.15  Ro5 viol 0  PAINS no  | phase -   | skeleton|   4 proteins,   0 with potency,   0 at <=1uM
+6-Acetylmorphine         CNP0217408.2   | QED 0.63  MW  327.4  logP  1.77  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+6-ACETYLMORPHINE-D3      CNP0217408.1   | QED 0.63  MW  330.4  logP  1.77  Ro5 viol 0  PAINS no  | phase -   | skeleton|   5 proteins,   0 with potency,   0 at <=1uM
+6-Monoacetylmorphine     CNP0217408.0   | QED 0.63  MW  327.4  logP  1.77  Ro5 viol 0  PAINS no  | phase -   | skeleton|   5 proteins,   0 with potency,   0 at <=1uM
+68353-55-9               CNP0503962.1   | QED 0.79  MW  399.4  logP  2.58  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+Codamine                 CNP0301298.1   | QED 0.90  MW  343.4  logP  3.19  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+CODEINE N-OXIDE          CNP0606713.2   | QED 0.48  MW  315.4  logP  1.51  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
+Coreximine               CNP0116055.2   | QED 0.89  MW  327.4  logP  2.77  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+Corytuberine             CNP0187393.1   | QED 0.89  MW  327.4  logP  2.87  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+CYCLOARTENONE            CNP0274128.2   | QED 0.41  MW  424.7  logP  8.38  Ro5 viol 1  PAINS no  | phase -   | compound| records exist, none on a single protein
+Cyclolaudenol            CNP0333329.1   | QED 0.43  MW  440.8  logP  8.41  Ro5 viol 1  PAINS no  | phase -   | compound| records exist, none on a single protein
+Cyclolinopeptide F       CNP0555877.1   | QED 0.08  MW 1084.4  logP  1.83  Ro5 viol 2  PAINS no  | phase -   | compound| records exist, none on a single protein
+DIHYDROCODEINE           CNP0262838.1   | QED 0.86  MW  301.4  logP  1.73  Ro5 viol 0  PAINS no  | phase 4.0 | compound|  31 proteins,   0 with potency,   0 at <=1uM
+Dihydroneopine           CNP0262838.0   | QED 0.86  MW  301.4  logP  1.73  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+Dihydrosanguinarine      CNP0330371.0   | QED 0.62  MW  333.3  logP  3.91  Ro5 viol 0  PAINS no  | phase -   | compound|   2 proteins,   0 with potency,   0 at <=1uM
+dl-Codamine              CNP0301298.0   | QED 0.90  MW  343.4  logP  3.19  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
+Ethylmorphine            CNP0244879.2   | QED 0.85  MW  313.4  logP  1.89  Ro5 viol 0  PAINS no  | phase -1.0| compound|   3 proteins,   0 with potency,   0 at <=1uM
+HEROIN                   CNP0124033.2   | QED 0.45  MW  369.4  logP  1.99  Ro5 viol 0  PAINS no  | phase 3.0 | compound|   1 proteins,   0 with potency,   0 at <=1uM
+Hydroxysanguinarine      CNP0184340.0   | QED 0.46  MW  347.3  logP   3.3  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+Laudanidine              CNP0353044.2   | QED 0.90  MW  343.4  logP  3.19  Ro5 viol 0  PAINS no  | phase -   | skeleton|   2 proteins,   0 with potency,   0 at <=1uM
+Laudanine                CNP0353044.0   | QED 0.90  MW  343.4  logP  3.19  Ro5 viol 0  PAINS no  | phase -   | compound|   2 proteins,   0 with potency,   0 at <=1uM
+Morphine-3-glucuronide   CNP0363543.1   | QED 0.35  MW  461.5  logP -1.24  Ro5 viol 0  PAINS no  | phase -   | compound|   7 proteins,   0 with potency,   0 at <=1uM
+Morroniside              CNP0402000.7   | QED 0.32  MW  406.4  logP -2.42  Ro5 viol 1  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+NARCEINE                 CNP0287909.0   | QED 0.55  MW  445.5  logP  2.67  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+NCGC00168260-01          CNP0080160.4   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   2 proteins,   0 with potency,   0 at <=1uM
+NCGC00247707-01          CNP0144618.4   | QED 0.70  MW  285.3  logP   1.2  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+Norbulbocapnine          CNP0301177.0   | QED 0.85  MW  311.3  logP  2.54  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
+Nordextrorphan           CNP0080128.1   | QED 0.73  MW  243.3  logP  2.74  Ro5 viol 0  PAINS no  | phase -   | compound| in ChEMBL, nothing measured
+Normorphine              CNP0080160.3   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   2 proteins,   0 with potency,   0 at <=1uM
+Normorphine              CNP0080160.1   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0 | compound|   1 proteins,   0 with potency,   0 at <=1uM
+Normorphine              CNP0080160.0   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   2 proteins,   0 with potency,   0 at <=1uM
+Normorphine              CNP0080160.5   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   2 proteins,   0 with potency,   0 at <=1uM
+Norsanguinarine          CNP0177070.0   | QED 0.46  MW  317.3  logP   4.0  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+NP740                    CNP0564339.0   | QED 0.57  MW  220.2  logP   1.1  Ro5 viol 0  PAINS no  | phase -1.0| compound| records exist, none on a single protein
+NSC406033                CNP0187393.0   | QED 0.89  MW  327.4  logP  2.87  Ro5 viol 0  PAINS no  | phase -   | skeleton|   1 proteins,   0 with potency,   0 at <=1uM
+NSC645287                CNP0080168.0   | QED 0.89  MW  355.4  logP   2.5  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+OXYNITIDINE              CNP0156858.0   | QED 0.51  MW  363.4  logP  3.59  Ro5 viol 0  PAINS no  | phase -   | compound|   2 proteins,   0 with potency,   0 at <=1uM
+Parasorbic acid          CNP0386711.1   | QED 0.43  MW  112.1  logP  0.88  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+Scoulerine               CNP0177868.0   | QED 0.89  MW  327.4  logP  2.77  Ro5 viol 0  PAINS YES | phase -   | compound| records exist, none on a single protein
+Sinoacutine              CNP0305859.2   | QED 0.90  MW  327.4  logP  1.94  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
+Sitoindoside I           CNP0244079.3   | QED 0.05  MW  815.3  logP 11.88  Ro5 viol 2  PAINS no  | phase -   | compound| records exist, none on a single protein
+Suavedol                 CNP0222955.2   | QED 0.86  MW  297.4  logP  2.27  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton| records exist, none on a single protein
+Thebacon                 CNP0239680.1   | QED 0.77  MW  341.4  logP  2.42  Ro5 viol 0  PAINS no  | phase 2.0 | compound| in ChEMBL, nothing measured
+Thebacon                 CNP0239680.0   | QED 0.77  MW  341.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
+(+)-Papaverrubine E      CNP0229767.2   | QED 0.83  MW  369.4  logP  2.75  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(14~{R},24~{S})-24-metho CNP0273356.3   | QED 0.75  MW  383.4  logP  3.09  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(1R)-11,17-dimethoxy-6,8 CNP0293542.5   | QED 0.84  MW  371.4  logP  2.73  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(1R,11S,13S)-11,16,17-tr CNP0193660.2   | QED 0.78  MW  399.4  logP  3.38  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(1R,4Z,6R,7R)-4-ethylide CNP0170097.3   | QED 0.39  MW  351.4  logP  0.17  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(1S,9R,10R)-17-hydroxy-1 CNP0609550.1   | QED 0.71  MW  241.3  logP  2.91  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(1~{R})-17-methoxy-22-me CNP0155071.2   | QED 0.80  MW  371.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(1~{R},11~{R},13~{S})-11 CNP0293542.1   | QED 0.84  MW  371.4  logP  2.73  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(1~{R},11~{R},13~{S})-17 CNP0155071.1   | QED 0.80  MW  371.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(1~{R},11~{R},13~{S})-17 CNP0358628.1   | QED 0.72  MW  357.4  logP  2.08  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(1~{R},11~{S})-11,16,17- CNP0191506.1   | QED 0.87  MW  385.4  logP  3.04  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(1~{R},14~{S},24~{S})-24 CNP0229767.1   | QED 0.83  MW  369.4  logP  2.75  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(1~{S},11~{S},13~{R})-11 CNP0193660.1   | QED 0.78  MW  399.4  logP  3.38  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(2~{S},3~{R},4~{a}~{R},6 CNP0227054.1   | QED 0.08  MW  989.1  logP -1.26  Ro5 viol 3  PAINS no  | phase -   | -       | no ChEMBL record
+(2~{S},3~{R},4~{S},5~{R} CNP0242005.1   | QED 0.30  MW  546.8  logP  6.49  Ro5 viol 2  PAINS no  | phase -   | -       | no ChEMBL record
+(2~{S},3~{R},4~{S},5~{R} CNP0131952.2   | QED 0.29  MW  476.4  logP  0.15  Ro5 viol 2  PAINS no  | phase -   | -       | no ChEMBL record
+(3R)-3-[(5R)-4-hydroxy-6 CNP0132210.2   | QED 0.79  MW  399.4  logP  2.58  Ro5 viol 0  PAINS YES | phase -   | -       | no ChEMBL record
+(3~{S},4~{R},4~{a}~{R},7 CNP0518063.3   | QED 0.43  MW  301.3  logP  1.21  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(4~{R},4~{a}~{R},7~{S},7 CNP0289633.2   | QED 0.39  MW  568.7  logP  2.38  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+(4~{R},4~{a}~{R},7~{S},7 CNP0330733.1   | QED 0.39  MW  568.7  logP  2.38  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+(4~{S})-1-cyclohexyltric CNP0322138.1   | QED 0.17  MW  422.8  logP 10.14  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+(5alpha,6beta)-4,5-Epoxy CNP0482754.1   | QED 0.84  MW  315.4  logP  2.38  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(5~{R})-5-[(1~{S})-4,5-d CNP0258208.1   | QED 0.76  MW  411.5  logP  3.71  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(5~{R},8~{R},9~{S},10~{R CNP0215962.1   | QED 0.39  MW  440.8  logP  9.01  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+(5~{R},8~{R},9~{S},10~{R CNP0239027.1   | QED 0.37  MW  454.8  logP  9.26  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+(7~{S},12~{b}~{S})-9-met CNP0247089.4   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(8~{R},9~{S},13~{R},17~{ CNP0239027.2   | QED 0.37  MW  454.8  logP  9.26  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+(9R,10R)-9,10-dihydroxy- CNP0605368.2   | QED 0.32  MW  328.4  logP  3.23  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(9R,10S)-9,10-dihydroxy- CNP0605368.1   | QED 0.32  MW  328.4  logP  3.23  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(E,12R,13S)-12,13-dihydr CNP0540453.2   | QED 0.32  MW  328.4  logP  3.23  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(no name)                CNP0285343.4   | QED 0.57  MW  218.3  logP  3.67  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(no name)                CNP0609865.1   | QED 0.54  MW  241.3  logP   1.6  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(no name)                CNP0087137.3   | QED 0.40  MW  244.3  logP   1.8  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(no name)                CNP0103174.3   | QED 0.63  MW  286.4  logP  3.34  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+(no name)                CNP0281117.4   | QED 0.66  MW  338.4  logP  1.83  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+1-[(1R,2R,3S,4R,5R,6S)-5 CNP0537696.1   | QED 0.07  MW  581.6  logP  -8.5  Ro5 viol 3  PAINS no  | phase -   | -       | no ChEMBL record
+1-[(23~{R})-24-methyl-5, CNP0248519.2   | QED 0.65  MW  389.4  logP  4.43  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+1-[(23~{S})-24-methyl-5, CNP0248519.1   | QED 0.65  MW  389.4  logP  4.43  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+1-[1,3-benzodioxol-5-yl( CNP0416488.0   | QED 0.70  MW  353.4  logP  3.72  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+12H-Benzo[a]-1,3-benzodi CNP0314060.0   | QED 0.87  MW  325.4  logP  2.79  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+2,6-Dimethoxy-4-phenanth CNP0108812.0   | QED 0.71  MW  254.3  logP  3.72  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+2-(2-Furanyl)-3-methyl-2 CNP0137976.0   | QED 0.48  MW  150.2  logP  2.27  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+3'-Hydroxypapaverine     CNP0313585.0   | QED 0.78  MW  325.4  logP  3.56  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+3,4-Dimethoxyphthalic ac CNP0281920.0   | QED 0.80  MW  226.2  logP   1.1  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+3-[18-(2-carboxyethyl)-3 CNP0545120.0   | QED 0.34  MW  604.5  logP  5.46  Ro5 viol 2  PAINS no  | phase -   | -       | no ChEMBL record
+4,5-Dimethoxyphthalic ac CNP0258375.0   | QED 0.80  MW  226.2  logP   1.1  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+5-[(1~{S})-4,5-dimethoxy CNP0098832.1   | QED 0.73  MW  425.5  logP  4.02  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+5140-39-6                CNP0191506.2   | QED 0.87  MW  385.4  logP  3.04  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+7,8-dimethoxy-2-methyl-1 CNP0332558.0   | QED 0.81  MW  369.4  logP  3.24  Ro5 viol 0  PAINS YES | phase -   | -       | no ChEMBL record
+7-isopropyl-1-methyl-4-m CNP0180984.0   | QED 0.67  MW  222.4  logP  3.78  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+8-(5-oxo-2~{H}-furan-2-y CNP0481775.0   | QED 0.51  MW  226.3  logP  2.28  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+9-(2,3-dihydroxypropoxy) CNP0245107.0   | QED 0.37  MW  262.3  logP   0.7  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+[(3~{S},10~{R},13~{R},17 CNP0108272.2   | QED 0.07  MW  653.1  logP 14.06  Ro5 viol 2  PAINS no  | phase -   | -       | no ChEMBL record
+[(3~{S},9~{S},13~{R})-17 CNP0119764.1   | QED 0.17  MW  618.9  logP 10.78  Ro5 viol 2  PAINS no  | phase -   | -       | no ChEMBL record
+[S-(R*,R*)]-6,7-dimethox CNP0132210.0   | QED 0.79  MW  399.4  logP  2.58  Ro5 viol 0  PAINS YES | phase -   | -       | no ChEMBL record
+AKOS020211975            CNP0278772.2   | QED 0.63  MW  290.3  logP  0.75  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Benzylmorphine           CNP0569141.1   | QED 0.84  MW  375.5  logP  3.07  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+bismorphine B            CNP0249335.1   | QED 0.48  MW  568.7  logP   2.8  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+Coriamyrtin              CNP0115518.2   | QED 0.43  MW  278.3  logP  0.41  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Cyanidin 3-O-(6''-succin CNP0542298.1   | QED 0.11  MW  549.5  logP   0.8  Ro5 viol 3  PAINS YES | phase -   | -       | no ChEMBL record
+Cyclolaudenone           CNP0214511.1   | QED 0.39  MW  438.7  logP  8.62  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+Dihydrosecurinine        CNP0087551.1   | QED 0.46  MW  219.3  logP  1.63  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Fluorocarpamine          CNP0116433.1   | QED 0.58  MW  338.4  logP  2.02  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+HY-N5109                 CNP0314060.1   | QED 0.87  MW  325.4  logP  2.79  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Insularine               CNP0223108.1   | QED 0.24  MW  620.7  logP  7.05  Ro5 viol 2  PAINS no  | phase -   | -       | no ChEMBL record
+Isohemipinsaure          CNP0139494.0   | QED 0.80  MW  226.2  logP   1.1  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Isorheagenine            CNP0210242.0   | QED 0.76  MW  369.4  logP  2.44  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+L-Tryptophan, N-(2-carbo CNP0292306.2   | QED 0.59  MW  290.3  logP  0.75  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Methyl (1S,8S)-3-hydroxy CNP0402000.9   | QED 0.32  MW  406.4  logP -2.42  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+methyl 2,11-dimethoxy-2, CNP0300561.0   | QED 0.62  MW  343.4  logP  2.67  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Morphine N-oxide         CNP0518063.1   | QED 0.43  MW  301.3  logP  1.21  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+N-Methylsinactine        CNP0548590.1   | QED 0.78  MW  354.4  logP  3.23  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Narceinone               CNP0114932.0   | QED 0.42  MW  459.5  logP  2.31  Ro5 viol 0  PAINS YES | phase -   | -       | no ChEMBL record
+Narcotoline              CNP0132210.1   | QED 0.79  MW  399.4  logP  2.58  Ro5 viol 0  PAINS YES | phase -   | -       | no ChEMBL record
+Neopin                   CNP0273620.0   | QED 0.80  MW  299.4  logP  1.65  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Neopine                  CNP0273620.1   | QED 0.80  MW  299.4  logP  1.65  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Neopinone                CNP0249747.1   | QED 0.74  MW  297.4  logP  1.85  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+O-Methylsomniferine      CNP0184718.1   | QED 0.55  MW  622.7  logP   3.0  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+Oxydimorphine            CNP0289633.1   | QED 0.39  MW  568.7  logP  2.38  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+Oxynarcotine             CNP0329456.0   | QED 0.55  MW  431.4  logP  2.33  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Pallidiflorin            CNP0325037.0   | QED 0.78  MW  268.3  logP  3.17  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Papaverrubine B          CNP0191506.0   | QED 0.87  MW  385.4  logP  3.04  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Papaverrubine E          CNP0229767.0   | QED 0.83  MW  369.4  logP  2.75  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Papyramine               CNP0202001.2   | QED 0.86  MW  317.4  logP   2.0  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Petunidin 3-O-(6''-acety CNP0590022.2   | QED 0.14  MW  521.5  logP  0.96  Ro5 viol 3  PAINS YES | phase -   | -       | no ChEMBL record
+Porphyroxine             CNP0293542.2   | QED 0.84  MW  371.4  logP  2.73  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Porphyroxine, N-methyl-  CNP0203102.1   | QED 0.85  MW  385.4  logP  3.08  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Rheadine                 CNP0273356.0   | QED 0.75  MW  383.4  logP  3.09  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Rhoeadine                CNP0273356.1   | QED 0.75  MW  383.4  logP  3.09  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Setigerine               CNP0246152.0   | QED 0.63  MW  369.4  logP  4.01  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Somniferine              CNP0002686.1   | QED 0.55  MW  608.7  logP   2.7  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
+tetramethylbenzene-1,3-d CNP0161725.0   | QED 0.80  MW  222.2  logP  2.32  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Thebainone               CNP0309559.1   | QED 0.86  MW  299.4  logP  2.04  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+Thebaol                  CNP0309366.0   | QED 0.71  MW  254.3  logP  3.72  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
+  (rows are listed by the activity column only so that measured compounds come first; this is a sort order, not a score)
+  (phase 4* means some form in the connectivity class is an approved drug -- NOT that this compound is one)
+
+VERDICTS  top 20 rows
+  No verdict says a compound will work as a drug. The strongest any of them says is
+  'already investigated' or 'worth investigating'. Volume of records measures
+  research attention, not efficacy.
+
+  #  compound                 COCONUT id     evidence  VERDICT
+  1  143-70-4                 CNP0144618.5   skeleton  SKELETON HAS MEASURED ACTIVITY
+     why: the CNP0144618 connectivity class has measured activity
+          54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
+          strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+          per form: CHEMBL1888905 top pChEMBL None; CHEMBL2133708 top pChEMBL None; CHEMBL2139208 top pChEMBL None; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
+     caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+     caveat: cannot reach the top tier: which isomer this record refers to is unknown
+  2  Morphinan-3,6.alpha.-dio CNP0144618.0   skeleton  SKELETON HAS MEASURED ACTIVITY
+     why: the CNP0144618 connectivity class has measured activity
+          54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
+          strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+          per form: CHEMBL1888905 top pChEMBL None; CHEMBL2133708 top pChEMBL None; CHEMBL2139208 top pChEMBL None; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
+     caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+     caveat: cannot reach the top tier: which isomer this record refers to is unknown
+  3  morphine                 CNP0144618.2   compound  APPROVED DRUG
+     why: ChEMBL max_phase 4.0, first approved 1984
+          48 single proteins tested, 19 with a potency value, 16 at 1 uM or better
+          strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+  4  (+)-Pentazocine          CNP0261583.3   skeleton  SKELETON HAS MEASURED ACTIVITY
+     why: the CNP0261583 connectivity class has measured activity
+          29 single proteins tested, 16 with a potency value, 15 at 1 uM or better
+          strongest: pChEMBL 8.79 Ki against Sigma non-opioid intracellular receptor 1 [Cavia porcellus]
+          per form: CHEMBL100116/PENTAZOCINE top pChEMBL 8.66; CHEMBL1740351 top pChEMBL None; CHEMBL1907489 top pChEMBL None; CHEMBL2311194 top pChEMBL 8.54; CHEMBL305593 top pChEMBL 8.77; CHEMBL3275537 top pChEMBL None; CHEMBL3275543 top pChEMBL None; CHEMBL397705/REL-PENTAZOCINE top pChEMBL 8.05; CHEMBL5289078 top pChEMBL 8.51; CHEMBL560 top pChEMBL 8.66; CHEMBL60542/(+)-PENTAZOCINE top pChEMBL 8.79
+     caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 11 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+     caveat: cannot reach the top tier: which isomer this record refers to is unknown
+  5  4a,9-dihydroxy-3-prop-2- CNP0135844.0   skeleton  SKELETON HAS MEASURED ACTIVITY
+     why: the CNP0135844 connectivity class has measured activity
+          154 single proteins tested, 23 with a potency value, 14 at 1 uM or better
+          strongest: pChEMBL 9.66 Kd against Mu-type opioid receptor [Homo sapiens]
+          per form: CHEMBL1377090 top pChEMBL 4.9; CHEMBL1398463 top pChEMBL 4.45; CHEMBL1482236 top pChEMBL 8.0; CHEMBL1585944 top pChEMBL 6.15; CHEMBL3249799 top pChEMBL 5.6; CHEMBL374339 top pChEMBL None; CHEMBL5665401 top pChEMBL None; CHEMBL80/NALOXONE top pChEMBL 9.66
+     caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 8 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+     caveat: cannot reach the top tier: which isomer this record refers to is unknown
+  6  naloxone                 CNP0135844.2   compound  APPROVED DRUG
+     why: ChEMBL max_phase 4.0, first approved 1971
+          141 single proteins tested, 15 with a potency value, 13 at 1 uM or better
+          strongest: pChEMBL 9.66 Kd against Mu-type opioid receptor [Homo sapiens]
+  7  (+)-Pentazocine          CNP0261583.1   compound  MEASURED ACTIVITY, NOT A DRUG
+     why: 24 single proteins tested, 12 with a potency value, 11 at 1 uM or better
+          strongest: pChEMBL 8.79 Ki against Sigma non-opioid intracellular receptor 1 [Cavia porcellus]
+          drug-like shape: QED 0.83, 0 Lipinski violations
+     caveat: NOT a new lead: skeleton family CNP0261583 already contains an approved drug (Talwin (CHEMBL100116)), so this is a relative of a developed compound, not an untouched one
+     caveat: worth investigating. Not a claim that it works.
+  8  papaverine               CNP0102713.0   compound  MEASURED ACTIVITY, NOT A DRUG
+     why: 165 single proteins tested, 39 with a potency value, 10 at 1 uM or better
+          strongest: pChEMBL 8.55 Potency against Nuclear receptor ROR-gamma [Mus musculus]
+          drug-like shape: QED 0.68, 0 Lipinski violations
+     caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+     caveat: worth investigating. Not a claim that it works.
+  9  l-Glaucine               CNP0233604.2   skeleton  SKELETON HAS MEASURED ACTIVITY
+     why: the CNP0233604 connectivity class has measured activity
+          36 single proteins tested, 26 with a potency value, 9 at 1 uM or better
+          strongest: pChEMBL 7.37 Ki against 5-hydroxytryptamine receptor 7 [Homo sapiens]
+          per form: CHEMBL228082/GLAUCINE top pChEMBL 7.37; CHEMBL36536 top pChEMBL 6.75
+     caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+     caveat: cannot reach the top tier: which isomer this record refers to is unknown
+ 10  buprenorphine            CNP0079857.4   skeleton  SKELETON HAS MEASURED ACTIVITY
+     why: the CNP0079857 connectivity class has measured activity
+          22 single proteins tested, 10 with a potency value, 9 at 1 uM or better
+          strongest: pChEMBL 10.4 Ki against Kappa-type opioid receptor [Homo sapiens]
+          per form: CHEMBL1907075 top pChEMBL None; CHEMBL3580442 top pChEMBL None; CHEMBL452845 top pChEMBL None; CHEMBL4758814 top pChEMBL 9.55; CHEMBL511142/BUPRENORPHINE top pChEMBL 10.4
+     caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 5 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+     caveat: cannot reach the top tier: which isomer this record refers to is unknown
+ 11  pentazocine              CNP0261583.2   compound  MEASURED ACTIVITY, NOT A DRUG
+     why: 14 single proteins tested, 10 with a potency value, 9 at 1 uM or better
+          strongest: pChEMBL 8.66 Ki against Kappa-type opioid receptor [Homo sapiens]
+          drug-like shape: QED 0.83, 0 Lipinski violations
+     caveat: NOT a new lead: skeleton family CNP0261583 already contains an approved drug (Talwin (CHEMBL100116)), so this is a relative of a developed compound, not an untouched one
+     caveat: worth investigating. Not a claim that it works.
+ 12  (no name)                CNP0186784.1   compound  PROBABLY AN ASSAY ARTIFACT
+     why: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays
+          106 single proteins tested, 53 with a potency value, 8 at 1 uM or better
+          strongest: pChEMBL 8.0 IC50 against Matrix metalloproteinase-9 [Homo sapiens]
+ 13  Nalorphine               CNP0079953.2   compound  MEASURED ACTIVITY, NOT A DRUG
+     why: 15 single proteins tested, 6 with a potency value, 6 at 1 uM or better
+          strongest: pChEMBL 9.72 Ki against Mu-type opioid receptor [Homo sapiens]
+          drug-like shape: QED 0.82, 0 Lipinski violations
+     caveat: worth investigating. Not a claim that it works.
+ 14  (no name)                CNP0254958.1   compound  APPROVED DRUG
+     why: ChEMBL max_phase 4.0, first approved 1982
+          95 single proteins tested, 15 with a potency value, 5 at 1 uM or better
+          strongest: pChEMBL 8.08 Ki against Retinol-binding protein 4 [Homo sapiens]
+ 15  Glaucine                 CNP0233604.1   compound  MEASURED ACTIVITY, NOT A DRUG
+     why: 12 single proteins tested, 10 with a potency value, 5 at 1 uM or better
+          strongest: pChEMBL 7.37 Ki against 5-hydroxytryptamine receptor 7 [Homo sapiens]
+          drug-like shape: QED 0.84, 0 Lipinski violations
+     caveat: worth investigating. Not a claim that it works.
+ 16  oxycodone                CNP0374793.3   compound  APPROVED DRUG
+     why: ChEMBL max_phase 4.0, first approved 1950
+          72 single proteins tested, 10 with a potency value, 5 at 1 uM or better
+          strongest: pChEMBL 8.05 Ki against Mu-type opioid receptor [Rattus norvegicus]
+ 17  Talwin                   CNP0261583.0   compound  APPROVED DRUG
+     why: ChEMBL max_phase 4.0, first approved 1967
+          8 single proteins tested, 7 with a potency value, 5 at 1 uM or better
+          strongest: pChEMBL 8.66 Ki against Kappa-type opioid receptor [Homo sapiens]
+ 18  5096-57-1                CNP0410168.2   compound  MEASURED ACTIVITY, NOT A DRUG
+     why: 8 single proteins tested, 6 with a potency value, 5 at 1 uM or better
+          strongest: pChEMBL 7.31 Ki against D(1A) dopamine receptor [Homo sapiens]
+          drug-like shape: QED 0.84, 0 Lipinski violations
+     caveat: worth investigating. Not a claim that it works.
+ 19  (+)-Phenazocine          CNP0080158.2   compound  MEASURED ACTIVITY, NOT A DRUG
+     why: 5 single proteins tested, 5 with a potency value, 5 at 1 uM or better
+          strongest: pChEMBL 8.42 Ki against Sigma non-opioid intracellular receptor 1 [Cavia porcellus]
+          drug-like shape: QED 0.92, 0 Lipinski violations
+     caveat: worth investigating. Not a claim that it works.
+ 20  483-34-1                 CNP0405699.1   compound  MEASURED ACTIVITY, NOT A DRUG
+     why: 7 single proteins tested, 5 with a potency value, 5 at 1 uM or better
+          strongest: pChEMBL 8.35 Ki against D(1A) dopamine receptor [Homo sapiens]
+          drug-like shape: QED 0.93, 0 Lipinski violations
+     caveat: worth investigating. Not a claim that it works.
+
+  across all 259 survivors: {'NOTHING MEASURED': 161, 'MEASURED ACTIVITY, NOT A DRUG': 25, 'MEASURED, NOT ACTIVE': 25, 'PROBABLY AN ASSAY ARTIFACT': 20, 'SKELETON HAS MEASURED ACTIVITY': 13, 'APPROVED DRUG': 10, 'PRECURSOR TO A KNOWN DRUG': 5}
+
+WHERE THE NAMED COMPOUNDS LANDED
+
+== MORPHINE  (PubChem: BQJCRHHNABKAKU-KBQPJGBKSA-N)
+   COCONUT lists 5 record(s) with this skeleton for the plant; 1 with exactly this stereochemistry
+
+  NCGC00247707-01   CNP0144618.4   reported in 8 organisms
+    COCONUT   BQJCRHHNABKAKU-WCDDQEBASA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.4
+    VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing measured on it; its skeleton family contains a drug
+      because   tested against 1 single protein(s), but not one record carries a potency value
+      because   another COCONUT entry in skeleton family CNP0144618 is an approved drug: morphine (CHEMBL70)
+      caveat    shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.7  MW 285.3  logP 1.2  HBD 2  HBA 4  TPSA 52.9  rotatable 0  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: exact  evidence level: compound
+        form CHEMBL2133708    None                         max_phase=None  top pChEMBL None  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
+      1 activity records across 1 form(s); 1 on single proteins
+      1 proteins tested; 0 with a potency value; 0 at 1 uM or better
+      excluded from all counts: nothing
+    listed at row 147 of 259
+
+  Morphinan-3,6.alpha.-diol, 7,8-didehydro-4,5.alpha.-epoxy-17-methyl-   CNP0144618.0   reported in 4 organisms
+    COCONUT   BQJCRHHNABKAKU-UHFFFAOYSA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.0
+    VERDICT   SKELETON HAS MEASURED ACTIVITY  -- the skeleton is active; this isomer is unverified
+      because   the CNP0144618 connectivity class has measured activity
+      because   54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
+      because   strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+      because   per form: CHEMBL1888905 top pChEMBL None; CHEMBL2133708 top pChEMBL None; CHEMBL2139208 top pChEMBL None; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
+      caveat    COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat    cannot reach the top tier: which isomer this record refers to is unknown
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.7  MW 285.3  logP 1.2  HBD 2  HBA 4  TPSA 52.9  rotatable 0  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: connectivity class  evidence level: skeleton   (6 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
+        form CHEMBL1888905    None                         max_phase=None  top pChEMBL None  5 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1888905
+        form CHEMBL2133708    None                         max_phase=None  top pChEMBL None  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
+        form CHEMBL2139208    None                         max_phase=None  top pChEMBL None  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2139208
+        form CHEMBL409938     None                         max_phase=None  top pChEMBL 9.49  3 proteins, 3 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL409938
+        form CHEMBL5665374    None                         max_phase=None  top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
+        form CHEMBL70         MORPHINE                     max_phase=4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
+      1742 activity records across 6 form(s); 639 on single proteins
+      top pChEMBL across the class ranges 9.49 to 9.85 -- read as a range, not as one compound's potency
+      54 proteins tested; 20 with a potency value; 17 at 1 uM or better
+        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via form CHEMBL70
+          UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
+        pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL70
+          UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
+        pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via form CHEMBL70
+          UniProt P79350 OPRM_BOVIN  Mu-type opioid receptor  gene OPRM1  [Bos taurus]  reviewed  https://www.uniprot.org/uniprotkb/P79350
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
+      excluded from all counts: {'UNCHECKED': 120, 'PROTEIN FAMILY': 40, 'NON-MOLECULAR': 2, 'ORGANISM': 734, 'ADMET': 85, 'NO TARGET': 46, 'SELECTIVITY GROUP': 30, 'TISSUE': 14, 'PROTEIN COMPLEX': 10, 'PHENOTYPE': 17, 'CELL-LINE': 2, 'SUBCELLULAR': 2, 'NUCLEIC-ACID': 1}
+    listed at row 2 of 259
+
+  143-70-4   CNP0144618.5   reported in 4 organisms
+    COCONUT   BQJCRHHNABKAKU-NOSXKOESSA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.5
+    VERDICT   SKELETON HAS MEASURED ACTIVITY  -- the skeleton is active; this isomer is unverified
+      because   the CNP0144618 connectivity class has measured activity
+      because   54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
+      because   strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+      because   per form: CHEMBL1888905 top pChEMBL None; CHEMBL2133708 top pChEMBL None; CHEMBL2139208 top pChEMBL None; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
+      caveat    COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat    cannot reach the top tier: which isomer this record refers to is unknown
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.7  MW 285.3  logP 1.2  HBD 2  HBA 4  TPSA 52.9  rotatable 0  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: connectivity class  evidence level: skeleton   (6 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
+        form CHEMBL1888905    None                         max_phase=None  top pChEMBL None  5 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1888905
+        form CHEMBL2133708    None                         max_phase=None  top pChEMBL None  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
+        form CHEMBL2139208    None                         max_phase=None  top pChEMBL None  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2139208
+        form CHEMBL409938     None                         max_phase=None  top pChEMBL 9.49  3 proteins, 3 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL409938
+        form CHEMBL5665374    None                         max_phase=None  top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
+        form CHEMBL70         MORPHINE                     max_phase=4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
+      1742 activity records across 6 form(s); 639 on single proteins
+      top pChEMBL across the class ranges 9.49 to 9.85 -- read as a range, not as one compound's potency
+      54 proteins tested; 20 with a potency value; 17 at 1 uM or better
+        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via form CHEMBL70
+          UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
+        pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL70
+          UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
+        pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via form CHEMBL70
+          UniProt P79350 OPRM_BOVIN  Mu-type opioid receptor  gene OPRM1  [Bos taurus]  reviewed  https://www.uniprot.org/uniprotkb/P79350
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
+      excluded from all counts: {'UNCHECKED': 120, 'PROTEIN FAMILY': 40, 'NON-MOLECULAR': 2, 'ORGANISM': 734, 'ADMET': 85, 'NO TARGET': 46, 'SELECTIVITY GROUP': 30, 'TISSUE': 14, 'PROTEIN COMPLEX': 10, 'PHENOTYPE': 17, 'CELL-LINE': 2, 'SUBCELLULAR': 2, 'NUCLEIC-ACID': 1}
+    listed at row 1 of 259
+
+  methyl[?]diol   CNP0144618.6   reported in 4 organisms
+    COCONUT   BQJCRHHNABKAKU-QHQPWPDESA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.6
+    VERDICT   MEASURED ACTIVITY, NOT A DRUG  -- drug-like, with real measured activity, not developed
+      because   3 single proteins tested, 3 with a potency value, 2 at 1 uM or better
+      because   strongest: pChEMBL 9.49 Ki against Mu-type opioid receptor [Homo sapiens]
+      because   drug-like shape: QED 0.7, 0 Lipinski violations
+      caveat    NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
+      caveat    worth investigating. Not a claim that it works.
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.7  MW 285.3  logP 1.2  HBD 2  HBA 4  TPSA 52.9  rotatable 0  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: exact  evidence level: compound
+        form CHEMBL5665374    None                         max_phase=None  top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
+      32 activity records across 1 form(s); 30 on single proteins
+      3 proteins tested; 3 with a potency value; 2 at 1 uM or better
+        pChEMBL 9.49  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL5665374
+          UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
+        pChEMBL 6.51  EC50    Beta-arrestin-1 [Homo sapiens] CHEMBL1795088  via form CHEMBL5665374
+          UniProt P49407 ARRB1_HUMAN  Beta-arrestin-1  gene ARRB1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P49407
+            function: Functions in regulating agonist-mediated G protein-coupled receptor (GPCR) signaling by mediating both receptor desensitization and resensitization pr
+        pChEMBL 5.47  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via form CHEMBL5665374
+          UniProt Q96LB1 MRGX2_HUMAN  Mas-related G protein-coupled receptor member X2  gene MRGPRX2  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q96LB1
+            function: Mast cell-specific G protein-coupled receptor for basic secretagogues, which regulates mast cell degranulation and itch-related hypersensitivity react
+      excluded from all counts: {'UNCHECKED': 2}
+    listed at row 42 of 259
+
+  morphine   CNP0144618.2   reported in 40 organisms
+    COCONUT   BQJCRHHNABKAKU-KBQPJGBKSA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.2
+    VERDICT   APPROVED DRUG  -- this exact structure is an approved drug
+      because   ChEMBL max_phase 4.0, first approved 1984
+      because   48 single proteins tested, 19 with a potency value, 16 at 1 uM or better
+      because   strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.7  MW 285.3  logP 1.2  HBD 2  HBA 4  TPSA 52.9  rotatable 0  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: exact  evidence level: compound
+        form CHEMBL70         MORPHINE                     max_phase=4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
+      1685 activity records across 1 form(s); 584 on single proteins
+      48 proteins tested; 19 with a potency value; 16 at 1 uM or better
+        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via form CHEMBL70
+          UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
+        pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL70
+          UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
+        pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via form CHEMBL70
+          UniProt P79350 OPRM_BOVIN  Mu-type opioid receptor  gene OPRM1  [Bos taurus]  reviewed  https://www.uniprot.org/uniprotkb/P79350
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
+      excluded from all counts: {'PROTEIN FAMILY': 40, 'NON-MOLECULAR': 2, 'ORGANISM': 734, 'UNCHECKED': 118, 'ADMET': 85, 'NO TARGET': 46, 'SELECTIVITY GROUP': 30, 'TISSUE': 14, 'PROTEIN COMPLEX': 10, 'PHENOTYPE': 17, 'CELL-LINE': 2, 'SUBCELLULAR': 2, 'NUCLEIC-ACID': 1}
+    listed at row 3 of 259
+
+== CODEINE  (PubChem: OROGSEYTTFOCAN-DNJOTXNNSA-N)
+   COCONUT lists 6 record(s) with this skeleton for the plant; 1 with exactly this stereochemistry
+
+  codeine   CNP0247089.3   reported in 7 organisms
+    COCONUT   OROGSEYTTFOCAN-DNJOTXNNSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.3
+    VERDICT   APPROVED DRUG  -- this exact structure is an approved drug
+      because   ChEMBL max_phase 4.0, first approved 1952
+      because   94 single proteins tested, 7 with a potency value, 2 at 1 uM or better
+      because   strongest: pChEMBL 6.98 IC50 against Mu-type opioid receptor [Homo sapiens]
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.8  MW 299.4  logP 1.5  HBD 1  HBA 4  TPSA 41.9  rotatable 1  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: exact  evidence level: compound
+        form CHEMBL485        CODEINE                      max_phase=4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
+      309 activity records across 1 form(s); 138 on single proteins
+      94 proteins tested; 7 with a potency value; 2 at 1 uM or better
+        pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL485
+          UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
+        pChEMBL 6.05  AC50    Beta-1 adrenergic receptor [Homo sapiens] CHEMBL213  via form CHEMBL485
+          UniProt P08588 ADRB1_HUMAN  Beta-1 adrenergic receptor  gene ADRB1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P08588
+            function: G protein-coupled receptor for catecholamines that couples to G(s) proteins to activate adenylate cyclase and cAMP-dependent pathway (PubMed:10212248,
+        pChEMBL 5.52  AC50    cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via form CHEMBL485
+          UniProt Q14432 PDE3A_HUMAN  cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A  gene PDE3A  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q14432
+            function: Cyclic nucleotide phosphodiesterase with specificity for the second messengers cAMP and cGMP, which are key regulators of many important physiological
+      excluded from all counts: {'ORGANISM': 79, 'NO TARGET': 15, 'PROTEIN FAMILY': 2, 'ADMET': 13, 'SELECTIVITY GROUP': 1, 'UNCHECKED': 34, 'TISSUE': 16, 'PHENOTYPE': 3, 'NON-MOLECULAR': 8}
+    listed at row 38 of 259
+
+  3-methoxy-17-methyl-7,8-didehydro-4,5-epoxymorphinan-6-ol   CNP0247089.0   reported in 4 organisms
+    COCONUT   OROGSEYTTFOCAN-UHFFFAOYSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.0
+    VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing measured on it; its skeleton family contains a drug
+      because   records exist, none on a single protein
+      because   another COCONUT entry in skeleton family CNP0247089 is an approved drug: codeine (CHEMBL485)
+      caveat    shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.8  MW 299.4  logP 1.5  HBD 1  HBA 4  TPSA 41.9  rotatable 1  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: exact  evidence level: compound
+        form CHEMBL612012     None                         max_phase=None  top pChEMBL None  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL612012
+      records exist, none on a single protein
+      1 activity records across 1 form(s); 0 on single proteins
+      0 proteins tested; 0 with a potency value; 0 at 1 uM or better
+      excluded from all counts: {'NO TARGET': 1}
+    listed at row 120 of 259
+
+  Isocodeine   CNP0247089.7   reported in 4 organisms
+    COCONUT   OROGSEYTTFOCAN-KEMUOJQUSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.7
+    VERDICT   SKELETON HAS MEASURED ACTIVITY  -- the skeleton is active; this isomer is unverified
+      because   the CNP0247089 connectivity class has measured activity
+      because   94 single proteins tested, 7 with a potency value, 2 at 1 uM or better
+      because   strongest: pChEMBL 6.98 IC50 against Mu-type opioid receptor [Homo sapiens]
+      because   per form: CHEMBL2448883 top pChEMBL 5.71; CHEMBL4747028 top pChEMBL None; CHEMBL485/CODEINE top pChEMBL 6.98; CHEMBL5665410 top pChEMBL 5.26
+      caveat    COCONUT's stereochemistry for this entry is not in ChEMBL; 4 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat    cannot reach the top tier: which isomer this record refers to is unknown
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.8  MW 299.4  logP 1.5  HBD 1  HBA 4  TPSA 41.9  rotatable 1  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: connectivity class  evidence level: skeleton   (4 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
+        form CHEMBL2448883    None                         max_phase=None  top pChEMBL 5.71  2 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2448883
+        form CHEMBL4747028    None                         max_phase=None  top pChEMBL None  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL4747028
+        form CHEMBL485        CODEINE                      max_phase=4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
+        form CHEMBL5665410    None                         max_phase=None  top pChEMBL 5.26  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
+      319 activity records across 4 form(s); 145 on single proteins
+      top pChEMBL across the class ranges 5.26 to 6.98 -- read as a range, not as one compound's potency
+      94 proteins tested; 7 with a potency value; 2 at 1 uM or better
+        pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL485
+          UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
+        pChEMBL 6.05  AC50    Beta-1 adrenergic receptor [Homo sapiens] CHEMBL213  via form CHEMBL485
+          UniProt P08588 ADRB1_HUMAN  Beta-1 adrenergic receptor  gene ADRB1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P08588
+            function: G protein-coupled receptor for catecholamines that couples to G(s) proteins to activate adenylate cyclase and cAMP-dependent pathway (PubMed:10212248,
+        pChEMBL 5.52  AC50    cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via form CHEMBL485
+          UniProt Q14432 PDE3A_HUMAN  cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A  gene PDE3A  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q14432
+            function: Cyclic nucleotide phosphodiesterase with specificity for the second messengers cAMP and cGMP, which are key regulators of many important physiological
+      excluded from all counts: {'NO TARGET': 16, 'ORGANISM': 81, 'PROTEIN FAMILY': 2, 'ADMET': 13, 'SELECTIVITY GROUP': 1, 'UNCHECKED': 34, 'TISSUE': 16, 'PHENOTYPE': 3, 'NON-MOLECULAR': 8}
+    listed at row 40 of 259
+
+  (+)-codeine   CNP0247089.5   reported in 4 organisms
+    COCONUT   OROGSEYTTFOCAN-KIHUKQFUSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.5
+    VERDICT   MEASURED, NOT ACTIVE  -- it was measured and it was weak -- a result, not an absence
+      because   1 single proteins tested, 1 with a potency value, 0 at 1 uM or better
+      because   strongest: pChEMBL 5.26 EC50 against Mas-related G-protein coupled receptor member X2 [Homo sapiens]
+      because   potency values exist but none reaches 1 uM
+      caveat    skeleton family CNP0247089 does contain an approved drug (codeine (CHEMBL485)), so this may be a less active relative of it
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.8  MW 299.4  logP 1.5  HBD 1  HBA 4  TPSA 41.9  rotatable 1  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: exact  evidence level: compound
+        form CHEMBL5665410    None                         max_phase=None  top pChEMBL 5.26  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
+      4 activity records across 1 form(s); 4 on single proteins
+      1 proteins tested; 1 with a potency value; 0 at 1 uM or better
+        pChEMBL 5.26  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via form CHEMBL5665410
+          UniProt Q96LB1 MRGX2_HUMAN  Mas-related G protein-coupled receptor member X2  gene MRGPRX2  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q96LB1
+            function: Mast cell-specific G protein-coupled receptor for basic secretagogues, which regulates mast cell degranulation and itch-related hypersensitivity react
+      excluded from all counts: nothing
+    listed at row 72 of 259
+
+  (7~{S},12~{b}~{S})-9-methoxy-3-methyl-2,4,4~{a},7,7~{a},13-hexahydro-1~{H}-4,12-methanobenzofuro[3,2-e]isoquinolin-7-ol   CNP0247089.4   reported in 4 organisms
+    COCONUT   OROGSEYTTFOCAN-GLAODNLDSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.4
+    VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing measured on it; its skeleton family contains a drug
+      because   no ChEMBL record
+      because   another COCONUT entry in skeleton family CNP0247089 is an approved drug: codeine (CHEMBL485)
+      caveat    shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.8  MW 299.4  logP 1.5  HBD 1  HBA 4  TPSA 41.9  rotatable 1  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: not in ChEMBL  evidence level: -
+      no ChEMBL record
+    listed at row 191 of 259
+
+  (4~{R},4~{a}~{R},7~{R},7~{a}~{S},12~{b}~{S})-9-methoxy-3-methyl-2,4,4~{a},7,7~{a},13-hexahydro-1~{H}-4,12-methanobenzofuro[3,2-e]isoquinolin-7-ol   CNP0247089.8   reported in 1 organisms
+    COCONUT   OROGSEYTTFOCAN-QDQNSEEQSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.8
+    VERDICT   SKELETON HAS MEASURED ACTIVITY  -- the skeleton is active; this isomer is unverified
+      because   the CNP0247089 connectivity class has measured activity
+      because   94 single proteins tested, 7 with a potency value, 2 at 1 uM or better
+      because   strongest: pChEMBL 6.98 IC50 against Mu-type opioid receptor [Homo sapiens]
+      because   per form: CHEMBL2448883 top pChEMBL 5.71; CHEMBL4747028 top pChEMBL None; CHEMBL485/CODEINE top pChEMBL 6.98; CHEMBL5665410 top pChEMBL 5.26
+      caveat    COCONUT's stereochemistry for this entry is not in ChEMBL; 4 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat    cannot reach the top tier: which isomer this record refers to is unknown
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.8  MW 299.4  logP 1.5  HBD 1  HBA 4  TPSA 41.9  rotatable 1  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: connectivity class  evidence level: skeleton   (4 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
+        form CHEMBL2448883    None                         max_phase=None  top pChEMBL 5.71  2 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2448883
+        form CHEMBL4747028    None                         max_phase=None  top pChEMBL None  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL4747028
+        form CHEMBL485        CODEINE                      max_phase=4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
+        form CHEMBL5665410    None                         max_phase=None  top pChEMBL 5.26  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
+      319 activity records across 4 form(s); 145 on single proteins
+      top pChEMBL across the class ranges 5.26 to 6.98 -- read as a range, not as one compound's potency
+      94 proteins tested; 7 with a potency value; 2 at 1 uM or better
+        pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL485
+          UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
+        pChEMBL 6.05  AC50    Beta-1 adrenergic receptor [Homo sapiens] CHEMBL213  via form CHEMBL485
+          UniProt P08588 ADRB1_HUMAN  Beta-1 adrenergic receptor  gene ADRB1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P08588
+            function: G protein-coupled receptor for catecholamines that couples to G(s) proteins to activate adenylate cyclase and cAMP-dependent pathway (PubMed:10212248,
+        pChEMBL 5.52  AC50    cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via form CHEMBL485
+          UniProt Q14432 PDE3A_HUMAN  cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A  gene PDE3A  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q14432
+            function: Cyclic nucleotide phosphodiesterase with specificity for the second messengers cAMP and cGMP, which are key regulators of many important physiological
+      excluded from all counts: {'NO TARGET': 16, 'ORGANISM': 81, 'PROTEIN FAMILY': 2, 'ADMET': 13, 'SELECTIVITY GROUP': 1, 'UNCHECKED': 34, 'TISSUE': 16, 'PHENOTYPE': 3, 'NON-MOLECULAR': 8}
+    listed at row 36 of 259
+
+== PAPAVERINE  (PubChem: XQYZDYMELSJDRZ-UHFFFAOYSA-N)
+   COCONUT lists 1 record(s) with this skeleton for the plant; 1 with exactly this stereochemistry
+
+  papaverine   CNP0102713.0   reported in 21 organisms
+    COCONUT   XQYZDYMELSJDRZ-UHFFFAOYSA-N  https://coconut.naturalproducts.net/compounds/CNP0102713.0
+    VERDICT   MEASURED ACTIVITY, NOT A DRUG  -- drug-like, with real measured activity, not developed
+      because   165 single proteins tested, 39 with a potency value, 10 at 1 uM or better
+      because   strongest: pChEMBL 8.55 Potency against Nuclear receptor ROR-gamma [Mus musculus]
+      because   drug-like shape: QED 0.68, 0 Lipinski violations
+      caveat    the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat    worth investigating. Not a claim that it works.
+    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
+      QED 0.68  MW 339.4  logP 3.86  HBD 0  HBA 5  TPSA 49.8  rotatable 6  Lipinski violations 0  PAINS none
+    MEASURED ACTIVITY (ChEMBL, single-protein targets only)
+      match: exact  evidence level: compound
+        form CHEMBL19224      PAPAVERINE                   max_phase=3.0   top pChEMBL 8.55  165 proteins, 10 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL19224
+      2297 activity records across 1 form(s); 404 on single proteins
+      165 proteins tested; 39 with a potency value; 10 at 1 uM or better
+        pChEMBL 8.55  Potency Nuclear receptor ROR-gamma [Mus musculus] CHEMBL1293231  via form CHEMBL19224
+          UniProt P51450 RORG_MOUSE  Nuclear receptor ROR-gamma  gene Rorc  [Mus musculus]  reviewed  https://www.uniprot.org/uniprotkb/P51450
+            function: Nuclear receptor that binds DNA as a monomer to ROR response elements (RORE) containing a single core motif half-site 5'-AGGTCA-3' preceded by a short
+        pChEMBL 7.77  IC50    cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A [Homo sapiens] CHEMBL4409  via form CHEMBL19224
+          UniProt Q9Y233 PDE10_HUMAN  cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A  gene PDE10A  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q9Y233
+            function: Plays a role in signal transduction by regulating the intracellular concentration of cyclic nucleotides (PubMed:10373451, PubMed:10393245, PubMed:1633
+        pChEMBL 7.44  IC50    cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A [Rattus norvegicus] CHEMBL6140  via form CHEMBL19224
+          UniProt Q9QYJ6 PDE10_RAT  cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A  gene Pde10a  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/Q9QYJ6
+            function: Plays a role in signal transduction by regulating the intracellular concentration of cyclic nucleotides. Can hydrolyze both cAMP and cGMP, but has hig
+      excluded from all counts: {'PROTEIN FAMILY': 8, 'ORGANISM': 1607, 'UNCHECKED': 79, 'SELECTIVITY GROUP': 1, 'NO TARGET': 11, 'TISSUE': 15, 'NON-MOLECULAR': 11, 'ADMET': 149, 'CELL-LINE': 10, 'PROTEIN COMPLEX GROUP': 2}
+    listed at row 8 of 259
+
+CALL LEDGER
+  no calls: this run read a committed result file. Use --refresh to fetch live.
+  step 0   PubChem  8/8 succeeded
+  step 1   GBIF     1/1 succeeded
+  step 2   COCONUT  396/396 succeeded
+  step 3a  ChEMBL   13/13 succeeded
+  step 3b  ChEMBL   3/3 succeeded
+  step 3b  UniChem  141/141 succeeded
+  step 3c  ChEMBL   179/179 succeeded
+  step 3d  ChEMBL   20/20 succeeded
+  step 4   UniProt  9/9 succeeded
