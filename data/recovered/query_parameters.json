@@ -1,0 +1,82 @@
+{
+  "areas_by_subregion": {
+    "areas_west": [
+      "Gibraltar",
+      "Portugal",
+      "Spain",
+      "Baleares",
+      "France",
+      "Corse"
+    ],
+    "areas_central": [
+      "Italy",
+      "Sardegna",
+      "Sicilia",
+      "Malta",
+      "Slovenia",
+      "Croatia",
+      "Bosnia-Herzegovina",
+      "Montenegro"
+    ],
+    "areas_east": [
+      "Albania",
+      "Kosovo",
+      "North Macedonia",
+      "Greece",
+      "Kriti",
+      "East Aegean Is.",
+      "Türkiye-in-Europe"
+    ],
+    "areas_south": [
+      "Morocco",
+      "Algeria",
+      "Tunisia",
+      "Libya",
+      "Egypt",
+      "Cyprus",
+      "Türkiye",
+      "Lebanon-Syria",
+      "Israel",
+      "Jordan",
+      "Palestine"
+    ]
+  },
+  "filtered_words": [
+    "wound",
+    "wound healing",
+    "wound repair",
+    "tissue regeneration",
+    "tissue repair",
+    "epithelialization",
+    "re-epithelialization",
+    "granulation tissue",
+    "anti-inflammatory",
+    "inflammation",
+    "cytokines",
+    "IL-6",
+    "IL-1β",
+    "TNF-alpha",
+    "NF-κB",
+    "antimicrobial",
+    "antibacterial",
+    "antifungal",
+    "antiviral",
+    "wound infection",
+    "biofilm",
+    "antioxidant",
+    "oxidative stress",
+    "ROS",
+    "free radicals",
+    "angiogenesis",
+    "VEGF",
+    "collagen synthesis",
+    "collagen production",
+    "fibroblast proliferation",
+    "fibroblast migration",
+    "keratinocyte migration",
+    "keratinocyte proliferation",
+    "medicinal plant",
+    "ethnopharmacology",
+    "wound herb"
+  ]
+}

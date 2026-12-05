@@ -1,0 +1,1074 @@
+"""Pharmakon chain, first three steps, console only.
+
+    1 GBIF     is this an accepted plant name?            (live, cached)
+    2 COCONUT  which compounds are reported in it?        (live, cached; ALL of them)
+      filter   drop primary metabolites                   (local rules, every drop explained)
+      RDKit    drug-likeness of everything that survives  (local arithmetic)
+    3 ChEMBL   what has each survivor been tested on?     (live, cached)
+
+Plain code: one fixed call shape per step, each step feeding the next. No
+identifier is constructed here; every one printed was returned by the database
+named beside it.
+
+Two things are reported side by side and never combined:
+  drug-likeness      computed from the structure. Says the molecule has the
+                     right shape. Says nothing about whether it does anything.
+  measured activity  ChEMBL records against single proteins. The only column
+                     that reports something observed.
+
+Usage:  python server/chain.py "Papaver somniferum" [--show morphine,codeine]
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from rdkit import Chem, RDLogger
+from rdkit.Chem import QED, Crippen, Descriptors, Lipinski, rdMolDescriptors
+from rdkit.Chem.FilterCatalog import FilterCatalog, FilterCatalogParams
+
+RDLogger.DisableLog("rdApp.*")
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE_DIR = ROOT / ".cache" / "http"
+
+GBIF_MATCH = "https://api.gbif.org/v1/species/match"
+COCONUT_SEARCH = "https://coconut.naturalproducts.net/api/search"
+CHEMBL = "https://www.ebi.ac.uk/chembl/api/data"
+UNICHEM_CONNECTIVITY = "https://www.ebi.ac.uk/unichem/api/v1/connectivity"
+USER_AGENT = "pharmakon/0.1 (research prototype)"
+
+# A compound reported in this many organisms or more cannot explain what one
+# plant does. This is a judgment call, printed with every run so it can be
+# argued with; the organism-count distribution is printed beside it.
+UBIQUITOUS_ORGANISM_COUNT = 100
+
+CALLS: list[dict] = []  # every outbound call, for the ledger printed at the end
+# After this many failures in a row a database is treated as down for the rest
+# of the run: later calls to it are skipped and recorded, not retried for hours.
+BREAKER_LIMIT = 4
+_consecutive_failures: Counter = Counter()
+
+
+def _progress(text: str) -> None:
+    print(text, file=sys.stderr, flush=True)
+
+
+def fetch(step: str, database: str, url: str, body: dict | None = None) -> dict | None:
+    """GET (or POST json) with an on-disk cache. Returns parsed JSON or None."""
+    payload = json.dumps(body, sort_keys=True).encode() if body is not None else None
+    key = hashlib.sha256(url.encode() + b"\n" + (payload or b"")).hexdigest()[:24]
+    path = CACHE_DIR / f"{key}.json"
+    entry = {"step": step, "database": database, "url": url, "body": body}
+    CALLS.append(entry)
+    if path.exists():
+        entry.update(status=200, source="cache", ms=0)
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    if _consecutive_failures[database] >= BREAKER_LIMIT:
+        entry.update(status=None, source="skipped", ms=0,
+                     error=f"skipped: {database} failed {BREAKER_LIMIT} calls in a row")
+        return None
+    headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+    request = urllib.request.Request(url, data=payload, headers=headers)
+    data = None
+    for attempt in range(2):  # transient failures only; a 4xx is final
+        started = time.monotonic()
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                raw = response.read()
+            entry.update(status=200, source="live", error=None,
+                         ms=round((time.monotonic() - started) * 1000))
+            data = json.loads(raw)
+            break
+        except urllib.error.HTTPError as err:
+            entry.update(status=err.code, source="live", error=str(err.reason),
+                         ms=round((time.monotonic() - started) * 1000))
+            if err.code < 500 and err.code != 429:
+                break
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as err:
+            entry.update(status=None, source="live", error=str(err),
+                         ms=round((time.monotonic() - started) * 1000))
+        time.sleep(2 * (attempt + 1))
+    _progress(f"  [{len(CALLS):>4}] step {step:<3} {database:<8} "
+              f"{entry.get('status')} {entry.get('ms')} ms" + ("" if data is not None
+                                                             else f"  FAILED {entry.get('error')}"))
+    if data is None:
+        _consecutive_failures[database] += 1
+        return None
+    _consecutive_failures[database] = 0
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data), encoding="utf-8")
+    time.sleep(0.2)  # be polite to the public services
+    return data
+
+
+# --------------------------------------------------------------------- step 1
+def step1_gbif(name: str) -> dict:
+    data = fetch("1", "GBIF", f"{GBIF_MATCH}?name={urllib.parse.quote(name)}")
+    if data is None:
+        return {"ok": False}
+    out = {
+        "ok": True,
+        "match_type": data.get("matchType"),
+        "confidence": data.get("confidence"),
+        "matched_name": data.get("scientificName"),
+        "canonical_name": data.get("canonicalName"),
+        "rank": data.get("rank"),
+        "status": data.get("status"),
+        "kingdom": data.get("kingdom"),
+        "family": data.get("family"),
+        "usage_key": data.get("usageKey"),
+        # For a synonym GBIF returns the accepted species in `species`.
+        "accepted_name": data.get("species") if data.get("status") != "ACCEPTED"
+        else data.get("canonicalName"),
+    }
+    out["record"] = f"https://www.gbif.org/species/{out['usage_key']}" if out["usage_key"] else None
+    return out
+
+
+# --------------------------------------------------------------------- step 2
+# COCONUT's paging loses rows. Probed on Papaver somniferum (366 reported):
+#   - a full sweep at limit=100 fetches 366 rows but only 352 distinct ones;
+#     14 rows repeat a molecule already returned. That is deterministic -- 72
+#     repeated calls across all three accepted sorts never moved off 352.
+#   - the only accepted `sort` values are `recent` and `relevance`, and page 1
+#     holds the same 100 molecules under all three orderings, so sorting cannot
+#     partition the query.
+#   - smaller pages lose MORE (limit=25 -> 288 distinct): every page boundary is
+#     a chance to reshuffle. But different page sizes lose different rows, so
+#     their union is larger than any single sweep (-> 360).
+# So: don't fight the paging, partition it away. Sweep at several page sizes,
+# and if that is still short, fall back to one row per query (limit=1), where
+# there is no second page for a row to fall through.
+COCONUT_PAGE_SIZES = [100, 99, 90, 80, 75, 60]
+COCONUT_ROW_PARTITION_LIMIT = 1200  # don't do the one-row sweep for a huge taxon
+
+
+def _coconut_page(taxon: str, limit: int, page: int) -> dict | None:
+    data = fetch("2", "COCONUT", COCONUT_SEARCH,
+                 {"type": "tags", "tagType": "organisms", "query": taxon,
+                  "limit": limit, "page": page})
+    return data["data"] if data else None
+
+
+def step2_coconut(taxon: str) -> dict:
+    """Every compound COCONUT reports for the organism. Never a slice."""
+    seen: dict[str, dict] = {}
+    total, rows, used = None, 0, []
+    for limit in COCONUT_PAGE_SIZES:
+        used.append(limit)
+        page, last_page = 1, 1
+        while page <= last_page:
+            block = _coconut_page(taxon, limit, page)
+            if block is None:
+                break
+            total, last_page = block.get("total"), block.get("last_page", 1)
+            for r in block.get("data", []):
+                rows += 1
+                seen.setdefault(r["identifier"], r)
+            page += 1
+        if total is not None and len(seen) >= total:
+            break
+
+    note = (f"one sweep at {used[0]} returned every row COCONUT reports" if len(used) == 1
+            else f"union of sweeps at page sizes {used}; no single sweep returns all rows")
+    if total is not None and len(seen) < total <= COCONUT_ROW_PARTITION_LIMIT:
+        # Last resort: one row per query, so no sub-query has a second page for a
+        # row to fall through. Probed on Papaver somniferum this returns only 326
+        # distinct of 366 on its own -- row N is not stable between requests
+        # either -- but it loses DIFFERENT rows, so it still adds to the union.
+        used.append(1)
+        before = len(seen)
+        for page in range(1, total + 1):
+            block = _coconut_page(taxon, 1, page)
+            if block is None:
+                continue
+            for r in block.get("data", []):
+                rows += 1
+                seen.setdefault(r["identifier"], r)
+        note = (f"union of sweeps at page sizes {used[:-1]}, then one row per query over all "
+                f"{total} rows, which added {len(seen) - before} more; COCONUT's row order is "
+                f"not stable between requests, so no single query shape returns everything")
+
+    return {"ok": total is not None and len(seen) >= total, "total": total,
+            "passes": len(used), "page_sizes": used, "rows_fetched": rows,
+            "repeated_rows": rows - len(seen), "note": note,
+            "compounds": list(seen.values())}
+
+
+def resolve_name(name: str) -> str | None:
+    """Compound name -> InChIKey, from PubChem. COCONUT's own names are often
+    registry numbers or index names, so a typed name cannot be matched on them."""
+    data = fetch("0", "PubChem", "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"
+                 f"{urllib.parse.quote(name)}/property/InChIKey/JSON")
+    try:
+        return data["PropertyTable"]["Properties"][0]["InChIKey"]  # type: ignore[index]
+    except (TypeError, KeyError, IndexError):
+        return None
+
+
+# ------------------------------------------------- primary-metabolite filter
+_AMINO_ACID = Chem.MolFromSmarts("[NX3,NX4+;!$(N-C=O)][CX4][CX3](=O)[OX2H1,OX1-]")
+_N_GLYCOSIDE = Chem.MolFromSmarts("[#7;R][CX4;R]1[OX2;R][CX4;R][CX4;R][CX4;R]1")
+_PHOSPHATE = Chem.MolFromSmarts("P(=O)(O)(O)")
+
+
+def primary_metabolite_reason(mol: Chem.Mol, organism_count: int | None) -> str | None:
+    """Why this compound is set aside as a primary metabolite, or None.
+
+    Structural classes first (they hold wherever the compound is found), then
+    the organism count. Each rule is deliberately crude and named in the output.
+    """
+    atoms = Counter(a.GetSymbol() for a in mol.GetAtoms())
+    carbons, oxygens = atoms.get("C", 0), atoms.get("O", 0)
+    only_cho = set(atoms) <= {"C", "O"}
+    heavy = mol.GetNumHeavyAtoms()
+    rings = mol.GetRingInfo().NumRings()
+    aromatic = any(a.GetIsAromatic() for a in mol.GetAtoms())
+
+    if heavy <= 4 or carbons == 0:
+        return "class: trivial small molecule or inorganic"
+    if mol.HasSubstructMatch(_AMINO_ACID) and heavy <= 16:
+        return "class: simple alpha-amino acid"
+    if mol.HasSubstructMatch(_N_GLYCOSIDE) or mol.HasSubstructMatch(_PHOSPHATE):
+        return "class: nucleoside, nucleotide or sugar phosphate"
+    if only_cho and not aromatic and oxygens / carbons >= 0.8:
+        return "class: sugar, polyol or small organic acid"
+    if only_cho and rings == 0 and carbons >= 8 and oxygens <= 4:
+        return "class: aliphatic lipid (fatty acid, fatty alcohol, alkane)"
+    if organism_count is not None and organism_count >= UBIQUITOUS_ORGANISM_COUNT:
+        return f"ubiquitous: reported in {organism_count} organisms"
+    return None
+
+
+# -------------------------------------------------------------- drug-likeness
+_PAINS = FilterCatalog(FilterCatalogParams(FilterCatalogParams.FilterCatalogs.PAINS))
+
+
+def drug_likeness(mol: Chem.Mol) -> dict:
+    mw, logp = Descriptors.MolWt(mol), Crippen.MolLogP(mol)
+    hbd, hba = Lipinski.NumHDonors(mol), Lipinski.NumHAcceptors(mol)
+    return {
+        "mw": round(mw, 1),
+        "logp": round(logp, 2),
+        "hbd": hbd,
+        "hba": hba,
+        "tpsa": round(rdMolDescriptors.CalcTPSA(mol), 1),
+        "rot_bonds": rdMolDescriptors.CalcNumRotatableBonds(mol),
+        "qed": round(QED.qed(mol), 2),
+        "lipinski_violations": sum([mw > 500, logp > 5, hbd > 5, hba > 10]),
+        "pains": sorted({e.GetDescription() for e in _PAINS.GetMatches(mol)}),
+    }
+
+
+# --------------------------------------------------------------------- step 3
+ACTIVITY_FIELDS = ("target_chembl_id,standard_type,standard_relation,standard_value,"
+                   "standard_units,pchembl_value,assay_chembl_id,assay_type,document_chembl_id")
+TARGET_FIELDS = "target_chembl_id,target_type,pref_name,organism,target_components"
+
+# A compound with potency at or below 1 uM against this many single proteins is
+# flagged as implausibly broad rather than reported as unusually promising.
+PROMISCUOUS_PROTEINS = 20
+POTENT = 6.0  # pChEMBL 6 == 1 uM
+
+
+def step3_molecules(compounds: list[dict]) -> None:
+    """Attach c['chembl'] with every ChEMBL form the structure can be tied to.
+
+    An exact InChIKey match ties the evidence to this compound. Where COCONUT's
+    key is not in ChEMBL, UniChem's connectivity search returns every ChEMBL
+    entry sharing the connectivity block -- all of them are kept, because the
+    source's stereochemistry is not trustworthy enough to pick one. Evidence
+    from such a class can only be read at skeleton level.
+    """
+    by_key: dict[str, list[dict]] = defaultdict(list)
+    for c in compounds:
+        by_key[c["standard_inchi_key"]].append(c)
+    keys = list(by_key)
+    found: dict[str, dict] = {}
+    failed: set[str] = set()
+    for i in range(0, len(keys), 20):
+        batch = keys[i:i + 20]
+        data = fetch("3a", "ChEMBL", f"{CHEMBL}/molecule.json?limit=100"
+                     f"&molecule_structures__standard_inchi_key__in={','.join(batch)}")
+        if data is None:
+            failed.update(batch)
+            continue
+        for mol in data["molecules"]:
+            found[mol["molecule_structures"]["standard_inchi_key"]] = mol
+
+    # Fallback for keys with no exact match: UniChem's connectivity search,
+    # which ignores stereochemistry and says so. (ChEMBL's own prefix search on
+    # InChIKey is an unindexed scan that takes minutes per call.)
+    loose: dict[str, list[str]] = {}
+    for key in keys:
+        if key in found or key in failed:
+            continue
+        data = fetch("3b", "UniChem", UNICHEM_CONNECTIVITY,
+                     {"type": "inchikey", "compound": key, "searchComponents": False})
+        if data is None:
+            failed.add(key)
+            continue
+        loose[key] = sorted({s["compoundId"] for s in data.get("sources") or []
+                             if s.get("shortName") == "chembl"})
+    wanted = sorted({cid for ids in loose.values() for cid in ids})  # every form, not the first
+    by_id: dict[str, dict] = {}
+    for i in range(0, len(wanted), 40):
+        data = fetch("3b", "ChEMBL", f"{CHEMBL}/molecule.json?limit=100"
+                     f"&molecule_chembl_id__in={','.join(wanted[i:i + 40])}")
+        for mol in (data or {}).get("molecules", []):
+            by_id[mol["molecule_chembl_id"]] = mol
+
+    for key, group in by_key.items():
+        if key in found:
+            rec = {"match": "exact", "evidence_level": "compound",
+                   "forms": [{"molecule": found[key]}]}
+        elif key in failed:
+            rec = {"match": "lookup failed", "evidence_level": None, "forms": []}
+        elif loose.get(key):
+            forms = [{"molecule": by_id[cid]} for cid in loose[key] if cid in by_id]
+            rec = ({"match": "connectivity class", "evidence_level": "skeleton",
+                    "forms": forms, "forms_in_chembl": len(loose[key])}
+                   if forms else {"match": "lookup failed", "evidence_level": None, "forms": []})
+        else:
+            rec = {"match": "not in ChEMBL", "evidence_level": None, "forms": []}
+        for c in group:
+            c["chembl"] = json.loads(json.dumps(rec))  # independent copy per compound
+
+
+def step3_activities(compounds: list[dict]) -> None:
+    """Attach every activity record of every form (paged, never truncated)."""
+    done: dict[str, dict] = {}
+    for c in compounds:
+        for form in c["chembl"]["forms"]:
+            mid = form["molecule"]["molecule_chembl_id"]
+            if mid not in done:
+                acts, offset, total, ok = [], 0, None, True
+                while total is None or offset < total:
+                    data = fetch("3c", "ChEMBL", f"{CHEMBL}/activity.json?limit=1000&offset={offset}"
+                                 f"&molecule_chembl_id={mid}&only={ACTIVITY_FIELDS}")
+                    if data is None:
+                        ok = False
+                        break
+                    total = data["page_meta"]["total_count"]
+                    acts.extend(data["activities"])
+                    offset += 1000
+                done[mid] = {"activities": acts, "activity_total": total, "complete": ok}
+            form.update(done[mid])
+
+
+def step3_targets(compounds: list[dict]) -> dict[str, dict]:
+    """Look up the type of every target seen, so non-proteins can be excluded."""
+    ids = sorted({a["target_chembl_id"] for c in compounds
+                  for form in c["chembl"]["forms"] for a in form.get("activities", [])
+                  if a.get("target_chembl_id")})
+    targets: dict[str, dict] = {}
+    for i in range(0, len(ids), 40):
+        batch = ids[i:i + 40]
+        data = fetch("3d", "ChEMBL", f"{CHEMBL}/target.json?limit=100"
+                     f"&target_chembl_id__in={','.join(batch)}&only={TARGET_FIELDS}")
+        if data is None:
+            continue
+        for t in data["targets"]:
+            targets[t["target_chembl_id"]] = t
+    return targets
+
+
+def _form_stats(form: dict, targets: dict[str, dict]) -> dict:
+    """One ChEMBL entry's numbers over SINGLE PROTEIN targets only."""
+    mol, acts = form["molecule"], form.get("activities")
+    out = {"chembl_id": mol["molecule_chembl_id"], "pref_name": mol.get("pref_name"),
+           "max_phase": mol.get("max_phase"), "first_approval": mol.get("first_approval"),
+           "inchi_key": (mol.get("molecule_structures") or {}).get("standard_inchi_key")}
+    if acts is None or not form.get("complete", True) or any(
+            a.get("target_chembl_id") and a["target_chembl_id"] not in targets for a in acts):
+        out["answered"] = False
+        return out
+    type_counts: Counter = Counter()
+    protein_acts = []
+    for a in acts:
+        t = targets.get(a.get("target_chembl_id") or "")
+        ttype = t["target_type"] if t else "UNKNOWN"
+        type_counts[ttype] += 1
+        if ttype == "SINGLE PROTEIN":
+            protein_acts.append((a, t))
+    best: dict[str, tuple] = {}
+    for a, t in protein_acts:
+        if a.get("pchembl_value"):
+            p = float(a["pchembl_value"])
+            tid = t["target_chembl_id"]
+            if tid not in best or p > best[tid][0]:
+                best[tid] = (p, a.get("standard_type"), t)
+    ranked = sorted(best.values(), key=lambda v: -v[0])
+    out.update({
+        "answered": True,
+        "records_all": len(acts),
+        "records_single_protein": len(protein_acts),
+        "proteins_tested": sorted({t["target_chembl_id"] for _a, t in protein_acts}),
+        "best_by_target": {t["target_chembl_id"]: (p, typ) for p, typ, t in ranked},
+        "top_pchembl": ranked[0][0] if ranked else None,
+        "ranked": [{"pchembl": p, "type": typ, "target": t["pref_name"],
+                    "organism": t["organism"], "target_chembl_id": t["target_chembl_id"],
+                    "uniprot": [k["accession"] for k in t.get("target_components", [])
+                                if k.get("accession")]}
+                   for p, typ, t in ranked],
+        "excluded_target_types": dict(type_counts),
+    })
+    return out
+
+
+def measured_activity(chembl: dict, targets: dict[str, dict]) -> dict:
+    """What has actually been observed. Raw counts over single proteins, never a score.
+
+    For a connectivity class this aggregates over every ChEMBL form sharing the
+    skeleton and reports the range across them, because which isomer COCONUT's
+    record refers to is not known.
+    """
+    if chembl["match"] == "not in ChEMBL":
+        return {"state": "no ChEMBL record", "evidence_level": None, "forms": []}
+    if chembl["match"] == "lookup failed" or not chembl["forms"]:
+        return {"state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
+                "evidence_level": None, "forms": []}
+    stats = [_form_stats(f, targets) for f in chembl["forms"]]
+    if not all(s["answered"] for s in stats):
+        return {"state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
+                "evidence_level": chembl["evidence_level"],
+                "forms": [{k: s.get(k) for k in ("chembl_id", "pref_name", "max_phase")}
+                          for s in stats]}
+
+    answered = [s for s in stats]
+    union_proteins = {tid for s in answered for tid in s["proteins_tested"]}
+    best: dict[str, tuple] = {}
+    for s in answered:
+        for tid, (p, typ) in s["best_by_target"].items():
+            if tid not in best or p > best[tid][0]:
+                best[tid] = (p, typ, s["chembl_id"])
+    potent = {tid for tid, v in best.items() if v[0] >= POTENT}
+    ranked_all = sorted(
+        ({**r, "form": s["chembl_id"]} for s in answered for r in s["ranked"]),
+        key=lambda r: -r["pchembl"])
+    seen_targets: set[str] = set()
+    ranked = [r for r in ranked_all
+              if not (r["target_chembl_id"] in seen_targets
+                      or seen_targets.add(r["target_chembl_id"]))]
+    excluded: Counter = Counter()
+    for s in answered:
+        excluded.update(s["excluded_target_types"])
+    records = sum(s["records_all"] for s in answered)
+    protein_records = sum(s["records_single_protein"] for s in answered)
+    state = ("measured" if protein_records else
+             "records exist, none on a single protein" if records else
+             "in ChEMBL, nothing measured")
+    return {
+        "state": state,
+        "evidence_level": chembl["evidence_level"],
+        "records_all": records,
+        "records_single_protein": protein_records,
+        "proteins_tested": len(union_proteins),
+        "proteins_with_potency": len(best),
+        "proteins_at_1uM_or_better": len(potent),
+        "screening_only": bool(best) and all(v[1] == "Potency" for v in best.values()),
+        "top_is_screening": bool(ranked) and ranked[0]["type"] == "Potency",
+        "best": ranked[:3],
+        "max_phase": max((s["max_phase"] for s in answered if s["max_phase"] is not None),
+                         default=None),
+        "forms": [{"chembl_id": s["chembl_id"], "pref_name": s["pref_name"],
+                   "max_phase": s["max_phase"], "first_approval": s["first_approval"],
+                   "inchi_key": s["inchi_key"], "records_single_protein":
+                   s["records_single_protein"], "proteins_tested": len(s["proteins_tested"]),
+                   "top_pchembl": s["top_pchembl"],
+                   "proteins_at_1uM_or_better": sum(
+                       1 for p, _t in s["best_by_target"].values() if p >= POTENT)}
+                  for s in answered],
+        "excluded_target_types": {k: v for k, v in excluded.items() if k != "SINGLE PROTEIN"},
+    }
+
+
+# --------------------------------------------------------------------- step 4
+UNIPROT_SEARCH = "https://rest.uniprot.org/uniprotkb/search"
+UNIPROT_FIELDS = "accession,id,protein_name,gene_primary,organism_name,cc_function,xref_reactome"
+
+
+def step4_uniprot(targets: dict[str, dict]) -> dict:
+    """What are the single-protein targets, exactly? UniProt answers; ChEMBL's
+    pref_name is a label, not an identity. Only SINGLE PROTEIN targets are asked
+    about -- a cell line or an organism has no accession to ask with."""
+    accessions = sorted({k["accession"] for t in targets.values()
+                         if t["target_type"] == "SINGLE PROTEIN"
+                         for k in t.get("target_components", []) if k.get("accession")})
+    out: dict[str, dict] = {}
+    for i in range(0, len(accessions), 50):
+        batch = accessions[i:i + 50]
+        q = urllib.parse.quote(" OR ".join(f"accession:{a}" for a in batch))
+        data = fetch("4", "UniProt", f"{UNIPROT_SEARCH}?query={q}&size=500"
+                     f"&fields={UNIPROT_FIELDS}&format=json")
+        for r in (data or {}).get("results", []):
+            names = r.get("proteinDescription", {}).get("recommendedName", {})
+            function = next((t["value"] for c in r.get("comments", [])
+                             if c.get("commentType") == "FUNCTION"
+                             for t in c.get("texts", [])), None)
+            out[r["primaryAccession"]] = {
+                "accession": r["primaryAccession"],
+                "entry": r.get("uniProtkbId"),
+                "name": names.get("fullName", {}).get("value"),
+                "gene": next((g.get("geneName", {}).get("value")
+                              for g in r.get("genes", [])), None),
+                "organism": r.get("organism", {}).get("scientificName"),
+                "reviewed": r.get("entryType", "").startswith("UniProtKB reviewed"),
+                "function": function,
+                "reactome": [x["id"] for x in r.get("uniProtKBCrossReferences", [])
+                             if x.get("database") == "Reactome"],
+                "record": f"https://www.uniprot.org/uniprotkb/{r['primaryAccession']}",
+            }
+    return {"proteins": out, "asked_about": len(accessions)}
+
+
+# ------------------------------------------------------------------- verdicts
+# Five verdicts, in the order they are tested. Nothing here says a compound
+# will work as a drug; the strongest thing any of them says is "already
+# investigated" or "worth investigating".
+VERDICTS = {
+    "APPROVED DRUG": "this exact structure is an approved drug",
+    "MEASURED ACTIVITY, NOT A DRUG": "drug-like, with real measured activity, not developed",
+    "SKELETON HAS MEASURED ACTIVITY": "the skeleton is active; this isomer is unverified",
+    "PROBABLY AN ASSAY ARTIFACT": "looks active, but the evidence is the kind that misleads",
+    "MEASURED, NOT ACTIVE": "it was measured and it was weak -- a result, not an absence",
+    "PRECURSOR TO A KNOWN DRUG": "nothing measured on it; its skeleton family contains a drug",
+    "NOTHING MEASURED": "absence of data, not absence of effect",
+}
+
+
+def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
+    """Assign one verdict and list, in plain terms, what it rests on.
+
+    Confidence rule: connectivity-only evidence cannot reach the top tier. It
+    can say the skeleton has measured activity. It cannot say this compound does.
+    """
+    d, m, ch = c["drug_likeness"], c["activity"], c["chembl"]
+    skeleton = c["identifier"].split(".")[0]
+    exact = ch["match"] == "exact"
+    because: list[str] = []
+    caveats: list[str] = []
+
+    if m["state"].startswith("ChEMBL DID NOT ANSWER"):
+        return {"verdict": "NO VERDICT", "because": ["ChEMBL did not answer for this compound"],
+                "caveats": ["this is an outage, not a finding"]}
+
+    # Things that make measured activity untrustworthy, tested before it is believed.
+    artifact: list[str] = []
+    if d["pains"]:
+        artifact.append(f"PAINS substructure ({d['pains'][0]}): known to produce "
+                        f"apparent activity in many unrelated assays")
+    if m.get("screening_only"):
+        artifact.append("every potency value is a 'Potency' screening readout, not a "
+                        "concentration-response assay built for this target")
+    if m.get("proteins_at_1uM_or_better", 0) >= PROMISCUOUS_PROTEINS:
+        artifact.append(f"potent against {m['proteins_at_1uM_or_better']} unrelated single "
+                        f"proteins at 1 uM or better, which is implausible for one mechanism")
+    if m.get("top_is_screening"):
+        caveats.append("the highest-potency record is a screening 'Potency' readout; "
+                       "a developed assay for that target would carry more weight")
+    if not exact and ch["match"] == "connectivity class":
+        caveats.append(f"COCONUT's stereochemistry for this entry is not in ChEMBL; "
+                       f"{ch.get('forms_in_chembl')} forms share the connectivity block and the "
+                       f"evidence below is the range across all of them, not one isomer's")
+
+    # Three different things, deliberately not collapsed:
+    #   tested      ChEMBL has records against single proteins
+    #   quantified  at least one of them carries a potency value
+    #   potent      at least one of those reaches 1 uM
+    tested = m["state"] == "measured"
+    quantified = tested and m.get("proteins_with_potency", 0) > 0
+    if tested:
+        because.append(f"{m['proteins_tested']} single proteins tested, "
+                       f"{m['proteins_with_potency']} with a potency value, "
+                       f"{m['proteins_at_1uM_or_better']} at 1 uM or better")
+        if m["best"]:
+            b = m["best"][0]
+            because.append(f"strongest: pChEMBL {b['pchembl']} {b['type']} against "
+                           f"{b['target']} [{b['organism']}]")
+    measured = quantified
+
+    if artifact and measured:
+        return {"verdict": "PROBABLY AN ASSAY ARTIFACT", "because": artifact + because,
+                "caveats": caveats}
+
+    phase = m.get("max_phase")
+    if exact and phase is not None and float(phase) >= 4:
+        return {"verdict": "APPROVED DRUG",
+                "because": [f"ChEMBL max_phase {phase}"
+                            + (f", first approved {m['forms'][0]['first_approval']}"
+                               if m["forms"] and m["forms"][0]["first_approval"] else "")]
+                + because, "caveats": caveats}
+
+    strong = measured and m["proteins_at_1uM_or_better"] > 0
+
+    if measured and not strong:
+        # Something WAS measured, and it was weak. Calling this "nothing
+        # measured" would be false; it is a negative result, which is a result.
+        return {"verdict": "MEASURED, NOT ACTIVE",
+                "because": because + ["potency values exist but none reaches 1 uM"],
+                "caveats": caveats + ([f"skeleton family {skeleton} does contain an approved "
+                                       f"drug ({drug_skeletons[skeleton]}), so this may be a "
+                                       f"less active relative of it"]
+                                      if skeleton in drug_skeletons else [])}
+
+    if strong and exact:
+        return {"verdict": "MEASURED ACTIVITY, NOT A DRUG",
+                "because": because + [f"drug-like shape: QED {d['qed']}, "
+                                      f"{d['lipinski_violations']} Lipinski violations"],
+                "caveats": caveats
+                + ([f"NOT a new lead: skeleton family {skeleton} already contains an approved "
+                    f"drug ({drug_skeletons[skeleton]}), so this is a relative of a developed "
+                    f"compound, not an untouched one"] if skeleton in drug_skeletons else [])
+                + ["worth investigating. Not a claim that it works."]}
+
+    if strong:  # connectivity class only: skeleton level, never compound level
+        return {"verdict": "SKELETON HAS MEASURED ACTIVITY",
+                "because": [f"the {skeleton} connectivity class has measured activity"] + because
+                + [f"per form: " + "; ".join(
+                    f"{f['chembl_id']}{'/' + f['pref_name'] if f['pref_name'] else ''} "
+                    f"top pChEMBL {f['top_pchembl']}" for f in m["forms"])],
+                "caveats": caveats + ["cannot reach the top tier: which isomer this record "
+                                      "refers to is unknown"]}
+
+    # Nothing quantitative was observed. Say exactly which kind of nothing it is:
+    # tested-without-a-number is not the same as never looked at.
+    nothing = (f"tested against {m['proteins_tested']} single protein(s), but not one record "
+               f"carries a potency value" if tested else m["state"])
+
+    if skeleton in drug_skeletons:
+        return {"verdict": "PRECURSOR TO A KNOWN DRUG",
+                "because": [nothing,
+                            f"another COCONUT entry in skeleton family {skeleton} is an "
+                            f"approved drug: {drug_skeletons[skeleton]}"],
+                "caveats": caveats + ["shared skeleton is not a synthetic or biosynthetic route; "
+                                      "it only says the two are the same structure family"]}
+
+    return {"verdict": "NOTHING MEASURED",
+            "because": [nothing] + ([f"drug-like shape: QED {d['qed']}, "
+                                     f"{d['lipinski_violations']} Lipinski violations"]
+                                    if d["qed"] >= 0.5 else
+                                    [f"QED {d['qed']} is low; shape is not promising either"]),
+            "caveats": caveats + ["absence of data, not absence of effect: nobody has looked"]}
+
+
+# ----------------------------------------------------------------- the result
+# One small JSON file per plant, committed to the repository, so a fresh clone
+# shows real output having fetched nothing. It holds conclusions and the
+# identifiers behind them -- never the raw API responses, which live in
+# .cache/ and are deliberately NOT committed.
+RESULTS_DIR = ROOT / "data" / "results"
+SCHEMA = "pharmakon/result/1"
+DEFAULT_PLANT = "Papaver somniferum"
+
+
+def slug(name: str) -> str:
+    return "".join(c if c.isalnum() else "-" for c in name.lower()).strip("-")
+
+
+def label(c: dict) -> str:
+    return c.get("name") or c.get("iupac_name") or "(no name)"
+
+
+def _compound_record(c: dict) -> dict:
+    """What is kept for one compound. Small, and every claim traceable."""
+    out = {
+        "identifier": c["identifier"],
+        "skeleton": c["identifier"].split(".")[0],
+        "name": c.get("name"),
+        "iupac_name": c.get("iupac_name"),
+        "inchi_key": c["standard_inchi_key"],
+        "smiles": c.get("canonical_smiles"),
+        "organism_count": c.get("organism_count"),
+    }
+    for key in ("dropped", "drug_likeness", "verdict"):
+        if key in c:
+            out[key] = c[key]
+    if "chembl" in c and c["chembl"]:
+        out["chembl"] = {k: c["chembl"].get(k)
+                         for k in ("match", "evidence_level", "forms_in_chembl")}
+    if "activity" in c:
+        out["activity"] = c["activity"]
+    return out
+
+
+def build_result(query: str, s1: dict, s2: dict, compounds: list[dict], survivors: list[dict],
+                 targets: dict, s4: dict, drug_skeletons: dict,
+                 resolved_names: dict[str, str] | None = None) -> dict:
+    """Everything the renderer needs, and nothing that would bloat the repo."""
+    referenced = {acc for c in survivors for b in c["activity"].get("best", [])
+                  for acc in b.get("uniprot", [])}
+    dropped: dict[str, dict] = {}
+    for c in compounds:
+        if "dropped" not in c:
+            continue
+        reason = c["dropped"].split(":")[0] + ":" + (
+            c["dropped"].split(":")[1].split(" reported")[0] if c["dropped"].startswith("class")
+            else f" reported in >= {UBIQUITOUS_ORGANISM_COUNT} organisms"
+            if c["dropped"].startswith("ubiq") else c["dropped"].split(":", 1)[-1])
+        bucket = dropped.setdefault(reason, {"n": 0, "examples": []})
+        bucket["n"] += 1
+        if len(bucket["examples"]) < 5:
+            bucket["examples"].append(label(c))
+    counts = [c.get("organism_count") or 0 for c in compounds]
+    buckets = Counter("1" if n <= 1 else "2-9" if n < 10 else "10-49" if n < 50 else
+                      "50-99" if n < 100 else "100-499" if n < 500 else "500+" for n in counts)
+    calls: dict[str, dict] = {}
+    for call in CALLS:
+        k = f"{call['step']} {call['database']}"
+        e = calls.setdefault(k, {"step": call["step"], "database": call["database"],
+                                 "calls": 0, "succeeded": 0, "live": 0, "skipped": 0})
+        e["calls"] += 1
+        e["succeeded"] += call.get("status") == 200
+        e["live"] += call["source"] == "live"
+        e["skipped"] += call["source"] == "skipped"
+    return {
+        "schema": SCHEMA,
+        "query": query,
+        "retrieved": time.strftime("%Y-%m-%d"),
+        "step1_gbif": s1,
+        "step2_coconut": {k: v for k, v in s2.items() if k != "compounds"}
+        | {"distinct": len(compounds),
+           "skeletons": len({c["identifier"].split(".")[0] for c in compounds})},
+        "filter": {"dropped_by_reason": dropped, "survivors": len(survivors),
+                   "organism_count_buckets": {b: buckets[b] for b in
+                                              ["1", "2-9", "10-49", "50-99", "100-499", "500+"]},
+                   "ubiquitous_threshold": UBIQUITOUS_ORGANISM_COUNT},
+        "step3_chembl": {
+            "match": dict(Counter(c["chembl"]["match"] for c in survivors)),
+            "forms": sum(len(c["chembl"]["forms"]) for c in survivors),
+            "activity_state": dict(Counter(c["activity"]["state"] for c in survivors)),
+            "targets_seen": len(targets),
+            "targets_by_type": dict(Counter(t["target_type"]
+                                            for t in targets.values()).most_common()),
+        },
+        "step4_uniprot": {
+            "asked_about": s4["asked_about"], "returned": len(s4["proteins"]),
+            "reviewed": sum(1 for p in s4["proteins"].values() if p["reviewed"]),
+            "with_function": sum(1 for p in s4["proteins"].values() if p["function"]),
+            "with_reactome": sum(1 for p in s4["proteins"].values() if p["reactome"]),
+            "organisms": dict(Counter(p["organism"] or "(organism not stated)"
+                                      for p in s4["proteins"].values()).most_common(8)),
+        },
+        "drug_skeletons": drug_skeletons,
+        # Compound name -> InChIKey, as PubChem answered at build time. Kept so
+        # that --show works on a fresh clone without a single call: COCONUT's own
+        # names are registry numbers, so a name can only be matched by structure.
+        "resolved_names": resolved_names or {},
+        "verdict_tally": dict(Counter(c["verdict"]["verdict"] for c in survivors).most_common()),
+        # Only the proteins actually cited by a top-3 record, with the function
+        # text clipped: this file is a result, not a copy of UniProt.
+        "proteins": {acc: dict(p, function=(p["function"] or "")[:300] or None)
+                     for acc, p in s4["proteins"].items() if acc in referenced},
+        "compounds": [_compound_record(c) for c in compounds],
+        "calls": sorted(calls.values(), key=lambda e: (e["step"], e["database"])),
+    }
+
+
+# ---------------------------------------------------------------------- print
+def row(c: dict) -> str:
+    d, m = c["drug_likeness"], c["activity"]
+    # A class-level max_phase belongs to SOME form in the connectivity class, not
+    # necessarily to this compound. It is starred so the two never look alike.
+    phase = m.get("max_phase")
+    phase = (f"{phase}*" if phase is not None and m.get("evidence_level") == "skeleton"
+             else phase)
+    left = (f"QED {d['qed']:.2f}  MW {d['mw']:>6}  logP {d['logp']:>5}  "
+            f"Ro5 viol {d['lipinski_violations']}  PAINS {'YES' if d['pains'] else 'no '}")
+    if m["state"] != "measured":
+        right = m["state"]
+    else:
+        top = m["best"][0] if m["best"] else None
+        right = (f"{m['proteins_tested']:>3} proteins, {m['proteins_with_potency']:>3} "
+                 f"with potency, {m['proteins_at_1uM_or_better']:>3} at <=1uM"
+                 + (f"; best pChEMBL {top['pchembl']} {top['type']} {top['target']}" if top else ""))
+    return (f"{label(c)[:24]:<24} {c['identifier']:<14} | {left} | "
+            f"phase {str(phase if phase is not None else '-'):<4}| "
+            f"{(m.get('evidence_level') or '-'):<8}| {right}")
+
+
+def detail(c: dict, proteins: dict[str, dict] | None = None) -> None:
+    d = c["drug_likeness"]
+    m, ch = c.get("activity") or {"state": "not looked up (filtered out)"}, c.get("chembl") or {}
+    print(f"\n  {label(c)}   {c['identifier']}   reported in {c.get('organism_count')} organisms")
+    print(f"    COCONUT   {c['inchi_key']}  "
+          f"https://coconut.naturalproducts.net/compounds/{c['identifier']}")
+    if "dropped" in c:
+        print(f"    FILTERED OUT before ChEMBL: {c['dropped']}")
+    if "verdict" in c:
+        v = c["verdict"]
+        print(f"    VERDICT   {v['verdict']}  -- {VERDICTS.get(v['verdict'], '')}")
+        for b in v["because"]:
+            print(f"      because   {b}")
+        for b in v["caveats"]:
+            print(f"      caveat    {b}")
+    print("    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)")
+    print(f"      QED {d['qed']}  MW {d['mw']}  logP {d['logp']}  HBD {d['hbd']}  HBA {d['hba']}  "
+          f"TPSA {d['tpsa']}  rotatable {d['rot_bonds']}  Lipinski violations "
+          f"{d['lipinski_violations']}  PAINS {d['pains'] or 'none'}")
+    print("    MEASURED ACTIVITY (ChEMBL, single-protein targets only)")
+    if not ch:
+        print(f"      {m['state']}")
+        return
+    print(f"      match: {ch['match']}  evidence level: {m.get('evidence_level') or '-'}"
+          + (f"   ({ch['forms_in_chembl']} ChEMBL forms share this connectivity block; "
+             f"stereochemistry NOT matched, so no single form is attributed)"
+             if ch.get("forms_in_chembl") else ""))
+    for f in m.get("forms", []):
+        print(f"        form {f['chembl_id']:<16} {str(f.get('pref_name'))[:28]:<28} "
+              f"max_phase={str(f.get('max_phase')):<5} "
+              + (f"top pChEMBL {f['top_pchembl']}  {f['proteins_tested']} proteins, "
+                 f"{f['proteins_at_1uM_or_better']} at <=1uM" if "top_pchembl" in f else "")
+              + f"  https://www.ebi.ac.uk/chembl/explore/compound/{f['chembl_id']}")
+    if m["state"] != "measured":
+        print(f"      {m['state']}")
+    if "records_all" in m:
+        span = [f["top_pchembl"] for f in m["forms"] if f.get("top_pchembl") is not None]
+        print(f"      {m['records_all']} activity records across {len(m['forms'])} form(s); "
+              f"{m['records_single_protein']} on single proteins")
+        if len(span) > 1:
+            print(f"      top pChEMBL across the class ranges {min(span)} to {max(span)} "
+                  f"-- read as a range, not as one compound's potency")
+        print(f"      {m['proteins_tested']} proteins tested; {m['proteins_with_potency']} with a "
+              f"potency value; {m['proteins_at_1uM_or_better']} at 1 uM or better")
+        for b in m["best"]:
+            print(f"        pChEMBL {b['pchembl']:<5} {b['type']:<7} {b['target']} [{b['organism']}] "
+                  f"{b['target_chembl_id']}  via form {b['form']}")
+            for acc in b["uniprot"]:
+                p = (proteins or {}).get(acc)
+                if p:
+                    print(f"          UniProt {acc} {p['entry']}  {p['name']}"
+                          f"  gene {p['gene'] or '-'}  [{p['organism']}]"
+                          f"{'  reviewed' if p['reviewed'] else ''}  {p['record']}")
+                    if p["function"]:
+                        print(f"            function: {p['function'][:150]}")
+                else:
+                    print(f"          UniProt {acc} (not returned by UniProt)")
+        print(f"      excluded from all counts: {m['excluded_target_types'] or 'nothing'}")
+
+
+def render(result: dict, show: str = "", top: int = 20, live: bool = False) -> None:
+    """Print a result. Identical whether it was just fetched or read from disk."""
+    s1, s2 = result["step1_gbif"], result["step2_coconut"]
+    f, s3, s4 = result["filter"], result["step3_chembl"], result["step4_uniprot"]
+    compounds = result["compounds"]
+    survivors = [c for c in compounds if "dropped" not in c]
+    proteins = result["proteins"]
+
+    print(f"QUERY  {result['query']!r}")
+    print(f"       {'fetched live just now' if live else 'read from a committed result file; '
+                                                         'no API calls were made'}"
+          f"   (databases answered on {result['retrieved']})\n")
+
+    print("STEP 1  GBIF     is this an accepted plant name?")
+    print(f"        {s1['matched_name']}  status={s1['status']}  rank={s1['rank']}  "
+          f"match={s1['match_type']} (confidence {s1['confidence']})  family={s1['family']}")
+    print(f"        accepted name: {s1['accepted_name']}   {s1['record']}\n")
+
+    print("STEP 2  COCONUT  which compounds are reported in it?")
+    print(f"        {s2['distinct']} distinct molecules; COCONUT reports {s2['total']} rows"
+          f"{'' if s2['ok'] else '   INCOMPLETE'}")
+    print(f"        {s2['rows_fetched']} rows fetched over {s2['passes']} passes at "
+          f"{s2['page_sizes']}; {s2['repeated_rows']} were repeats of a molecule already returned")
+    print(f"        {s2['note']}")
+    print(f"        = {s2['skeletons']} skeletons once stereo variants of one structure "
+          f"are counted together\n")
+
+    print("FILTER  drop primary metabolites (local rules; nothing is dropped silently)")
+    for reason, b in sorted(f["dropped_by_reason"].items(), key=lambda kv: -kv[1]["n"]):
+        print(f"        {b['n']:>4}  {reason:<62} e.g. {', '.join(b['examples'])[:90]}")
+    print(f"        {f['survivors']:>4}  SURVIVE and go on to drug-likeness and ChEMBL")
+    print("        organism-count distribution of all fetched: "
+          + "  ".join(f"{k}: {v}" for k, v in f["organism_count_buckets"].items()) + "\n")
+    print(f"RDKIT   drug-likeness computed for {f['survivors']} survivors (local, no calls)\n")
+
+    print("STEP 3  ChEMBL   what has each survivor been tested against?")
+    print(f"        match to ChEMBL: {s3['match']}")
+    print(f"        {s3['forms']} ChEMBL forms in all; a connectivity class keeps every form, "
+          f"so no isomer is guessed")
+    print(f"        activity state:  {s3['activity_state']}")
+    print(f"        distinct targets seen: {s3['targets_seen']}, by type: "
+          f"{s3['targets_by_type']}\n")
+
+    print("STEP 4  UniProt  what are those proteins, exactly?")
+    print(f"        {s4['asked_about']} accessions on SINGLE PROTEIN targets asked about; "
+          f"{s4['returned']} returned"
+          + (f"; {s4['asked_about'] - s4['returned']} NOT RESOLVED (obsolete or merged)"
+             if s4["returned"] < s4["asked_about"] else ""))
+    print(f"        reviewed (SwissProt): {s4['reviewed']}; with a function annotation: "
+          f"{s4['with_function']}; with Reactome pathways: {s4['with_reactome']}")
+    print(f"        organisms the proteins come from: {s4['organisms']}")
+    print("        (human and non-human targets are counted separately nowhere yet -- a rat "
+          "PDE10A measurement is not a human result)\n")
+
+    ordered = sorted(survivors, key=lambda c: (-c["activity"].get("proteins_at_1uM_or_better", -1),
+                                               -c["activity"].get("proteins_with_potency", -1),
+                                               label(c).lower()))
+
+    print("SIDE BY SIDE  (two separate columns; they are never combined into one number)")
+    print(f"{'compound':<24} {'COCONUT id':<14} | {'DRUG-LIKENESS: computed from structure':<58} | "
+          f"{'ChEMBL':<10}| {'evidence':<8}| MEASURED ACTIVITY: ChEMBL, single proteins only")
+    for c in ordered:
+        print(row(c))
+    print("  (rows are listed by the activity column only so that measured compounds come first;"
+          " this is a sort order, not a score)")
+    print("  (phase 4* means some form in the connectivity class is an approved drug -- NOT that"
+          " this compound is one)")
+
+    print(f"\nVERDICTS  top {top} rows")
+    print("  No verdict says a compound will work as a drug. The strongest any of them says is")
+    print("  'already investigated' or 'worth investigating'. Volume of records measures")
+    print("  research attention, not efficacy.")
+    print(f"\n{'#':>3}  {'compound':<24} {'COCONUT id':<14} {'evidence':<9} VERDICT")
+    for i, c in enumerate(ordered[:top], 1):
+        v = c["verdict"]
+        print(f"{i:>3}  {label(c)[:24]:<24} {c['identifier']:<14} "
+              f"{(c['activity'].get('evidence_level') or '-'):<9} {v['verdict']}")
+        print(f"     why: {v['because'][0]}")
+        for b in v["because"][1:]:
+            print(f"          {b}")
+        for b in v["caveats"]:
+            print(f"     caveat: {b}")
+    print(f"\n  across all {len(survivors)} survivors: {result['verdict_tally']}")
+
+    wanted = [w.strip().lower() for w in show.split(",") if w.strip()]
+    if wanted:
+        print("\nWHERE THE NAMED COMPOUNDS LANDED")
+        position = {c["identifier"]: i for i, c in enumerate(ordered, 1)}
+        known = result.get("resolved_names") or {}
+        for w in wanted:
+            # Names resolved when the result was built need no call. A name that
+            # was not asked for then needs one PubChem lookup, and says so.
+            key = known.get(w)
+            if key is None:
+                if not live:
+                    print(f"\n   ({w!r} was not resolved when this result was built; "
+                          f"asking PubChem for its InChIKey -- one call)")
+                key = resolve_name(w)
+            if key is None:
+                print(f"\n== {w.upper()}: PubChem could not resolve this name")
+                continue
+            hits = [c for c in compounds if c["inchi_key"][:14] == key[:14]]
+            exact = [c for c in hits if c["inchi_key"] == key]
+            print(f"\n== {w.upper()}  (PubChem: {key})")
+            print(f"   COCONUT lists {len(hits)} record(s) with this skeleton for the plant; "
+                  f"{len(exact)} with exactly this stereochemistry")
+            if hits and not exact:
+                print("   NO COCONUT ENTRY HAS THIS COMPOUND'S STEREOCHEMISTRY, so nothing below "
+                      "can be attributed to this isomer; read it at skeleton level only.")
+            for c in hits:
+                if "drug_likeness" not in c:
+                    continue
+                detail(c, proteins)
+                if c["identifier"] in position:
+                    print(f"    listed at row {position[c['identifier']]} of {len(ordered)}")
+
+    print("\nCALL LEDGER")
+    if not live:
+        print("  no calls: this run read a committed result file. Use --refresh to fetch live.")
+    for e in result["calls"]:
+        print(f"  step {e['step']:<3} {e['database']:<8} {e['succeeded']}/{e['calls']} succeeded"
+              + (f", {e['skipped']} SKIPPED because the service was down" if e["skipped"] else ""))
+
+
+# ----------------------------------------------------------------------- live
+def run_chain(name: str, show_names: list[str] | None = None) -> dict:
+    """Steps 1-4 against the live databases, then the verdicts. Cached on disk."""
+    s1 = step1_gbif(name)
+    if not s1["ok"] or s1["match_type"] == "NONE":
+        raise SystemExit(f"GBIF has no usable match for {name!r}: {s1}")
+    taxon = s1["accepted_name"] or name
+    _progress(f"  step 1 ok: {s1['matched_name']} ({s1['status']})")
+
+    s2 = step2_coconut(taxon)
+    compounds = s2["compounds"]
+    _progress(f"  step 2 ok: {len(compounds)} of {s2['total']} rows")
+
+    for c in compounds:
+        mol = Chem.MolFromSmiles(c.get("canonical_smiles") or "")
+        if mol is None:
+            c["dropped"] = "structure could not be parsed"
+            continue
+        reason = primary_metabolite_reason(mol, c.get("organism_count"))
+        if reason:
+            c["dropped"] = reason
+        c["drug_likeness"] = drug_likeness(mol)
+    survivors = [c for c in compounds if "dropped" not in c]
+    _progress(f"  filter + RDKit ok: {len(survivors)} survivors")
+
+    step3_molecules(survivors)
+    step3_activities(survivors)
+    targets = step3_targets(survivors)
+    for c in survivors:
+        c["activity"] = measured_activity(c["chembl"], targets)
+    s4 = step4_uniprot(targets)
+
+    drug_skeletons = {}
+    for c in survivors:
+        phase = c["activity"].get("max_phase")
+        if c["chembl"]["match"] == "exact" and phase is not None and float(phase) >= 4:
+            drug_skeletons.setdefault(c["identifier"].split(".")[0],
+                                      f"{label(c)} ({c['activity']['forms'][0]['chembl_id']})")
+    for c in survivors:
+        c["verdict"] = verdict(c, drug_skeletons)
+
+    resolved = {}
+    for w in show_names or []:
+        key = resolve_name(w)
+        if key:
+            resolved[w] = key
+    return build_result(name, s1, s2, compounds, survivors, targets, s4, drug_skeletons, resolved)
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
+    parser = argparse.ArgumentParser(
+        description="Pharmakon: ask several public databases about one plant's compounds.")
+    parser.add_argument("name", nargs="?", default=DEFAULT_PLANT,
+                        help=f"plant name (default: {DEFAULT_PLANT}, which ships with a result)")
+    parser.add_argument("--show", default="", help="comma-separated compound names to detail")
+    parser.add_argument("--top", type=int, default=20, help="how many rows to assign verdicts to")
+    parser.add_argument("--refresh", action="store_true",
+                        help="ignore the committed result and fetch live")
+    parser.add_argument("--list", action="store_true", help="list the committed results and exit")
+    args = parser.parse_args()
+
+    if args.list:
+        for path in sorted(RESULTS_DIR.glob("*.json")):
+            r = json.loads(path.read_text(encoding="utf-8"))
+            print(f"  {r['query']:<30} {r['filter']['survivors']:>4} survivors   "
+                  f"retrieved {r['retrieved']}   {path.relative_to(ROOT)}")
+        return
+
+    path = RESULTS_DIR / f"{slug(args.name)}.json"
+    if path.exists() and not args.refresh:
+        render(json.loads(path.read_text(encoding="utf-8")),
+               show=args.show, top=args.top, live=False)
+        return
+
+    _progress(f"no committed result for {args.name!r}; fetching live. The first run for a plant "
+              f"makes a few hundred calls and takes minutes; everything is cached under .cache/, "
+              f"so later runs are fast.")
+    result = run_chain(args.name, [w.strip().lower() for w in args.show.split(",") if w.strip()])
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
+    _progress(f"wrote {path.relative_to(ROOT)} "
+              f"({path.stat().st_size / 1024:.0f} KB) -- commit this, never .cache/")
+    render(result, show=args.show, top=args.top, live=True)
+
+
+if __name__ == "__main__":
+    main()

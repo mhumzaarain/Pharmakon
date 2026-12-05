@@ -1,0 +1,231 @@
+plant_id,compound_id,link_basis,source_tables
+abelmoschus-esculentus,C004,row,09
+abelmoschus-esculentus,C025,row,09
+abelmoschus-esculentus,C031,row,09
+abelmoschus-esculentus,C073,row,09
+abelmoschus-esculentus,C123,row,09
+achillea-millefolium,C003,shared-plants list,14
+achillea-millefolium,C007,shared-plants list,14
+achillea-millefolium,C008,shared-plants list,14
+achillea-millefolium,C010,shared-plants list,14
+achillea-millefolium,C012,shared-plants list,14
+achillea-millefolium,C016,shared-plants list,14
+achillea-millefolium,C017,shared-plants list,14
+achillea-millefolium,C018,shared-plants list,14
+achillea-millefolium,C019,shared-plants list,14
+achillea-millefolium,C022,shared-plants list,14
+achillea-millefolium,C023,shared-plants list,14
+achillea-millefolium,C026,shared-plants list,14
+achillea-millefolium,C028,shared-plants list,14
+achillea-millefolium,C029,shared-plants list,14
+achillea-millefolium,C053,shared-plants list,14
+achillea-millefolium,C063,shared-plants list,14
+achillea-millefolium,C084,shared-plants list,14
+achillea-millefolium,C085,shared-plants list,14
+achillea-millefolium,C113,shared-plants list,14
+achillea-millefolium,C114,shared-plants list,14
+achillea-millefolium,C115,shared-plants list,14
+achillea-millefolium,C117,shared-plants list,14
+achyranthes-aspera,C077,row,06
+alcea-rosea,C046,row,06
+althaea-officinalis,C115,shared-plants list,14
+arctium-lappa,C004,shared-plants list,14
+argemone-mexicana,C001,row,05;16;17
+argemone-mexicana,C002,row,05;16;17
+argemone-mexicana,C013,row,05;16;17
+argemone-mexicana,C040,row,06
+argemone-mexicana,C049,row,12
+artemisia-annua,C108,row,08
+artemisia-argyi,C044,row,08
+avicennia-marina,C078,row,05;17
+avicennia-marina,C080,row,05
+avicennia-marina,C119,row,05;06;17
+avicennia-marina,C121,row,05;06;17
+beta-vulgaris,C099,row,05
+betula-pendula,C018,shared-plants list,14
+betula-pendula,C019,shared-plants list,14
+betula-pendula,C027,shared-plants list,14
+betula-pendula,C028,shared-plants list,14
+betula-pendula,C053,shared-plants list,14
+betula-pendula,C079,row,05
+betula-pendula,C115,shared-plants list,14
+betula-pendula,C116,shared-plants list,14
+betula-pendula,C128,shared-plants list,14
+cannabis-sativa,C014,row,05;06;12;17
+cannabis-sativa,C111,row,05
+catharanthus-roseus,C120,row,05;17
+cephalaria-procera,C056,shared-plants list,14
+cephalaria-procera,C062,shared-plants list,14
+cephalaria-procera,C115,shared-plants list,14
+cucumis-melo,C006,shared-plants list,14
+cucumis-melo,C011,shared-plants list,14
+cucumis-melo,C020,shared-plants list,14
+cucumis-melo,C025,shared-plants list,14
+cucumis-melo,C031,shared-plants list,14
+cucumis-melo,C033,shared-plants list,14
+cucumis-melo,C059,shared-plants list,14
+cucumis-melo,C071,shared-plants list,14
+cucumis-melo,C072,shared-plants list,14
+cucumis-melo,C073,shared-plants list,14
+cucumis-melo,C109,shared-plants list,14
+cucumis-sativus,C005,shared-plants list,14
+cucumis-sativus,C024,shared-plants list,14
+cucumis-sativus,C059,shared-plants list,14
+cucumis-sativus,C071,shared-plants list,14
+cucumis-sativus,C073,shared-plants list,14
+cucumis-sativus,C123,shared-plants list,14
+cucumis-sativus,C124,shared-plants list,14
+cucumis-sativus,C131,shared-plants list,14
+cyperus-rotundus,C118,row,12
+datura-stramonium,C132,row,05;17
+dioscorea-communis,C015,row,05;06;12;17
+dioscorea-communis,C021,row,05;06;12;17
+dioscorea-communis,C042,row,17
+dodonaea-viscosa,C076,row,17
+dodonaea-viscosa,C090,row,08
+dodonaea-viscosa,C093,row,08
+dodonaea-viscosa,C096,row,08
+dodonaea-viscosa,C098,row,08
+duranta-erecta,C050,row,08
+duranta-erecta,C093,row,08
+duranta-erecta,C094,row,08
+duranta-erecta,C095,row,08
+erythrina-lysistemon,C061,row,08;17
+erythrina-lysistemon,C066,row,05;17
+erythrina-lysistemon,C067,row,08
+erythrina-lysistemon,C068,row,05;08;17
+erythrina-lysistemon,C069,row,05;17
+erythrina-lysistemon,C070,row,08
+euphorbia-tirucalli,C035,shared-plants list,14
+euphorbia-tirucalli,C063,shared-plants list,14
+ficus-carica,C029,shared-plants list,14
+ficus-carica,C097,shared-plants list,14
+ficus-carica,C128,shared-plants list,14
+glycyrrhiza-glabra,C082,row,05
+humulus-lupulus,C057,row,05;17
+humulus-lupulus,C130,row,05;17
+hypericum-perforatum,C009,row,16;17
+hypericum-perforatum,C083,row,05;17
+hypericum-perforatum,C122,row,05;12;17
+larix-decidua,C041,row,05;17
+manihot-esculenta,C091,row,08
+mentha-pulegium,C044,row,08
+nandina-domestica,C013,row,05;16;17
+nandina-domestica,C038,row,05;17
+nandina-domestica,C054,row,08
+nandina-domestica,C133,row,05
+olea-europaea,C004,shared-plants list,14
+olea-europaea,C005,shared-plants list,14
+olea-europaea,C006,shared-plants list,14
+olea-europaea,C011,shared-plants list,14
+olea-europaea,C024,shared-plants list,14
+olea-europaea,C025,shared-plants list,14
+olea-europaea,C027,shared-plants list,14
+olea-europaea,C031,shared-plants list,14
+olea-europaea,C032,shared-plants list,14
+olea-europaea,C033,shared-plants list,14
+olea-europaea,C056,shared-plants list,14
+olea-europaea,C058,shared-plants list,14
+olea-europaea,C062,shared-plants list,14
+olea-europaea,C072,shared-plants list,14
+olea-europaea,C097,shared-plants list,14
+olea-europaea,C107,row,05;12;17
+olea-europaea,C109,shared-plants list,14
+olea-europaea,C114,shared-plants list,14
+olea-europaea,C116,shared-plants list,14
+olea-europaea,C117,shared-plants list,14
+olea-europaea,C123,shared-plants list,14
+olea-europaea,C124,shared-plants list,14
+olea-europaea,C131,shared-plants list,14
+ononis-spinosa,C030,row,05;17
+ophioglossum-vulgatum,C044,row,08
+ophioglossum-vulgatum,C045,row,08
+ophioglossum-vulgatum,C052,row,08
+oryza-sativa,C043,row,08
+oryza-sativa,C051,row,08
+oryza-sativa,C064,row,08
+oryza-sativa,C087,row,08
+oryza-sativa,C089,row,08
+oryza-sativa,C092,row,08
+papaver-somniferum,C001,row,05;16;17
+papaver-somniferum,C002,row,05;16
+papaver-somniferum,C039,row,05;17
+papaver-somniferum,C047,row,05;17
+papaver-somniferum,C048,row,12
+papaver-somniferum,C055,row,05;17
+papaver-somniferum,C105,row,05;17
+peganum-harmala,C020,shared-plants list,14
+peganum-harmala,C034,shared-plants list,14
+peganum-harmala,C058,shared-plants list,14
+peganum-harmala,C112,row,05;17
+peganum-harmala,C113,shared-plants list,14
+pinus-cembra,C065,row,08
+plumbago-europaea,C044,row,08
+plumbago-europaea,C045,row,08
+plumbago-europaea,C052,row,08
+pongamia-pinnata,C009,row,16
+pongamia-pinnata,C081,row,05;17
+pongamia-pinnata,C101,row,05;17
+pongamia-pinnata,C106,row,05;17
+portulaca-oleracea,C110,row,17
+portulaca-oleracea,C125,row,06
+portulaca-oleracea,C126,row,05;17
+portulaca-oleracea,C127,row,05
+portulaca-oleracea,C129,row,06
+prunus-avium,C060,row,12
+prunus-avium,C074,row,12
+prunus-persica,C075,row,17
+robinia-pseudoacacia,C101,row,05;17
+secale-cereale,C017,shared-plants list,14
+sigesbeckia-orientalis,C035,shared-plants list,14
+symphytum-officinale,C001,row,05;16;17
+symphytum-officinale,C037,row,05;17
+symphytum-officinale,C039,row,05;17
+urtica-dioica,C079,row,05
+urtica-dioica,C097,shared-plants list,14
+urtica-dioica,C128,shared-plants list,14
+vachellia-karroo,C013,row,05;16;17
+vachellia-karroo,C102,row,17
+vachellia-karroo,C103,row,05;17
+zea-mays,C003,shared-plants list,14
+zea-mays,C004,shared-plants list,14
+zea-mays,C005,shared-plants list,14
+zea-mays,C006,shared-plants list,14
+zea-mays,C007,shared-plants list,14
+zea-mays,C008,shared-plants list,14
+zea-mays,C010,shared-plants list,14
+zea-mays,C011,shared-plants list,14
+zea-mays,C012,shared-plants list,14
+zea-mays,C016,shared-plants list,14
+zea-mays,C022,shared-plants list,14
+zea-mays,C023,shared-plants list,14
+zea-mays,C024,shared-plants list,14
+zea-mays,C025,shared-plants list,14
+zea-mays,C026,shared-plants list,14
+zea-mays,C027,shared-plants list,14
+zea-mays,C031,shared-plants list,14
+zea-mays,C032,shared-plants list,14
+zea-mays,C033,shared-plants list,14
+zea-mays,C034,shared-plants list,14
+zea-mays,C056,shared-plants list,14
+zea-mays,C058,shared-plants list,14
+zea-mays,C059,shared-plants list,14
+zea-mays,C062,shared-plants list,14
+zea-mays,C071,shared-plants list,14
+zea-mays,C072,shared-plants list,14
+zea-mays,C073,shared-plants list,14
+zea-mays,C084,shared-plants list,14
+zea-mays,C085,shared-plants list,14
+zea-mays,C109,shared-plants list,14
+zea-mays,C123,shared-plants list,14
+zea-mays,C124,shared-plants list,14
+zea-mays,C131,shared-plants list,14
+ziziphus-jujuba,C086,row,17
+ziziphus-jujuba,C088,row,17
+ziziphus-jujuba,C100,row,05;17
+ziziphus-jujuba,C104,row,05;17
+ziziphus-jujuba,C114,row,09
+ziziphus-mauritiana,C036,row,09
+ziziphus-mauritiana,C113,row,09
+ziziphus-mauritiana,C114,row,09
+zygophyllum-simplex,C084,row,09

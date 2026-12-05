@@ -1,0 +1,91 @@
+plant_id,plant_name,genus,in_wound_use_set,region_filter,areas_recovered,areas_truncated,use_string_count,approved_drug_compounds,approved_drugs,compounds_recovered,source_tables
+abelmoschus,Abelmoschus,Abelmoschus,no,Mediterranean basin (32 WCVP areas),"Albania, Greece",,,,,0,01
+abelmoschus-esculentus,Abelmoschus esculentus,Abelmoschus,yes,Mediterranean basin (32 WCVP areas),"Albania, Greece",,,,,5,01;09
+abies,Abies,Abies,no,Mediterranean basin (32 WCVP areas),"Spain, Portugal, Corse, France, Sardegna, Sic...",yes,,,,0,01
+abies-alba,Abies alba,Abies,no,Mediterranean basin (32 WCVP areas),"Spain, Portugal, Corse, France, Albania, Türk...",yes,,,,0,01
+abies-cephalonica,Abies cephalonica,Abies,no,Mediterranean basin (32 WCVP areas),"Sardegna, Albania, Greece, Italy",,,,,0,01
+achillea-millefolium,Achillea millefolium,Achillea,yes,Mediterranean basin (32 WCVP areas),,,,,,22,14
+achyranthes-aspera,Achyranthes aspera,Achyranthes,yes,Mediterranean basin (32 WCVP areas),,,,,,1,06
+alcea-rosea,Alcea rosea,Alcea,yes,Mediterranean basin (32 WCVP areas),,,,,,1,06
+allium-cepa,Allium cepa,Allium,yes,Mediterranean basin (32 WCVP areas),,,,45,45,0,11
+allium-sativum,Allium sativum,Allium,yes,Mediterranean basin (32 WCVP areas),,,,48,48,0,11
+aloe-vera,Aloe vera,Aloe,yes,Mediterranean basin (32 WCVP areas),,,12,31,31,0,03;11
+althaea-officinalis,Althaea officinalis,Althaea,yes,Mediterranean basin (32 WCVP areas),,,,,,1,14
+apium-graveolens,Apium graveolens,Apium,yes,Mediterranean basin (32 WCVP areas),,,,54,54,0,11
+arctium-lappa,Arctium lappa,Arctium,yes,Mediterranean basin (32 WCVP areas),,,,,,1,14
+argemone-mexicana,Argemone mexicana,Argemone,yes,Mediterranean basin (32 WCVP areas),,,,,,5,05;06;12;16;17
+artemisia-annua,Artemisia annua,Artemisia,yes,Mediterranean basin (32 WCVP areas),,,,,,1,08
+artemisia-argyi,Artemisia argyi,Artemisia,yes,Mediterranean basin (32 WCVP areas),,,,,,1,08
+avicennia-marina,Avicennia marina,Avicennia,yes,Mediterranean basin (32 WCVP areas),,,,,,4,05;06;17
+beta-vulgaris,Beta vulgaris,Beta,yes,Mediterranean basin (32 WCVP areas),,,,50,47,1,05;11
+betula-pendula,Betula pendula,Betula,yes,Mediterranean basin (32 WCVP areas),,,,,,9,05;14
+bidens-pilosa,Bidens pilosa,Bidens,yes,Mediterranean basin (32 WCVP areas),,,10,,,0,03
+brassica-oleracea,Brassica oleracea,Brassica,yes,Mediterranean basin (32 WCVP areas),,,,59,56,0,11
+brassica-rapa,Brassica rapa,Brassica,yes,Mediterranean basin (32 WCVP areas),,,,41,40,0,11
+calendula-officinalis,Calendula officinalis,Calendula,yes,Mediterranean basin (32 WCVP areas),,,10,,,0,03
+camellia-sinensis,Camellia sinensis,Camellia,yes,Mediterranean basin (32 WCVP areas),,,,48,46,0,11
+cannabis-sativa,Cannabis sativa,Cannabis,yes,Mediterranean basin (32 WCVP areas),,,,50,50,2,05;06;11;12;17
+carum-carvi,Carum carvi,Carum,yes,Mediterranean basin (32 WCVP areas),,,,34,34,0,11
+catharanthus-roseus,Catharanthus roseus,Catharanthus,yes,Mediterranean basin (32 WCVP areas),,,,,,1,05;17
+cephalaria-procera,Cephalaria procera,Cephalaria,yes,Mediterranean basin (32 WCVP areas),,,,,,3,14
+ceratonia-siliqua,Ceratonia siliqua,Ceratonia,yes,Mediterranean basin (32 WCVP areas),,,2,,,0,03
+cichorium-intybus,Cichorium intybus,Cichorium,yes,Mediterranean basin (32 WCVP areas),,,,35,35,0,11
+cucumis-melo,Cucumis melo,Cucumis,yes,Mediterranean basin (32 WCVP areas),,,,,,11,14
+cucumis-sativus,Cucumis sativus,Cucumis,yes,Mediterranean basin (32 WCVP areas),,,2,45,44,8,03;11;14
+cucurbita-maxima,Cucurbita maxima,Cucurbita,yes,Mediterranean basin (32 WCVP areas),,,,35,35,0,11
+cucurbita-pepo,Cucurbita pepo,Cucurbita,yes,Mediterranean basin (32 WCVP areas),,,,40,40,0,11
+cyperus-rotundus,Cyperus rotundus,Cyperus,yes,Mediterranean basin (32 WCVP areas),,,,,,1,12
+datura-stramonium,Datura stramonium,Datura,yes,Mediterranean basin (32 WCVP areas),,,,,,1,05;17
+dioscorea-communis,Dioscorea communis,Dioscorea,yes,Mediterranean basin (32 WCVP areas),,,,,,3,05;06;12;17
+dodonaea-viscosa,Dodonaea viscosa,Dodonaea,yes,Mediterranean basin (32 WCVP areas),,,,,,5,08;17
+duranta-erecta,Duranta erecta,Duranta,yes,Mediterranean basin (32 WCVP areas),,,,,,4,08
+equisetum-arvense,Equisetum arvense,Equisetum,yes,Mediterranean basin (32 WCVP areas),,,14,,,0,03
+erythrina-lysistemon,Erythrina lysistemon,Erythrina,yes,Mediterranean basin (32 WCVP areas),,,,,,6,05;08;17
+euphorbia-tirucalli,Euphorbia tirucalli,Euphorbia,yes,Mediterranean basin (32 WCVP areas),,,,,,2,14
+ficus-carica,Ficus carica,Ficus,yes,Mediterranean basin (32 WCVP areas),,,,38,38,3,11;14
+ficus-sycomorus,Ficus sycomorus,Ficus,yes,Mediterranean basin (32 WCVP areas),,,2,,,0,03
+glycyrrhiza-glabra,Glycyrrhiza glabra,Glycyrrhiza,yes,Mediterranean basin (32 WCVP areas),,,,,,1,05
+helianthus-annuus,Helianthus annuus,Helianthus,yes,Mediterranean basin (32 WCVP areas),,,,31,31,0,11
+heliotropium-bacciferum,Heliotropium bacciferum,Heliotropium,yes,Mediterranean basin (32 WCVP areas),,,2,,,0,03
+hordeum-vulgare,Hordeum vulgare,Hordeum,yes,Mediterranean basin (32 WCVP areas),,,,39,39,0,11
+humulus-lupulus,Humulus lupulus,Humulus,yes,Mediterranean basin (32 WCVP areas),,,,,,2,05;17
+hypericum-perforatum,Hypericum perforatum,Hypericum,yes,Mediterranean basin (32 WCVP areas),,,,,,3,05;12;16;17
+juglans-regia,Juglans regia,Juglans,yes,Mediterranean basin (32 WCVP areas),,,,36,35,0,11
+larix-decidua,Larix decidua,Larix,yes,Mediterranean basin (32 WCVP areas),,,,,,1,05;17
+linum-usitatissimum,Linum usitatissimum,Linum,yes,Mediterranean basin (32 WCVP areas),,,,34,34,0,11
+manihot-esculenta,Manihot esculenta,Manihot,yes,Mediterranean basin (32 WCVP areas),,,,,,1,08
+mentha-pulegium,Mentha pulegium,Mentha,yes,Mediterranean basin (32 WCVP areas),,,,,,1,08
+mentha-spicata,Mentha spicata,Mentha,yes,Mediterranean basin (32 WCVP areas),,,,32,32,0,11
+musa-acuminata,Musa acuminata,Musa,yes,Mediterranean basin (32 WCVP areas),,,,33,33,0,11
+nandina-domestica,Nandina domestica,Nandina,yes,Mediterranean basin (32 WCVP areas),,,,,,4,05;08;16;17
+olea-europaea,Olea europaea,Olea,yes,Mediterranean basin (32 WCVP areas),,,,,,23,05;12;14;17
+ononis-spinosa,Ononis spinosa,Ononis,yes,Mediterranean basin (32 WCVP areas),,,,,,1,05;17
+ophioglossum-vulgatum,Ophioglossum vulgatum,Ophioglossum,yes,Mediterranean basin (32 WCVP areas),,,,,,3,08
+oryza-sativa,Oryza sativa,Oryza,yes,Mediterranean basin (32 WCVP areas),,,,62,60,6,08;11
+papaver-somniferum,Papaver somniferum,Papaver,yes,Mediterranean basin (32 WCVP areas),,,,41,41,7,05;11;12;16;17
+peganum-harmala,Peganum harmala,Peganum,yes,Mediterranean basin (32 WCVP areas),,,,,,5,05;14;17
+pinus-cembra,Pinus cembra,Pinus,yes,Mediterranean basin (32 WCVP areas),,,,,,1,08
+plantago-major,Plantago major,Plantago,yes,Mediterranean basin (32 WCVP areas),,,16,,,0,03
+plumbago-europaea,Plumbago europaea,Plumbago,yes,Mediterranean basin (32 WCVP areas),,,,,,3,08
+pongamia-pinnata,Pongamia pinnata,Pongamia,yes,Mediterranean basin (32 WCVP areas),,,,,,4,05;16;17
+portulaca-oleracea,Portulaca oleracea,Portulaca,yes,Mediterranean basin (32 WCVP areas),,,,38,38,5,05;06;11;17
+prunus-avium,Prunus avium,Prunus,yes,Mediterranean basin (32 WCVP areas),,,,56,56,2,11;12
+prunus-domestica,Prunus domestica,Prunus,yes,Mediterranean basin (32 WCVP areas),,,,54,53,0,11
+prunus-persica,Prunus persica,Prunus,yes,Mediterranean basin (32 WCVP areas),,,,44,44,1,11;17
+pteropyrum-aucheri,Pteropyrum aucheri,Pteropyrum,yes,Mediterranean basin (32 WCVP areas),,,2,,,0,03
+robinia-pseudoacacia,Robinia pseudoacacia,Robinia,yes,Mediterranean basin (32 WCVP areas),,,,,,1,05;17
+secale-cereale,Secale cereale,Secale,yes,Mediterranean basin (32 WCVP areas),,,,35,35,1,11;14
+sigesbeckia-orientalis,Sigesbeckia orientalis,Sigesbeckia,yes,Mediterranean basin (32 WCVP areas),,,,,,1,14
+symphytum-officinale,Symphytum officinale,Symphytum,yes,Mediterranean basin (32 WCVP areas),,,,,,3,05;16;17
+thymus-vulgaris,Thymus vulgaris,Thymus,yes,Mediterranean basin (32 WCVP areas),,,,33,33,0,11
+urtica-dioica,Urtica dioica,Urtica,yes,Mediterranean basin (32 WCVP areas),,,,,,3,05;14
+vachellia-karroo,Vachellia karroo,Vachellia,yes,Mediterranean basin (32 WCVP areas),,,,,,3,05;16;17
+zea-mays,Zea mays,Zea,yes,Mediterranean basin (32 WCVP areas),,,,37,37,33,11;14
+ziziphus-jujuba,Ziziphus jujuba,Ziziphus,yes,Mediterranean basin (32 WCVP areas),,,,,,5,05;09;17
+ziziphus-mauritiana,Ziziphus mauritiana,Ziziphus,yes,Mediterranean basin (32 WCVP areas),,,,,,3,09
+zygophyllum-simplex,Zygophyllum simplex,Zygophyllum,yes,Mediterranean basin (32 WCVP areas),,,,,,1,09
+thinoelymus-mucronatus,× Thinoelymus mucronatus,Thinoelymus,no,Mediterranean basin (32 WCVP areas),Italy,,,,,0,01
+thinoleymus,× Thinoleymus,Thinoleymus,no,Mediterranean basin (32 WCVP areas),France,,,,,0,01
+thinoleymus-strictus,× Thinoleymus strictus,Thinoleymus,no,Mediterranean basin (32 WCVP areas),France,,,,,0,01
+tripleurocota,× Tripleurocota,Tripleurocota,no,Mediterranean basin (32 WCVP areas),France,,,,,0,01
+tripleurocota-sulfurea,× Tripleurocota sulfurea,Tripleurocota,no,Mediterranean basin (32 WCVP areas),France,,,,,0,01
