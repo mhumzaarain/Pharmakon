@@ -283,6 +283,17 @@ TARGET_FIELDS = "target_chembl_id,target_type,pref_name,organism,target_componen
 PROMISCUOUS_PROTEINS = 20
 POTENT = 6.0  # pChEMBL 6 == 1 uM
 
+# A "Potency" readout comes from a screening campaign, not from an assay built
+# for one target. It is evidence of a different, weaker kind, so it is counted
+# and reported separately everywhere and never averaged in with the rest.
+SCREENING_TYPE = "Potency"
+# The three species whose counts a reader needs in order to judge whether the
+# evidence transfers to a human. Everything else, and an unrecorded organism,
+# is "other" -- a bucket, not a judgement about the species in it.
+SPECIES_BUCKETS = {"Homo sapiens": "human", "Rattus norvegicus": "rat",
+                   "Mus musculus": "mouse"}
+SPECIES_KEYS = ("human", "rat", "mouse", "other")
+
 
 def step3_molecules(compounds: list[dict]) -> None:
     """Attach c['chembl'] with every ChEMBL form the structure can be tied to.
@@ -386,11 +397,24 @@ def step3_targets(compounds: list[dict]) -> dict[str, dict]:
     return targets
 
 
+def _citation(pchembl: float, standard_type: str | None, target: dict) -> dict:
+    """One potency value with everything needed to cite it. A bare number cannot
+    justify a verdict; the target and the organism are part of the claim."""
+    return {"pchembl": pchembl, "type": standard_type, "target": target["pref_name"],
+            "organism": target["organism"], "target_chembl_id": target["target_chembl_id"]}
+
+
 def _form_stats(form: dict, targets: dict[str, dict]) -> dict:
     """One ChEMBL entry's numbers over SINGLE PROTEIN targets only."""
     mol, acts = form["molecule"], form.get("activities")
+    # ChEMBL sends max_phase as a string. It is coerced to a number here, at the
+    # boundary, so that the class-level max() and every >= 4 comparison
+    # downstream are numeric: max() over the strings "10" and "4.0" compares
+    # lexicographically and answers "4.0", which is the wrong form's phase.
+    phase = mol.get("max_phase")
     out = {"chembl_id": mol["molecule_chembl_id"], "pref_name": mol.get("pref_name"),
-           "max_phase": mol.get("max_phase"), "first_approval": mol.get("first_approval"),
+           "max_phase": None if phase is None else float(phase),
+           "first_approval": mol.get("first_approval"),
            "inchi_key": (mol.get("molecule_structures") or {}).get("standard_inchi_key")}
     if acts is None or not form.get("complete", True) or any(
             a.get("target_chembl_id") and a["target_chembl_id"] not in targets for a in acts):
@@ -405,12 +429,26 @@ def _form_stats(form: dict, targets: dict[str, dict]) -> dict:
         if ttype == "SINGLE PROTEIN":
             protein_acts.append((a, t))
     best: dict[str, tuple] = {}
+    # The same reduction, over developed assays only: the strongest number a
+    # compound has is often a screening readout, and the two must stay apart.
+    best_quantified: dict[str, tuple] = {}
+    species_by_target: dict[str, str] = {}
+    assay_type_counts: Counter = Counter()
+    screening_pchembls: list[float] = []
     for a, t in protein_acts:
+        tid = t["target_chembl_id"]
+        typ = a.get("standard_type")
+        screening = typ == SCREENING_TYPE
+        species_by_target[tid] = SPECIES_BUCKETS.get(t.get("organism"), "other")
+        assay_type_counts["screening" if screening else "quantified"] += 1
         if a.get("pchembl_value"):
             p = float(a["pchembl_value"])
-            tid = t["target_chembl_id"]
             if tid not in best or p > best[tid][0]:
-                best[tid] = (p, a.get("standard_type"), t)
+                best[tid] = (p, typ, t)
+            if screening:
+                screening_pchembls.append(p)
+            elif tid not in best_quantified or p > best_quantified[tid][0]:
+                best_quantified[tid] = (p, typ, t)
     ranked = sorted(best.values(), key=lambda v: -v[0])
     out.update({
         "answered": True,
@@ -418,6 +456,11 @@ def _form_stats(form: dict, targets: dict[str, dict]) -> dict:
         "records_single_protein": len(protein_acts),
         "proteins_tested": sorted({t["target_chembl_id"] for _a, t in protein_acts}),
         "best_by_target": {t["target_chembl_id"]: (p, typ) for p, typ, t in ranked},
+        "best_quantified_by_target": {t["target_chembl_id"]: _citation(p, typ, t)
+                                      for p, typ, t in best_quantified.values()},
+        "top_screening_pchembl": max(screening_pchembls, default=None),
+        "species_by_target": species_by_target,
+        "assay_type_counts": dict(assay_type_counts),
         "top_pchembl": ranked[0][0] if ranked else None,
         "ranked": [{"pchembl": p, "type": typ, "target": t["pref_name"],
                     "organism": t["organism"], "target_chembl_id": t["target_chembl_id"],
@@ -456,6 +499,25 @@ def measured_activity(chembl: dict, targets: dict[str, dict]) -> dict:
             if tid not in best or p > best[tid][0]:
                 best[tid] = (p, typ, s["chembl_id"])
     potent = {tid for tid, v in best.items() if v[0] >= POTENT}
+    # The same reduction again, over the three new per-form maps. Each is keyed
+    # by target, so a protein two forms both tested is counted once and keeps
+    # the stronger of the two numbers; record counts are summed instead.
+    best_quantified: dict[str, dict] = {}
+    species_by_target: dict[str, str] = {}
+    assay_types: Counter = Counter({"quantified": 0, "screening": 0})
+    for s in answered:
+        for tid, cite in s["best_quantified_by_target"].items():
+            if tid not in best_quantified or cite["pchembl"] > best_quantified[tid]["pchembl"]:
+                best_quantified[tid] = cite
+        species_by_target.update(s["species_by_target"])
+        assay_types.update(s["assay_type_counts"])
+    top_quantified = max(best_quantified.values(), key=lambda c: c["pchembl"],
+                         default=None)
+    top_screening = max((s["top_screening_pchembl"] for s in answered
+                         if s["top_screening_pchembl"] is not None), default=None)
+    species = Counter(species_by_target.values())
+    class_phase = max((s["max_phase"] for s in answered if s["max_phase"] is not None),
+                      default=None)
     ranked_all = sorted(
         ({**r, "form": s["chembl_id"]} for s in answered for r in s["ranked"]),
         key=lambda r: -r["pchembl"])
@@ -479,11 +541,27 @@ def measured_activity(chembl: dict, targets: dict[str, dict]) -> dict:
         "proteins_tested": len(union_proteins),
         "proteins_with_potency": len(best),
         "proteins_at_1uM_or_better": len(potent),
-        "screening_only": bool(best) and all(v[1] == "Potency" for v in best.values()),
-        "top_is_screening": bool(ranked) and ranked[0]["type"] == "Potency",
-        "best": ranked[:3],
-        "max_phase": max((s["max_phase"] for s in answered if s["max_phase"] is not None),
-                         default=None),
+        "screening_only": bool(best) and all(v[1] == SCREENING_TYPE for v in best.values()),
+        "top_is_screening": bool(ranked) and ranked[0]["type"] == SCREENING_TYPE,
+        # Ten, not three: three shows a result, ten shows whether the activity
+        # clusters on related proteins or scatters across unrelated ones.
+        "best": ranked[:10],
+        "max_phase": class_phase,
+        # Everything the verdict was computed from, so the page can justify
+        # itself from committed data alone. Deliberately NOT combined into a
+        # score: drug-likeness and measured activity are different claims, and a
+        # screening readout is weaker evidence than a developed assay.
+        "aggregates": {
+            "single_protein_targets": len(union_proteins),
+            "with_pchembl": len(best),
+            "at_1uM_or_better": len(potent),
+            "best_quantified": top_quantified,
+            "best_screening_pchembl": top_screening,
+            "species": {k: species.get(k, 0) for k in SPECIES_KEYS},
+            "assay_types": {"quantified": assay_types["quantified"],
+                            "screening": assay_types["screening"]},
+            "class_contains_approved_drug": class_phase is not None and class_phase >= 4,
+        },
         "forms": [{"chembl_id": s["chembl_id"], "pref_name": s["pref_name"],
                    "max_phase": s["max_phase"], "first_approval": s["first_approval"],
                    "inchi_key": s["inchi_key"], "records_single_protein":

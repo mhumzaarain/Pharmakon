@@ -121,13 +121,15 @@ def test_best_is_deduplicated_by_target(form, act, targets):
     assert len(m["best"]) == 1 and m["best"][0]["pchembl"] == 9.0
 
 
-def test_best_is_the_top_three_targets_by_pchembl(form, act, targets):
+def test_best_is_the_targets_ranked_by_pchembl(form, act, targets):
+    """Ordering, strongest first. The cut-off itself is pinned in
+    test_aggregates.py: Task 4 widened `best` from three records to ten."""
     ids = ["T1", "T2", "T3", "T4"]
     t = targets({i: P for i in ids})
     m = measured_activity(exact(form("CHEMBL70", [
         act("T1", 5.0, "Ki"), act("T2", 9.0, "Ki"), act("T3", 7.0, "Ki"),
         act("T4", 8.0, "Ki")])), t)
-    assert [b["target_chembl_id"] for b in m["best"]] == ["T2", "T4", "T3"]
+    assert [b["target_chembl_id"] for b in m["best"]] == ["T2", "T4", "T3", "T1"]
     assert m["proteins_with_potency"] == 4
 
 
