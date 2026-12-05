@@ -36,7 +36,9 @@ Five conditions the spec implies that no task's happy path exercises. Each has a
 2. **An unknown plant slug.** `/plant/does-not-exist` must return 404 with the list of plants that do ship, not a traceback. → Task 9.
 3. **`ChEMBL DID NOT ANSWER` on the page.** An outage must not look like absence of data in HTML any more than it does in the terminal. → Task 7.
 4. **`None` fields reaching a template.** `pref_name`, `organism`, `first_approval` and `name` are all nullable in real data; a template that renders the string `"None"` is a lie with a confident face. → Task 7.
-5. **Stereo-descriptor markup in compound names.** Corrected during execution: the committed poppy file is **pure ASCII** — zero non-ASCII bytes. COCONUT encodes stereochemistry as markup instead, e.g. `(7~{S},12~{b}~{S})-9-methoxy-3-methyl-...`, in 6 of 366 names, some over 90 characters. The page must declare UTF-8 (a later plant may not be ASCII) and must carry that markup through unmangled rather than truncating it mid-descriptor the way the 24-character terminal column does. → Task 9.
+5. **Two separate encoding risks, both real after Task 6.** Corrected twice during execution, and the second correction reverses part of the first.
+   - **Stereo-descriptor markup.** COCONUT encodes stereochemistry as ASCII markup — `(7~{S},12~{b}~{S})-9-methoxy-3-methyl-...` — in 6 of 366 names, several over 90 characters. The page must carry it through unmangled rather than truncating it mid-descriptor the way the 24-character terminal column does.
+   - **Non-ASCII from our own copy.** The *input* data is pure ASCII, which is why the original mojibake assertion was dropped. But Task 5's headlines use an em dash (`DASH = "—"`, kept as an escape so the source stays ASCII), so from Task 6 onward the committed result file and the snapshot **do** contain U+2014. An em dash is precisely what mojibakes. So the UTF-8 declaration and a mojibake assertion are both load-bearing again — not because of the databases, but because of us. → Task 9.
 
 ---
 
@@ -532,6 +534,8 @@ Expected, unchanged from schema 1: `NOTHING MEASURED 161, MEASURED ACTIVITY NOT 
 Run: `.venv/Scripts/python server/chain.py --show morphine,codeine,papaverine > tests/snapshots/papaver-somniferum.render.txt`
 Then `git diff` it: the only changes should be added `headline` lines and more `best` records. Any changed existing number is a bug.
 
+Two expected consequences, neither a defect: the regenerated JSON and snapshot **stop being pure ASCII**, because every headline carries an em dash (U+2014); and `test_render_snapshot.py`'s comment claiming the output is ASCII goes stale — update it rather than leaving a false statement in the file. Inspect this diff with `--regenerate` plus `git diff`, never by reading pytest's failure output, which is a 93 KB bytes repr.
+
 - [ ] **Step 5: Run the full suite**
 
 Run: `.venv/Scripts/python -m pytest tests/ -v`
@@ -705,13 +709,15 @@ def test_unknown_slug_is_a_helpful_404():
     assert r.status_code == 404
     assert "papaver-somniferum" in r.text       # names what does exist
 
-def test_response_declares_utf8_and_preserves_stereo_markup():
-    """Review Focus 5. The committed data is pure ASCII, so mojibake cannot be
-    asserted against it; what IS at risk is the stereo markup, which the
-    terminal truncates mid-descriptor at 24 chars and the page must not."""
+def test_response_declares_utf8_and_survives_both_encoding_risks():
+    """Review Focus 5. Two different risks: the stereo markup the terminal
+    truncates mid-descriptor at 24 chars, and the em dash our own headline
+    copy puts in every verdict from Task 6 onward."""
     r = client.get("/plant/papaver-somniferum")
     assert "charset=utf-8" in r.headers["content-type"].lower()
     assert "12~{b}~{S}" in r.text          # markup intact, not cut mid-descriptor
+    assert "—" in r.text              # our em dash arrived as an em dash
+    assert "â\u0080\u0094" not in r.text   # ...and not as mojibake
 
 def test_rows_carry_filter_attributes_and_no_merged_score():
     r = client.get("/plant/papaver-somniferum")
