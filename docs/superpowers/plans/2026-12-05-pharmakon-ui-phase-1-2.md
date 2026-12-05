@@ -533,7 +533,20 @@ Expected, unchanged from schema 1: `NOTHING MEASURED 161, MEASURED ACTIVITY NOT 
 **This is the task where the snapshot genuinely changes**, because the committed result file is what `render()` reads and this task rewrites it: `headline` lines appear, `best` grows from three records to ten, and `build_result`'s `referenced` protein set grows with it. There is no `xfail` marker to remove — see Task 4 Step 5. Regenerate:
 
 Run: `.venv/Scripts/python server/chain.py --show morphine,codeine,papaverine > tests/snapshots/papaver-somniferum.render.txt`
-Then `git diff` it. **Expected changes, and nothing else:** added `headline` lines; `best` grown from three records to ten; the `referenced` protein set grown with it; ~10 added `caveats` lines, where a compound in an approved-drug family now carries the "NOT a new lead" mark on `SKELETON HAS MEASURED ACTIVITY` and `PROBABLY AN ASSAY ARTIFACT` as well as on its sibling verdict; and changed caveat text on the 33 compounds that were tested without a reported potency value. **Any changed existing number is a bug.**
+Then `git diff` it. **Expected changes, and nothing else — these counts were verified against the committed file before this task ran:**
+
+| Change | Count | Why |
+|---|---|---|
+| `headline` added | every compound with a verdict | new field |
+| `best` grown 3 → 10 records | all measured | Task 4 |
+| `referenced` protein set grown | — | follows `best` |
+| `caveats` **added** | 10 | the "NOT a new lead" family mark now also on `SKELETON HAS MEASURED ACTIVITY` and `PROBABLY AN ASSAY ARTIFACT`; 22/22 family compounds marked, was 12/22 |
+| `caveats` **text changed** | 68 | `NOTHING MEASURED` splits four ways by `state` |
+| `caveats` unchanged | 93 | the only compounds genuinely absent from ChEMBL keep "nobody has looked" |
+
+The four-way split must come out as **93 `no ChEMBL record` + 33 `measured` + 32 `records exist, none on a single protein` + 3 `in ChEMBL, nothing measured` = 161**, which is the whole `NOTHING MEASURED` tally.
+
+**Any changed existing number is a bug**, and the verdict tally must be identical on all seven verdicts.
 
 Two expected consequences, neither a defect: the regenerated JSON and snapshot **stop being pure ASCII**, because every headline carries an em dash (U+2014); and `test_render_snapshot.py`'s comment claiming the output is ASCII goes stale — update it rather than leaving a false statement in the file. Inspect this diff with `--regenerate` plus `git diff`, never by reading pytest's failure output, which is a 93 KB bytes repr.
 
