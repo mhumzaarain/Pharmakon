@@ -1,0 +1,190 @@
+"""Pins what measured_activity() and _form_stats() do today."""
+from server.chain import measured_activity, _form_stats
+
+OUTAGE = "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')"
+P = "SINGLE PROTEIN"
+
+
+def exact(*forms):
+    return {"match": "exact", "evidence_level": "compound", "forms": list(forms)}
+
+
+def test_only_single_protein_targets_are_counted(form, act, targets):
+    """Cell lines and ORGANISM entries make raw target counts meaningless."""
+    t = targets({"CHEMBL233": P, "CHEMBL999": "CELL-LINE", "CHEMBL888": "ORGANISM"})
+    m = measured_activity(exact(form("CHEMBL70", [
+        act("CHEMBL233", 8.0, "Ki"), act("CHEMBL999", 9.9, "IC50"),
+        act("CHEMBL888", 9.9, "IC50")])), t)
+    assert m["proteins_tested"] == 1
+    assert m["records_all"] == 3 and m["records_single_protein"] == 1
+    assert m["excluded_target_types"] == {"CELL-LINE": 1, "ORGANISM": 1}
+    assert [b["target_chembl_id"] for b in m["best"]] == ["CHEMBL233"]
+
+
+def test_incomplete_activities_is_an_outage_not_an_absence(form, targets):
+    m = measured_activity(exact(form("CHEMBL70", [], complete=False)), targets({}))
+    assert m["state"].startswith("ChEMBL DID NOT ANSWER")
+    assert m["state"] == OUTAGE
+    assert m["evidence_level"] == "compound"
+    assert [f["chembl_id"] for f in m["forms"]] == ["CHEMBL70"]
+
+
+def test_activities_never_fetched_is_an_outage(form, targets):
+    f = form("CHEMBL70", [])
+    f["activities"] = None
+    assert measured_activity(exact(f), targets({}))["state"] == OUTAGE
+
+
+def test_target_missing_from_the_target_lookup_is_an_outage(form, act, targets):
+    """A target id we could not resolve means the picture is incomplete."""
+    m = measured_activity(exact(form("CHEMBL70", [act("CHEMBL_UNKNOWN", 8.0, "Ki")])),
+                          targets({}))
+    assert m["state"].startswith("ChEMBL DID NOT ANSWER")
+
+
+def test_one_unanswered_form_makes_the_whole_class_an_outage(form, act, targets):
+    t = targets({"CHEMBL233": P})
+    m = measured_activity({"match": "connectivity class", "evidence_level": "skeleton",
+                           "forms_in_chembl": 2, "forms": [
+        form("CHEMBL70", [act("CHEMBL233", 9.0, "Ki")]),
+        form("CHEMBL2", [], complete=False)]}, t)
+    assert m["state"] == OUTAGE and m["evidence_level"] == "skeleton"
+    assert "proteins_tested" not in m
+
+
+def test_lookup_failed_and_empty_forms_are_outages(targets):
+    for chembl in ({"match": "lookup failed", "evidence_level": None, "forms": []},
+                   {"match": "exact", "evidence_level": "compound", "forms": []}):
+        m = measured_activity(chembl, targets({}))
+        assert m == {"state": OUTAGE, "evidence_level": None, "forms": []}
+
+
+def test_not_in_chembl_is_a_distinct_state(targets):
+    m = measured_activity({"match": "not in ChEMBL", "evidence_level": None,
+                           "forms": []}, targets({}))
+    assert m["state"] == "no ChEMBL record"
+    assert m["state"] != OUTAGE
+
+
+def test_in_chembl_with_no_activities_is_nothing_measured(form, targets):
+    m = measured_activity(exact(form("CHEMBL70", [])), targets({}))
+    assert m["state"] == "in ChEMBL, nothing measured"
+    assert m["records_all"] == 0 and m["proteins_tested"] == 0
+    assert m["best"] == []
+    assert m["screening_only"] is False and m["top_is_screening"] is False
+    assert m["max_phase"] is None
+
+
+def test_records_only_on_non_proteins_is_its_own_state(form, act, targets):
+    t = targets({"CHEMBL999": "CELL-LINE"})
+    m = measured_activity(exact(form("CHEMBL70", [act("CHEMBL999", 9.0, "IC50")])), t)
+    assert m["state"] == "records exist, none on a single protein"
+    assert m["proteins_with_potency"] == 0 and m["best"] == []
+
+
+def test_protein_records_without_pchembl_are_measured_but_not_potent(form, act, targets):
+    t = targets({"CHEMBL233": P})
+    m = measured_activity(exact(form("CHEMBL70", [act("CHEMBL233", None, "Ki")])), t)
+    assert m["state"] == "measured"
+    assert m["proteins_tested"] == 1 and m["proteins_with_potency"] == 0
+    assert m["screening_only"] is False and m["best"] == []
+
+
+def test_connectivity_class_aggregates_every_form_and_keeps_the_range(form, act, targets):
+    t = targets({"CHEMBL233": P, "CHEMBL270": P})
+    m = measured_activity({"match": "connectivity class", "evidence_level": "skeleton",
+        "forms_in_chembl": 2, "forms": [
+            form("CHEMBL70", [act("CHEMBL233", 9.85, "Ki")], max_phase=4.0),
+            form("CHEMBL409938", [act("CHEMBL270", 9.49, "IC50")])]}, t)
+    assert m["evidence_level"] == "skeleton"
+    assert m["proteins_tested"] == 2
+    assert [f["top_pchembl"] for f in m["forms"]] == [9.85, 9.49]
+    assert m["max_phase"] == 4.0   # the CLASS's phase, marked 4* downstream
+
+
+def test_class_best_for_a_shared_target_comes_from_the_strongest_form(form, act, targets):
+    t = targets({"CHEMBL233": P})
+    m = measured_activity({"match": "connectivity class", "evidence_level": "skeleton",
+        "forms_in_chembl": 2, "forms": [
+            form("CHEMBL_A", [act("CHEMBL233", 6.5, "Ki")]),
+            form("CHEMBL_B", [act("CHEMBL233", 8.5, "IC50")])]}, t)
+    assert m["proteins_tested"] == 1 and m["proteins_with_potency"] == 1
+    assert len(m["best"]) == 1
+    assert (m["best"][0]["pchembl"], m["best"][0]["form"]) == (8.5, "CHEMBL_B")
+    assert [f["top_pchembl"] for f in m["forms"]] == [6.5, 8.5]
+
+
+def test_best_is_deduplicated_by_target(form, act, targets):
+    t = targets({"CHEMBL233": P})
+    m = measured_activity(exact(form("CHEMBL70", [
+        act("CHEMBL233", 7.0, "Ki"), act("CHEMBL233", 9.0, "Ki")])), t)
+    assert len(m["best"]) == 1 and m["best"][0]["pchembl"] == 9.0
+
+
+def test_best_is_the_top_three_targets_by_pchembl(form, act, targets):
+    ids = ["T1", "T2", "T3", "T4"]
+    t = targets({i: P for i in ids})
+    m = measured_activity(exact(form("CHEMBL70", [
+        act("T1", 5.0, "Ki"), act("T2", 9.0, "Ki"), act("T3", 7.0, "Ki"),
+        act("T4", 8.0, "Ki")])), t)
+    assert [b["target_chembl_id"] for b in m["best"]] == ["T2", "T4", "T3"]
+    assert m["proteins_with_potency"] == 4
+
+
+def test_ranked_entry_carries_target_name_organism_and_uniprot(form, act, targets):
+    t = targets({"CHEMBL233": (P, "Rattus norvegicus")})
+    b = measured_activity(exact(form("CHEMBL70", [act("CHEMBL233", 8.0, "Ki")])), t)["best"][0]
+    assert b == {"pchembl": 8.0, "type": "Ki", "target": "name of CHEMBL233",
+                 "organism": "Rattus norvegicus", "target_chembl_id": "CHEMBL233",
+                 "uniprot": ["ACC_CHEMBL233"], "form": "CHEMBL70"}
+
+
+def test_potency_threshold_is_one_micromolar(form, act, targets):
+    t = targets({"CHEMBL233": P, "CHEMBL270": P})
+    m = measured_activity(exact(form("CHEMBL70", [
+        act("CHEMBL233", 6.0, "Ki"), act("CHEMBL270", 5.99, "Ki")])), t)
+    assert m["proteins_at_1uM_or_better"] == 1
+    assert m["forms"][0]["proteins_at_1uM_or_better"] == 1
+    assert m["proteins_with_potency"] == 2
+
+
+def test_screening_only_when_every_best_is_a_potency_readout(form, act, targets):
+    t = targets({"CHEMBL233": P})
+    m = measured_activity(exact(form("CHEMBL70", [act("CHEMBL233", 8.5, "Potency")])), t)
+    assert m["screening_only"] is True and m["top_is_screening"] is True
+
+
+def test_one_real_assay_clears_screening_only_but_top_can_still_be_screening(
+        form, act, targets):
+    t = targets({"CHEMBL233": P, "CHEMBL270": P})
+    m = measured_activity(exact(form("CHEMBL70", [
+        act("CHEMBL233", 9.0, "Potency"), act("CHEMBL270", 7.0, "Ki")])), t)
+    assert m["screening_only"] is False
+    assert m["top_is_screening"] is True
+
+
+def test_max_phase_is_the_highest_across_forms_and_none_when_unset(form, act, targets):
+    t = targets({"CHEMBL233": P})
+    base = {"match": "connectivity class", "evidence_level": "skeleton", "forms_in_chembl": 2}
+    m = measured_activity({**base, "forms": [
+        form("A", [act("CHEMBL233", 7.0, "Ki")], max_phase=2.0),
+        form("B", [act("CHEMBL233", 7.0, "Ki")], max_phase=3.0)]}, t)
+    assert m["max_phase"] == 3.0
+    m = measured_activity({**base, "forms": [form("A", []), form("B", [])]}, t)
+    assert m["max_phase"] is None
+
+
+def test_form_stats_unanswered_form_reports_only_identity(form, targets):
+    s = _form_stats(form("CHEMBL70", [], complete=False, max_phase=4.0), targets({}))
+    assert s["answered"] is False and s["chembl_id"] == "CHEMBL70"
+    assert s["max_phase"] == 4.0 and "ranked" not in s
+
+
+def test_form_stats_best_by_target_keeps_the_strongest_record(form, act, targets):
+    t = targets({"CHEMBL233": P})
+    s = _form_stats(form("CHEMBL70", [act("CHEMBL233", 7.0, "Ki"),
+                                      act("CHEMBL233", 9.0, "IC50")]), t)
+    assert s["answered"] is True
+    assert s["best_by_target"] == {"CHEMBL233": (9.0, "IC50")}
+    assert s["top_pchembl"] == 9.0 and s["proteins_tested"] == ["CHEMBL233"]
+    assert s["excluded_target_types"] == {P: 2}

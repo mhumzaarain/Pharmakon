@@ -43,3 +43,38 @@ def compound(activity):
                            "forms_in_chembl": None if match == "exact" else 6},
                 "activity": activity(**act)}
     return make
+
+
+@pytest.fixture
+def targets():
+    """Target lookup in step3_targets' shape. A spec value is a type string or a
+    (type, organism) tuple; organism defaults to Homo sapiens."""
+    def make(spec):
+        out = {}
+        for tid, v in spec.items():
+            ttype, organism = (v, "Homo sapiens") if isinstance(v, str) else v
+            out[tid] = {"target_chembl_id": tid, "target_type": ttype,
+                        "pref_name": f"name of {tid}", "organism": organism,
+                        "target_components": [{"accession": f"ACC_{tid}"}]}
+        return out
+    return make
+
+
+@pytest.fixture
+def act():
+    """One activity record. pchembl may be None (no potency value)."""
+    def make(target_id, pchembl, standard_type):
+        return {"target_chembl_id": target_id, "standard_type": standard_type,
+                "pchembl_value": None if pchembl is None else str(pchembl)}
+    return make
+
+
+@pytest.fixture
+def form():
+    """One ChEMBL entry. max_phase is passed through exactly as given."""
+    def make(chembl_id, activities, complete=True, max_phase=None):
+        return {"molecule": {"molecule_chembl_id": chembl_id, "pref_name": chembl_id.title(),
+                             "max_phase": max_phase, "first_approval": None,
+                             "molecule_structures": {"standard_inchi_key": f"KEY-{chembl_id}"}},
+                "activities": activities, "complete": complete}
+    return make
