@@ -414,9 +414,23 @@ Species buckets: `Homo sapiens` → `human`, `Rattus norvegicus` → `rat`, `Mus
 - [ ] **Step 4: Run the new tests and the pinning tests**
 
 Run: `.venv/Scripts/python -m pytest tests/test_aggregates.py tests/test_measured_activity.py tests/test_verdict.py -v`
-Expected: all PASS. `test_render_snapshot.py` is expected to FAIL now — Task 5 regenerates it.
+Expected: all PASS.
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 5: Mark the snapshot expected-failing, so this task ends green**
+
+Widening `best` to ten records changes the CLI output, so the Task 3 snapshot now fails. It cannot be regenerated until Task 6 re-runs poppy under schema 2. Add to `test_render_matches_snapshot`:
+
+```python
+@pytest.mark.xfail(reason="snapshot regenerates in Task 6, after the schema-2 re-run",
+                   strict=True)
+```
+
+`strict=True` means the suite fails if it unexpectedly passes, so the marker cannot be left behind.
+
+Run: `.venv/Scripts/python -m pytest tests/ -q`
+Expected: all PASS, one XFAIL. **A task must never end with a red suite** — a later reviewer cannot otherwise tell new breakage from inherited breakage.
+
+- [ ] **Step 6: Commit**
 
 ```bash
 git add server/chain.py tests/test_aggregates.py
@@ -482,12 +496,12 @@ In `build_result`, widen `referenced` to the accessions cited by all ten `best` 
 Run: `.venv/Scripts/python -m pytest tests/ -v`
 Expected: all PASS except `test_render_snapshot.py`, which fails because `headline` adds lines.
 
-- [ ] **Step 5: Mark the snapshot as expected-failing, not broken**
-
-Poppy's committed file is still schema 1, so the snapshot cannot be regenerated until Task 6 rewrites it. Add `@pytest.mark.xfail(reason="snapshot regenerates in Task 6 after the schema-2 re-run", strict=True)` to `test_render_matches_snapshot`, and remove the marker in Task 6 Step 4. `strict=True` means the suite fails if it unexpectedly passes, so the marker cannot be forgotten.
+- [ ] **Step 5: Run the full suite**
 
 Run: `.venv/Scripts/python -m pytest tests/ -q`
-Expected: all PASS, one XFAIL.
+Expected: all PASS, one XFAIL (the snapshot, marked in Task 4; Task 6 removes the marker).
+
+**Note for the commit message:** from this commit until Task 6 re-runs poppy, the committed result file is schema 1 and `load_result` refuses it, so the README's `python server/chain.py` fails. Say so in the message. Tests are unaffected — the `poppy` fixture reads the file with `json.loads`, not `load_result`.
 
 - [ ] **Step 6: Commit**
 
@@ -520,7 +534,7 @@ Expected, unchanged from schema 1: `NOTHING MEASURED 161, MEASURED ACTIVITY NOT 
 
 - [ ] **Step 4: Regenerate the snapshot, read the diff**
 
-Remove the `xfail` marker added in Task 5 Step 5, then regenerate:
+Remove the `xfail` marker added in Task 4 Step 5, then regenerate:
 
 Run: `.venv/Scripts/python server/chain.py --show morphine,codeine,papaverine > tests/snapshots/papaver-somniferum.render.txt`
 Then `git diff` it: the only changes should be added `headline` lines and more `best` records. Any changed existing number is a bug.
