@@ -26,6 +26,7 @@
 - No user-visible classification of a compound that `chain.py` does not already compute. Specifically: no drug-likeness "band".
 - All tests run with no network access.
 - Verdict names, exactly: `APPROVED DRUG`, `MEASURED ACTIVITY, NOT A DRUG`, `SKELETON HAS MEASURED ACTIVITY`, `PROBABLY AN ASSAY ARTIFACT`, `MEASURED, NOT ACTIVE`, `PRECURSOR TO A KNOWN DRUG`, `NOTHING MEASURED`, `NO VERDICT`.
+- **`caveats` render beside the verdict and headline, never only behind a click.** Added during execution. A caveat is not evidence — it is a qualifier *on the verdict*, and the two that matter most invert how a row should be read: "NOT a new lead" on a compound whose own evidence is strong, and the distinction between a compound nobody tested and one tested without a reported number. "Evidence underneath, on click" applies to records and proteins, not to caveats. A headline shown without its caveats is the overstatement this project exists to avoid.
 - `POTENT = 6.0` (pChEMBL 6 == 1 µM). `PROMISCUOUS_PROTEINS = 20`. `UBIQUITOUS_ORGANISM_COUNT = 100`.
 
 ## Review Focus
@@ -532,7 +533,7 @@ Expected, unchanged from schema 1: `NOTHING MEASURED 161, MEASURED ACTIVITY NOT 
 **This is the task where the snapshot genuinely changes**, because the committed result file is what `render()` reads and this task rewrites it: `headline` lines appear, `best` grows from three records to ten, and `build_result`'s `referenced` protein set grows with it. There is no `xfail` marker to remove — see Task 4 Step 5. Regenerate:
 
 Run: `.venv/Scripts/python server/chain.py --show morphine,codeine,papaverine > tests/snapshots/papaver-somniferum.render.txt`
-Then `git diff` it: the only changes should be added `headline` lines and more `best` records. Any changed existing number is a bug.
+Then `git diff` it. **Expected changes, and nothing else:** added `headline` lines; `best` grown from three records to ten; the `referenced` protein set grown with it; ~10 added `caveats` lines, where a compound in an approved-drug family now carries the "NOT a new lead" mark on `SKELETON HAS MEASURED ACTIVITY` and `PROBABLY AN ASSAY ARTIFACT` as well as on its sibling verdict; and changed caveat text on the 33 compounds that were tested without a reported potency value. **Any changed existing number is a bug.**
 
 Two expected consequences, neither a defect: the regenerated JSON and snapshot **stop being pure ASCII**, because every headline carries an em dash (U+2014); and `test_render_snapshot.py`'s comment claiming the output is ASCII goes stale — update it rather than leaving a false statement in the file. Inspect this diff with `--regenerate` plus `git diff`, never by reading pytest's failure output, which is a 93 KB bytes repr.
 
