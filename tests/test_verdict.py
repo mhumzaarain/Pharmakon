@@ -1,7 +1,10 @@
 """Pins verdict() as it behaves today, ahead of the present.py refactor."""
+import collections
+
 import pytest
 
-from server.chain import POTENT, PROMISCUOUS_PROTEINS, VERDICTS, verdict
+from server.chain import (NO_DATA_SENTENCES, POTENT, PROMISCUOUS_PROTEINS, VERDICTS,
+                          _no_data_phrase, _no_data_sentences, verdict)
 
 MORPHINE_FORM = {"chembl_id": "CHEMBL70", "first_approval": 1984,
                  "pref_name": "MORPHINE", "max_phase": 4.0}
@@ -499,36 +502,37 @@ def test_never_looked_at_still_says_no_data(compound):
     assert h.startswith("No data, which is not the same as no activity \u2014")
 
 
-@pytest.mark.parametrize("state,lead", [
-    ("measured", "Tested, with no number reported"),
-    ("no ChEMBL record", "No data, which is not the same as no activity"),
-    ("in ChEMBL, nothing measured", "No data, which is not the same as no activity"),
-    ("records exist, none on a single protein", "No data, which is not the same as no activity")])
-def test_each_kind_of_nothing_gets_the_lead_that_fits_it(compound, state, lead):
+@pytest.mark.parametrize("state", list(NO_DATA_SENTENCES))
+def test_each_kind_of_nothing_gets_the_lead_that_fits_it(compound, state):
+    lead, _caveat = NO_DATA_SENTENCES[state]
     c = compound(state=state, proteins_tested=2, proteins_with_potency=0,
                  proteins_at_1uM_or_better=0, records_all=3, best=[])
     assert verdict(c, {})["headline"].startswith(lead + " \u2014 ")
 
 
 def test_no_poppy_compound_that_was_tested_is_told_it_has_no_data(poppy):
-    """Over the real file: every NOTHING MEASURED compound whose records exist on
-    single proteins leads with the tested clause, and every one that has no ChEMBL
-    record leads with "No data"."""
+    """Over the real file, per state: the 96 compounds ChEMBL holds nothing for
+    lead with "No data"; the 65 it holds something for do not. Counts asserted so
+    a regression moves a number instead of hiding."""
     ds = poppy["drug_skeletons"]
-    tested = untested = 0
+    seen = collections.Counter()
     for c in poppy["compounds"]:
         if not isinstance(c.get("verdict"), dict):
             continue
         v = verdict(c, ds)
         if v["verdict"] != "NOTHING MEASURED":
             continue
-        if c["activity"]["state"] == "measured":
-            assert v["headline"].startswith("Tested, with no number reported"), c["identifier"]
-            tested += 1
-        else:
-            assert v["headline"].startswith("No data"), c["identifier"]
-            untested += 1
-    assert (tested, untested) == (33, 128)
+        state = c["activity"]["state"]
+        lead, caveat = NO_DATA_SENTENCES[state]
+        assert v["headline"].startswith(lead + " \u2014 "), c["identifier"]
+        assert v["caveats"][-1] == caveat, c["identifier"]
+        seen[state] += 1
+    assert dict(seen) == {"no ChEMBL record": 93, "measured": 33,
+                          "records exist, none on a single protein": 32,
+                          "in ChEMBL, nothing measured": 3}
+    assert sum(seen.values()) == 161
+    says_no_data = seen["no ChEMBL record"] + seen["in ChEMBL, nothing measured"]
+    assert (says_no_data, 161 - says_no_data) == (96, 65)
 
 
 def test_the_caveat_agrees_with_the_headline_beside_it(compound):
@@ -546,19 +550,9 @@ def test_the_caveat_agrees_with_the_headline_beside_it(compound):
     assert "not absence of effect" in v["caveats"][0]  # the inference is still refused
 
 
-@pytest.mark.parametrize("state,caveat", [
-    ("measured",
-     "a missing number is not absence of effect: somebody looked, and no record reports a "
-     "potency value"),
-    ("no ChEMBL record",
-     "absence of data, not absence of effect: nobody has looked"),
-    ("in ChEMBL, nothing measured",
-     "absence of data, not absence of effect: the structure is registered in ChEMBL and "
-     "nobody has assayed it"),
-    ("records exist, none on a single protein",
-     "not absence of effect: the records ChEMBL holds are against targets that are not "
-     "single proteins, which this tool does not count")])
-def test_each_kind_of_nothing_gets_the_caveat_that_fits_it(compound, state, caveat):
+@pytest.mark.parametrize("state", list(NO_DATA_SENTENCES))
+def test_each_kind_of_nothing_gets_the_caveat_that_fits_it(compound, state):
+    _lead, caveat = NO_DATA_SENTENCES[state]
     c = compound(state=state, proteins_tested=2, proteins_with_potency=0,
                  proteins_at_1uM_or_better=0, records_all=3, best=[])
     v = verdict(c, {})
@@ -569,12 +563,69 @@ def test_each_kind_of_nothing_gets_the_caveat_that_fits_it(compound, state, cave
 def test_the_four_caveats_are_four_distinct_strings(compound):
     """So this cannot regress into one string again."""
     seen = set()
-    for state in ("measured", "no ChEMBL record", "in ChEMBL, nothing measured",
-                  "records exist, none on a single protein"):
+    for state in NO_DATA_SENTENCES:
         c = compound(state=state, proteins_tested=2, proteins_with_potency=0,
                      proteins_at_1uM_or_better=0, records_all=3, best=[])
         seen.add(verdict(c, {})["caveats"][-1])
-    assert len(seen) == 4
+    assert len(seen) == len(NO_DATA_SENTENCES) == 4
+
+
+# ------------------------------------------- the lead and the caveat as one pair
+# Fix round 3. The lead and the caveat used to branch over `state` independently,
+# so nothing made them agree and three review rounds each found one more surface
+# of the same disagreement. They come from one lookup now, and these tests pin the
+# property rather than the strings: a fifth state, or an edited pair, fails here.
+LEAD_SAYS_NOBODY_LOOKED = "No data"
+CAVEAT_SAYS_NOBODY_LOOKED = ("nobody has looked", "nobody has assayed")
+CAVEAT_SAYS_SOMEBODY_LOOKED = ("somebody looked", "the records ChEMBL holds")
+
+
+def test_the_classification_covers_every_no_data_state_and_nothing_else():
+    """The four states measured_activity() can return with nothing quantified. A
+    new one must declare its pair here rather than inherit a default."""
+    assert set(NO_DATA_SENTENCES) == {
+        "measured", "no ChEMBL record", "in ChEMBL, nothing measured",
+        "records exist, none on a single protein"}
+
+
+@pytest.mark.parametrize("state", list(NO_DATA_SENTENCES))
+def test_the_lead_and_its_caveat_cannot_disagree(state):
+    """The property, for every state in the classification: a lead claiming "no
+    data" may only be paired with a caveat saying nobody looked, and a lead
+    claiming something was done may only be paired with a caveat saying somebody
+    did. Either half edited alone fails."""
+    lead, caveat = NO_DATA_SENTENCES[state]
+    lead_claims_absence = lead.startswith(LEAD_SAYS_NOBODY_LOOKED)
+    caveat_claims_absence = any(s in caveat for s in CAVEAT_SAYS_NOBODY_LOOKED)
+    caveat_claims_activity = any(s in caveat for s in CAVEAT_SAYS_SOMEBODY_LOOKED)
+    # Exactly one of the two claims, and the caveat makes the same one as the lead.
+    assert caveat_claims_absence != caveat_claims_activity, (state, caveat)
+    assert lead_claims_absence == caveat_claims_absence, (state, lead, caveat)
+    assert lead.startswith("Tested") != lead_claims_absence, (state, lead)
+    assert "absence of effect" in caveat, state  # the refused inference, always
+
+
+@pytest.mark.parametrize("state", list(NO_DATA_SENTENCES))
+def test_verdict_emits_the_declared_pair_for_every_state(compound, state):
+    """The pairing is not just declared, it is what reaches the verdict dict."""
+    lead, caveat = NO_DATA_SENTENCES[state]
+    c = compound(state=state, proteins_tested=2, proteins_with_potency=0,
+                 proteins_at_1uM_or_better=0, records_all=3, best=[])
+    v = verdict(c, {})
+    assert v["verdict"] == "NOTHING MEASURED"
+    assert v["headline"].startswith(lead + " \u2014 ")
+    assert v["caveats"][-1] == caveat
+
+
+def test_an_unclassified_state_raises_instead_of_inventing_a_sentence(compound):
+    """No assertive fallthrough: a state nobody has classified must stop the chain,
+    not get a plausible English sentence about data we cannot describe."""
+    c = compound(state="ChEMBL answered with something new", proteins_tested=0,
+                 proteins_with_potency=0, proteins_at_1uM_or_better=0, best=[])
+    with pytest.raises(KeyError, match="NO_DATA_SENTENCES"):
+        verdict(c, {})
+    with pytest.raises(KeyError, match="NO_DATA_SENTENCES"):
+        _no_data_sentences({"state": "something else entirely"})
 
 
 def test_no_poppy_compound_with_records_is_told_nobody_has_looked(poppy):
@@ -601,24 +652,29 @@ def test_no_poppy_compound_with_records_is_told_nobody_has_looked(poppy):
     assert (absent, looked) == (93, 68)
 
 
-def test_the_two_tested_poppy_precursors_lead_with_the_tested_clause(poppy):
-    """The PRECURSOR lead extension is live on real data, not latent: 2 of the 5
-    were tested against a single protein with no number reported, and 1 is absent
-    from ChEMBL entirely. Both leads have to be right for the same verdict."""
+def test_the_precursor_lead_makes_no_claim_that_could_contradict_its_evidence(poppy):
+    """The structural fix applied to the other verdict that quotes `phrase`: its
+    lead names the family, which is what distinguishes it, and says nothing about
+    what was measured -- so it cannot disagree with the clause after the dash the
+    way the previous "Nothing measured on it" lead did on the 2 of poppy's 5
+    precursors that ARE in the `measured` state. Each state's own numbers still
+    follow the dash."""
     ds = poppy["drug_skeletons"]
-    tested, untested = [], []
+    seen = collections.Counter()
     for c in poppy["compounds"]:
         if not isinstance(c.get("verdict"), dict):
             continue
         v = verdict(c, ds)
         if v["verdict"] != "PRECURSOR TO A KNOWN DRUG":
             continue
-        (tested if c["activity"]["state"] == "measured" else untested).append(v["headline"])
-    assert len(tested) == 2 and len(untested) == 3
-    for h in tested:
-        assert h.startswith("Tested with no number reported, but its skeleton family")
-    for h in untested:
-        assert h.startswith("Nothing measured on it, but its skeleton family")
+        state = c["activity"]["state"]
+        seen[state] += 1
+        assert v["headline"].startswith("In the skeleton family of an approved drug \u2014 ")
+        for claim in ("No data", "Nothing measured", "Tested"):
+            assert not v["headline"].startswith(claim), c["identifier"]
+        assert _no_data_phrase(c["activity"]) in v["headline"], c["identifier"]
+    assert dict(seen) == {"measured": 2, "records exist, none on a single protein": 2,
+                          "no ChEMBL record": 1}
 
 
 def test_a_drug_family_is_marked_even_when_the_skeleton_evidence_is_strong(compound):

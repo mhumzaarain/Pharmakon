@@ -711,48 +711,61 @@ def _strongest_phrase(m: dict) -> str:
     return f"strongest pChEMBL {b['pchembl']} {how}"
 
 
-def _no_data_lead(m: dict) -> str:
-    """The clause before the dash when nothing quantitative was observed.
+# The four kinds of nothing, classified ONCE, as matched pairs.
+#
+# Three rounds of review found the same defect three times -- a lead clause
+# claiming "no data" printed beside a caveat saying somebody had looked -- because
+# the lead and the caveat each branched over `state` on their own, so nothing made
+# them agree and every fix only narrowed the window for the next disagreement.
+# They are one lookup now: one state in, a matched (lead, caveat) out, declared on
+# adjacent lines so a reader checks them against each other by eye and an editor
+# cannot change one without seeing the other.
+#
+# The distinctions the pairs keep, none of which is "no activity":
+#   measured            somebody looked, and no record reports a number
+#   no ChEMBL record    nobody has looked: the structure is not in the database
+#   nothing measured    it is registered in the database and nobody has assayed it
+#   records exist...    somebody looked, but only at targets THIS TOOL excludes,
+#                       which is a fact about our filter, not about the world --
+#                       so it is disclosed rather than reported as an absence
+NO_DATA_SENTENCES: dict[str, tuple[str, str]] = {
+    "measured": (
+        "Tested, with no number reported",
+        "a missing number is not absence of effect: somebody looked, and no record "
+        "reports a potency value"),
+    "no ChEMBL record": (
+        "No data, which is not the same as no activity",
+        "absence of data, not absence of effect: nobody has looked"),
+    "in ChEMBL, nothing measured": (
+        "No data, which is not the same as no activity",
+        "absence of data, not absence of effect: the structure is registered in ChEMBL "
+        "and nobody has assayed it"),
+    "records exist, none on a single protein": (
+        "Tested, but only against targets this tool does not count",
+        "not absence of effect: the records ChEMBL holds are against targets that are "
+        "not single proteins, which this tool does not count"),
+}
 
-    "No data" is a claim about what exists. "It was tested and no record carries a
-    number" is a claim about what was done, and it is not an absence of data --
-    somebody looked and the result was not reported as a value. The two cannot
-    share a lead clause, which is the whole reason this function exists: saying
-    "no data" over a tested compound contradicts the sentence's own second half
-    and is exactly the flattening this project promises never to do. Neither
-    claim is "no activity".
-    """
-    if m["state"] == "measured":
-        return "Tested, with no number reported"
-    return "No data, which is not the same as no activity"
 
+def _no_data_sentences(m: dict) -> tuple[str, str]:
+    """The lead clause and the caveat for one activity dict, as a matched pair.
 
-def _no_data_caveat(m: dict) -> str:
-    """The qualifier beside a "nothing quantitative was observed" verdict.
-
-    It branches on the same four states as the lead and the phrase, because it is
-    rendered beside them: "nobody has looked" next to "2 single-protein targets
-    tested" is two adjacent fields asserting opposite things, and only one of
-    them can be true. Every branch still refuses the inference the original
-    wording exists to block -- none of these is an absence of effect.
+    An unclassified state raises instead of falling through to a default. A new
+    state in measured_activity() has to come here and declare both sentences; a
+    loud KeyError in a chain run is far cheaper than a plausible English sentence
+    about data nobody has classified.
     """
     state = m["state"]
-    if state == "measured":
-        return ("a missing number is not absence of effect: somebody looked, and no record "
-                "reports a potency value")
-    if state == "records exist, none on a single protein":
-        return ("not absence of effect: the records ChEMBL holds are against targets that are "
-                "not single proteins, which this tool does not count")
-    if state == "in ChEMBL, nothing measured":
-        return ("absence of data, not absence of effect: the structure is registered in ChEMBL "
-                "and nobody has assayed it")
-    return "absence of data, not absence of effect: nobody has looked"
+    if state not in NO_DATA_SENTENCES:
+        raise KeyError(f"activity state {state!r} has no entry in NO_DATA_SENTENCES: "
+                       f"declare its lead clause and its caveat together")
+    return NO_DATA_SENTENCES[state]
 
 
 def _no_data_phrase(m: dict) -> str:
-    """Which kind of nothing this is. Four different claims, and not one of them
-    is "no activity": never measured, not in the database, in it but never
-    assayed, and assayed without a single potency value."""
+    """The numbers after the dash, for the same four states. Keyed off the same
+    classification -- an unclassified state raises in _no_data_sentences before
+    this is reached, so there is no fallthrough here either."""
     n, _k, _p = _headline_counts(m)
     state = m["state"]
     if state == "measured":
@@ -907,15 +920,19 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     # tested-without-a-number is not the same as never looked at.
     nothing = (f"tested against {m['proteins_tested']} single protein(s), but not one record "
                f"carries a potency value" if tested else m["state"])
+    # The pair first: an unclassified state raises here, before any sentence about
+    # it has been built. Both verdicts below quote `phrase` for the numbers.
+    lead, no_data_caveat = _no_data_sentences(m)
+    phrase = _no_data_phrase(m)
 
     if skeleton in drug_skeletons:
-        # Same distinction as below: a precursor that was tested without a number
-        # must not be described as having nothing measured on it either.
-        lead = "Tested with no number reported" if tested else "Nothing measured on it"
+        # This lead makes no claim about what was or was not measured -- the
+        # family is what distinguishes the verdict, and `phrase` right after the
+        # dash says what happened. A lead that cannot contradict the evidence
+        # beside it is better than one kept in step with it by hand.
         return {"verdict": "PRECURSOR TO A KNOWN DRUG",
-                "headline": f"{lead}, but its skeleton family contains an approved drug "
-                            f"{DASH} {_no_data_phrase(m)}; another entry in family "
-                            f"{skeleton} is {drug_skeletons[skeleton]}.",
+                "headline": f"In the skeleton family of an approved drug {DASH} {phrase}; "
+                            f"family {skeleton} contains {drug_skeletons[skeleton]}.",
                 "because": [nothing,
                             f"another COCONUT entry in skeleton family {skeleton} is an "
                             f"approved drug: {drug_skeletons[skeleton]}"],
@@ -925,13 +942,14 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     return {"verdict": "NOTHING MEASURED",
             # The verdict string stays NOTHING MEASURED -- the tested/quantified/
             # potent split above is deliberate and nothing was quantified -- but
-            # the sentence a reader sees first has to say which of the two it is.
-            "headline": f"{_no_data_lead(m)} {DASH} {_no_data_phrase(m)}.",
+            # the sentence a reader sees first has to say which kind of nothing it
+            # is, and its caveat comes from the same lookup so the two agree.
+            "headline": f"{lead} {DASH} {phrase}.",
             "because": [nothing] + ([f"drug-like shape: QED {d['qed']}, "
                                      f"{d['lipinski_violations']} Lipinski violations"]
                                     if d["qed"] >= 0.5 else
                                     [f"QED {d['qed']} is low; shape is not promising either"]),
-            "caveats": caveats + [_no_data_caveat(m)]}
+            "caveats": caveats + [no_data_caveat]}
 
 
 # ----------------------------------------------------------------- the result
