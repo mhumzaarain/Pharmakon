@@ -188,3 +188,41 @@ def test_form_stats_best_by_target_keeps_the_strongest_record(form, act, targets
     assert s["best_by_target"] == {"CHEMBL233": (9.0, "IC50")}
     assert s["top_pchembl"] == 9.0 and s["proteins_tested"] == ["CHEMBL233"]
     assert s["excluded_target_types"] == {P: 2}
+
+
+def test_strong_record_first_still_wins_within_a_form(form, act, targets):
+    """Order matters: a last-wins reduction would report 7.0 here."""
+    t = targets({"CHEMBL233": P})
+    m = measured_activity(exact(form("CHEMBL70", [
+        act("CHEMBL233", 9.0, "IC50"), act("CHEMBL233", 7.0, "Ki")])), t)
+    assert m["best"][0]["pchembl"] == 9.0 and m["best"][0]["type"] == "IC50"
+    assert m["forms"][0]["top_pchembl"] == 9.0
+    s = _form_stats(form("CHEMBL70", [act("CHEMBL233", 9.0, "IC50"),
+                                      act("CHEMBL233", 7.0, "Ki")]), t)
+    assert s["best_by_target"] == {"CHEMBL233": (9.0, "IC50")}
+
+
+def test_strong_form_first_still_wins_across_forms(form, act, targets):
+    t = targets({"CHEMBL233": P})
+    m = measured_activity({"match": "connectivity class", "evidence_level": "skeleton",
+        "forms_in_chembl": 2, "forms": [
+            form("CHEMBL_A", [act("CHEMBL233", 8.5, "IC50")]),
+            form("CHEMBL_B", [act("CHEMBL233", 6.5, "Ki")])]}, t)
+    assert (m["best"][0]["pchembl"], m["best"][0]["form"]) == (8.5, "CHEMBL_A")
+    assert m["proteins_at_1uM_or_better"] == 1 and m["proteins_with_potency"] == 1
+
+
+def test_record_counts_and_excluded_types_are_summed_over_forms(form, act, targets):
+    """Per-form numbers differ, so summing and last-form-wins give different totals."""
+    t = targets({"T1": P, "T2": P, "C1": "CELL-LINE", "O1": "ORGANISM"})
+    m = measured_activity({"match": "connectivity class", "evidence_level": "skeleton",
+        "forms_in_chembl": 3, "forms": [
+            form("A", [act("T1", 7.0, "Ki"), act("T1", 6.0, "Ki"), act("C1", 5.0, "IC50"),
+                       act("C1", 5.0, "IC50"), act("O1", 5.0, "IC50")]),
+            form("B", [act("T2", 8.0, "Ki"), act("C1", 5.0, "IC50")]),
+            form("C", [act("T1", 7.5, "Ki")])]}, t)
+    assert m["records_all"] == 8             # 5 + 2 + 1
+    assert m["records_single_protein"] == 4  # 2 + 1 + 1
+    assert m["excluded_target_types"] == {"CELL-LINE": 3, "ORGANISM": 1}
+    assert m["proteins_tested"] == 2         # T1 shared by A and C: union, not a sum
+    assert [f["records_single_protein"] for f in m["forms"]] == [2, 1, 1]
