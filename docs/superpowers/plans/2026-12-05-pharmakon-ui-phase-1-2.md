@@ -36,7 +36,7 @@ Five conditions the spec implies that no task's happy path exercises. Each has a
 2. **An unknown plant slug.** `/plant/does-not-exist` must return 404 with the list of plants that do ship, not a traceback. → Task 9.
 3. **`ChEMBL DID NOT ANSWER` on the page.** An outage must not look like absence of data in HTML any more than it does in the terminal. → Task 7.
 4. **`None` fields reaching a template.** `pref_name`, `organism`, `first_approval` and `name` are all nullable in real data; a template that renders the string `"None"` is a lie with a confident face. → Task 7.
-5. **Non-ASCII compound names in HTML.** Real names contain β, α and `~{R}`. The response must declare UTF-8 and not mojibake. → Task 9.
+5. **Stereo-descriptor markup in compound names.** Corrected during execution: the committed poppy file is **pure ASCII** — zero non-ASCII bytes. COCONUT encodes stereochemistry as markup instead, e.g. `(7~{S},12~{b}~{S})-9-methoxy-3-methyl-...`, in 6 of 366 names, some over 90 characters. The page must declare UTF-8 (a later plant may not be ASCII) and must carry that markup through unmangled rather than truncating it mid-descriptor the way the 24-character terminal column does. → Task 9.
 
 ---
 
@@ -712,11 +712,13 @@ def test_unknown_slug_is_a_helpful_404():
     assert r.status_code == 404
     assert "papaver-somniferum" in r.text       # names what does exist
 
-def test_response_declares_utf8_and_keeps_non_ascii_names():
-    """Review Focus 5: real names contain beta, alpha and ~{R}."""
+def test_response_declares_utf8_and_preserves_stereo_markup():
+    """Review Focus 5. The committed data is pure ASCII, so mojibake cannot be
+    asserted against it; what IS at risk is the stereo markup, which the
+    terminal truncates mid-descriptor at 24 chars and the page must not."""
     r = client.get("/plant/papaver-somniferum")
     assert "charset=utf-8" in r.headers["content-type"].lower()
-    assert "ï¿" not in r.text          # no mojibake
+    assert "12~{b}~{S}" in r.text          # markup intact, not cut mid-descriptor
 
 def test_rows_carry_filter_attributes_and_no_merged_score():
     r = client.get("/plant/papaver-somniferum")
