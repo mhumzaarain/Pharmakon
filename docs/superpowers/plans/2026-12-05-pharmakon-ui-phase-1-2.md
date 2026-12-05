@@ -537,12 +537,17 @@ Then `git diff` it. **Expected changes, and nothing else — these counts were v
 
 | Change | Count | Why |
 |---|---|---|
+| `aggregates` block added | every compound ChEMBL answered for | Task 4; **absent** on the two outage paths, by invariant |
+| `assay_types` has three keys | all measured | `quantified` / `screening` / `undeclared` |
+| `max_phase` **string → number** | 42 set, 324 `None` | Task 4 coerces at the boundary; `"4.0"` becomes `4.0`. **This one is an expected change to an existing value** |
 | `headline` added | every compound with a verdict | new field |
 | `best` grown 3 → 10 records | all measured | Task 4 |
 | `referenced` protein set grown | — | follows `best` |
 | `caveats` **added** | 10 | the "NOT a new lead" family mark now also on `SKELETON HAS MEASURED ACTIVITY` and `PROBABLY AN ASSAY ARTIFACT`; 22/22 family compounds marked, was 12/22 |
 | `caveats` **text changed** | 68 | `NOTHING MEASURED` splits four ways by `state` |
 | `caveats` unchanged | 93 | the only compounds genuinely absent from ChEMBL keep "nobody has looked" |
+| headline leads saying "No data" | 96 | `no ChEMBL record` 93 + `in ChEMBL, nothing measured` 3 |
+| headline leads saying otherwise | 65 | `measured` 33 + `records exist, none on a single protein` 32 |
 
 The four-way split must come out as **93 `no ChEMBL record` + 33 `measured` + 32 `records exist, none on a single protein` + 3 `in ChEMBL, nothing measured` = 161**, which is the whole `NOTHING MEASURED` tally.
 
