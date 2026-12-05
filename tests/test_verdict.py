@@ -19,7 +19,14 @@ def test_verdicts_table_names():
     assert list(VERDICTS) == [
         "APPROVED DRUG", "MEASURED ACTIVITY, NOT A DRUG", "SKELETON HAS MEASURED ACTIVITY",
         "PROBABLY AN ASSAY ARTIFACT", "MEASURED, NOT ACTIVE", "PRECURSOR TO A KNOWN DRUG",
-        "NOTHING MEASURED"]
+        "NOTHING MEASURED", "NO VERDICT"]
+
+
+def test_every_verdict_string_verdict_can_return_is_in_the_table():
+    """The table is what the CLI and the page look a verdict up in. A verdict
+    string missing from it renders as a bare label with no gloss."""
+    assert "NO VERDICT" in VERDICTS
+    assert len(VERDICTS) == 8
 
 
 def test_approved_drug_requires_exact_match(compound):
@@ -179,15 +186,26 @@ def test_outage_outranks_pains(compound):
 
 def test_poppy_verdicts_rederive_from_stored_evidence(poppy):
     """Real data, real call: verdict() recomputed from each stored compound must
-    equal the verdict stored beside it. Not a read of the stored value."""
+    equal the verdict stored beside it. Not a read of the stored value.
+
+    `headline` is compared separately: the committed file is schema 1 until Task 6
+    re-runs the chain, so the stored verdicts do not carry one yet. Everything
+    else must still match exactly, and every recomputed verdict must have a
+    headline -- including the 94 compounds whose stored activity dict predates
+    `aggregates` and so does not contain it.
+    """
     compounds = [c for c in poppy["compounds"] if isinstance(c.get("verdict"), dict)]
     assert len(compounds) == 259
     seen = set()
     for c in compounds:
         got = verdict(c, poppy["drug_skeletons"])
-        assert got == c["verdict"], c["identifier"]
+        assert {k: v for k, v in got.items() if k != "headline"} \
+            == {k: v for k, v in c["verdict"].items() if k != "headline"}, c["identifier"]
+        assert got["headline"].endswith("."), c["identifier"]
         seen.add(got["verdict"])
-    assert seen == set(VERDICTS)
+    # NO VERDICT is absent on purpose: every database answered during the committed
+    # run, and that verdict exists only for the run where one does not.
+    assert seen == set(VERDICTS) - {"NO VERDICT"}
 
 
 def test_poppy_named_compounds(poppy):
@@ -226,3 +244,240 @@ def test_approved_without_first_approval_omits_the_year(compound):
         v = verdict(compound(max_phase="4.0", forms=forms), {})
         assert v["verdict"] == "APPROVED DRUG"
         assert v["because"][0] == "ChEMBL max_phase 4.0"
+
+
+# ------------------------------------------------------------------- headlines
+# One sentence per verdict, stating the numbers that triggered it. This is the
+# primary verdict line the page shows, so it is user-facing copy: the tests below
+# pin the numbers, the shape, and the three honesty rules the copy must keep.
+MORPHINE_FAMILY = {"CNP0144618": "morphine (CHEMBL70)"}
+
+# (case name, compound kwargs, drug_skeletons) -> one per verdict string.
+EVERY_VERDICT = [
+    ("APPROVED DRUG", {"max_phase": 4.0, "forms": [MORPHINE_FORM]}, {}),
+    ("MEASURED ACTIVITY, NOT A DRUG", {}, {}),
+    ("SKELETON HAS MEASURED ACTIVITY",
+     {"match": "connectivity class", "evidence_level": "skeleton",
+      "forms": CONNECTIVITY_FORMS}, {}),
+    ("PROBABLY AN ASSAY ARTIFACT", {"screening_only": True}, {}),
+    ("MEASURED, NOT ACTIVE", {"proteins_at_1uM_or_better": 0}, {}),
+    ("PRECURSOR TO A KNOWN DRUG",
+     {"identifier": "CNP0144618.4", "proteins_tested": 1, "proteins_with_potency": 0,
+      "proteins_at_1uM_or_better": 0, "best": []}, MORPHINE_FAMILY),
+    ("NOTHING MEASURED", {"match": "not in ChEMBL", "state": "no ChEMBL record"}, {}),
+    ("NO VERDICT", {"state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')"}, {}),
+]
+
+
+def _headlines(compound):
+    """{verdict string: headline} over one worked case per verdict."""
+    out = {}
+    for name, kwargs, skeletons in EVERY_VERDICT:
+        v = verdict(compound(**kwargs), skeletons)
+        assert v["verdict"] == name, f"{name} case now lands on {v['verdict']}"
+        out[v["verdict"]] = v["headline"]
+    return out
+
+
+def test_headline_states_the_numbers_that_triggered_the_verdict(compound):
+    c = compound(screening_only=True, proteins_tested=165,
+                 proteins_with_potency=39, proteins_at_1uM_or_better=10)
+    h = verdict(c, {})["headline"]
+    assert h.startswith("Probable assay artifact")
+    assert "165 single-protein targets" in h and "39 with potency values" in h
+    assert "screening" in h
+
+
+def test_the_artifact_headline_is_the_copy_the_brief_fixes(compound):
+    """Fixed copy, pinned character for character: Task 6 commits it as data and
+    Tasks 9-10 show it as the primary verdict line."""
+    c = compound(screening_only=True, proteins_tested=165,
+                 proteins_with_potency=39, proteins_at_1uM_or_better=10)
+    assert verdict(c, {})["headline"] == (
+        "Probable assay artifact \u2014 165 single-protein targets, 39 with potency "
+        "values, best value from a screening assay.")
+
+
+def test_headline_exists_for_every_verdict(compound):
+    got = _headlines(compound)
+    assert set(got) == set(VERDICTS)
+    for name, h in got.items():
+        assert h, name
+
+
+def test_every_headline_has_the_same_shape(compound):
+    """Verdict in words, em dash, then the numbers. One sentence, ending in a stop."""
+    for name, h in _headlines(compound).items():
+        assert h[0].isupper(), name
+        assert " \u2014 " in h, name
+        assert h.endswith("."), name
+        assert "\n" not in h, name
+        assert h.split(" \u2014 ")[0] == h.split(" \u2014 ")[0].rstrip(), name
+
+
+def test_no_headline_claims_a_compound_will_work_as_a_drug(compound):
+    """The strongest claim permitted is "already investigated" or "worth
+    investigating". Nothing here may promise efficacy or safety."""
+    banned = ["will work", "works as a drug", "effective", "efficacious", "cure",
+              "treats", "therapy for", "safe", "promising candidate", "proven"]
+    for name, h in _headlines(compound).items():
+        low = h.lower()
+        for word in banned:
+            assert word not in low, f"{name}: {h}"
+
+
+def test_no_data_and_no_activity_and_an_outage_are_three_different_sentences(compound):
+    got = _headlines(compound)
+    no_data, no_activity = got["NOTHING MEASURED"], got["MEASURED, NOT ACTIVE"]
+    outage = got["NO VERDICT"]
+    assert len({no_data, no_activity, outage}) == 3
+    assert "not in ChEMBL" in no_data and "no activity" in no_data
+    assert "none reaching 1 uM" in no_activity and "negative result" in no_activity
+    assert "outage" in outage and "did not answer" in outage
+    # The outage sentence must not be dressed up as a measurement of any kind.
+    assert "1 uM" not in outage and "potency values" not in outage
+
+
+def test_the_outage_headline_is_built_without_touching_aggregates(compound):
+    """ChEMBL did not answer, so there is no `aggregates` key at all -- the
+    invariant at chain.py's _zero_aggregates. A headline that read it would raise,
+    and one that printed zeros would assert knowledge we do not have."""
+    c = compound(state="ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')")
+    assert "aggregates" not in c["activity"]
+    h = verdict(c, {})["headline"]
+    assert "0 single-protein targets" not in h
+    assert "outage" in h
+
+
+def test_a_headline_survives_an_activity_dict_written_before_aggregates(compound):
+    """Schema-1 result files hold no `aggregates`, and test_poppy reruns verdict()
+    over 259 of them. The counts are read from the fields beside it in that case."""
+    c = compound(proteins_tested=7, proteins_with_potency=4, proteins_at_1uM_or_better=2)
+    del c["activity"]["aggregates"]
+    h = verdict(c, {})["headline"]
+    assert "7 single-protein targets" in h and "4 with potency values" in h
+    assert "2 at 1 uM or better" in h
+
+
+def test_headline_names_the_strongest_value_and_its_assay_class(compound):
+    h = verdict(compound(), {})["headline"]
+    assert "strongest pChEMBL 8.0 from a Ki assay" in h
+
+
+@pytest.mark.parametrize("typ,article", [("Ki", "a"), ("Kd", "a"), ("IC50", "an"),
+                                         ("EC50", "an"), ("AC50", "an")])
+def test_the_assay_class_takes_the_right_article(compound, typ, article):
+    """One compound in four in the committed run has an EC50 or AC50 best record.
+    "from a EC50 assay" is the kind of seam that tells a reader this was generated
+    and not written."""
+    best = [{"pchembl": 7.1, "type": typ, "target": "Mu-opioid", "organism": "Homo sapiens",
+             "target_chembl_id": "CHEMBL233", "uniprot": [], "form": "CHEMBL70"}]
+    assert f"{article} {typ} assay" in verdict(compound(best=best), {})["headline"]
+
+
+def test_a_single_target_is_not_reported_in_the_plural(compound):
+    """One target and one potency value is the common case in this data, so the
+    singular has to read as a sentence."""
+    c = compound(proteins_tested=1, proteins_with_potency=1, proteins_at_1uM_or_better=1)
+    h = verdict(c, {})["headline"]
+    assert "1 single-protein target, 1 with a potency value" in h
+    assert "targets" not in h and "potency values" not in h
+
+
+def test_a_single_untested_record_is_not_reported_in_the_plural(compound):
+    c = compound(state="records exist, none on a single protein", records_all=1,
+                 proteins_tested=0, proteins_with_potency=0, proteins_at_1uM_or_better=0,
+                 best=[])
+    h = verdict(c, {})["headline"]
+    assert "the one activity record ChEMBL holds is not against a single protein" in h
+    c = compound(state="records exist, none on a single protein", records_all=4,
+                 proteins_tested=0, proteins_with_potency=0, proteins_at_1uM_or_better=0,
+                 best=[])
+    assert "4 activity records exist and none of them is" in verdict(c, {})["headline"]
+
+
+def test_headline_calls_an_undeclared_readout_neither_screening_nor_quantified(compound):
+    """ChEMBL leaves standard_type unset on some records. An undeclared readout is
+    not a screening campaign and not a developed assay; the copy says so."""
+    undeclared = [dict(best, type=None) for best in
+                  [{"pchembl": 8.0, "type": "Ki", "target": "Mu-opioid",
+                    "organism": "Homo sapiens", "target_chembl_id": "CHEMBL233",
+                    "uniprot": ["P35372"], "form": "CHEMBL70"}]]
+    h = verdict(compound(best=undeclared), {})["headline"]
+    assert "assay class" in h
+    assert "screening" not in h and "quantified" not in h
+
+
+def test_the_artifact_headline_names_pains_rather_than_an_assay_it_did_not_see(compound):
+    """The artifact verdict has three triggers. The headline must state the one
+    that fired: a PAINS compound with no screening readout anywhere must not be
+    described as having its best value from a screening assay."""
+    c = compound(pains=["catechol_A(92)"], proteins_at_1uM_or_better=8)
+    h = verdict(c, {})["headline"]
+    assert h.startswith("Probable assay artifact")
+    assert "catechol_A(92)" in h
+    assert "screening" not in h
+
+
+def test_the_artifact_headline_states_the_promiscuity_count_when_that_is_the_trigger(compound):
+    c = compound(proteins_at_1uM_or_better=20)
+    h = verdict(c, {})["headline"]
+    assert "20" in h and "implausible for one mechanism" in h
+    assert "screening" not in h and "PAINS" not in h
+
+
+def test_no_headline_merges_drug_likeness_into_the_activity_sentence(compound):
+    """Two separate claims, never one score. QED and Lipinski belong to the
+    structure; the headline reports what was measured."""
+    for _name, h in _headlines(compound).items():
+        assert "QED" not in h and "Lipinski" not in h
+
+
+def test_the_skeleton_headline_keeps_the_claim_at_skeleton_level(compound):
+    c = compound(match="connectivity class", evidence_level="skeleton",
+                 forms=CONNECTIVITY_FORMS)
+    h = verdict(c, {})["headline"]
+    assert "skeleton" in h.lower() and "isomer" in h
+    assert "2 ChEMBL forms" in h
+
+
+def test_the_approved_headline_states_the_phase_and_the_year(compound):
+    h = verdict(compound(max_phase=4.0, forms=[MORPHINE_FORM]), {})["headline"]
+    assert "max phase 4.0" in h and "first approved 1984" in h
+    h2 = verdict(compound(max_phase=4.0, forms=[]), {})["headline"]
+    assert "max phase 4.0" in h2 and "first approved" not in h2
+
+
+def test_the_precursor_headline_names_the_family_without_claiming_a_route(compound):
+    c = compound(identifier="CNP0144618.4", proteins_tested=1, proteins_with_potency=0,
+                 proteins_at_1uM_or_better=0, best=[])
+    h = verdict(c, MORPHINE_FAMILY)["headline"]
+    assert "CNP0144618" in h and "morphine (CHEMBL70)" in h
+    assert "not one record carries a potency value" in h
+    # "Precursor" is the verdict's label, not a claim about biosynthesis.
+    assert "precursor" not in h.lower() and "route" not in h
+
+
+def test_the_activity_fixture_keeps_aggregates_consistent_with_its_counts(activity):
+    """An inconsistent fixture would let a headline state contradictory numbers
+    and still pass, so the builder derives `aggregates` from the fields beside it."""
+    m = activity(proteins_tested=165, proteins_with_potency=39, proteins_at_1uM_or_better=10)
+    assert m["aggregates"]["single_protein_targets"] == 165
+    assert m["aggregates"]["with_pchembl"] == 39
+    assert m["aggregates"]["at_1uM_or_better"] == 10
+    assert sum(m["aggregates"]["assay_types"].values()) == m["records_single_protein"]
+
+
+def test_the_activity_fixture_omits_aggregates_exactly_when_chembl_did_not_answer(activity):
+    assert "aggregates" not in activity(state="ChEMBL DID NOT ANSWER (x)")
+    assert activity(state="no ChEMBL record")["aggregates"]["single_protein_targets"] == 0
+    assert activity()["aggregates"]["single_protein_targets"] == 3
+
+
+def test_the_activity_fixture_does_not_promote_a_screening_readout(activity):
+    """best_quantified holds a developed assay or nothing. It never holds the
+    screening value, which is what chain.py's own aggregates guarantee."""
+    m = activity(screening_only=True)
+    assert m["aggregates"]["best_quantified"] is None
+    assert m["aggregates"]["best_screening_pchembl"] == 8.0
+    assert m["aggregates"]["assay_types"]["quantified"] == 0

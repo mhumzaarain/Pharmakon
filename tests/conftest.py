@@ -17,8 +17,49 @@ def poppy():
     return json.loads((ROOT / "data/results/papaver-somniferum.json").read_text("utf-8"))
 
 
+NOTHING_COUNTED = {"records_all": 0, "records_single_protein": 0, "proteins_tested": 0,
+                   "proteins_with_potency": 0, "proteins_at_1uM_or_better": 0, "best": []}
+
+
+def _aggregates_for(m: dict) -> dict:
+    """The aggregates measured_activity() would have stored for this activity dict.
+
+    Derived rather than written out, so the block can never state numbers that
+    contradict the fields beside it: the three counts are those fields, the
+    record buckets sum to records_single_protein, and the strongest value is
+    filed under the class its own record declares. An undeclared readout
+    (standard_type unset) is neither screening nor quantified, so it goes in its
+    own bucket and never into best_quantified -- the same rule chain.py keeps.
+    """
+    top = m["best"][0] if m["best"] else None
+    screening = bool(m["screening_only"] or m["top_is_screening"])
+    bucket = ("screening" if screening else
+              "undeclared" if top is not None and top["type"] is None else "quantified")
+    records, phase = m["records_single_protein"], m["max_phase"]
+    return {
+        "single_protein_targets": m["proteins_tested"],
+        "with_pchembl": m["proteins_with_potency"],
+        "at_1uM_or_better": m["proteins_at_1uM_or_better"],
+        "best_quantified": None if top is None or bucket != "quantified" else
+        {k: top[k] for k in ("pchembl", "type", "target", "organism", "target_chembl_id")},
+        "best_screening_pchembl": top["pchembl"] if top and bucket == "screening" else None,
+        # The one record the builder names is human, so every target it counts is.
+        "species": {"human": m["proteins_tested"], "rat": 0, "mouse": 0, "other": 0},
+        "assay_types": {k: records if k == bucket else 0
+                        for k in ("quantified", "screening", "undeclared")},
+        "class_contains_approved_drug": phase is not None and float(phase) >= 4,
+    }
+
+
 @pytest.fixture
 def activity():
+    """One measured_activity() result.
+
+    `aggregates` is derived AFTER the overrides are applied, so varying a count
+    never leaves the two disagreeing; pass `aggregates=` to set it wholesale. The
+    derivation keeps measured_activity()'s invariant that the key is present if
+    and only if ChEMBL answered, so an outage state yields no `aggregates` at all.
+    """
     def make(**over):
         base = {"state": "measured", "evidence_level": "compound", "records_all": 10,
                 "records_single_protein": 10, "proteins_tested": 3,
@@ -28,7 +69,12 @@ def activity():
                           "organism": "Homo sapiens", "target_chembl_id": "CHEMBL233",
                           "uniprot": ["P35372"], "form": "CHEMBL70"}],
                 "forms": [], "excluded_target_types": {}}
-        return {**base, **over}
+        if over.get("state", base["state"]) == "no ChEMBL record":
+            base.update(NOTHING_COUNTED)  # ChEMBL answered: there is nothing to count
+        m = {**base, **over}
+        if "aggregates" not in m and not m["state"].startswith("ChEMBL DID NOT ANSWER"):
+            m["aggregates"] = _aggregates_for(m)
+        return m
     return make
 
 

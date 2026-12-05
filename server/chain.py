@@ -640,9 +640,11 @@ def step4_uniprot(targets: dict[str, dict]) -> dict:
 
 
 # ------------------------------------------------------------------- verdicts
-# Five verdicts, in the order they are tested. Nothing here says a compound
-# will work as a drug; the strongest thing any of them says is "already
-# investigated" or "worth investigating".
+# Eight verdicts, strongest evidence first, with NO VERDICT last because it is
+# not a result at all. Every string verdict() can return is in here: the CLI and
+# the page look the gloss up by verdict string, and a missing entry renders as a
+# bare label. Nothing here says a compound will work as a drug; the strongest
+# thing any of them says is "already investigated" or "worth investigating".
 VERDICTS = {
     "APPROVED DRUG": "this exact structure is an approved drug",
     "MEASURED ACTIVITY, NOT A DRUG": "drug-like, with real measured activity, not developed",
@@ -651,7 +653,81 @@ VERDICTS = {
     "MEASURED, NOT ACTIVE": "it was measured and it was weak -- a result, not an absence",
     "PRECURSOR TO A KNOWN DRUG": "nothing measured on it; its skeleton family contains a drug",
     "NOTHING MEASURED": "absence of data, not absence of effect",
+    "NO VERDICT": "a database did not answer -- an outage, not a finding",
 }
+
+# Every headline is one sentence: the verdict in words, an em dash, then the
+# numbers that triggered it. It is the primary verdict line the page shows, so it
+# is copy, not a log line, and it keeps three rules. No headline claims a
+# compound will work as a drug. Drug-likeness and measured activity never share a
+# sentence, because they are different claims and must never read as one score.
+# "No data", "no activity" and "a database was down" are three different
+# sentences, never one.
+DASH = "\u2014"  # em dash, written as an escape so this source stays ASCII
+
+
+def _headline_counts(m: dict) -> tuple[int, int, int]:
+    """The three counts a headline quotes: single proteins tested, how many carry
+    a potency value, how many reach 1 uM.
+
+    Read from "aggregates" when it is there and from the fields beside it when it
+    is not. The two hold the same three numbers by construction -- see
+    measured_activity -- and "aggregates" is absent both on the outage paths (the
+    invariant at _zero_aggregates) and from every result file written before it
+    existed, which verdict() is still re-run over.
+    """
+    agg = m.get("aggregates") or {}
+    return (agg.get("single_protein_targets", m.get("proteins_tested") or 0),
+            agg.get("with_pchembl", m.get("proteins_with_potency") or 0),
+            agg.get("at_1uM_or_better", m.get("proteins_at_1uM_or_better") or 0))
+
+
+def _counts_phrase(n: int, k: int) -> str:
+    """The two counts every measured headline opens with, as in: 165
+    single-protein targets, 39 with potency values. Singular when a count is 1,
+    because one target is the common case in this data and "1 single-protein
+    targets" is a log line, not a sentence."""
+    return (f"{n} single-protein target{'' if n == 1 else 's'}, "
+            f"{k} with {'a potency value' if k == 1 else 'potency values'}")
+
+
+def _strongest_phrase(m: dict) -> str:
+    """The top record in words, or "" when there is none.
+
+    A standard_type ChEMBL left unset is reported as unstated. An undeclared
+    readout is neither a screening campaign nor an assay built for the target, and
+    a headline may not promote it to either.
+    """
+    if not m.get("best"):
+        return ""
+    b = m["best"][0]
+    typ = b.get("type")
+    if typ == SCREENING_TYPE:
+        how = "from a screening readout, not an assay built for that target"
+    elif typ is None:
+        how = "from a record whose assay class ChEMBL does not state"
+    else:
+        how = f"from a{'n' if typ[:1].upper() in 'AEIOU' else ''} {typ} assay"
+    return f"strongest pChEMBL {b['pchembl']} {how}"
+
+
+def _no_data_phrase(m: dict) -> str:
+    """Which kind of nothing this is. Four different claims, and not one of them
+    is "no activity": never measured, not in the database, in it but never
+    assayed, and assayed without a single potency value."""
+    n, _k, _p = _headline_counts(m)
+    state = m["state"]
+    if state == "measured":
+        return (f"{n} single-protein target{'' if n == 1 else 's'} tested and not one record "
+                f"carries a potency value")
+    if state == "no ChEMBL record":
+        return "this structure is not in ChEMBL, so nothing has been measured on it"
+    if state == "in ChEMBL, nothing measured":
+        return "this structure is in ChEMBL and carries no activity records at all"
+    records = m.get("records_all") or 0
+    if records == 1:
+        return "the one activity record ChEMBL holds is not against a single protein"
+    return f"{records} activity records exist and none of them is against a single protein"
 
 
 def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
@@ -667,20 +743,37 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     caveats: list[str] = []
 
     if m["state"].startswith("ChEMBL DID NOT ANSWER"):
-        return {"verdict": "NO VERDICT", "because": ["ChEMBL did not answer for this compound"],
+        # No aggregates exist on this path and none are read: zeros here would
+        # assert knowledge we do not have. See _zero_aggregates for the invariant.
+        return {"verdict": "NO VERDICT",
+                "headline": f"No verdict {DASH} ChEMBL did not answer for this compound, so "
+                            f"there is nothing to report either way: an outage, not a finding.",
+                "because": ["ChEMBL did not answer for this compound"],
                 "caveats": ["this is an outage, not a finding"]}
 
+    n, k, p = _headline_counts(m)
+    counts, strongest = _counts_phrase(n, k), _strongest_phrase(m)
+
     # Things that make measured activity untrustworthy, tested before it is believed.
+    # Each reason carries the clause the headline ends with, so the sentence a
+    # reader sees first always names the trigger that leads `because`. The
+    # screening clause is the only one that mentions an assay class, and it is
+    # reached only when every potency value really is a screening readout.
     artifact: list[str] = []
+    tails: list[str] = []
     if d["pains"]:
         artifact.append(f"PAINS substructure ({d['pains'][0]}): known to produce "
                         f"apparent activity in many unrelated assays")
+        tails.append(f"and a PAINS substructure ({d['pains'][0]}) that produces apparent "
+                     f"activity in unrelated assays")
     if m.get("screening_only"):
         artifact.append("every potency value is a 'Potency' screening readout, not a "
                         "concentration-response assay built for this target")
+        tails.append("best value from a screening assay")
     if m.get("proteins_at_1uM_or_better", 0) >= PROMISCUOUS_PROTEINS:
         artifact.append(f"potent against {m['proteins_at_1uM_or_better']} unrelated single "
                         f"proteins at 1 uM or better, which is implausible for one mechanism")
+        tails.append(f"{p} of them at 1 uM or better, implausible for one mechanism")
     if m.get("top_is_screening"):
         caveats.append("the highest-potency record is a screening 'Potency' readout; "
                        "a developed assay for that target would carry more weight")
@@ -706,15 +799,19 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     measured = quantified
 
     if artifact and measured:
-        return {"verdict": "PROBABLY AN ASSAY ARTIFACT", "because": artifact + because,
-                "caveats": caveats}
+        return {"verdict": "PROBABLY AN ASSAY ARTIFACT",
+                "headline": f"Probable assay artifact {DASH} {counts}, {tails[0]}.",
+                "because": artifact + because, "caveats": caveats}
 
     phase = m.get("max_phase")
     if exact and phase is not None and float(phase) >= 4:
+        year = m["forms"][0]["first_approval"] if m["forms"] else None
         return {"verdict": "APPROVED DRUG",
+                "headline": f"Approved drug {DASH} an exact structure match to ChEMBL at max "
+                            f"phase {phase}"
+                            + (f", first approved {year}." if year else "."),
                 "because": [f"ChEMBL max_phase {phase}"
-                            + (f", first approved {m['forms'][0]['first_approval']}"
-                               if m["forms"] and m["forms"][0]["first_approval"] else "")]
+                            + (f", first approved {year}" if year else "")]
                 + because, "caveats": caveats}
 
     strong = measured and m["proteins_at_1uM_or_better"] > 0
@@ -723,6 +820,8 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
         # Something WAS measured, and it was weak. Calling this "nothing
         # measured" would be false; it is a negative result, which is a result.
         return {"verdict": "MEASURED, NOT ACTIVE",
+                "headline": f"Measured and not active {DASH} {counts}, none reaching 1 uM: "
+                            f"a negative result, not missing data.",
                 "because": because + ["potency values exist but none reaches 1 uM"],
                 "caveats": caveats + ([f"skeleton family {skeleton} does contain an approved "
                                        f"drug ({drug_skeletons[skeleton]}), so this may be a "
@@ -730,7 +829,12 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                                       if skeleton in drug_skeletons else [])}
 
     if strong and exact:
+        # The headline reports what was measured and nothing else: the QED below
+        # is a separate claim about shape and the two never share a sentence.
         return {"verdict": "MEASURED ACTIVITY, NOT A DRUG",
+                "headline": f"Already investigated, not developed into a drug {DASH} {counts}, "
+                            f"{p} at 1 uM or better"
+                            + (f"; {strongest}." if strongest else "."),
                 "because": because + [f"drug-like shape: QED {d['qed']}, "
                                       f"{d['lipinski_violations']} Lipinski violations"],
                 "caveats": caveats
@@ -741,6 +845,10 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
 
     if strong:  # connectivity class only: skeleton level, never compound level
         return {"verdict": "SKELETON HAS MEASURED ACTIVITY",
+                "headline": f"The skeleton has measured activity, this isomer is unverified "
+                            f"{DASH} measured across {len(m['forms'])} ChEMBL forms sharing the "
+                            f"{skeleton} connectivity block: {counts}, {p} at 1 uM or better"
+                            + (f"; {strongest}." if strongest else "."),
                 "because": [f"the {skeleton} connectivity class has measured activity"] + because
                 + [f"per form: " + "; ".join(
                     f"{f['chembl_id']}{'/' + f['pref_name'] if f['pref_name'] else ''} "
@@ -755,6 +863,9 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
 
     if skeleton in drug_skeletons:
         return {"verdict": "PRECURSOR TO A KNOWN DRUG",
+                "headline": f"Nothing measured on it, but its skeleton family contains an "
+                            f"approved drug {DASH} {_no_data_phrase(m)}; another entry in "
+                            f"family {skeleton} is {drug_skeletons[skeleton]}.",
                 "because": [nothing,
                             f"another COCONUT entry in skeleton family {skeleton} is an "
                             f"approved drug: {drug_skeletons[skeleton]}"],
@@ -762,6 +873,8 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                                       "it only says the two are the same structure family"]}
 
     return {"verdict": "NOTHING MEASURED",
+            "headline": f"No data, which is not the same as no activity {DASH} "
+                        f"{_no_data_phrase(m)}.",
             "because": [nothing] + ([f"drug-like shape: QED {d['qed']}, "
                                      f"{d['lipinski_violations']} Lipinski violations"]
                                     if d["qed"] >= 0.5 else
@@ -775,8 +888,31 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
 # identifiers behind them -- never the raw API responses, which live in
 # .cache/ and are deliberately NOT committed.
 RESULTS_DIR = ROOT / "data" / "results"
-SCHEMA = "pharmakon/result/1"
+# 2: every verdict carries a `headline`, and every activity dict ChEMBL answered
+# for carries the `aggregates` the verdict was computed from.
+SCHEMA = "pharmakon/result/2"
 DEFAULT_PLANT = "Papaver somniferum"
+
+
+class SchemaMismatch(Exception):
+    """A result file this build cannot read.
+
+    Raised instead of rendering it. A schema-1 file has no `headline` and no
+    `aggregates`, so rendering it against schema-2 expectations would print
+    blanks where numbers belong -- and a page that shows a blank where a count
+    belongs is worse than one that refuses to load.
+    """
+
+
+def load_result(path: Path) -> dict:
+    """Read a committed result file, refusing any schema but this build's."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    found = data.get("schema")
+    if found != SCHEMA:
+        raise SchemaMismatch(
+            f"{path.name}: schema is {found!r}, but this build reads {SCHEMA!r} only. "
+            f"Re-run with --refresh to regenerate it.")
+    return data
 
 
 def slug(name: str) -> str:
@@ -1153,15 +1289,26 @@ def main() -> None:
 
     if args.list:
         for path in sorted(RESULTS_DIR.glob("*.json")):
-            r = json.loads(path.read_text(encoding="utf-8"))
+            try:
+                r = load_result(path)
+            except SchemaMismatch as e:
+                # Listing a file that cannot be rendered, without saying so, would
+                # be the quiet failure the guard exists to prevent.
+                print(f"  {'(unreadable)':<30}      {e}")
+                continue
             print(f"  {r['query']:<30} {r['filter']['survivors']:>4} survivors   "
                   f"retrieved {r['retrieved']}   {path.relative_to(ROOT)}")
         return
 
     path = RESULTS_DIR / f"{slug(args.name)}.json"
     if path.exists() and not args.refresh:
-        render(json.loads(path.read_text(encoding="utf-8")),
-               show=args.show, top=args.top, live=False)
+        try:
+            result = load_result(path)
+        except SchemaMismatch as e:
+            # One line, not a traceback: this is a stale file, not a crash. The
+            # exception still reaches any caller that imports load_result.
+            raise SystemExit(str(e))
+        render(result, show=args.show, top=args.top, live=False)
         return
 
     _progress(f"no committed result for {args.name!r}; fetching live. The first run for a plant "
