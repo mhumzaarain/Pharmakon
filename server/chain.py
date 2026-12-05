@@ -293,6 +293,11 @@ SCREENING_TYPE = "Potency"
 SPECIES_BUCKETS = {"Homo sapiens": "human", "Rattus norvegicus": "rat",
                    "Mus musculus": "mouse"}
 SPECIES_KEYS = ("human", "rat", "mouse", "other")
+# A record whose standard_type ChEMBL left unset is NOT rounded up into
+# "quantified": an undeclared readout is not a developed concentration-response
+# assay. It gets its own bucket rather than being dropped, so that the three
+# buckets still sum to records_single_protein and no record goes unreported.
+ASSAY_TYPE_KEYS = ("quantified", "screening", "undeclared")
 
 
 def step3_molecules(compounds: list[dict]) -> None:
@@ -397,6 +402,23 @@ def step3_targets(compounds: list[dict]) -> dict[str, dict]:
     return targets
 
 
+def _zero_aggregates() -> dict:
+    """The aggregates of a real answer that contains nothing.
+
+    INVARIANT, which Task 7 may rely on: "aggregates" is present if and only if
+    ChEMBL answered. "no ChEMBL record" is an answer -- it says this structure is
+    not in ChEMBL -- so it carries these zeros, and `state` is what tells a
+    reader that nothing was there to count. The two ChEMBL DID NOT ANSWER paths
+    carry no "aggregates" key at all, because zeros there would assert we know
+    something we do not. A fresh dict each call: never share a mutable default.
+    """
+    return {"single_protein_targets": 0, "with_pchembl": 0, "at_1uM_or_better": 0,
+            "best_quantified": None, "best_screening_pchembl": None,
+            "species": dict.fromkeys(SPECIES_KEYS, 0),
+            "assay_types": dict.fromkeys(ASSAY_TYPE_KEYS, 0),
+            "class_contains_approved_drug": False}
+
+
 def _citation(pchembl: float, standard_type: str | None, target: dict) -> dict:
     """One potency value with everything needed to cite it. A bare number cannot
     justify a verdict; the target and the organism are part of the claim."""
@@ -438,16 +460,18 @@ def _form_stats(form: dict, targets: dict[str, dict]) -> dict:
     for a, t in protein_acts:
         tid = t["target_chembl_id"]
         typ = a.get("standard_type")
-        screening = typ == SCREENING_TYPE
+        bucket = ("screening" if typ == SCREENING_TYPE else
+                  "undeclared" if typ is None else "quantified")
         species_by_target[tid] = SPECIES_BUCKETS.get(t.get("organism"), "other")
-        assay_type_counts["screening" if screening else "quantified"] += 1
+        assay_type_counts[bucket] += 1
         if a.get("pchembl_value"):
             p = float(a["pchembl_value"])
             if tid not in best or p > best[tid][0]:
                 best[tid] = (p, typ, t)
-            if screening:
+            if bucket == "screening":
                 screening_pchembls.append(p)
-            elif tid not in best_quantified or p > best_quantified[tid][0]:
+            elif bucket == "quantified" and (tid not in best_quantified
+                                             or p > best_quantified[tid][0]):
                 best_quantified[tid] = (p, typ, t)
     ranked = sorted(best.values(), key=lambda v: -v[0])
     out.update({
@@ -480,7 +504,9 @@ def measured_activity(chembl: dict, targets: dict[str, dict]) -> dict:
     record refers to is not known.
     """
     if chembl["match"] == "not in ChEMBL":
-        return {"state": "no ChEMBL record", "evidence_level": None, "forms": []}
+        # ChEMBL answered: the structure is not there. See _zero_aggregates.
+        return {"state": "no ChEMBL record", "evidence_level": None, "forms": [],
+                "aggregates": _zero_aggregates()}
     if chembl["match"] == "lookup failed" or not chembl["forms"]:
         return {"state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
                 "evidence_level": None, "forms": []}
@@ -504,7 +530,7 @@ def measured_activity(chembl: dict, targets: dict[str, dict]) -> dict:
     # the stronger of the two numbers; record counts are summed instead.
     best_quantified: dict[str, dict] = {}
     species_by_target: dict[str, str] = {}
-    assay_types: Counter = Counter({"quantified": 0, "screening": 0})
+    assay_types: Counter = Counter(dict.fromkeys(ASSAY_TYPE_KEYS, 0))
     for s in answered:
         for tid, cite in s["best_quantified_by_target"].items():
             if tid not in best_quantified or cite["pchembl"] > best_quantified[tid]["pchembl"]:
@@ -551,6 +577,7 @@ def measured_activity(chembl: dict, targets: dict[str, dict]) -> dict:
         # itself from committed data alone. Deliberately NOT combined into a
         # score: drug-likeness and measured activity are different claims, and a
         # screening readout is weaker evidence than a developed assay.
+        # Same keys as _zero_aggregates(), always -- see the invariant there.
         "aggregates": {
             "single_protein_targets": len(union_proteins),
             "with_pchembl": len(best),
@@ -558,8 +585,7 @@ def measured_activity(chembl: dict, targets: dict[str, dict]) -> dict:
             "best_quantified": top_quantified,
             "best_screening_pchembl": top_screening,
             "species": {k: species.get(k, 0) for k in SPECIES_KEYS},
-            "assay_types": {"quantified": assay_types["quantified"],
-                            "screening": assay_types["screening"]},
+            "assay_types": {k: assay_types[k] for k in ASSAY_TYPE_KEYS},
             "class_contains_approved_drug": class_phase is not None and class_phase >= 4,
         },
         "forms": [{"chembl_id": s["chembl_id"], "pref_name": s["pref_name"],
@@ -847,8 +873,9 @@ def build_result(query: str, s1: dict, s2: dict, compounds: list[dict], survivor
         # names are registry numbers, so a name can only be matched by structure.
         "resolved_names": resolved_names or {},
         "verdict_tally": dict(Counter(c["verdict"]["verdict"] for c in survivors).most_common()),
-        # Only the proteins actually cited by a top-3 record, with the function
-        # text clipped: this file is a result, not a copy of UniProt.
+        # Only the proteins actually cited by a record in `best` (the top ten
+        # targets), with the function text clipped: this file is a result, not a
+        # copy of UniProt.
         "proteins": {acc: dict(p, function=(p["function"] or "")[:300] or None)
                      for acc, p in s4["proteins"].items() if acc in referenced},
         "compounds": [_compound_record(c) for c in compounds],

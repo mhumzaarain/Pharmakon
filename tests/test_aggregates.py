@@ -45,7 +45,8 @@ def test_assay_type_breakdown_splits_screening_from_quantified(form, act, target
     m = measured_activity({"match": "exact", "evidence_level": "compound", "forms": [
         form("X", [act("A", 8.5, "Potency"), act("B", 7.0, "IC50"),
                    act("B", 6.0, "Ki")])]}, t)
-    assert m["aggregates"]["assay_types"] == {"quantified": 2, "screening": 1}
+    assert m["aggregates"]["assay_types"] == {"quantified": 2, "screening": 1,
+                                              "undeclared": 0}
 
 
 def test_class_contains_approved_drug_is_explicit(form, act, targets):
@@ -134,7 +135,8 @@ def test_species_and_assay_types_always_carry_every_key(form, targets):
     """Zeroes are a finding too: a missing key would read as 'not looked at'."""
     m = measured_activity(exact(form("X", [])), targets({}))
     assert m["aggregates"]["species"] == {"human": 0, "rat": 0, "mouse": 0, "other": 0}
-    assert m["aggregates"]["assay_types"] == {"quantified": 0, "screening": 0}
+    assert m["aggregates"]["assay_types"] == {"quantified": 0, "screening": 0,
+                                              "undeclared": 0}
     assert m["aggregates"]["best_quantified"] is None
     assert m["aggregates"]["class_contains_approved_drug"] is False
 
@@ -161,7 +163,8 @@ def test_assay_type_counts_are_summed_over_forms_and_skip_non_proteins(
     m = measured_activity(klass(
         form("F1", [act("A", 7.0, "Ki"), act("A", 8.0, "Potency"), act("X", 9.0, "IC50")]),
         form("F2", [act("A", 6.0, "IC50"), act("A", 5.0, "Potency")])), t)
-    assert m["aggregates"]["assay_types"] == {"quantified": 2, "screening": 2}
+    assert m["aggregates"]["assay_types"] == {"quantified": 2, "screening": 2,
+                                              "undeclared": 0}
 
 
 def test_class_contains_approved_drug_is_false_below_phase_four(form, act, targets):
@@ -176,6 +179,134 @@ def test_aggregates_are_absent_during_an_outage(form, targets):
     m = measured_activity(exact(form("X", [], complete=False)), targets({}))
     assert m["state"].startswith("ChEMBL DID NOT ANSWER")
     assert "aggregates" not in m
+
+
+# --- the invariant: aggregates are present if and only if ChEMBL answered -----
+# "no ChEMBL record" is an ANSWER -- the structure is not in ChEMBL -- so it
+# carries zeros. An outage is not an answer, so it carries no aggregates at all.
+# Task 7 reads these, so each branch is pinned separately rather than in a loop
+# that could pass while one branch is wrong.
+
+def test_no_chembl_record_carries_zeroed_aggregates(targets):
+    """ChEMBL answered 'not here'. Zeros are a true statement about that answer,
+    and `state` is what distinguishes it from 'we never asked'."""
+    m = measured_activity({"match": "not in ChEMBL", "evidence_level": None,
+                           "forms": []}, targets({}))
+    assert m["state"] == "no ChEMBL record"
+    assert m["aggregates"] == {
+        "single_protein_targets": 0, "with_pchembl": 0, "at_1uM_or_better": 0,
+        "best_quantified": None, "best_screening_pchembl": None,
+        "species": {"human": 0, "rat": 0, "mouse": 0, "other": 0},
+        "assay_types": {"quantified": 0, "screening": 0, "undeclared": 0},
+        "class_contains_approved_drug": False}
+
+
+def test_zeroed_aggregates_are_not_a_shared_mutable(targets):
+    """Two compounds not in ChEMBL must not share one dict, or writing through
+    one record's aggregates would silently rewrite every other one's."""
+    absent = {"match": "not in ChEMBL", "evidence_level": None, "forms": []}
+    a = measured_activity(absent, targets({}))["aggregates"]
+    b = measured_activity(absent, targets({}))["aggregates"]
+    assert a == b and a is not b
+    assert a["species"] is not b["species"]
+    a["with_pchembl"] = 99
+    a["species"]["human"] = 99
+    assert b["with_pchembl"] == 0 and b["species"]["human"] == 0
+
+
+def test_every_outage_path_carries_no_aggregates(form, act, targets):
+    """All four ways ChEMBL can fail to answer. Zeros in any of them would
+    assert we know something we do not."""
+    cases = {
+        "lookup failed": {"match": "lookup failed", "evidence_level": None, "forms": []},
+        "no forms": {"match": "exact", "evidence_level": "compound", "forms": []},
+        "incomplete": exact(form("X", [], complete=False)),
+        "unresolved target": exact(form("X", [act("MISSING", 8.0, "Ki")])),
+    }
+    for name, chembl in cases.items():
+        m = measured_activity(chembl, targets({}))
+        assert m["state"].startswith("ChEMBL DID NOT ANSWER"), name
+        assert "aggregates" not in m, name
+
+
+def test_every_answered_state_carries_the_same_aggregate_keys(form, act, targets):
+    """One shape for every answer, so Task 7 never needs a .get() fallback that
+    would quietly turn a bug into a zero."""
+    t = targets({"A": "SINGLE PROTEIN", "X": "CELL-LINE"})
+    states = {
+        "no ChEMBL record": measured_activity(
+            {"match": "not in ChEMBL", "evidence_level": None, "forms": []}, t),
+        "in ChEMBL, nothing measured": measured_activity(exact(form("X", [])), t),
+        "records exist, none on a single protein": measured_activity(
+            exact(form("X", [act("X", 9.0, "IC50")])), t),
+        "measured": measured_activity(exact(form("X", [act("A", 9.0, "Ki")])), t),
+    }
+    expected = set(states["measured"]["aggregates"])
+    for state, m in states.items():
+        assert m["state"] == state
+        assert set(m["aggregates"]) == expected, state
+        assert set(m["aggregates"]["species"]) == {"human", "rat", "mouse", "other"}
+        assert set(m["aggregates"]["assay_types"]) == {"quantified", "screening",
+                                                       "undeclared"}
+
+
+# --- an undeclared standard_type is never rounded up to the stronger class ----
+
+def test_undeclared_standard_type_is_its_own_bucket_not_quantified(form, act, targets):
+    """ChEMBL leaving standard_type unset does not make the record a developed
+    concentration-response assay; counting it as 'quantified' overstates it."""
+    t = targets({"A": "SINGLE PROTEIN"})
+    m = measured_activity(exact(form("X", [act("A", 7.0, None)])), t)
+    assert m["aggregates"]["assay_types"] == {"quantified": 0, "screening": 0,
+                                             "undeclared": 1}
+
+
+def test_undeclared_readout_never_becomes_best_quantified(form, act, targets):
+    """The strongest number here is undeclared; best_quantified must stay None
+    rather than cite a readout whose assay type nobody recorded."""
+    t = targets({"A": "SINGLE PROTEIN"})
+    m = measured_activity(exact(form("X", [act("A", 9.9, None)])), t)
+    assert m["aggregates"]["best_quantified"] is None
+    assert m["aggregates"]["best_screening_pchembl"] is None
+    # It is still measured evidence, and still counted as such.
+    assert m["state"] == "measured"
+    assert m["aggregates"]["with_pchembl"] == 1
+    assert m["aggregates"]["at_1uM_or_better"] == 1
+
+
+def test_undeclared_record_does_not_outrank_a_weaker_declared_assay(form, act, targets):
+    """A 9.9 with no declared type must not displace the 7.0 IC50 that the page
+    would cite, even though it is the larger number."""
+    t = targets({"A": "SINGLE PROTEIN", "B": "SINGLE PROTEIN"})
+    m = measured_activity(exact(form("X", [act("A", 9.9, None), act("B", 7.0, "IC50")])), t)
+    assert m["aggregates"]["best_quantified"]["pchembl"] == 7.0
+    assert m["aggregates"]["best_quantified"]["type"] == "IC50"
+    assert m["aggregates"]["best_quantified"]["target_chembl_id"] == "B"
+
+
+def test_undeclared_on_the_same_target_does_not_displace_its_declared_best(
+        form, act, targets):
+    """Within one target: the per-target staging must not let the undeclared 9.9
+    in and then win the global maximum."""
+    t = targets({"A": "SINGLE PROTEIN"})
+    m = measured_activity(exact(form("X", [act("A", 9.9, None), act("A", 6.5, "Ki")])), t)
+    assert m["aggregates"]["best_quantified"] == {
+        "pchembl": 6.5, "type": "Ki", "target": "name of A",
+        "organism": "Homo sapiens", "target_chembl_id": "A"}
+
+
+def test_assay_type_buckets_sum_to_the_single_protein_record_count(form, act, targets):
+    """The three buckets account for every single-protein record, so no record is
+    silently dropped. Non-protein records are excluded from both sides."""
+    t = targets({"A": "SINGLE PROTEIN", "B": "SINGLE PROTEIN", "X": "CELL-LINE"})
+    m = measured_activity(klass(
+        form("F1", [act("A", 7.0, "Ki"), act("A", 8.0, "Potency"), act("A", None, None),
+                    act("X", 9.0, "IC50")]),
+        form("F2", [act("B", 6.0, "IC50"), act("B", 5.0, None), act("B", 4.0, "Potency")])), t)
+    agg = m["aggregates"]
+    assert agg["assay_types"] == {"quantified": 2, "screening": 2, "undeclared": 2}
+    assert sum(agg["assay_types"].values()) == m["records_single_protein"] == 6
+    assert m["records_all"] == 7  # the CELL-LINE record is counted, never bucketed
 
 
 def test_best_keeps_one_record_per_target_within_the_top_ten(form, act, targets):
