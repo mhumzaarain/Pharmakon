@@ -1332,3 +1332,41 @@ def test_executing_the_script_catches_the_mutations_the_markup_tests_missed(
     assert script.read_text("utf-8") != source
     rows = _rows_from(page)
     assert _disagreements(rows, _run_harness(script, rows, tmp_path)) != []
+
+
+# A script may write a `data-` attribute: the script guard allows `dataset` on
+# purpose, because reading one is the whole mechanism, and the assignment sweep
+# above sees `dataset.qed = x` but not `dataset["qed"] = x`. Rewriting
+# `data-phase` is the honesty defect that would hide there -- "4.0" where the
+# server wrote "4.0*" turns a connectivity class's approved form into this
+# compound being an approved drug -- and the only thing that catches it is the
+# harness comparing the attributes against a copy taken before the script ran.
+DATASET_WRITE = ("      group.hidden = !ok;",
+                 '      group.hidden = !ok;\n      group.dataset["phase"] = "4.0";')
+
+
+@needs_node
+def test_the_harness_notices_a_script_that_rewrites_a_row_s_attributes(tmp_path, page):
+    """`datasetsIntact` compared an object with itself and could not fail.
+
+    Proved the way everything else here is: the write goes into the real script,
+    is asserted to be in the file that is run, and must be reported. `data-phase`
+    is written because no control filters on it -- so every other assertion in
+    this suite stays green, and this one is left holding the whole claim.
+    """
+    source = APP_JS.read_text("utf-8")
+    old, new = DATASET_WRITE
+    assert source.count(old) == 1, f"app.js no longer contains {old!r}"
+    mutated = source.replace(old, new)
+    assert 'group.dataset["phase"] = "4.0";' in mutated
+    script = tmp_path / "app.js"
+    script.write_text(mutated, "utf-8")
+    rows = _rows_from(page)
+    result = _run_harness(script, rows, tmp_path)
+    assert result["datasetsIntact"] is False
+    # Nothing else notices: the rows hidden are still the right rows, and the
+    # Python guard on assignments does not see a bracketed dataset write.
+    assert _disagreements(rows, result) == []
+    assert result["orderIntact"] is True
+    assert _script_violations(mutated) == []
+    assert set(re.findall(r"\.(\w+)\s*=[^=]", _without_comments(mutated))) == {"hidden"}

@@ -17,8 +17,9 @@
  *
  * Output JSON on stdout:
  *   scenarios [{visible: [row index, ...], noMatchHidden: bool}]
- *   orderIntact / datasetsIntact   that the script moved no row and rewrote no
- *                                  attribute: it is allowed to hide, and that is all
+ *   orderIntact      row i still carries row i's attributes object
+ *   datasetsIntact   no attribute value changed, against a copy taken before the
+ *                    script was evaluated: it is allowed to hide, and that is all
  *
  * It exits non-zero rather than reporting anything if it could not capture the
  * script's own apply(): a harness that quietly tested nothing would be worse
@@ -54,6 +55,14 @@ const byId = {
 };
 const document = { getElementById: (id) => (id in byId ? byId[id] : null) };
 
+// A serialised copy of every row's attributes, taken BEFORE the script is
+// evaluated: app.js calls apply() at load, so a snapshot made afterwards would
+// already contain whatever it had written. A copy and not a reference, because
+// `g.dataset === input.rows[i].dataset` compares an object with itself and is an
+// assertion that cannot fail -- which is worse than no assertion, since it tells
+// a reader the attributes are checked while nothing checks them.
+const datasetsBefore = input.rows.map((row) => JSON.stringify(row.dataset));
+
 vm.runInNewContext(fs.readFileSync(scriptPath, "utf8"), { document });
 
 if (typeof apply !== "function") {
@@ -73,7 +82,13 @@ input.scenarios.forEach((scenario) => {
     noMatchHidden: noMatch.hidden,
   });
 });
+// Still a reference comparison, and deliberately: this one says row i is still
+// carrying row i's attributes object, so a reordering of the rows this harness
+// handed over would show up here. It is not a claim about the DOM, which this
+// fake exposes no way to reorder.
 out.orderIntact = groups.every((g, i) => g.dataset === input.rows[i].dataset);
-out.datasetsIntact = groups.every(
-  (g, i) => JSON.stringify(g.dataset) === JSON.stringify(input.rows[i].dataset));
+// And this one is a value comparison against the copy taken before the run: a
+// script that rewrote `data-phase` or added an attribute of its own would be
+// caught here and, as the tests prove, nowhere else.
+out.datasetsIntact = groups.every((g, i) => JSON.stringify(g.dataset) === datasetsBefore[i]);
 process.stdout.write(JSON.stringify(out));
