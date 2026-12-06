@@ -2,6 +2,7 @@
 import collections
 
 import pytest
+from conftest import find
 
 from server import present
 from server.chain import (
@@ -288,6 +289,57 @@ def test_poppy_verdicts_rederive_from_stored_evidence(poppy):
     # NO VERDICT is absent on purpose: every database answered during the committed
     # run, and that verdict exists only for the run where one does not.
     assert seen == set(VERDICTS) - {"NO VERDICT"}
+
+
+def test_foxglove_verdicts_rederive_from_stored_evidence(foxglove):
+    """The same guard, on the plant nothing was tuned against.
+
+    The poppy test above was the only committed-verdict check in the suite, so
+    nothing would have caught foxglove's published verdicts drifting from the
+    code that explains them -- and nothing would have caught a regression of the
+    branch order that published deslanoside, a drug in clinical use, as a
+    probable assay artifact. Poppy cannot catch that one: all ten of its
+    approved compounds have an empty artifact list, so not one of its rows
+    reaches the branch that was wrong.
+
+    Whole dict, field for field, for the same reason as poppy's: a narrowed
+    comparison would let the published file drift from the code behind it.
+    """
+    compounds = [c for c in foxglove["compounds"] if isinstance(c.get("verdict"), dict)]
+    assert len(compounds) == 179
+    seen = set()
+    for c in compounds:
+        got = verdict(c, foxglove["drug_skeletons"])
+        assert got == c["verdict"], c["identifier"]
+        assert got["headline"].endswith("."), c["identifier"]
+        seen.add(got["verdict"])
+    # Foxglove's own set, which is not poppy's: no MEASURED, NOT ACTIVE is
+    # absent but NO VERDICT is, because the re-run found every database up.
+    assert "NO VERDICT" not in seen
+    assert "APPROVED DRUG" in seen and "SKELETON HAS MEASURED ACTIVITY" in seen
+
+
+def test_foxglove_s_approved_drugs_are_published_as_approved_drugs(foxglove):
+    """The precedence fix's own output, pinned in the committed file.
+
+    All four of this plant's exact phase-4 structures, deslanoside included --
+    it is the one row of 438 across both plants whose verdict the fix changed,
+    so it is the row that proves the fix is still in place.
+    """
+    approved = [c for c in foxglove["compounds"]
+                if c.get("chembl", {}).get("match") == "exact"
+                and (c.get("activity", {}).get("max_phase") or 0) >= 4]
+    assert sorted(c["identifier"] for c in approved) == [
+        "CNP0116456.1", "CNP0166169.1", "CNP0232000.1", "CNP0350835.1"]
+    assert [c["verdict"]["verdict"] for c in approved] == ["APPROVED DRUG"] * 4
+
+    deslanoside = find(foxglove, "CNP0116456.1")["verdict"]
+    assert "artifact" not in deslanoside["headline"]
+    # The signal that used to be its verdict is still reported, as a caveat that
+    # says which of the two claims it qualifies.
+    assert [x for x in deslanoside["caveats"]
+            if x.startswith("this qualifies the measured evidence below and not the approval: ")
+            and "screening readout" in x]
 
 
 def test_poppy_named_compounds(poppy):

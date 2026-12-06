@@ -22,6 +22,18 @@ def poppy():
     return json.loads((ROOT / "data/results/papaver-somniferum.json").read_text("utf-8"))
 
 
+@pytest.fixture(scope="session")
+def foxglove():
+    """The second committed plant, and the only one no threshold was tuned on.
+
+    Every committed-output guard ran on poppy alone until this existed, so
+    nothing in the suite would have noticed foxglove's verdicts drifting from
+    the code that explains them -- including a regression of the branch order
+    that made deslanoside read as a probable artifact.
+    """
+    return json.loads((ROOT / "data/results/digitalis-purpurea.json").read_text("utf-8"))
+
+
 NOTHING_COUNTED = {"records_all": 0, "records_single_protein": 0, "proteins_tested": 0,
                    "proteins_with_potency": 0, "proteins_at_1uM_or_better": 0, "best": []}
 
