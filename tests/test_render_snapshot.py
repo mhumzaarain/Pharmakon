@@ -36,14 +36,26 @@ def test_render_matches_snapshot(poppy):
 
 
 def test_snapshot_is_lf_utf8_and_keeps_literal_markup():
-    # The committed data stopped being pure ASCII in Task 6: every stored `headline`
-    # carries an em dash (U+2014). This output is still ASCII only because render()
-    # does not print `headline` -- so do not read "ASCII" as a property of the data.
-    # Decoding strictly is what fails loudly when a non-ASCII character does reach
-    # the snapshot through a mangled encoding rather than as itself.
+    # This output stopped being pure ASCII in Task 7: render() now prints every
+    # verdict's `headline`, and each one carries an em dash (U+2014) between the
+    # verdict and the numbers behind it. So the em dash below is the expected
+    # content, and decoding strictly is what fails loudly if one ever arrives
+    # through a mangled encoding (as "â\u0080\u0094") instead of as itself.
     text = SNAP.read_bytes().decode("utf-8")
     assert "\r" not in text
+    assert "—" in text
     assert "~{R}" in text  # PubChem markup is carried through verbatim, not "fixed"
+
+
+def test_every_survivor_s_headline_reaches_a_reader(poppy):
+    """Task 5 wrote one self-explaining sentence per verdict and Task 6 froze it
+    into the result file, where render() never printed it: 259 sentences that
+    reached nobody. Every one of them is on the screen now."""
+    out = _render_bytes(poppy).decode("utf-8")
+    survivors = [c for c in poppy["compounds"] if "dropped" not in c]
+    missing = [c["identifier"] for c in survivors if c["verdict"]["headline"] not in out]
+    assert missing == []
+    assert len(survivors) == 259
 
 
 def test_render_makes_no_network_calls(poppy, capsys, monkeypatch):

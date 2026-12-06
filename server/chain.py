@@ -1263,6 +1263,12 @@ def render(result: dict, show: str = "", top: int = 20, live: bool = False) -> N
           f"{cols['chembl']:<10}| {cols['evidence']:<8}| {cols['activity']}")
     for v in view["rows"]:
         print(row(v))
+        # The verdict in one sentence, under every row and not only the top 20.
+        # The columns above it are numbers; this is the line that says what they
+        # amount to, and it is the only place in the table a reader is told that
+        # a phase came from the connectivity class, that a count is an absence of
+        # data rather than of activity, or that a database did not answer.
+        print(f"      {v['verdict']['headline']}")
     print(f"  ({view['sort_note']})")
     print(f"  ({view['phase_note']})")
 
