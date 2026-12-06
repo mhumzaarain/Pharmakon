@@ -149,8 +149,10 @@ def test_the_schema_constant_is_version_two():
 
 
 def test_a_schema_1_file_is_refused_not_half_rendered(tmp_path):
-    """Poppy's committed file is schema 1 today. Rendering it against schema-2
-    expectations would show blanks where numbers belong."""
+    """A schema-1 file has no headlines and no aggregates, so rendering it
+    against schema-2 expectations would show blanks where numbers belong. (This
+    said "poppy's committed file is schema 1 today"; it has been schema 2 since
+    the headlines were frozen into it -- review M-C6.)"""
     p = tmp_path / "x.json"
     p.write_text(json.dumps({"schema": "pharmakon/result/1", "compounds": []}), "utf-8")
     with pytest.raises(SchemaMismatch, match="pharmakon/result/1"):
@@ -603,8 +605,17 @@ def test_the_second_plant_s_page_carries_the_same_furniture():
     Every sentence in REQUIRED_ON_THE_PAGE was chosen while reading one plant's
     output, and a guard that only ever ran against that plant proves the page
     renders poppy honestly, not that it renders honestly. Foxglove is the first
-    evidence of the second, and it carries a row shape poppy has none of: nine
-    compounds whose verdict is an outage.
+    evidence of the second: its numbers are its own committed file's and they
+    are nothing like poppy's -- 179 survivors of 217, and 19 SKELETON HAS
+    MEASURED ACTIVITY rows against poppy's 13.
+
+    This docstring claimed foxglove "carries a row shape poppy has none of: nine
+    compounds whose verdict is an outage" (review M7). It had none since 5a8d80b
+    -- the re-run found UniChem up and answered all nine -- so the one place in
+    the suite telling a future reader that the committed data demonstrates the
+    cardinal rule was telling them something untrue. No committed row
+    demonstrates the outage path; it is pinned by tests, which is where it
+    belongs.
     """
     html = client.get(FOXGLOVE).text
     assert _absent(html) == []

@@ -1,5 +1,5 @@
 QUERY  'Papaver somniferum'
-       read from a committed result file; no API calls were made   (databases answered on 2026-12-06)
+       read from a committed result file; no API calls were made   (result built on 2026-12-06; that is when this file was written, not when each database answered)
 
 STEP 1  GBIF     is this an accepted plant name?
         Papaver somniferum L.  status=ACCEPTED  rank=SPECIES  match=EXACT (confidence 99)  family=Papaveraceae
@@ -836,7 +836,7 @@ WHERE THE NAMED COMPOUNDS LANDED
 
   NCGC00247707-01   CNP0144618.4   reported in 8 organisms
     COCONUT   BQJCRHHNABKAKU-WCDDQEBASA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.4
-    VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing measured on it; its skeleton family contains a drug
+    VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing quantified on it; its skeleton family contains a drug
       In the skeleton family of an approved drug — 1 single-protein target tested and not one record carries a potency value; family CNP0144618 contains morphine (CHEMBL70).
       because   tested against 1 single protein, but not one record carries a potency value
       because   another COCONUT entry in skeleton family CNP0144618 is an approved drug: morphine (CHEMBL70)
@@ -1089,7 +1089,7 @@ WHERE THE NAMED COMPOUNDS LANDED
 
   3-methoxy-17-methyl-7,8-didehydro-4,5-epoxymorphinan-6-ol   CNP0247089.0   reported in 4 organisms
     COCONUT   OROGSEYTTFOCAN-UHFFFAOYSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.0
-    VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing measured on it; its skeleton family contains a drug
+    VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing quantified on it; its skeleton family contains a drug
       In the skeleton family of an approved drug — the one activity record ChEMBL holds is not against a single protein; family CNP0247089 contains codeine (CHEMBL485).
       because   records exist, none on a single protein
       because   another COCONUT entry in skeleton family CNP0247089 is an approved drug: codeine (CHEMBL485)
@@ -1178,7 +1178,7 @@ WHERE THE NAMED COMPOUNDS LANDED
 
   (7~{S},12~{b}~{S})-9-methoxy-3-methyl-2,4,4~{a},7,7~{a},13-hexahydro-1~{H}-4,12-methanobenzofuro[3,2-e]isoquinolin-7-ol   CNP0247089.4   reported in 4 organisms
     COCONUT   OROGSEYTTFOCAN-GLAODNLDSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.4
-    VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing measured on it; its skeleton family contains a drug
+    VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing quantified on it; its skeleton family contains a drug
       In the skeleton family of an approved drug — this structure is not in ChEMBL, so nothing has been measured on it; family CNP0247089 contains codeine (CHEMBL485).
       because   no ChEMBL record
       because   another COCONUT entry in skeleton family CNP0247089 is an approved drug: codeine (CHEMBL485)

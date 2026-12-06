@@ -80,14 +80,34 @@ ASSAY_CLASSES = ("quantified", "screening", UNDECLARED)
 # beside the logic that chooses it. Nothing here says a compound will work as a
 # drug; the strongest thing any of them says is "already investigated" or
 # "worth investigating".
+#
+# Review I5. A gloss is PER-ROW copy: the templates render it immediately above
+# that row's own headline, so it may not say anything the headline beneath it
+# contradicts. Two of them did.
+#
+#   NOTHING MEASURED read "absence of data, not absence of effect", which is
+#   near-verbatim the NO_DATA_SENTENCES caveat for `no ChEMBL record` ALONE,
+#   applied to all four of the states that verdict covers. On 65 poppy and 44
+#   foxglove rows it sat above a headline saying something WAS tested -- and
+#   `caveats_beside` correctly suppresses the accurate state-specific caveat on
+#   every NOTHING MEASURED row, so the generic gloss was the only interpretive
+#   sentence left beside the verdict.
+#
+#   PRECURSOR TO A KNOWN DRUG read "nothing measured on it", which rendered on 7
+#   of its 8 rows across both plants, all of which were tested.
+#
+# Both now say what is true of every state the verdict covers: nothing was
+# QUANTIFIED. That is the distinction the verdict strings themselves keep -- see
+# chain.verdict's tested / quantified / potent split -- and the "not absence of
+# effect" half, which is the load-bearing half, is kept in both.
 VERDICTS = {
     "APPROVED DRUG": "this exact structure is an approved drug",
     "MEASURED ACTIVITY, NOT A DRUG": "drug-like, with real measured activity, not developed",
     "SKELETON HAS MEASURED ACTIVITY": "the skeleton is active; this isomer is unverified",
     "PROBABLY AN ASSAY ARTIFACT": "looks active, but the evidence is the kind that misleads",
     "MEASURED, NOT ACTIVE": "it was measured and it was weak -- a result, not an absence",
-    "PRECURSOR TO A KNOWN DRUG": "nothing measured on it; its skeleton family contains a drug",
-    "NOTHING MEASURED": "absence of data, not absence of effect",
+    "PRECURSOR TO A KNOWN DRUG": "nothing quantified on it; its skeleton family contains a drug",
+    "NOTHING MEASURED": "nothing quantified; a missing number is not absence of effect",
     "NO VERDICT": "a database did not answer -- an outage, not a finding",
 }
 
@@ -1112,6 +1132,28 @@ def _ledger(result: dict, live: bool) -> dict:
     }
 
 
+# What `retrieved` is, said in the words a reader gets.
+#
+# Review I6. Both surfaces read "databases answered on {retrieved}", and
+# `retrieved` is `time.strftime` at BUILD time (chain.build_result). Every
+# response goes through .cache/, so a cache-only rebuild stamps today's date
+# over answers given days earlier: poppy's 934 cache entries are all dated
+# 2026-12-05 and every regeneration since has been cache-only with the network
+# blocked. The page stated a date the databases did not answer on, on every
+# page, and the error grew with each rebuild.
+#
+# Task 12 ruled this Minor on the strength of `calls[].live` 12 -> 0 being
+# literally true of a cache-only rebuild. It is -- and it is a different field.
+# This one was not examined, and it is the one a reader sees. Naming a date
+# nothing answered on is the same class of false provenance claim as naming a
+# service that worked, which progress.md:1764 ruled unacceptable.
+#
+# So the sentence says what the date is. The call ledger beside it is what says
+# whether anything was fetched.
+BUILT_ON = "result built on"
+BUILT_ON_NOTE = "that is when this file was written, not when each database answered"
+
+
 def _header(result: dict, live: bool) -> dict:
     """What was asked, and where the answers came from.
 
@@ -1124,7 +1166,7 @@ def _header(result: dict, live: bool) -> dict:
         "query": result["query"],
         "retrieved": result["retrieved"],
         "source": source,
-        "provenance": f"{source}   (databases answered on {result['retrieved']})",
+        "provenance": f"{source}   ({BUILT_ON} {result['retrieved']}; {BUILT_ON_NOTE})",
     }
 
 
@@ -1368,7 +1410,7 @@ def refusal(status_code: int, detail: str | None = None) -> str:
 
 def result_entry(result: dict) -> dict:
     """One committed result as the index lists it: what was asked, how many
-    compounds survived the filter, and when the databases answered.
+    compounds survived the filter, and when the file was built.
 
     `--list` prints this same sentence. It used to compose its own,
     "{n} survivors   retrieved {date}", which said "1 survivors" for a plant
@@ -1379,8 +1421,9 @@ def result_entry(result: dict) -> dict:
         "query": result["query"],
         "retrieved": result["retrieved"],
         "survivors": survivors,
+        # "result built on", never "databases answered on": see BUILT_ON.
         "text": f"{agree(survivors, 'compound', 'survive')} the filter; "
-                f"databases answered on {result['retrieved']}",
+                f"{BUILT_ON} {result['retrieved']}",
     }
 
 

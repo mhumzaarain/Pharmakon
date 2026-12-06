@@ -27,15 +27,31 @@ Codeine has the *better-looking* molecule and roughly a thousandfold weaker
 measured potency. Any single "drug-likeness score" would have hidden that, so
 the two are reported as separate columns and never combined.
 
-### 161 of 259 compounds have never been tested against anything
+### 161 of 259 compounds have no potency value on record
 
 That is the real finding about natural-product screening, and it is reported as
-its own verdict — `NOTHING MEASURED`, meaning *nobody has looked*, which is not
-the same claim as "inactive".
+its own verdict — `NOTHING MEASURED`, which says a number is missing, not that
+the compound is inactive.
+
+It is not one claim but four, and each row's own headline says which of the four
+it is:
+
+| What the row actually says | Count |
+|---|---|
+| not in ChEMBL at all — **nobody has looked** | 93 |
+| in ChEMBL, carrying no activity record — **nobody has assayed it** | 3 |
+| tested against single proteins, and **not one record reports a potency value** | 33 |
+| ChEMBL holds activity records, none of them against a single protein — **this tool does not count them** | 32 |
+
+So "never been tested against anything" is true of 96 of the 161 and false of
+the other 65. The heading of this section said it of all 161 until the final
+whole-branch review, which is the one claim this project exists to refuse, made
+about its own headline finding. `tests/test_readme.py` now ties every number on
+this page to the committed data, this split included.
 
 | Verdict | Count |
 |---|---|
-| `NOTHING MEASURED` — absence of data, not absence of effect | **161** |
+| `NOTHING MEASURED` — nothing quantified; a missing number is not absence of effect | **161** |
 | `MEASURED, NOT ACTIVE` — tested, and it was weak | 32 |
 | `MEASURED ACTIVITY, NOT A DRUG` — worth investigating | 25 |
 | `PROBABLY AN ASSAY ARTIFACT` — looks active, evidence is the misleading kind | 13 |
