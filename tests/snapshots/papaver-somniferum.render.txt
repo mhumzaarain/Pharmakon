@@ -859,6 +859,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       1742 activity records across 6 forms; 639 of them on single-protein targets
       top pChEMBL across the class ranges 9.49 to 9.85 -- read as a range, not as one compound's potency
       54 proteins tested; 20 with a potency value; 17 at 1 uM or better
+      showing the strongest record for each of 10 proteins; 20 proteins carry a potency value, and 639 records exist on single-protein targets in all
         pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
           UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
@@ -916,6 +917,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       1742 activity records across 6 forms; 639 of them on single-protein targets
       top pChEMBL across the class ranges 9.49 to 9.85 -- read as a range, not as one compound's potency
       54 proteins tested; 20 with a potency value; 17 at 1 uM or better
+      showing the strongest record for each of 10 proteins; 20 proteins carry a potency value, and 639 records exist on single-protein targets in all
         pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
           UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
@@ -965,6 +967,7 @@ WHERE THE NAMED COMPOUNDS LANDED
         ChEMBL id CHEMBL5665374    name -                            max phase -     top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
       32 activity records across 1 form; 30 of them on single-protein targets
       3 proteins tested; 3 with a potency value; 2 at 1 uM or better
+      showing the strongest record for each of 3 proteins; 3 proteins carry a potency value, and 30 records exist on single-protein targets in all
         pChEMBL 9.49  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL5665374
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
@@ -991,6 +994,7 @@ WHERE THE NAMED COMPOUNDS LANDED
         ChEMBL id CHEMBL70         name MORPHINE                     max phase 4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
       1685 activity records across 1 form; 584 of them on single-protein targets
       48 proteins tested; 19 with a potency value; 16 at 1 uM or better
+      showing the strongest record for each of 10 proteins; 19 proteins carry a potency value, and 584 records exist on single-protein targets in all
         pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
           UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
@@ -1041,6 +1045,7 @@ WHERE THE NAMED COMPOUNDS LANDED
         ChEMBL id CHEMBL485        name CODEINE                      max phase 4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
       309 activity records across 1 form; 138 of them on single-protein targets
       94 proteins tested; 7 with a potency value; 2 at 1 uM or better
+      showing the strongest record for each of 7 proteins; 7 proteins carry a potency value, and 138 records exist on single-protein targets in all
         pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL485
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
@@ -1105,6 +1110,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       319 activity records across 4 forms; 145 of them on single-protein targets
       top pChEMBL across the class ranges 5.26 to 6.98 -- read as a range, not as one compound's potency
       94 proteins tested; 7 with a potency value; 2 at 1 uM or better
+      showing the strongest record for each of 7 proteins; 7 proteins carry a potency value, and 145 records exist on single-protein targets in all
         pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL485
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
@@ -1144,6 +1150,7 @@ WHERE THE NAMED COMPOUNDS LANDED
         ChEMBL id CHEMBL5665410    name -                            max phase -     top pChEMBL 5.26  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
       4 activity records across 1 form; 4 of them on single-protein targets
       1 protein tested; 1 with a potency value; 0 at 1 uM or better
+      showing the strongest record for each of 1 protein; 1 protein carries a potency value, and 4 records exist on single-protein targets in all
         pChEMBL 5.26  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via ChEMBL form CHEMBL5665410
           UniProt Q96LB1 MRGX2_HUMAN  Mas-related G protein-coupled receptor member X2  gene MRGPRX2  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q96LB1
             function: Mast cell-specific G protein-coupled receptor for basic secretagogues, which regulates mast cell degranulation and itch-related hypersensitivity react
@@ -1186,6 +1193,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       319 activity records across 4 forms; 145 of them on single-protein targets
       top pChEMBL across the class ranges 5.26 to 6.98 -- read as a range, not as one compound's potency
       94 proteins tested; 7 with a potency value; 2 at 1 uM or better
+      showing the strongest record for each of 7 proteins; 7 proteins carry a potency value, and 145 records exist on single-protein targets in all
         pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL485
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
@@ -1229,6 +1237,7 @@ WHERE THE NAMED COMPOUNDS LANDED
         ChEMBL id CHEMBL19224      name PAPAVERINE                   max phase 3.0   top pChEMBL 8.55  165 proteins, 10 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL19224
       2297 activity records across 1 form; 404 of them on single-protein targets
       165 proteins tested; 39 with a potency value; 10 at 1 uM or better
+      showing the strongest record for each of 10 proteins; 39 proteins carry a potency value, and 404 records exist on single-protein targets in all
         pChEMBL 8.55  Potency Nuclear receptor ROR-gamma [Mus musculus] CHEMBL1293231  via ChEMBL form CHEMBL19224
           UniProt P51450 RORG_MOUSE  Nuclear receptor ROR-gamma  gene Rorc  [Mus musculus]  reviewed  https://www.uniprot.org/uniprotkb/P51450
             function: Nuclear receptor that binds DNA as a monomer to ROR response elements (RORE) containing a single core motif half-site 5'-AGGTCA-3' preceded by a short

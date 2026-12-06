@@ -1240,6 +1240,14 @@ def detail(c: dict, proteins: dict[str, dict] | None = None) -> None:
         if a["class_range"]:
             print(f"      {a['class_range']}")
         print(f"      {a['tested_line']}")
+        # The ten records below are the ten strongest, one per protein, out of as
+        # many as 584. Ten lines printed under nothing read as all of them, and a
+        # reader of the terminal had no way to know nine were left out: this is
+        # the same defect as the hand-composed "QED 0.70", one surface saying less
+        # about the same evidence than the other. The page's own sentence, in the
+        # page's own words -- not a second wording of it.
+        if a["records_shown_line"]:
+            print(f"      {a['records_shown_line']}")
         for r in a["records"]:
             # "via form" was this file's wording of the page's "via ChEMBL
             # form", which is formatting and not a value: same class as the

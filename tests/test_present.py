@@ -623,6 +623,32 @@ def test_the_show_block_prints_the_headline_too(poppy, capsys):
     assert c["verdict"]["headline"] in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("identifier", ["CNP0102713.0", "CNP0144618.2", "CNP0144618.5"])
+def test_the_show_block_says_how_many_records_it_is_showing(poppy, capsys, identifier):
+    """Both surfaces disclose their own filtering, in one wording.
+
+    `best` is the ten strongest records, one per protein, and --show printed ten
+    of papaverine's 39 proteins with no indication that 29 were left out -- the
+    page said so and the terminal did not, which is the same defect as the
+    hand-composed "QED 0.70": one surface saying less about the same evidence.
+    The sentence is present's, so it cannot be a second wording of it.
+    """
+    c = find(poppy, identifier)
+    a = compound_view(c, poppy["proteins"])["activity"]
+    chain.detail(c, poppy["proteins"])
+    out = capsys.readouterr().out
+    assert a["records_shown_line"]
+    assert a["records_shown_line"] in out
+    # The line is about the list printed under it, and the list is the one the
+    # page shows: as many records as the view holds, no more.
+    assert len(a["records"]) == 10
+    assert out.count("\n        pChEMBL ") == len(a["records"])
+    assert f"each of {len(a['records'])} proteins" in a["records_shown_line"]
+    # ...and the counts it states are the ones behind it, not written here twice.
+    assert f"{a['proteins_with_potency']} proteins carry" in out
+    assert f"{a['records_single_protein']} records exist" in out
+
+
 # ------------------------------------------------------- the four kinds of nothing
 def test_the_four_kinds_of_nothing_all_read_differently():
     """"no data", "no activity", "tested with no number" and "an outage" are four
