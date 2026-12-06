@@ -228,8 +228,18 @@ everyone else. `--refresh` re-fetches a plant that already has a result.
 - **Never committed:** `.cache/`. That is the raw HTTP bodies, and it is how
   repositories get enormous. It is in `.gitignore` and must stay there.
 
-There is no server and no deployment target. A small local server may appear
-later if the UI needs one; the deliverable is clone-and-run.
+There is no deployment target: the deliverable is clone-and-run. There is a
+local server, added after this paragraph first said there was not. It reads the
+committed JSON and makes no API calls:
+
+```
+uv run uvicorn server.app:app --reload     # then open http://127.0.0.1:8000
+```
+
+The page shows the same verdicts, headlines and caveats the terminal does, from
+the same strings in `server/present.py` — one copy layer, so the two readers
+cannot drift apart. Every row links to a page for that compound. Opening either
+fetches nothing.
 
 ---
 
@@ -308,7 +318,12 @@ reads `compound` or `skeleton`.
 ## Repository layout
 
 ```
-server/chain.py              the chain, console only, steps 1-4
+server/chain.py              the chain and the terminal reader, steps 1-4
+server/present.py            every word either reader shows; the only copy layer
+server/app.py                the local server: reads committed JSON, no API calls
+server/templates/            place present.py's strings; decide nothing
+server/static/               app.css (layout only) and app.js (shows and hides)
+tests/                       the suite, including the guards on the four above
 data/results/*.json          committed results, one per plant: clone and run
 .cache/                      raw API responses, gitignored, never committed
 scripts/                     fixture recovery from a dead Neo4j pipeline

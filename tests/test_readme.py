@@ -264,3 +264,59 @@ def test_the_readme_does_not_say_the_never_tested_thing_about_all_161(poppy):
     # so the two cannot be reworded apart.
     from server import present
     assert f"`NOTHING MEASURED` — {present.VERDICTS['NOTHING MEASURED']}" in text
+
+
+# ------------------------------------- the README's claims about the repository
+#
+# Review I4, which the controller's triage did not list and which is fixed here
+# anyway: the README said "There is no server and no deployment target" while
+# server/app.py, present.py, templates/, static/ and a 1,463-line test file all
+# shipped, and the repository-layout block described server/chain.py as "console
+# only" and named none of them. A reader who cloned this branch could not find
+# the page. A false sentence about the repository in the file this project treats
+# as its primary honesty surface is the same defect class as C5, so it is held
+# the same way: against what is on disk, not against prose.
+LAYOUT = re.compile(r"^## Repository layout\s*\n+```\n(.*?)\n```", re.MULTILINE | re.DOTALL)
+# Each path a reader must be able to find, and why it is load-bearing enough to
+# name. Derived from disk below, never from this list alone.
+MUST_BE_DOCUMENTED = (
+    "server/app.py",        # the server the README used to deny existed
+    "server/present.py",    # the single copy layer, the project's whole shape
+    "server/templates/",    # where the strings are placed
+    "server/static/",       # app.css and app.js, both guarded by the suite
+    "tests/",               # 432 tests, unmentioned
+)
+
+
+def test_the_readme_does_not_deny_the_server_it_ships():
+    """The sentence itself, and the claim under it: every path named here must
+    exist, so this test cannot pass by being out of date in the other direction.
+    """
+    text = README.read_text("utf-8")
+    for path in MUST_BE_DOCUMENTED:
+        assert (ROOT / path).exists(), f"{path} does not exist, so this test checks nothing"
+    denials = re.compile(r"no server|there is no local server|console only")
+    offending = [ln for ln in text.split("\n") if denials.search(ln)]
+    assert offending == [], f"the README denies what it ships: {offending}"
+    # And it says how to run it, with the module path that actually serves.
+    assert "uvicorn server.app:app" in text
+    assert "server.app" in text and "present.py" in text
+
+
+def test_the_repository_layout_block_names_every_shipped_part():
+    """The layout block is the one place a reader looks for the shape of the
+    repository. It listed `server/chain.py` and omitted the five entries above."""
+    text = README.read_text("utf-8")
+    block = LAYOUT.search(text)
+    assert block is not None, "no repository-layout block: this test would check nothing"
+    listed = block.group(1)
+    missing = [p for p in MUST_BE_DOCUMENTED if p.rstrip("/") not in listed]
+    assert missing == [], f"the layout block omits {missing}"
+    # Every path the block DOES name is a path that exists, bar the two it says
+    # outright are not committed, and the glob for the per-plant results.
+    said = re.findall(r"^(\S+)", listed, flags=re.MULTILINE)
+    assert len(said) >= 10
+    for path in said:
+        if path in ("plantgraph/", ".cache/") or "*" in path:
+            continue
+        assert (ROOT / path).exists(), f"the layout block names {path}, which is not here"
