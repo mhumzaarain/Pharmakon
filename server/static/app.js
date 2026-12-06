@@ -54,13 +54,19 @@
     });
     var needle = nameInput ? nameInput.value.trim().toLowerCase() : "";
     var floor = qedInput ? parseFloat(qedInput.value) : NaN;
+    var filtering = wanted.length !== 0 || needle !== "" || !isNaN(floor);
     var shown = 0;
     groups.forEach(function (group) {
       var ok = matches(group, wanted, needle, floor);
       group.hidden = !ok;
       if (ok) { shown += 1; }
     });
-    if (noMatch) { noMatch.hidden = shown !== 0; }
+    // Only while a filter is actually set. The line it unhides says no row
+    // matches THIS FILTER, and on a result with no rows at all -- a plant whose
+    // survivors are none -- that sentence would blame the filter for an empty
+    // table that is a fact about the data. `shown` is read here and nowhere
+    // else: no count computed in this file is ever shown to a reader.
+    if (noMatch) { noMatch.hidden = shown !== 0 || !filtering; }
   }
 
   selects.forEach(function (select) { select.addEventListener("change", apply); });

@@ -25,7 +25,9 @@ import pathlib
 import re
 import shutil
 import socket
+import subprocess
 import urllib.request
+from html import unescape
 
 import pytest
 from conftest import c_with_state, find
@@ -1082,9 +1084,10 @@ def test_filtering_to_one_verdict_leaves_the_rows_that_already_carried_it(poppy,
             for tag in re.findall(r'<tbody class="compound"((?:\s+data-[\w-]+="[^"]*")+)>', page)]
     kept = [r for r in rows if r["verdict"] == verdict]
     assert len(kept) == left == poppy["verdict_tally"][verdict]
-    # Nothing is computed to get there: the rows left are a subset of the rows
-    # rendered, in the order they were rendered.
-    assert kept == [r for r in rows if r in kept]
+    # This is a statement about the markup and NOT about the script: it says the
+    # rows carry what a filter would have to match, nothing more. What the
+    # shipped script actually does to them is asserted by executing it, further
+    # down, because a reimplementation here would pass however app.js behaved.
 
 
 def test_no_filter_control_offers_a_value_no_row_carries(poppy, page):
@@ -1148,3 +1151,184 @@ def test_an_empty_filter_is_a_fact_about_the_filter_and_says_so_in_the_markup(pa
     assert as_rendered(present.PAGE["no_match"]) in page
     assert "fact about the filter, not about the compounds" in present.PAGE["no_match"]
     assert "clear it to see them again" in present.PAGE["no_match"]
+
+
+# ------------------------------------------- the shipped script, actually run
+# Everything above about filtering reads the markup that the script reads. None
+# of it runs the script, and a filter reimplemented in Python passes however
+# app.js behaves: a reviewer inverted `group.hidden = !ok` -- which shows a
+# reader every compound EXCEPT the ones they filtered to -- and separately
+# inverted the no-match line, and all 328 tests stayed green through both.
+#
+# So the file itself is executed here: read off disk, evaluated whole by node in
+# tests/filter_harness.js against a fake DOM holding only what it touches, driven
+# over the rows the real page really rendered, with every scenario's outcome
+# compared to a Python oracle. The two inversions are then proved to fail, each
+# checked to be present in the mutated source before the run -- a mutation that
+# silently did not apply produces a green run that looks like proof.
+#
+# If node is missing the tests below SKIP WITH A REASON rather than falling back
+# to a reimplementation. A skip says "this is not proved here"; a reimplementation
+# says "this is proved" and is not.
+NODE = shutil.which("node")
+HARNESS = ROOT / "tests" / "filter_harness.js"
+needs_node = pytest.mark.skipif(
+    NODE is None,
+    reason="node is not on PATH, so the shipped app.js cannot be executed: these are the "
+           "only assertions in this suite that run it, and nothing else here can fail on a "
+           "change to that file")
+
+# The controls a reader can set, and the brief's two checks among them. Each is
+# a set of control values, not an expectation: the expectations come from the
+# oracle below, and the counts the brief names are asserted separately.
+SCENARIOS = [
+    {},
+    {"selects": {"verdict": "PROBABLY AN ASSAY ARTIFACT"}},
+    {"selects": {"verdict": "APPROVED DRUG"}},
+    {"qed": "0.9"},
+    {"qed": "0.5"},
+    {"name": "morphine"},
+    {"name": "zzzz"},
+    {"selects": {"verdict": "APPROVED DRUG"}, "qed": "0.99"},
+    {"selects": {"measured": "no", "pains": "yes"}},
+    {"selects": {"evidence": "skeleton"}, "name": "  MORPH  ", "qed": "0.60"},
+]
+# What the brief asked to be confirmed by hand in a browser, plus the rest of the
+# scenarios above: the number of rows left visible, in order.
+VISIBLE = [259, 20, 10, 17, 202, 15, 0, 0, 9, 7]
+
+
+def _rows_from(html: str) -> list[dict]:
+    """Every rendered row as the browser would see it: its data attributes, and
+    the text content of its name cell (which is what the script reads)."""
+    rows = []
+    for attrs, body in re.findall(
+            r'<tbody class="compound"((?:\s+data-[\w-]+="[^"]*")+)>(.*?)</tbody>',
+            html, flags=re.DOTALL):
+        name = re.search(r'class="name"><a [^>]*>(.*?)</a>', body, flags=re.DOTALL).group(1)
+        rows.append({"dataset": dict(re.findall(r'data-([\w-]+)="([^"]*)"', attrs)),
+                     "name": unescape(name)})
+    return rows
+
+
+def _oracle(rows: list[dict], scenario: dict) -> tuple[list[int], bool]:
+    """Which rows a filter leaves, and whether the no-match line stays hidden.
+
+    Deliberately written from the rules and not from the script: a filter hides a
+    row whose attributes do not match, hides a row whose QED is below the floor
+    (a row with no QED has no number to compare and is hidden, which the
+    control's label says), and says nothing about an empty table unless a filter
+    is actually set.
+    """
+    wanted = scenario.get("selects") or {}
+    needle = (scenario.get("name") or "").strip().lower()
+    floor = float(scenario["qed"]) if scenario.get("qed") else None
+    keep = []
+    for i, row in enumerate(rows):
+        attrs = row["dataset"]
+        if any(attrs[key] != value for key, value in wanted.items()):
+            continue
+        if floor is not None and not _at_least(attrs["qed"], floor):
+            continue
+        if needle and needle not in row["name"].lower():
+            continue
+        keep.append(i)
+    filtering = bool(wanted) or needle != "" or floor is not None
+    return keep, not (keep == [] and filtering)
+
+
+def _at_least(text: str, floor: float) -> bool:
+    try:
+        return float(text) >= floor
+    except ValueError:      # "-": no QED was computed, so there is nothing to compare
+        return False
+
+
+def _run_harness(script: pathlib.Path, rows: list[dict], tmp_path: pathlib.Path) -> dict:
+    """What the shipped script does to those rows, scenario by scenario."""
+    payload = tmp_path / "input.json"
+    payload.write_text(json.dumps({"rows": rows,
+                                   "selects": [key for key, _h in present.FILTERS],
+                                   "scenarios": SCENARIOS}), "utf-8")
+    done = subprocess.run([NODE, str(HARNESS), str(script), str(payload)],
+                          capture_output=True, text=True, timeout=120, check=False)
+    assert done.returncode == 0, f"harness failed: {done.stderr or done.stdout}"
+    return json.loads(done.stdout)
+
+
+def _disagreements(rows: list[dict], result: dict) -> list[str]:
+    """Every scenario where the executed script and the rules disagree."""
+    out = []
+    for scenario, got in zip(SCENARIOS, result["scenarios"]):
+        visible, hidden = _oracle(rows, scenario)
+        if got["visible"] != visible:
+            out.append(f"{scenario}: {len(got['visible'])} visible, expected {len(visible)}")
+        if got["noMatchHidden"] != hidden:
+            out.append(f"{scenario}: no-match hidden {got['noMatchHidden']}, expected {hidden}")
+    return out
+
+
+@needs_node
+def test_the_shipped_script_hides_exactly_the_rows_the_filter_excludes(tmp_path, page):
+    """server/static/app.js, evaluated as the browser gets it, over all 259 rows.
+
+    Not a Python filter that agrees with itself: the file is read from disk and
+    run, and every scenario's visible rows are compared -- by index, so order is
+    part of the assertion -- against rules written independently of it.
+    """
+    rows = _rows_from(page)
+    assert len(rows) == SURVIVORS
+    result = _run_harness(APP_JS, rows, tmp_path)
+    assert _disagreements(rows, result) == []
+    # The brief's two numbers, among the rest, stated outright.
+    assert [len(s["visible"]) for s in result["scenarios"]] == VISIBLE
+    assert VISIBLE[1] == FILTER_LEAVES["PROBABLY AN ASSAY ARTIFACT"]
+    assert VISIBLE[2] == FILTER_LEAVES["APPROVED DRUG"]
+    # Hiding is all it did: no row moved and no attribute was rewritten.
+    assert result["orderIntact"] and result["datasetsIntact"]
+
+
+@needs_node
+def test_the_no_match_line_blames_the_filter_only_when_there_is_a_filter(tmp_path, page):
+    """Minor 3: on a result with no rows at all, an empty table is a fact about
+    the data, and the no-match line would blame the filter for it."""
+    result = _run_harness(APP_JS, _rows_from(page), tmp_path)
+    assert result["scenarios"][0]["noMatchHidden"] is True      # no filter, 259 rows
+    assert result["scenarios"][6]["noMatchHidden"] is False     # a filter, no rows
+    # The same script over no rows at all, with no filter set: still silent.
+    empty = _run_harness(APP_JS, [], tmp_path)
+    assert empty["scenarios"][0]["noMatchHidden"] is True
+    assert empty["scenarios"][6]["noMatchHidden"] is False      # a filter was set
+
+
+# The reviewer's own two edits, each a live honesty defect that 328 tests missed.
+MUTATIONS = [
+    ("rows filtered to are the rows hidden",
+     "      group.hidden = !ok;", "      group.hidden = ok;"),
+    ("the no-match line shows while rows do match",
+     "noMatch.hidden = shown !== 0 || !filtering;",
+     "noMatch.hidden = shown === 0 || !filtering;"),
+]
+
+
+@needs_node
+@pytest.mark.parametrize("old,new", [(m[1], m[2]) for m in MUTATIONS],
+                         ids=[m[0] for m in MUTATIONS])
+def test_executing_the_script_catches_the_mutations_the_markup_tests_missed(
+        tmp_path, page, old, new):
+    """Proof by injection, as every other guard here is proved.
+
+    The mutation is asserted to be IN the file that is run: a replacement that
+    silently matched nothing would leave the real script running and produce a
+    green result that reads as proof. That failure mode is the reason this test
+    exists at all.
+    """
+    source = APP_JS.read_text("utf-8")
+    assert source.count(old) == 1, f"app.js no longer contains {old!r}"
+    mutated = source.replace(old, new)
+    assert new in mutated and old not in mutated
+    script = tmp_path / "app.js"
+    script.write_text(mutated, "utf-8")
+    assert script.read_text("utf-8") != source
+    rows = _rows_from(page)
+    assert _disagreements(rows, _run_harness(script, rows, tmp_path)) != []
