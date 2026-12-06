@@ -63,6 +63,11 @@ SKELETON = "CNP0144618.5"       # connectivity class: six ChEMBL forms and a ran
 PAPAVERINE = "CNP0102713.0"     # measured, strongest value a screening readout
 FILTERED_OUT = "CNP0138044.0"   # dropped before ChEMBL: never looked up, not "no data"
 
+# The canary: a plant none of the above was tuned against. Its numbers are its
+# own committed file's, and they are deliberately nothing like poppy's.
+FOXGLOVE = "/plant/digitalis-purpurea"
+FOXGLOVE_SURVIVORS = 179        # of 217 held; poppy's are 259 of 366
+
 
 def compound_url(identifier: str) -> str:
     return f"{POPPY}/{identifier}"
@@ -172,6 +177,28 @@ def test_plant_page_renders_the_committed_result():
     assert r.status_code == 200
     assert "APPROVED DRUG" in r.text and "morphine" in r.text
     assert r.text.count('<tbody class="compound"') == SURVIVORS
+
+
+def test_a_second_plant_renders_from_its_committed_result():
+    """Foxglove, the first plant nobody tuned anything against.
+
+    Every threshold, sentence and verdict in this project was written while
+    looking at poppy. This asserts the page renders a result it never saw during
+    that work, off the disk, with no call to anything -- and it is why the
+    foxglove result is committed data like poppy's rather than a live fetch.
+    """
+    r = client.get(FOXGLOVE)
+    assert r.status_code == 200 and "Digitalis purpurea" in r.text
+    assert r.text.count('<tbody class="compound"') == FOXGLOVE_SURVIVORS
+    # Its own digoxin and digitoxin are approved drugs, so the family rule fires
+    # here, and the outage path reaches a committed file for the first time.
+    assert "APPROVED DRUG" in r.text and "digoxin" in r.text
+    assert "NO VERDICT" in r.text
+
+
+def test_index_now_lists_both_plants():
+    body = client.get("/").text
+    assert "Papaver somniferum" in body and "Digitalis purpurea" in body
 
 
 def test_unknown_slug_is_a_helpful_404():
@@ -543,6 +570,19 @@ def _absent(html: str) -> list[str]:
 def test_the_page_carries_every_piece_of_its_honesty_furniture(page):
     """Not "an element with this class exists": the words themselves."""
     assert _absent(page) == []
+
+
+def test_the_second_plant_s_page_carries_the_same_furniture():
+    """The furniture is the page's, not poppy's.
+
+    Every sentence in REQUIRED_ON_THE_PAGE was chosen while reading one plant's
+    output, and a guard that only ever ran against that plant proves the page
+    renders poppy honestly, not that it renders honestly. Foxglove is the first
+    evidence of the second, and it carries a row shape poppy has none of: nine
+    compounds whose verdict is an outage.
+    """
+    html = client.get(FOXGLOVE).text
+    assert _absent(html) == []
 
 
 def _page_with_template_edited(tmp_path, monkeypatch, old: str, new: str,
