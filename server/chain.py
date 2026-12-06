@@ -985,12 +985,36 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                                        f"approval: {reason}" for reason in artifact]
                                       if measured else [])}
 
-    if artifact and measured:
+    # `strong` is computed HERE, above the artifact branch, because the artifact
+    # branch needs it. It used to be computed below, and the branch therefore
+    # tested `measured` -- which is a weaker claim than the heuristic needs.
+    strong = measured and m["proteins_at_1uM_or_better"] > 0
+
+    # PROBABLY AN ASSAY ARTIFACT requires `strong`, not merely `measured`.
+    #
+    # The Task 11 collision analysis of the foxglove run: 16 committed rows -- 9
+    # foxglove, 7 poppy -- read "Probable assay artifact" while nothing about
+    # them reached 1 uM. Leucosceptoside A's entire measured record is one 4.72
+    # IC50 against Protein kinase C alpha, about 19 uM; Gitoxigenin and phthalic
+    # acid have no quantified value at all, only screening readouts.
+    #
+    # The heuristic exists to explain away an APPARENT POSITIVE -- a compound
+    # that looks active and probably is not. Where nothing reached 1 uM there is
+    # no apparent positive to explain away, so the label asserts an event that
+    # never happened. Worse, it takes from these rows the claim they did earn:
+    # they were tested and they were not active. "no data", "no activity" and
+    # "an outage" are three distinct claims in this tool, and these 16 rows were
+    # being denied the middle one.
+    #
+    # So the artifact signal is demoted to a caveat on MEASURED, NOT ACTIVE
+    # rather than discarded -- the same move 1e7264a made for approval. The
+    # caveat says the signal is recorded and NOT applied, and says why, so it
+    # cannot be read as "this compound looked active". The family mark is still
+    # carried, by that branch's own wording, from the same _family_drug source.
+    if artifact and strong:
         return {"verdict": "PROBABLY AN ASSAY ARTIFACT",
                 "headline": f"Probable assay artifact {DASH} {counts}, {tails[0]}.",
                 "because": artifact + because, "caveats": caveats + not_a_new_lead}
-
-    strong = measured and m["proteins_at_1uM_or_better"] > 0
 
     if measured and not strong:
         # Something WAS measured, and it was weak. Calling this "nothing
@@ -1005,7 +1029,13 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                 # nothing in the committed file -- it closes the same blind spot.
                 "caveats": caveats + ([f"skeleton family {skeleton} does contain an approved "
                                        f"drug ({family_drug}), so this may be a "
-                                       f"less active relative of it"] if family_drug else [])}
+                                       f"less active relative of it"] if family_drug else [])
+                # The demoted artifact signal, beside the verdict and not behind a
+                # click. It is gated on `artifact`, which only the rows that used
+                # to carry the artifact verdict can satisfy here, so no existing
+                # MEASURED, NOT ACTIVE row gains a sentence.
+                + [f"recorded, not applied; nothing here reached 1 uM, so there is no apparent "
+                   f"activity for it to explain away: {reason}" for reason in artifact]}
 
     if strong and exact:
         # The headline reports what was measured and nothing else: the QED below

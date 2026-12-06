@@ -150,6 +150,102 @@ def test_nineteen_potent_proteins_is_not_yet_an_artifact(compound):
     assert verdict(c, {})["verdict"] == "MEASURED ACTIVITY, NOT A DRUG"
 
 
+def test_a_compound_nothing_measured_as_active_is_not_an_assay_artifact(compound):
+    """The artifact heuristic needs an apparent positive to explain away.
+
+    Task 11's collision analysis: 16 committed rows -- 9 foxglove, 7 poppy --
+    read "Probable assay artifact" while `at_1uM_or_better` was 0. The whole
+    measured record of Leucosceptoside A (CNP0176064.2) is one 4.72 IC50 against
+    Protein kinase C alpha, around 19 uM. Nothing about it ever looked active,
+    so there was no apparent positive for the heuristic to be about -- and the
+    label simultaneously denied the row the claim it had earned, that it was
+    tested and was not active. "no data", "no activity" and "an outage" are
+    three distinct claims here, and these rows were refused the middle one.
+
+    So the gate is `strong`, not `measured`. A PAINS substructure over a weak
+    real value is a caveat, not a verdict.
+    """
+    c = compound(pains=["catechol_A(92)"], proteins_with_potency=1,
+                 proteins_at_1uM_or_better=0,
+                 best=[{"pchembl": 4.72, "type": "IC50", "target": "Protein kinase C alpha type",
+                        "organism": "Homo sapiens", "target_chembl_id": "CHEMBL299",
+                        "uniprot": ["P17252"], "form": "CHEMBL1"}])
+    v = verdict(c, {})
+    assert v["verdict"] == "MEASURED, NOT ACTIVE"
+    # The claim it earned, in the headline, which is where a reader looks first.
+    assert "Measured and not active" in v["headline"]
+    assert "a negative result, not missing data" in v["headline"]
+    assert "artifact" not in v["headline"] and "PAINS" not in v["headline"]
+    assert v["because"][-1] == "potency values exist but none reaches 1 uM"
+
+
+def test_the_demoted_artifact_signal_is_kept_and_says_it_is_not_applied(compound):
+    """Demoted, not discarded -- and it must not imply the compound looked active.
+
+    The caveat states in its own words that the signal is recorded and NOT
+    applied, and why: nothing reached 1 uM, so there is no apparent activity for
+    it to explain away. It renders beside the verdict, in `caveats`, which the
+    page and the CLI both print next to the headline.
+    """
+    c = compound(screening_only=True, proteins_with_potency=1, proteins_at_1uM_or_better=0)
+    v = verdict(c, {})
+    assert v["verdict"] == "MEASURED, NOT ACTIVE"
+    demoted = [x for x in v["caveats"] if "screening readout" in x]
+    assert len(demoted) == 1
+    assert demoted[0].startswith("recorded, not applied; nothing here reached 1 uM, so there "
+                                 "is no apparent activity for it to explain away: ")
+    # Not one word of it asserts activity, apparent or otherwise.
+    assert "looked active" not in demoted[0]
+    assert "apparent activity for it to explain away" in demoted[0]
+
+
+def test_every_artifact_reason_survives_the_demotion(compound):
+    """All of them, not just the first: the verdict used to quote `artifact`
+    whole into `because`, so a demotion that kept only tails[0] would lose a
+    reason the reader was previously told."""
+    c = compound(pains=["catechol_A(92)"], screening_only=True, proteins_with_potency=2,
+                 proteins_at_1uM_or_better=0)
+    v = verdict(c, {})
+    assert v["verdict"] == "MEASURED, NOT ACTIVE"
+    demoted = [x for x in v["caveats"] if "recorded, not applied;" in x]
+    assert len(demoted) == 2
+    assert any("PAINS substructure (catechol_A(92))" in x for x in demoted)
+    assert any("screening readout" in x for x in demoted)
+
+
+def test_a_weak_row_without_an_artifact_signal_gains_no_caveat(compound):
+    """The demotion is gated on `artifact`, so it reaches only rows that would
+    have carried the artifact verdict. The 25 poppy rows already reading
+    MEASURED, NOT ACTIVE must not gain a sentence."""
+    v = verdict(compound(proteins_with_potency=2, proteins_at_1uM_or_better=0), {})
+    assert v["verdict"] == "MEASURED, NOT ACTIVE"
+    assert not [x for x in v["caveats"] if "recorded, not applied;" in x]
+
+
+def test_one_protein_at_1uM_still_reaches_the_artifact_verdict(compound):
+    """The gate is `> 0`, not a new threshold. A single potent reading is an
+    apparent positive, which is exactly what the heuristic is for, so the 25
+    rows that kept the verdict keep it."""
+    c = compound(pains=["catechol_A(92)"], proteins_at_1uM_or_better=1)
+    v = verdict(c, {})
+    assert v["verdict"] == "PROBABLY AN ASSAY ARTIFACT"
+    assert not [x for x in v["caveats"] if "recorded, not applied;" in x]
+
+
+def test_the_demoted_row_still_carries_its_family_mark(compound):
+    """A compound whose family contains an approved drug stays marked, whichever
+    branch it lands in. Of the 16, CNP0236036.3 is the one in a drug family
+    (noscapine); it must not arrive unmarked, and the mark comes from the same
+    _family_drug source as the verdict it left."""
+    c = compound(identifier="CNP0236036.3", screening_only=True, proteins_with_potency=1,
+                 proteins_at_1uM_or_better=0)
+    v = verdict(c, {"CNP0236036": "noscapine (CHEMBL364713)"})
+    assert v["verdict"] == "MEASURED, NOT ACTIVE"
+    assert any("noscapine (CHEMBL364713)" in x for x in v["caveats"])
+    # And the demoted signal is beside it, not instead of it.
+    assert any("recorded, not applied;" in x for x in v["caveats"])
+
+
 def test_top_screening_record_adds_caveat_without_demoting(compound):
     v = verdict(compound(top_is_screening=True), {})
     assert v["verdict"] == "MEASURED ACTIVITY, NOT A DRUG"
