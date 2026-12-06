@@ -360,10 +360,21 @@ def step3_molecules(compounds: list[dict]) -> None:
                              if s.get("shortName") == "chembl"})
     wanted = sorted({cid for ids in loose.values() for cid in ids})  # every form, not the first
     by_id: dict[str, dict] = {}
+    # Ids this call could not answer for. `(data or {})` used to swallow the
+    # failure: the forms simply did not arrive, and a class whose members ChEMBL
+    # never described read as a class with fewer members, or as no match at all.
+    # That is an outage wearing absence's clothes, which is the one thing this
+    # file may not do, so the ids are recorded and their keys reported as an
+    # outage below.
+    unanswered_ids: set[str] = set()
     for i in range(0, len(wanted), 40):
+        batch_ids = wanted[i:i + 40]
         data = fetch("3b", "ChEMBL", f"{CHEMBL}/molecule.json?limit=100"
-                     f"&molecule_chembl_id__in={','.join(wanted[i:i + 40])}")
-        for mol in (data or {}).get("molecules", []):
+                     f"&molecule_chembl_id__in={','.join(batch_ids)}")
+        if data is None:
+            unanswered_ids.update(batch_ids)
+            continue
+        for mol in data["molecules"]:
             by_id[mol["molecule_chembl_id"]] = mol
 
     def lookup_failed(database: str) -> dict:
@@ -376,6 +387,10 @@ def step3_molecules(compounds: list[dict]) -> None:
                    "forms": [{"molecule": found[key]}]}
         elif key in failed:
             rec = lookup_failed(failed[key])
+        elif any(cid in unanswered_ids for cid in loose.get(key) or ()):
+            # UniChem named the class; ChEMBL did not answer for part of it, so
+            # the range across the class is unknown rather than narrower.
+            rec = lookup_failed("ChEMBL")
         elif loose.get(key):
             forms = [{"molecule": by_id[cid]} for cid in loose[key] if cid in by_id]
             rec = ({"match": "connectivity class", "evidence_level": "skeleton",

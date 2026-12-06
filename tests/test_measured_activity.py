@@ -79,6 +79,34 @@ def _fake_fetch(answers):
 KEY = "AAAAAAAAAAAAAA-BBBBBBBBBB-C"
 
 
+def test_a_failed_form_lookup_is_an_outage_not_a_smaller_class(monkeypatch):
+    """`(data or {})` used to swallow this call's failure.
+
+    UniChem named two ChEMBL members of the connectivity class and ChEMBL then
+    did not answer for them. The forms simply did not arrive, so the class read
+    as one with no members -- "lookup failed" with nothing saying a database had
+    gone down, or, had one of two batches answered, as a class with half its
+    members and a range computed over the half that came back. That is an outage
+    wearing absence's clothes.
+    """
+    from server import chain
+    monkeypatch.setattr(chain, "fetch", _fake_fetch({
+        ("3a", "ChEMBL"): {"molecules": []},                      # no exact match
+        ("3b", "UniChem"): {"sources": [{"compoundId": "CHEMBL1", "shortName": "chembl"},
+                                        {"compoundId": "CHEMBL2", "shortName": "chembl"}]},
+        ("3b", "ChEMBL"): None,                                   # ... and ChEMBL refuses
+    }))
+    compounds = _molecules(KEY)
+    chain.step3_molecules(compounds)
+    rec = compounds[0]["chembl"]
+    assert rec["match"] == "lookup failed"
+    assert rec["database"] == "ChEMBL"      # ChEMBL is what failed here, and it is named
+    assert rec["forms"] == []
+    # And it reaches a reader as an outage rather than as an empty class.
+    m = measured_activity(rec, {})
+    assert present.is_outage(m["state"]) and "aggregates" not in m
+
+
 def test_a_failed_connectivity_search_names_unichem(monkeypatch):
     from server import chain
     monkeypatch.setattr(chain, "fetch", _fake_fetch({
