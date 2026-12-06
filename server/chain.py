@@ -655,12 +655,24 @@ def step4_uniprot(targets: dict[str, dict]) -> dict:
                          if t["target_type"] == "SINGLE PROTEIN"
                          for k in t.get("target_components", []) if k.get("accession")})
     out: dict[str, dict] = {}
+    # Accessions UniProt did not answer for.
+    #
+    # `(data or {})` swallowed a failed batch here exactly as it did in step 3b:
+    # the proteins did not arrive, `returned` came out short, and the page then
+    # rendered the shortfall as "NOT RESOLVED (obsolete or merged)" -- telling a
+    # reader the accession is dead when UniProt had simply not answered. That is
+    # a failure reported as absence of data, which is the one rule this project
+    # is built on. They are counted apart now, and said apart.
+    unanswered: list[str] = []
     for i in range(0, len(accessions), 50):
         batch = accessions[i:i + 50]
         q = urllib.parse.quote(" OR ".join(f"accession:{a}" for a in batch))
         data = fetch("4", "UniProt", f"{UNIPROT_SEARCH}?query={q}&size=500"
                      f"&fields={UNIPROT_FIELDS}&format=json")
-        for r in (data or {}).get("results", []):
+        if data is None:
+            unanswered.extend(batch)
+            continue
+        for r in data.get("results", []):
             names = r.get("proteinDescription", {}).get("recommendedName", {})
             function = next((t["value"] for c in r.get("comments", [])
                              if c.get("commentType") == "FUNCTION"
@@ -678,7 +690,7 @@ def step4_uniprot(targets: dict[str, dict]) -> dict:
                              if x.get("database") == "Reactome"],
                 "record": f"https://www.uniprot.org/uniprotkb/{r['primaryAccession']}",
             }
-    return {"proteins": out, "asked_about": len(accessions)}
+    return {"proteins": out, "asked_about": len(accessions), "unanswered": sorted(unanswered)}
 
 
 # ------------------------------------------------------------------- verdicts
@@ -1176,6 +1188,9 @@ def build_result(query: str, s1: dict, s2: dict, compounds: list[dict], survivor
         },
         "step4_uniprot": {
             "asked_about": s4["asked_about"], "returned": len(s4["proteins"]),
+            # Kept apart from the shortfall, so the page can say which it is: an
+            # accession UniProt did not answer for is not an obsolete accession.
+            "unanswered": len(s4.get("unanswered") or []),
             "reviewed": sum(1 for p in s4["proteins"].values() if p["reviewed"]),
             "with_function": sum(1 for p in s4["proteins"].values() if p["function"]),
             "with_reactome": sum(1 for p in s4["proteins"].values() if p["reactome"]),

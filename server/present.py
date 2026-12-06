@@ -1059,10 +1059,20 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
         "key": "uniprot",
         "title": "STEP 4  UniProt  what are those proteins, exactly?",
         "lines": [
+            # Three quantities, not two. An accession UniProt did not answer for
+            # is not an obsolete one: the shortfall used to be reported whole as
+            # "NOT RESOLVED (obsolete or merged)", which told a reader a protein
+            # was dead whenever a batch had failed. An outage and a retired
+            # accession are different claims, so they are counted and printed
+            # apart. `unanswered` is absent from a file written before it was
+            # kept, where the two cannot be separated after the fact.
             f"{agree(s4['asked_about'], 'accession')} on SINGLE PROTEIN targets asked about; "
             f"{s4['returned']} returned"
-            + (f"; {s4['asked_about'] - s4['returned']} NOT RESOLVED (obsolete or merged)"
-               if s4["returned"] < s4["asked_about"] else ""),
+            + (f"; {s4['unanswered']} NOT ANSWERED by UniProt (an outage, not a dead "
+               f"accession)" if s4.get("unanswered") else "")
+            + (f"; {s4['asked_about'] - s4['returned'] - (s4.get('unanswered') or 0)} "
+               f"NOT RESOLVED (obsolete or merged)"
+               if s4["returned"] + (s4.get("unanswered") or 0) < s4["asked_about"] else ""),
             f"reviewed (SwissProt): {s4['reviewed']}; with a function annotation: "
             f"{s4['with_function']}; with Reactome pathways: {s4['with_reactome']}",
             # Which species a measurement came from is evidence about what the

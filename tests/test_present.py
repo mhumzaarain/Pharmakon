@@ -388,6 +388,55 @@ def test_the_organism_tally_discloses_what_it_leaves_out(poppy):
     assert present._organism_remainder({"returned": 3, "organisms": {"Homo sapiens": 3}}) == 0
 
 
+def test_an_accession_uniprot_did_not_answer_for_is_not_called_obsolete(poppy):
+    """A failure may not be rendered as a fact about the data.
+
+    The shortfall between accessions asked about and proteins returned used to
+    be reported whole as "NOT RESOLVED (obsolete or merged)", so a failed
+    UniProt batch told a reader those proteins were retired. An outage and a
+    dead accession are different claims.
+    """
+    def step4_line(s4):
+        result = dict(poppy, step4_uniprot={**poppy["step4_uniprot"], **s4})
+        return next(line for s in plant_view(result)["steps"] for line in s["lines"]
+                    if "SINGLE PROTEIN targets asked about" in line)
+
+    # 439 asked about, 430 returned, 9 of them because UniProt did not answer.
+    outage = step4_line({"returned": 430, "unanswered": 9})
+    assert "9 NOT ANSWERED by UniProt (an outage, not a dead accession)" in outage
+    assert "NOT RESOLVED" not in outage
+
+    # Both at once stay two separate claims with their own counts.
+    both = step4_line({"returned": 428, "unanswered": 9})
+    assert "9 NOT ANSWERED by UniProt (an outage, not a dead accession)" in both
+    assert "2 NOT RESOLVED (obsolete or merged)" in both
+
+    # A genuine shortfall with nothing unanswered still reads as it always did.
+    assert "3 NOT RESOLVED (obsolete or merged)" in step4_line({"returned": 436,
+                                                                "unanswered": 0})
+    # And the committed file, where everything was answered, says neither.
+    whole = step4_line({})
+    assert "NOT RESOLVED" not in whole and "NOT ANSWERED" not in whole
+
+
+def test_step4_records_the_accessions_uniprot_did_not_answer_for(monkeypatch):
+    """`(data or {})` swallowed the failure, so the count simply came out short."""
+    from server import chain
+    targets = {"CHEMBL1": {"target_type": "SINGLE PROTEIN",
+                           "target_components": [{"accession": "P00001"},
+                                                 {"accession": "P00002"}]}}
+    monkeypatch.setattr(chain, "fetch", lambda *a, **k: None)
+    s4 = chain.step4_uniprot(targets)
+    assert s4["asked_about"] == 2 and s4["proteins"] == {}
+    assert s4["unanswered"] == ["P00001", "P00002"]
+
+    # It answers: one protein is there, and nothing is claimed about the other.
+    monkeypatch.setattr(chain, "fetch", lambda *a, **k: {"results": [
+        {"primaryAccession": "P00001", "entryType": "UniProtKB reviewed (Swiss-Prot)"}]})
+    s4 = chain.step4_uniprot(targets)
+    assert list(s4["proteins"]) == ["P00001"] and s4["unanswered"] == []
+
+
 # --------------------------------------------------- the count and its noun
 def test_agree_makes_the_noun_follow_the_count():
     assert present.agree(1, "protein") == "1 protein"
