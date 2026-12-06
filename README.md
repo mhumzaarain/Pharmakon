@@ -141,24 +141,24 @@ distinct state: `ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')`.
 
 ## Run it
 
-Two commands. You need Python 3.11+ and git.
+Two commands. You need Python 3.13+, [uv](https://docs.astral.sh/uv/) and git.
 
 ```bash
-pip install -r requirements.txt     # rdkit
-python server/chain.py              # opium poppy, from the committed result
+uv sync                             # installs the locked dependencies into .venv
+uv run python server/chain.py       # opium poppy, from the committed result
 ```
 
 That prints the whole chain with **zero API calls**, in about a second. To see
 morphine's record and where it landed:
 
 ```bash
-python server/chain.py --show morphine,codeine,papaverine
+uv run python server/chain.py --show morphine,codeine,papaverine
 ```
 
 ### Running a plant that does not ship with a result
 
 ```bash
-python server/chain.py "Chelidonium majus"
+uv run python server/chain.py "Chelidonium majus"
 ```
 
 **The first run for a new plant is slow** — several hundred HTTP calls to five
@@ -168,7 +168,7 @@ run of that plant is instant**. When it finishes it writes
 `data/results/<plant>.json`; commit that file and the plant ships ready for
 everyone else. `--refresh` re-fetches a plant that already has a result.
 
-`python server/chain.py --list` shows which plants ship ready.
+`uv run python server/chain.py --list` shows which plants ship ready.
 
 ### What is committed and what is not
 

@@ -2,6 +2,9 @@
 name = "pharmakon"
 version = "0.1.0"
 description = "Ask public chemistry databases which of a plant's compounds look like drug candidates."
+# A choice, not a technical requirement: no 3.13-only features are used, but 3.13.7 is
+# the only interpreter in which the tests pass and the snapshot was generated.
+# Widening the floor extends verified coverage; it does not defeat a constraint.
 requires-python = ">=3.13"
 dependencies = [
     "rdkit",
@@ -11,14 +14,20 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff", "httpx"]
 
 [tool.ruff]
 line-length = 100
 
 [tool.ruff.lint]
-# Long prose sentences are built across source lines by implicit string
-# concatenation; that is the house style, so ISC004 is the one exemption.
+# Long prose sentences are built across source lines by implicit string concatenation,
+# so ISC004 is the one exemption. The rule exists to catch a missing comma, and here
+# that hazard is real: NO_DATA_SENTENCES, `caveats` and `because` are lists of prose
+# strings, so a dropped comma would silently merge two sentences into one false claim.
+# Mitigation: a merged sentence changes rendered output, which the byte-exact snapshot
+# catches, and test_poppy_verdicts_rederive_from_stored_evidence compares stored against
+# computed verdicts. Both cover only text the poppy data actually exercises; a sentence
+# never rendered for poppy is covered only by the direct unit tests in test_verdict.py.
 ignore = ["ISC004"]
 
 [tool.pytest.ini_options]
