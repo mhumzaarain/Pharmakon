@@ -3,8 +3,15 @@ import collections
 
 import pytest
 
-from server.chain import (NO_DATA_SENTENCES, POTENT, PROMISCUOUS_PROTEINS, VERDICTS,
-                          _no_data_phrase, _no_data_sentences, verdict)
+from server.chain import (
+    NO_DATA_SENTENCES,
+    POTENT,
+    PROMISCUOUS_PROTEINS,
+    VERDICTS,
+    _no_data_phrase,
+    _no_data_sentences,
+    verdict,
+)
 
 MORPHINE_FORM = {"chembl_id": "CHEMBL70", "first_approval": 1984,
                  "pref_name": "MORPHINE", "max_phase": 4.0}
@@ -446,7 +453,7 @@ def test_the_artifact_headline_states_the_promiscuity_count_when_that_is_the_tri
 def test_no_headline_merges_drug_likeness_into_the_activity_sentence(compound):
     """Two separate claims, never one score. QED and Lipinski belong to the
     structure; the headline reports what was measured."""
-    for _name, h in _headlines(compound).items():
+    for h in _headlines(compound).values():
         assert "QED" not in h and "Lipinski" not in h
 
 

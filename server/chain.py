@@ -1058,7 +1058,7 @@ def _compound_record(c: dict) -> dict:
     for key in ("dropped", "drug_likeness", "verdict"):
         if key in c:
             out[key] = c[key]
-    if "chembl" in c and c["chembl"]:
+    if c.get("chembl"):
         out["chembl"] = {k: c["chembl"].get(k)
                          for k in ("match", "evidence_level", "forms_in_chembl")}
     if "activity" in c:

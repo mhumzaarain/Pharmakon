@@ -1,5 +1,5 @@
 """Pins what measured_activity() and _form_stats() do today."""
-from server.chain import measured_activity, _form_stats
+from server.chain import _form_stats, measured_activity
 
 OUTAGE = "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')"
 P = "SINGLE PROTEIN"
