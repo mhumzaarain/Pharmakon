@@ -1147,11 +1147,34 @@ def build_result(query: str, s1: dict, s2: dict, compounds: list[dict], survivor
 
 
 # ---------------------------------------------------------------------- print
-# Not one sentence below is written here. Every string a reader sees is built in
-# present.py, which the page (Tasks 9-11) calls for the same strings; what stays
-# here is terminal layout -- column widths, the 24-character name column, the
-# 90-character example clip, indentation -- and two raw numeric dumps whose exact
-# shape the render snapshot froze, each marked where it appears.
+# Not one sentence below is written here, and not one value below is formatted
+# here either. Every string a reader sees is built in present.py, which the page
+# calls for the same strings; what stays here is terminal layout -- column
+# widths, the 24-character name column, the 90-character example clip,
+# indentation.
+#
+# The line between the two is: padding and clipping a string to a column is
+# layout; deciding how a number is written, or which word stands for a value, is
+# a claim. row() used to do the second -- "QED 0.70" and "PAINS YES" where the
+# page said "0.7" and "none" -- so the terminal and the page described one
+# compound in two independently composed ways. Both were true. That is exactly
+# the drift that cannot be allowed to be possible, so the cells come from
+# present.drug_likeness_cells now and only their widths are decided here.
+# Alignment is layout too: numbers to the right so their digits line up, the
+# PAINS substructure to the left because it is a name. 18 is the longest name
+# in this data ("anil_di_alk_C(246)"); a longer one widens its row rather than
+# being cut, because what matched is the whole point of printing it.
+DRUG_LIKENESS_WIDTHS = {"qed": ">4", "mw": ">6", "logp": ">5", "lipinski_violations": ">1",
+                        "pains_text": "<18"}
+# What those cells occupy once their headings and the two-space gaps are counted,
+# so the header rule above the table is padded to the same width by arithmetic
+# rather than by a number somebody kept in step by hand.
+DRUG_LIKENESS_WIDTH = (
+    sum(len(heading) + 1 + int(DRUG_LIKENESS_WIDTHS[key][1:])
+        for key, heading, _write in present.DRUG_LIKENESS_COLUMNS)
+    + 2 * (len(present.DRUG_LIKENESS_COLUMNS) - 1))
+
+
 def row(v: dict) -> str:
     """One line of the side-by-side table, from one present.compound_view.
 
@@ -1159,9 +1182,9 @@ def row(v: dict) -> str:
     whole, because the page shows the same string and a clipped name is data
     loss. The two columns are padded apart and never summed.
     """
-    d, a = v["drug_likeness"], v["activity"]
-    left = (f"QED {d['qed']:.2f}  MW {d['mw']:>6}  logP {d['logp']:>5}  "
-            f"Ro5 viol {d['lipinski_violations']}  PAINS {'YES' if d['pains'] else 'no '}")
+    a = v["activity"]
+    left = "  ".join(f"{c['heading']} {c['text']:{DRUG_LIKENESS_WIDTHS.get(c['key'], '')}}"
+                     for c in v["drug_likeness"]["cells"])
     return (f"{v['label'][:24]:<24} {v['identifier']:<14} | {left} | "
             f"phase {v['phase']:<4}| {a['evidence_level']:<8}| "
             f"{present.activity_summary(a, width=3)}")
@@ -1169,7 +1192,7 @@ def row(v: dict) -> str:
 
 def detail(c: dict, proteins: dict[str, dict] | None = None) -> None:
     v = present.compound_view(c, proteins or {})
-    d, a, vd = c["drug_likeness"], v["activity"], v["verdict"]
+    a, vd = v["activity"], v["verdict"]
     print(f"\n  {v['label']}   {v['identifier']}   {v['organisms']}")
     print(f"    COCONUT   {c['inchi_key']}  {v['coconut_url']}")
     if "dropped" in v:
@@ -1187,12 +1210,11 @@ def detail(c: dict, proteins: dict[str, dict] | None = None) -> None:
         for b in vd["caveats_beside"]:
             print(f"      caveat    {b}")
     print(f"    {present.DRUG_LIKENESS_HEADING}")
-    # RDKit's numbers in RDKit's own precision, which is a terminal dump; the
-    # page reads v["drug_likeness"]. The PAINS names come from the view, because
-    # a reader must never be shown ['catechol_A(92)'] where a name belongs.
-    print(f"      QED {d['qed']}  MW {d['mw']}  logP {d['logp']}  HBD {d['hbd']}  HBA {d['hba']}  "
-          f"TPSA {d['tpsa']}  rotatable {d['rot_bonds']}  Lipinski violations "
-          f"{d['lipinski_violations']}  PAINS {v['drug_likeness']['pains_text']}")
+    # Every number RDKit computed, written the way the page writes it. This was
+    # a second hand-composed dump -- "QED 0.7 ... Lipinski violations 0" -- and
+    # it disagreed with both the table above it and the page.
+    print("      " + "  ".join(f"{c['heading']} {c['text']}"
+                               for c in v["drug_likeness"]["all_cells"]))
     print(f"    {present.ACTIVITY_HEADING}")
     if not a["match_line"]:
         print(f"      {a['state']}")
@@ -1251,7 +1273,8 @@ def render(result: dict, show: str = "", top: int = 20, live: bool = False) -> N
         print()
 
     print(view["table"]["title"])
-    print(f"{cols['compound']:<24} {cols['identifier']:<14} | {cols['drug_likeness']:<58} | "
+    print(f"{cols['compound']:<24} {cols['identifier']:<14} | "
+          f"{cols['drug_likeness']:<{DRUG_LIKENESS_WIDTH}} | "
           f"{cols['chembl']:<10}| {cols['evidence']:<8}| {cols['activity']}")
     for v in view["rows"]:
         print(row(v))

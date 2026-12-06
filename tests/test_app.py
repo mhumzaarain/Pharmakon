@@ -391,6 +391,31 @@ def test_the_two_columns_sit_under_separate_heading_groups(page):
     assert re.search(r'(data-|class=")[^"]*(score|band|grade|rank)', page) is None
 
 
+def test_the_terminal_and_the_page_show_one_compound_the_same_way(poppy, page):
+    """The drift the single layer exists to prevent, caught live: chain.row()
+    composed its own cell text, so the terminal said "QED 0.70 ... PAINS no"
+    where the page said "0.7 ... none" -- two renderings of one compound,
+    both true, neither derived from the other.
+
+    Cell for cell, all 259 rows, in one pass: what the page places and what the
+    terminal prints are now the same strings, because both are
+    present.drug_likeness_cells'.
+    """
+    from server.chain import row
+    rows = present.plant_view(poppy)["rows"]
+    on_page = re.findall(r'<td class="number group-structure cell-(\w+)">([^<]*)</td>', page)
+    expected = [(c["key"], as_rendered(c["text"])) for v in rows
+                for c in v["drug_likeness"]["cells"]]
+    assert on_page == expected
+    assert len(on_page) == SURVIVORS * 5
+    for v in rows:
+        line = row(v)
+        for c in v["drug_likeness"]["cells"]:
+            assert f"{c['heading']} " in line and c["text"] in line, (c, line)
+    # The two words the terminal used to choose for itself.
+    assert "PAINS YES" not in row(rows[0]) and "0.7 " not in row(rows[0])
+
+
 def test_the_page_says_the_order_is_not_a_score_and_records_are_not_efficacy(page):
     assert "this is a sort order, not a score" in page
     assert "Volume of records measures research attention, not efficacy." in page

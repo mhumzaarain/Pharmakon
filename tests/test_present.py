@@ -411,6 +411,31 @@ def test_agree_is_a_rule_and_not_a_list_of_remembered_words():
     assert present.agree(2, "commonest", plural="commonest") == "2 commonest"
 
 
+def test_agree_is_right_about_the_words_this_domain_actually_uses():
+    """The rule alone made "specieses", and `species` is the word GBIF answers
+    the first question of every run with. A rule that is wrong on a live word
+    fails in the place a reader is most likely to look, so the irregulars this
+    vocabulary contains are looked up before the rule runs."""
+    assert present.agree(1, "species") == "1 species"       # same in both numbers
+    assert present.agree(3, "species") == "3 species"
+    assert present.agree(2, "series") == "2 series"
+    assert present.agree(2, "genus") == "2 genera"
+    assert present.agree(2, "taxon") == "2 taxa"
+    assert present.agree(2, "leaf") == "2 leaves"
+    assert present.agree(2, "criterion") == "2 criteria"
+    assert present.agree(2, "index") == "2 indices"
+    # -sis -> -ses is a rule, so it holds for the next such word as well.
+    assert present.agree(2, "analysis") == "2 analyses"
+    assert present.agree(2, "basis") == "2 bases"
+    assert present.agree(2, "hypothesis") == "2 hypotheses"
+    # A phrase pluralises its head, irregular or not.
+    assert present.agree(2, "plant species") == "2 plant species"
+    assert present.agree(2, "ChEMBL analysis") == "2 ChEMBL analyses"
+    # The noun lookup must not reach the verb: "indexes" is the verb's plural.
+    assert present.agree(1, "record", "index") == "1 record indexes"
+    assert present.agree(1, "analysis", "cover") == "1 analysis covers"
+
+
 def test_agree_makes_the_verb_follow_the_count_too():
     """"1 forms share" has two errors in it, and fixing only the noun leaves
     "1 form share"."""
@@ -475,6 +500,13 @@ def _composed_strings(result: dict) -> list[tuple[str, str]]:
             out += [(f"{i}.because", s) for s in v["because"]]
             out += [(f"{i}.caveat", s) for s in v["caveats"]]
     out += [(f"PAGE.{k}", s) for k, s in present.PAGE.items()]
+    # The page's own sentences, which live outside plant_view and were outside
+    # this sweep until `result_entry` shipped "1 compounds survive the filter".
+    out.append(("result_entry", present.result_entry(result)["text"]))
+    out.append(("unknown_plant", present.unknown_plant("x", ["a"])))
+    out.append(("unreadable_result", present.unreadable_result("x.json: stale")))
+    out += [(f"refusal.{code}", present.refusal(code)) for code in (404, 405, 500)]
+    out.append(("page_title", present.page_title("Papaver somniferum")))
     return out
 
 
@@ -485,7 +517,12 @@ _COUNT_OF_ONE = re.compile(rf"(?<![\w.])1 ((?:{_WORD} ){{0,3}}{_WORD})")
 # after a count of 1 a VERB is supposed to end in s -- "1 form shares" is the
 # sentence `agree` exists to produce -- so these are how the sweep tells the
 # count's noun from the verb that follows it.
-_NOT_A_PLURAL = {"this", "less", "across", "its", "as", "values", "plus", "minus"}
+#
+# "values" was in this set and should never have been: it is a plural noun, and
+# stoplisting it blinded the sweep to exactly the shape chain._counts_phrase
+# hand-writes ("1 with potency values"). A stoplist of real nouns is how a sweep
+# stops finding the thing it is for.
+_NOT_A_PLURAL = {"this", "less", "across", "its", "as", "plus", "minus"}
 _SINGULAR_VERBS = {"is", "was", "has", "does", "goes", "shares", "exists", "carries",
                    "reports", "contains", "matches", "means", "says", "holds", "returns",
                    "adds", "gives", "reaches", "sits"}
@@ -524,10 +561,13 @@ def test_no_count_a_reader_sees_disagrees_with_its_noun(poppy):
     "tested against 1 single protein(s), but not one record carries a potency value",
     "1 activity records across 1 form(s)",
     "QED 0.7, 1 Lipinski violations",
+    "1 compounds survive the filter; databases answered on 2026-12-05",
+    "106 single-protein targets, 1 with potency values, and a PAINS substructure",
 ])
 def test_the_sweep_catches_a_reintroduced_disagreement(sentence):
-    """Proof by injection rather than by reading the regex: these are the six
-    shapes that actually shipped."""
+    """Proof by injection rather than by reading the regex: the six shapes that
+    actually shipped, the one the page's own index line shipped ("1 compounds
+    survive"), and the shape the "values" stoplist used to hide."""
     assert _disagreements(sentence), f"the sweep is blind to {sentence!r}"
 
 

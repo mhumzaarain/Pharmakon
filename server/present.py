@@ -182,12 +182,32 @@ FILE_SOURCE = "read from a committed result file; no API calls were made"
 # a careful claim about how much evidence exists is a reason to doubt the care
 # taken everywhere else, including in the parts a reader cannot check.
 #
-# A rule and not a table of nouns: a table is the list of words somebody
+# A rule first and not a table of nouns: a table is the list of words somebody
 # remembered, and the next count interpolated beside an unlisted one reads
 # "1 forms" again. `plural=` overrides the rule for a word that does not follow
 # it, at the one call site that needs it.
+#
+# But the rule alone said "specieses", and `species` is the word GBIF answers
+# this tool's first question with -- a rule that is wrong on a word the domain
+# uses every run is worse than a lookup, because it fails in the one place a
+# reader is sure to look. So: the irregulars this vocabulary actually contains,
+# then the rule. Latin and Greek nouns are most of them, which is what naming a
+# plant, a rank, a target or a measurement in English tends to mean.
 _SIBILANT = ("s", "x", "z", "ch", "sh")
 _VOWELS = "aeiou"
+# Same word in both numbers. "1 species" and "3 species" are both correct, and
+# no rule derives that from the spelling.
+_SAME_IN_BOTH = frozenset({"species", "series"})
+# Nouns whose plural no rule here derives. Only nouns: a verb is pluralised by
+# the rule alone, so that an entry like index -> indices can never turn
+# "1 record indexes" into "1 record indices".
+_IRREGULAR_NOUNS = {
+    "genus": "genera", "taxon": "taxa", "criterion": "criteria",
+    "phenomenon": "phenomena", "datum": "data", "leaf": "leaves", "half": "halves",
+    "index": "indices", "matrix": "matrices", "appendix": "appendices",
+    "nucleus": "nuclei", "locus": "loci", "alga": "algae", "larva": "larvae",
+    "maximum": "maxima", "minimum": "minima", "child": "children", "foot": "feet",
+}
 # Verbs are passed in the form that follows a plural subject ("share", "are"),
 # because that is the form the sentence is written in; this is what the singular
 # of each irregular looks like.
@@ -195,7 +215,7 @@ _IRREGULAR_VERBS = {"are": "is", "have": "has", "were": "was", "do": "does", "go
 
 
 def _plural(word: str) -> str:
-    """The plural of one English word, by rule."""
+    """The plural of one English word, by rule. Nouns go through _plural_noun."""
     if word.endswith(_SIBILANT):
         return word + "es"
     if word.endswith("y") and word[-2:-1].lower() not in _VOWELS:
@@ -203,10 +223,25 @@ def _plural(word: str) -> str:
     return word + "s"
 
 
+def _plural_noun(word: str) -> str:
+    """The plural of one noun: the irregulars, then the rule."""
+    low = word.lower()
+    if low in _SAME_IN_BOTH:
+        return word
+    if low in _IRREGULAR_NOUNS:
+        p = _IRREGULAR_NOUNS[low]
+        return p.capitalize() if word[:1].isupper() else p
+    # -sis -> -ses is a rule and not a list: analysis, basis, hypothesis,
+    # diagnosis, synthesis all follow it, and so does the next one.
+    if low.endswith("sis"):
+        return word[:-2] + "es"
+    return _plural(word)
+
+
 def _plural_phrase(noun: str) -> str:
     """The plural of a noun phrase: "single protein" -> "single proteins"."""
     head, _, last = noun.rpartition(" ")
-    return f"{head} {_plural(last)}" if head else _plural(last)
+    return f"{head} {_plural_noun(last)}" if head else _plural_noun(last)
 
 
 def agree(n: int, noun: str, verb: str = "", width: int = 0, plural: str | None = None) -> str:
@@ -216,6 +251,8 @@ def agree(n: int, noun: str, verb: str = "", width: int = 0, plural: str | None 
         agree(48, "protein")                 "48 proteins"
         agree(1, "ChEMBL form", "share")     "1 ChEMBL form shares"
         agree(6, "ChEMBL form", "share")     "6 ChEMBL forms share"
+        agree(3, "species")                  "3 species"
+        agree(2, "genus")                    "2 genera"
 
     `width` right-pads the number for the terminal's fixed columns, as
     `counts_phrase` does; the page passes nothing. `verb` is given in its plural
@@ -663,6 +700,18 @@ def value_text(value) -> str:
     return MISSING if value is None else f"{value}"
 
 
+def qed_text(value) -> str:
+    """QED, always to two decimals.
+
+    The terminal printed "QED 0.70" and the page "QED 0.7" for the same
+    compound, because row() formatted its own: two renderings of one number,
+    each independently composed, which is the drift this module exists to make
+    impossible. Two decimals is the more informative of the two, so it is the
+    one both readers get.
+    """
+    return MISSING if value is None else f"{value:.2f}"
+
+
 # The structure column as cells: which RDKit numbers it shows, in which order,
 # under which heading. One definition, so a table's headings and its rows cannot
 # drift apart, and so that a page gets labelled strings rather than raw floats to
@@ -673,20 +722,31 @@ def value_text(value) -> str:
 # Every heading names a property of the structure. None of them is a grade, a
 # band or a score, because combining them into one would be the invented
 # classification this column exists without.
-DRUG_LIKENESS_COLUMNS = (("qed", "QED"), ("mw", "MW"), ("logp", "logP"),
-                         ("lipinski_violations", "Ro5 violations"), ("pains_text", "PAINS"))
+#
+# The third item is how the value is written. It is here and not at the two
+# places that print it: the terminal used to show "QED 0.70  ...  PAINS no"
+# while the page showed "0.7 ... none" for the same compound -- both true, both
+# composed separately, which is the drift a single layer exists to prevent. The
+# PAINS cell names the substructure that matched, because naming what was found
+# is what this tool does everywhere else; "YES" was the terminal's own word for
+# it and said less.
+DRUG_LIKENESS_COLUMNS = (("qed", "QED", qed_text), ("mw", "MW", value_text),
+                         ("logp", "logP", value_text),
+                         ("lipinski_violations", "Ro5 violations", value_text),
+                         ("pains_text", "PAINS", value_text))
 DRUG_LIKENESS_ALL = DRUG_LIKENESS_COLUMNS + (
-    ("hbd", "HBD"), ("hba", "HBA"), ("tpsa", "TPSA"), ("rot_bonds", "rotatable bonds"))
+    ("hbd", "HBD", value_text), ("hba", "HBA", value_text), ("tpsa", "TPSA", value_text),
+    ("rot_bonds", "rotatable bonds", value_text))
 
 
 def drug_likeness_cells(d: dict, fields=DRUG_LIKENESS_COLUMNS) -> list[dict]:
     """`fields` as (key, heading, text) cells, each text already a string."""
-    return [{"key": k, "heading": h, "text": value_text(d.get(k))} for k, h in fields]
+    return [{"key": k, "heading": h, "text": write(d.get(k))} for k, h, write in fields]
 
 
 def drug_likeness_columns(fields=DRUG_LIKENESS_COLUMNS) -> list[dict]:
     """The headings alone, for a table that writes its header row once."""
-    return [{"key": k, "heading": h} for k, h in fields]
+    return [{"key": k, "heading": h} for k, h, _write in fields]
 
 
 def drug_likeness_view(d: dict) -> dict:
@@ -734,7 +794,7 @@ def compound_view(c: dict, proteins: dict[str, dict]) -> dict:
             "pains": "yes" if d.get("pains") else "no",
             "violations": (MISSING if d.get("lipinski_violations") is None
                            else f"{d['lipinski_violations']}"),
-            "qed": MISSING if d.get("qed") is None else f"{d['qed']}",
+            "qed": qed_text(d.get("qed")),
             # The marker travels with the number, here too: a data attribute that
             # dropped the star would let a page say "phase 4" about a compound
             # whose connectivity class, not itself, holds the approved form.
@@ -1100,7 +1160,7 @@ def result_entry(result: dict) -> dict:
         "query": result["query"],
         "retrieved": result["retrieved"],
         "survivors": survivors,
-        "text": f"{survivors} compounds survive the filter; "
+        "text": f"{agree(survivors, 'compound', 'survive')} the filter; "
                 f"databases answered on {result['retrieved']}",
     }
 
