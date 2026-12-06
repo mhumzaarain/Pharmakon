@@ -114,6 +114,7 @@
  "step4_uniprot": {
   "asked_about": 333,
   "returned": 333,
+  "unanswered": 0,
   "reviewed": 321,
   "with_function": 324,
   "with_reactome": 283,
@@ -142,12 +143,12 @@
  },
  "verdict_tally": {
   "NOTHING MEASURED": 126,
-  "PROBABLY AN ASSAY ARTIFACT": 21,
   "SKELETON HAS MEASURED ACTIVITY": 19,
+  "PROBABLY AN ASSAY ARTIFACT": 12,
+  "MEASURED, NOT ACTIVE": 10,
   "MEASURED ACTIVITY, NOT A DRUG": 5,
   "APPROVED DRUG": 4,
-  "PRECURSOR TO A KNOWN DRUG": 3,
-  "MEASURED, NOT ACTIVE": 1
+  "PRECURSOR TO A KNOWN DRUG": 3
  },
  "proteins": {
   "O60341": {
@@ -1607,14 +1608,16 @@
     ]
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 2 single-protein targets, 1 with a potency value, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 2 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays",
      "2 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 4.72 IC50 against Protein kinase C alpha type [Homo sapiens]"
+     "strongest: pChEMBL 4.72 IC50 against Protein kinase C alpha type [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
-    "caveats": []
+    "caveats": [
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+    ]
    },
    "chembl": {
     "match": "exact",
@@ -1752,14 +1755,16 @@
     ]
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 4 single-protein targets, 2 with potency values, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 4 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays",
      "4 single proteins tested, 2 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 5.34 IC50 against Protein kinase C alpha type [Homo sapiens]"
+     "strongest: pChEMBL 5.34 IC50 against Protein kinase C alpha type [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
-    "caveats": []
+    "caveats": [
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+    ]
    },
    "chembl": {
     "match": "exact",
@@ -2071,14 +2076,16 @@
     ]
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 1 single-protein target, 1 with a potency value, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays",
      "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 4.61 IC50 against Protein kinase C alpha type [Homo sapiens]"
+     "strongest: pChEMBL 4.61 IC50 against Protein kinase C alpha type [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
-    "caveats": []
+    "caveats": [
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+    ]
    },
    "chembl": {
     "match": "exact",
@@ -3072,15 +3079,16 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 13 single-protein targets, 1 with a potency value, best value from a screening assay.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 13 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target",
      "13 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 5.3 Potency against Ras-related protein Rab-9A [Homo sapiens]"
+     "strongest: pChEMBL 5.3 Potency against Ras-related protein Rab-9A [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight"
+     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -3355,14 +3363,16 @@
     ]
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 1 single-protein target, 1 with a potency value, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays",
      "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 4.83 IC50 against Protein kinase C alpha type [Homo sapiens]"
+     "strongest: pChEMBL 4.83 IC50 against Protein kinase C alpha type [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
-    "caveats": []
+    "caveats": [
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+    ]
    },
    "chembl": {
     "match": "exact",
@@ -5035,14 +5045,16 @@
     ]
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 2 single-protein targets, 2 with potency values, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 2 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays",
      "2 single proteins tested, 2 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 5.72 IC50 against Protein kinase C alpha type [Homo sapiens]"
+     "strongest: pChEMBL 5.72 IC50 against Protein kinase C alpha type [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
-    "caveats": []
+    "caveats": [
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+    ]
    },
    "chembl": {
     "match": "exact",
@@ -8194,14 +8206,16 @@
     ]
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 2 single-protein targets, 2 with potency values, and a PAINS substructure (quinone_A(370)) that produces apparent activity in unrelated assays.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 2 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "PAINS substructure (quinone_A(370)): known to produce apparent activity in many unrelated assays",
      "2 single proteins tested, 2 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 5.0 IC50 against Neutrophil elastase [Homo sapiens]"
+     "strongest: pChEMBL 5.0 IC50 against Neutrophil elastase [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
-    "caveats": []
+    "caveats": [
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (quinone_A(370)): known to produce apparent activity in many unrelated assays"
+    ]
    },
    "chembl": {
     "match": "exact",
@@ -15094,15 +15108,16 @@
     ]
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 1 single-protein target, 1 with a potency value, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays",
      "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 4.83 IC50 against Protein kinase C alpha type [Homo sapiens]"
+     "strongest: pChEMBL 4.83 IC50 against Protein kinase C alpha type [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's"
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
     ]
    },
    "chembl": {
@@ -16935,15 +16950,16 @@
     ]
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 2 single-protein targets, 2 with potency values, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 2 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays",
      "2 single proteins tested, 2 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 5.72 IC50 against Protein kinase C alpha type [Homo sapiens]"
+     "strongest: pChEMBL 5.72 IC50 against Protein kinase C alpha type [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's"
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
     ]
    },
    "chembl": {
@@ -19974,7 +19990,7 @@
    "database": "ChEMBL",
    "calls": 3,
    "succeeded": 3,
-   "live": 2,
+   "live": 0,
    "skipped": 0
   },
   {
@@ -19982,7 +19998,7 @@
    "database": "UniChem",
    "calls": 146,
    "succeeded": 146,
-   "live": 9,
+   "live": 0,
    "skipped": 0
   },
   {
@@ -19990,7 +20006,7 @@
    "database": "ChEMBL",
    "calls": 116,
    "succeeded": 116,
-   "live": 1,
+   "live": 0,
    "skipped": 0
   },
   {

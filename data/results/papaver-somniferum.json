@@ -138,6 +138,7 @@
  "step4_uniprot": {
   "asked_about": 439,
   "returned": 439,
+  "unanswered": 0,
   "reviewed": 415,
   "with_function": 419,
   "with_reactome": 357,
@@ -176,9 +177,9 @@
  },
  "verdict_tally": {
   "NOTHING MEASURED": 161,
+  "MEASURED, NOT ACTIVE": 32,
   "MEASURED ACTIVITY, NOT A DRUG": 25,
-  "MEASURED, NOT ACTIVE": 25,
-  "PROBABLY AN ASSAY ARTIFACT": 20,
+  "PROBABLY AN ASSAY ARTIFACT": 13,
   "SKELETON HAS MEASURED ACTIVITY": 13,
   "APPROVED DRUG": 10,
   "PRECURSOR TO A KNOWN DRUG": 5
@@ -3563,15 +3564,16 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 11 single-protein targets, 2 with potency values, best value from a screening assay.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 11 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target",
      "11 single proteins tested, 2 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 4.55 Potency against Aldehyde dehydrogenase 1A1 [Homo sapiens]"
+     "strongest: pChEMBL 4.55 Potency against Aldehyde dehydrogenase 1A1 [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight"
+     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -8751,16 +8753,17 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 5 single-protein targets, 1 with a potency value, best value from a screening assay.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 5 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target",
      "5 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 4.4 Potency against Ferritin light chain [Equus caballus]"
+     "strongest: pChEMBL 4.4 Potency against Ferritin light chain [Equus caballus]",
+     "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's"
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -14011,15 +14014,16 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 8 single-protein targets, 1 with a potency value, best value from a screening assay.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 8 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target",
      "8 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 4.8 Potency against Mitogen-activated protein kinase 1 [Homo sapiens]"
+     "strongest: pChEMBL 4.8 Potency against Mitogen-activated protein kinase 1 [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight"
+     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -16214,14 +16218,16 @@
     ]
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 2 single-protein targets, 2 with potency values, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 2 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays",
      "2 single proteins tested, 2 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 5.15 IC50 against Maltase-glucoamylase [Homo sapiens]"
+     "strongest: pChEMBL 5.15 IC50 against Maltase-glucoamylase [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
-    "caveats": []
+    "caveats": [
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+    ]
    },
    "chembl": {
     "match": "exact",
@@ -21494,16 +21500,17 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 1 single-protein target, 1 with a potency value, best value from a screening assay.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target",
      "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 5.6 Potency against Cytochrome P450 3A4 [Homo sapiens]"
+     "strongest: pChEMBL 5.6 Potency against Cytochrome P450 3A4 [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
-     "NOT a new lead: skeleton family CNP0236036 already contains an approved drug (noscapine (CHEMBL364713)), so this is a relative of a developed compound, not an untouched one"
+     "skeleton family CNP0236036 does contain an approved drug (noscapine (CHEMBL364713)), so this may be a less active relative of it",
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -21613,15 +21620,16 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 3 single-protein targets, 1 with a potency value, best value from a screening assay.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 3 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target",
      "3 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 4.5 Potency against Lethal(3)malignant brain tumor-like protein 1 [Homo sapiens]"
+     "strongest: pChEMBL 4.5 Potency against Lethal(3)malignant brain tumor-like protein 1 [Homo sapiens]",
+     "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight"
+     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -29199,15 +29207,16 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 11 single-protein targets, 1 with a potency value, best value from a screening assay.",
+    "verdict": "MEASURED, NOT ACTIVE",
+    "headline": "Measured and not active — 11 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target",
      "11 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
-     "strongest: pChEMBL 4.15 Potency against Beta-lactamase [Escherichia coli K-12]"
+     "strongest: pChEMBL 4.15 Potency against Beta-lactamase [Escherichia coli K-12]",
+     "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight"
+     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
+     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {

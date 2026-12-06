@@ -52,8 +52,14 @@ APP_CSS = ROOT / "server" / "static" / "app.css"
 POPPY = "/plant/papaver-somniferum"
 SURVIVORS = 259          # rows the committed result renders; the file is frozen
 HELD = 366               # every compound in it, the 107 the local filter dropped included
-WITH_CAVEATS = 94        # of those rows, the ones carrying a caveat beside the verdict
-FAMILY_MARKED = 16       # marked because their skeleton family contains an approved drug
+WITH_CAVEATS = 95        # of those rows, the ones carrying a caveat beside the verdict
+# Rows whose family mark uses the "NOT a new lead" wording. 16 until Task 12:
+# CNP0236036.3 left PROBABLY AN ASSAY ARTIFACT for MEASURED, NOT ACTIVE, whose
+# own family wording is "a less active relative". It is still marked, by the
+# same noscapine lookup -- asserted below, so a drop cannot hide in this number.
+FAMILY_MARKED = 15
+# The row that changed wording rather than losing the mark.
+REWORDED_FAMILY_MARK = "CNP0236036.3"
 STRONG_AND_MARKED = 4    # of those, the ones whose own measured evidence is strong anyway
 
 # Four compounds whose pages are what Task 10 is for, each carrying a different
@@ -665,7 +671,8 @@ def test_a_family_mark_shows_even_where_the_compound_s_own_evidence_is_strong(
     """The caveat that would be quietly dropped first if any were: a compound
     whose skeleton family already contains an approved drug is marked even where
     its own measured evidence is strong."""
-    marked = [v for v in present.plant_view(poppy)["rows"]
+    rows = present.plant_view(poppy)["rows"]
+    marked = [v for v in rows
               if any("NOT a new lead" in c for c in v["verdict"]["caveats_beside"])]
     assert len(marked) == FAMILY_MARKED
     strong = [v for v in marked if v["verdict"]["verdict"] in
@@ -674,6 +681,18 @@ def test_a_family_mark_shows_even_where_the_compound_s_own_evidence_is_strong(
     for v in marked:
         assert as_rendered(next(c for c in v["verdict"]["caveats_beside"]
                                 if "NOT a new lead" in c)) in outside_details
+
+    # The row that changed wording when Task 12 moved it out of the artifact
+    # verdict. A compound in a drug family stays marked whichever branch it
+    # lands in, so this asserts the mark by the drug's name rather than by the
+    # sentence that happens to carry it -- a decrement of FAMILY_MARKED with no
+    # mark behind it would be exactly the quiet drop this test exists to catch.
+    reworded = next(v for v in rows if v["identifier"] == REWORDED_FAMILY_MARK)
+    assert reworded["verdict"]["verdict"] == "MEASURED, NOT ACTIVE"
+    mark = next(c for c in reworded["verdict"]["caveats_beside"]
+                if "noscapine (CHEMBL364713)" in c)
+    assert "less active relative" in mark
+    assert as_rendered(mark) in outside_details
 
 
 def test_the_two_columns_sit_under_separate_heading_groups(page):
@@ -1107,10 +1126,12 @@ def test_a_compound_page_keeps_its_caveats_beside_the_verdict(poppy, identifier)
 
 
 # ------------------------------------------- a filter hides rows and nothing else
-# 20 and 10 are the brief's two checks, and they are the verdict tally's own
-# numbers: filtering to a verdict leaves exactly the rows that already carried
-# it, because hiding is all the filter does.
-FILTER_LEAVES = {"PROBABLY AN ASSAY ARTIFACT": 20, "APPROVED DRUG": 10}
+# The brief's two checks, and they are the verdict tally's own numbers:
+# filtering to a verdict leaves exactly the rows that already carried it,
+# because hiding is all the filter does. The artifact count was 20 until Task
+# 12 moved 7 rows that nothing measured as active to MEASURED, NOT ACTIVE; the
+# tally lookup below is what keeps these two numbers honest about the data.
+FILTER_LEAVES = {"PROBABLY AN ASSAY ARTIFACT": 13, "APPROVED DRUG": 10}
 
 
 def test_the_attributes_a_filter_reads_are_exactly_the_ones_present_wrote(poppy, page):
@@ -1242,7 +1263,7 @@ SCENARIOS = [
 ]
 # What the brief asked to be confirmed by hand in a browser, plus the rest of the
 # scenarios above: the number of rows left visible, in order.
-VISIBLE = [259, 20, 10, 17, 202, 15, 0, 0, 9, 7]
+VISIBLE = [259, 13, 10, 17, 202, 15, 0, 0, 9, 7]
 
 
 def _rows_from(html: str) -> list[dict]:

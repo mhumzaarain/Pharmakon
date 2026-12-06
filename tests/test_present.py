@@ -319,9 +319,12 @@ def test_no_stored_sentence_in_the_result_file_shows_a_python_object(poppy):
     reader. A repr frozen into data is a repr presentation cannot reach."""
     sentences = _stored_sentences(poppy)
     # 1 note, 6 drop reasons, 10 named drug families, 107 `dropped` reasons,
-    # 259 headlines, 624 `because` lines, 293 caveats. An exact total, because
-    # the data is frozen: a change here means the result file moved.
-    assert len(sentences) == 1300
+    # 259 headlines, 624 `because` lines, 300 caveats. An exact total, because
+    # the data is frozen: a change here means the result file moved. It moved in
+    # Task 12: 7 rows gained the demoted artifact caveat (293 -> 300), while
+    # `because` held at 624 -- each lost its artifact reason and gained the
+    # negative-result line, one for one.
+    assert len(sentences) == 1307
     assert _repr_hits(sentences) == []
 
 
@@ -752,7 +755,10 @@ def test_no_caveat_outside_the_four_pairs_is_ever_suppressed(poppy):
         dropped += [x for x in v["caveats"] if x not in beside]
     assert all(x in present.PAIRED_CAVEAT_LEADS for x in dropped)
     assert len(dropped) == poppy["verdict_tally"]["NOTHING MEASURED"] == 161
-    assert kept == 132
+    # 132 until Task 12 demoted the artifact signal onto 7 MEASURED, NOT ACTIVE
+    # rows. Every one of the 7 is printed beside its verdict, not suppressed:
+    # `dropped` is still only the 161 paired leads, asserted above.
+    assert kept == 139
 
 
 def test_every_row_keeps_the_caveats_that_qualify_its_verdict(poppy):
