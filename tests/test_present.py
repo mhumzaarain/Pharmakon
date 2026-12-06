@@ -388,6 +388,164 @@ def test_the_organism_tally_discloses_what_it_leaves_out(poppy):
     assert present._organism_remainder({"returned": 3, "organisms": {"Homo sapiens": 3}}) == 0
 
 
+# --------------------------------------------------- the count and its noun
+def test_agree_makes_the_noun_follow_the_count():
+    assert present.agree(1, "protein") == "1 protein"
+    assert present.agree(0, "protein") == "0 proteins"
+    assert present.agree(48, "protein") == "48 proteins"
+    # A phrase pluralises its head, not its first word.
+    assert present.agree(1, "single protein") == "1 single protein"
+    assert present.agree(6, "ChEMBL form") == "6 ChEMBL forms"
+    assert present.agree(1, "Lipinski violation") == "1 Lipinski violation"
+
+
+def test_agree_is_a_rule_and_not_a_list_of_remembered_words():
+    """A table of nouns is the list somebody remembered; the next count
+    interpolated beside an unlisted one reads "1 forms" again."""
+    assert present.agree(2, "pass") == "2 passes"
+    assert present.agree(2, "match") == "2 matches"
+    assert present.agree(2, "box") == "2 boxes"
+    assert present.agree(2, "assay") == "2 assays"        # vowel + y
+    assert present.agree(2, "entry") == "2 entries"       # consonant + y
+    # The one escape hatch, for a word the rule cannot know about.
+    assert present.agree(2, "commonest", plural="commonest") == "2 commonest"
+
+
+def test_agree_makes_the_verb_follow_the_count_too():
+    """"1 forms share" has two errors in it, and fixing only the noun leaves
+    "1 form share"."""
+    assert present.agree(1, "form", "share") == "1 form shares"
+    assert present.agree(6, "form", "share") == "6 forms share"
+    assert present.agree(1, "activity record", "exist") == "1 activity record exists"
+    assert present.agree(1, "form", "are") == "1 form is"
+    assert present.agree(3, "form", "are") == "3 forms are"
+    assert present.agree(1, "form", "have") == "1 form has"
+    assert present.agree(1, "pass", "match") == "1 pass matches"
+
+
+def test_agree_pads_the_number_only_where_the_terminal_asks_it_to():
+    assert present.agree(1, "protein", width=3) == "  1 protein"
+    assert present.agree(1, "protein") == "1 protein"
+
+
+def test_a_count_a_result_file_does_not_carry_still_reaches_the_repr_guard():
+    """None is not a count, and this is not the place to decide what it meant.
+    Rendering it as the word keeps it visible to the repr guard; raising here, or
+    inventing a 0, would hide a missing number behind an exception or a lie."""
+    assert present.agree(None, "form", "share") == "None forms share"
+
+
+# Every string below is one this codebase composes. A compound name, an IUPAC
+# name, a protein name, an organism or a UniProt function is whatever a database
+# answered and is carried verbatim -- "alpha-1 adrenergic receptors" is a protein
+# name, not a sentence of ours, and nothing here may rewrite it.
+def _composed_strings(result: dict) -> list[tuple[str, str]]:
+    view = plant_view(result)
+    out: list[tuple[str, str]] = [("sort_note", view["sort_note"]),
+                                  ("phase_note", view["phase_note"]),
+                                  ("table.title", view["table"]["title"]),
+                                  ("tally_line", view["verdicts"]["tally_line"]),
+                                  ("paragraph", view["verdicts"]["paragraph"]),
+                                  ("provenance", view["header"]["provenance"]),
+                                  ("ledger.note", view["ledger"]["note"] or ""),
+                                  ("verdicts_title", present.verdicts_title(1)),
+                                  ("lookup_lines", " ".join(present.lookup_lines(1, 1)))]
+    out += [(f"column.{k}", v) for k, v in view["table"]["columns"].items()]
+    out += [(f"ledger[{e['step']}]", e["text"]) for e in view["ledger"]["entries"]]
+    for step in view["steps"]:
+        out.append((f"{step['key']}.title", step["title"]))
+        out += [(f"{step['key']}.line", line) for line in step["lines"]]
+        out += [(f"{step['key']}.reason", b["reason"]) for b in step["dropped"]]
+    out.append(("filtered.survivors", view["filtered"]["survivors"]["text"]))
+    out.append(("filtered.buckets", view["filtered"]["buckets_line"]))
+    for r in view["rows"]:
+        i, a, v = r["identifier"], r["activity"], r["verdict"]
+        out += [(f"{i}.organisms", r["organisms"]), (f"{i}.phase", r["phase"]),
+                (f"{i}.dl.caveat", r["drug_likeness"]["caveat"]),
+                (f"{i}.summary", a["summary"]), (f"{i}.counts", a["counts"]),
+                (f"{i}.state", a["state"])]
+        out += [(f"{i}.{k}", a[k]) for k in ("records_line", "tested_line", "excluded_line",
+                                             "assay_types_line", "class_range", "match_line")
+                if a[k]]
+        out += [(f"{i}.dl.{c['key']}", c["heading"]) for c in r["drug_likeness"]["all_cells"]]
+        out += [(f"{i}.form.{c['key']}", c["heading"]) for f in a["forms"] for c in f["cells"]]
+        out += [(f"{i}.form.counts_line", f["counts_line"]) for f in a["forms"]]
+        if v:
+            out += [(f"{i}.gloss", v["gloss"]), (f"{i}.headline", v["headline"])]
+            out += [(f"{i}.because", s) for s in v["because"]]
+            out += [(f"{i}.caveat", s) for s in v["caveats"]]
+    out += [(f"PAGE.{k}", s) for k, s in present.PAGE.items()]
+    return out
+
+
+_WORD = r"[A-Za-z][\w.-]*"
+_COUNT_OF_ONE = re.compile(rf"(?<![\w.])1 ((?:{_WORD} ){{0,3}}{_WORD})")
+# Words that end in s without being plural nouns, so that the sweep reports
+# disagreements and not English. The second group is the point of the first:
+# after a count of 1 a VERB is supposed to end in s -- "1 form shares" is the
+# sentence `agree` exists to produce -- so these are how the sweep tells the
+# count's noun from the verb that follows it.
+_NOT_A_PLURAL = {"this", "less", "across", "its", "as", "values", "plus", "minus"}
+_SINGULAR_VERBS = {"is", "was", "has", "does", "goes", "shares", "exists", "carries",
+                   "reports", "contains", "matches", "means", "says", "holds", "returns",
+                   "adds", "gives", "reaches", "sits"}
+
+
+def _disagreements(s: str) -> list[str]:
+    """Every place in `s` where a count of 1 is followed by a plural, and every
+    noun hedged as "form(s)" instead of being made to agree."""
+    found = [m.group(0) for m in re.finditer(rf"{_WORD}\(s\)", s)]
+    for m in _COUNT_OF_ONE.finditer(s):
+        words = m.group(1).split()
+        for n, word in enumerate(words):
+            bare = word.lower().strip(".,;:")
+            if bare in _SINGULAR_VERBS:
+                continue
+            if bare.endswith("s") and not bare.endswith("ss") and bare not in _NOT_A_PLURAL:
+                found.append("1 " + " ".join(words[:n + 1]))
+                break
+    return found
+
+
+def test_no_count_a_reader_sees_disagrees_with_its_noun(poppy):
+    """The class, not the three instances found by reading the page: 208 of these
+    shipped in the first version of the page ("1 proteins" 70 times, "1 organisms"
+    62). Every sentence here is a careful claim about how much evidence exists,
+    and a reader who sees "1 proteins" in the middle of one has a reasonable new
+    doubt about the parts they cannot check."""
+    hits = [(path, d) for path, s in _composed_strings(poppy) for d in _disagreements(s)]
+    assert hits == []
+
+
+@pytest.mark.parametrize("sentence", [
+    "48 proteins, 1 proteins, 1 at <=1uM",
+    "1 single proteins tested, 1 with a potency value",
+    "1 forms share the connectivity block",
+    "tested against 1 single protein(s), but not one record carries a potency value",
+    "1 activity records across 1 form(s)",
+    "QED 0.7, 1 Lipinski violations",
+])
+def test_the_sweep_catches_a_reintroduced_disagreement(sentence):
+    """Proof by injection rather than by reading the regex: these are the six
+    shapes that actually shipped."""
+    assert _disagreements(sentence), f"the sweep is blind to {sentence!r}"
+
+
+def test_the_sweep_does_not_fire_on_english_or_on_a_database_s_own_words(poppy):
+    """It must survive the text it has to carry: "1 at 1 uM or better" is a
+    count with no noun, and a protein name is not ours to pluralise."""
+    for fine in ("1 protein, 1 with potency, 1 at <=1uM",
+                 "1 form shares the connectivity block",
+                 "measured across 1 ChEMBL form sharing the CNP0144618 connectivity block",
+                 "1 single-protein target tested and not one record carries a potency value",
+                 "reported in 1 organism"):
+        assert _disagreements(fine) == []
+    # The function text and names UniProt answered with reach the page untouched
+    # and are deliberately outside the sweep.
+    functions = [p.get("function") or "" for p in poppy["proteins"].values()]
+    assert any(_disagreements(f) for f in functions)
+
+
 def test_a_pains_hit_renders_as_names_not_a_python_list(capsys):
     """Every poppy compound reached by --show is PAINS-free, so the only proof
     that a hit prints as names is a built one. `pains_text` existing but unused

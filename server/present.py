@@ -177,6 +177,68 @@ LIVE_SOURCE = "fetched live just now"
 FILE_SOURCE = "read from a committed result file; no API calls were made"
 
 
+# ------------------------------------------------------------------ agreement
+# One rule for every count a reader sees, because "1 proteins" in the middle of
+# a careful claim about how much evidence exists is a reason to doubt the care
+# taken everywhere else, including in the parts a reader cannot check.
+#
+# A rule and not a table of nouns: a table is the list of words somebody
+# remembered, and the next count interpolated beside an unlisted one reads
+# "1 forms" again. `plural=` overrides the rule for a word that does not follow
+# it, at the one call site that needs it.
+_SIBILANT = ("s", "x", "z", "ch", "sh")
+_VOWELS = "aeiou"
+# Verbs are passed in the form that follows a plural subject ("share", "are"),
+# because that is the form the sentence is written in; this is what the singular
+# of each irregular looks like.
+_IRREGULAR_VERBS = {"are": "is", "have": "has", "were": "was", "do": "does", "go": "goes"}
+
+
+def _plural(word: str) -> str:
+    """The plural of one English word, by rule."""
+    if word.endswith(_SIBILANT):
+        return word + "es"
+    if word.endswith("y") and word[-2:-1].lower() not in _VOWELS:
+        return word[:-1] + "ies"
+    return word + "s"
+
+
+def _plural_phrase(noun: str) -> str:
+    """The plural of a noun phrase: "single protein" -> "single proteins"."""
+    head, _, last = noun.rpartition(" ")
+    return f"{head} {_plural(last)}" if head else _plural(last)
+
+
+def agree(n: int, noun: str, verb: str = "", width: int = 0, plural: str | None = None) -> str:
+    """A count, its noun and optionally its verb, made to agree with it.
+
+        agree(1, "protein")                  "1 protein"
+        agree(48, "protein")                 "48 proteins"
+        agree(1, "ChEMBL form", "share")     "1 ChEMBL form shares"
+        agree(6, "ChEMBL form", "share")     "6 ChEMBL forms share"
+
+    `width` right-pads the number for the terminal's fixed columns, as
+    `counts_phrase` does; the page passes nothing. `verb` is given in its plural
+    form, which is how the sentence around it is written.
+
+    Every place a count meets a word goes through this, including the places
+    where the count cannot be 1 today: "cannot be 1 today" is a property of one
+    plant's data, and the next plant is not bound by it.
+    """
+    word = noun if n == 1 else (plural or _plural_phrase(noun))
+    # Unpadded unless a width is asked for, so that a count a caller read out of
+    # a result file as None still reaches the repr guard as the word "None"
+    # rather than raising here: a missing count is that guard's business, and
+    # this function must not be the thing that hides it or the thing that
+    # invents a zero in its place.
+    counted = f"{n:>{width}} {word}" if width else f"{n} {word}"
+    return f"{counted} {_verb_for(n, verb)}" if verb else counted
+
+
+def _verb_for(n: int, verb: str) -> str:
+    return _IRREGULAR_VERBS.get(verb, _plural(verb)) if n == 1 else verb
+
+
 # ------------------------------------------------------------------ one compound
 def label(c: dict) -> str:
     """What to call a compound. COCONUT's `name` is often a registry number and
@@ -186,7 +248,8 @@ def label(c: dict) -> str:
 
 
 def organisms_phrase(count: int | None) -> str:
-    return "organism count not reported" if count is None else f"reported in {count} organisms"
+    return ("organism count not reported" if count is None
+            else f"reported in {agree(count, 'organism')}")
 
 
 def assay_class(record_type: str | None) -> str:
@@ -314,7 +377,7 @@ def counts_phrase(m: dict, width: int = 0) -> str:
     n = m.get("proteins_tested", 0)
     k = m.get("proteins_with_potency", 0)
     p = m.get("proteins_at_1uM_or_better", 0)
-    return (f"{n:>{width}} proteins, {k:>{width}} with potency, "
+    return (f"{agree(n, 'protein', width=width)}, {k:>{width}} with potency, "
             f"{p:>{width}} at <=1uM")
 
 
@@ -360,8 +423,9 @@ def class_range_line(m: dict) -> str | None:
 def match_line(chembl: dict, m: dict) -> str:
     """How this compound was matched in ChEMBL, and what that costs in certainty."""
     return (f"match: {chembl['match']}  evidence level: {m.get('evidence_level') or MISSING}"
-            + (f"   ({chembl['forms_in_chembl']} ChEMBL forms share this connectivity block; "
-               f"stereochemistry NOT matched, so no single form is attributed)"
+            + (f"   ({agree(chembl['forms_in_chembl'], 'ChEMBL form', 'share')} this "
+               f"connectivity block; stereochemistry NOT matched, so no single form is "
+               f"attributed)"
                if chembl.get("forms_in_chembl") else ""))
 
 
@@ -466,6 +530,14 @@ def form_view(f: dict) -> dict:
         if f.get(key) is not None:
             out[key] = f[key]
     out["cells"] = form_cells(out)
+    # The one sentence the terminal prints about a form. It was composed in
+    # chain.detail() until the agreement sweep found "1 proteins" in it eight
+    # times: a count meeting a noun is a claim, so it is built here, where the
+    # sweep in tests/test_present.py can see it.
+    out["counts_line"] = ("" if not out["answered"] else
+                          f"top pChEMBL {out['top_pchembl']}  "
+                          f"{agree(out.get('proteins_tested'), 'protein')}, "
+                          f"{out.get('proteins_at_1uM_or_better')} at <=1uM")
     return out
 
 
@@ -515,10 +587,13 @@ def activity_view(m: dict, chembl: dict | None = None,
     a["strongest"] = strongest_phrase(a)
     a["summary"] = activity_summary(a)
     if "records_all" in m:
-        a["records_line"] = (f"{m['records_all']} activity records across "
-                             f"{len(m.get('forms') or [])} form(s); "
-                             f"{m['records_single_protein']} on single proteins")
-        a["tested_line"] = (f"{m['proteins_tested']} proteins tested; "
+        # "{k} on single proteins" elided the noun the count belongs to, and the
+        # plural left standing next to it was the target class, so a compound
+        # with one record read "1 on single proteins". "of them" is the noun.
+        a["records_line"] = (f"{agree(m['records_all'], 'activity record')} across "
+                             f"{agree(len(m.get('forms') or []), 'form')}; "
+                             f"{m['records_single_protein']} of them on single-protein targets")
+        a["tested_line"] = (f"{agree(m['proteins_tested'], 'protein')} tested; "
                             f"{m['proteins_with_potency']} with a potency value; "
                             f"{m['proteins_at_1uM_or_better']} at 1 uM or better")
         # The counts stay available as data beside the sentence, so that neither
@@ -699,7 +774,7 @@ def sort_key(c: dict) -> tuple:
 
 
 def verdicts_title(top: int) -> str:
-    return f"VERDICTS  top {top} rows"
+    return f"VERDICTS  top {agree(top, 'row')}"
 
 
 def lookup_lines(hits: int, exact: int) -> list[str]:
@@ -708,7 +783,7 @@ def lookup_lines(hits: int, exact: int) -> list[str]:
     The warning is not decoration: with no exact stereochemistry match, every
     number underneath belongs to the skeleton and to no single isomer.
     """
-    lines = [f"COCONUT lists {hits} record(s) with this skeleton for the plant; "
+    lines = [f"COCONUT lists {agree(hits, 'record')} with this skeleton for the plant; "
              f"{exact} with exactly this stereochemistry"]
     if hits and not exact:
         lines.append(STEREO_WARNING)
@@ -756,14 +831,15 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
         "key": "coconut",
         "title": "STEP 2  COCONUT  which compounds are reported in it?",
         "lines": [
-            f"{s2['distinct']} distinct molecules; COCONUT reports {s2['total']} rows"
+            f"{agree(s2['distinct'], 'distinct molecule')}; COCONUT reports "
+            f"{agree(s2['total'], 'row')}"
             f"{'' if s2['ok'] else '   INCOMPLETE'}",
-            f"{s2['rows_fetched']} rows fetched over {s2['passes']} passes at page sizes "
-            f"{number_list(s2['page_sizes'])}; {s2['repeated_rows']} were repeats of a "
-            f"molecule already returned",
+            f"{agree(s2['rows_fetched'], 'row')} fetched over {agree(s2['passes'], 'pass')} at "
+            f"page sizes {number_list(s2['page_sizes'])}; "
+            f"{agree(s2['repeated_rows'], 'repeat')} of a molecule already returned",
             f"{s2['note']}",
-            f"= {s2['skeletons']} skeletons once stereo variants of one structure are counted "
-            f"together",
+            f"= {agree(s2['skeletons'], 'skeleton')} once stereo variants of one structure are "
+            f"counted together",
         ],
     }
     # Nothing is dropped silently: every reason, its count, and examples, with
@@ -784,7 +860,7 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
     }
     rdkit = {
         "key": "rdkit",
-        "title": f"RDKIT   drug-likeness computed for {f['survivors']} survivors "
+        "title": f"RDKIT   drug-likeness computed for {agree(f['survivors'], 'survivor')} "
                  f"(local, no calls)",
         "lines": [],
     }
@@ -793,8 +869,8 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
         "title": "STEP 3  ChEMBL   what has each survivor been tested against?",
         "lines": [
             f"match to ChEMBL: {counts_prose(s3['match'])}",
-            f"{s3['forms']} ChEMBL forms in all; a connectivity class keeps every form, so no "
-            f"isomer is guessed",
+            f"{agree(s3['forms'], 'ChEMBL form')} in all; a connectivity class keeps every "
+            f"form, so no isomer is guessed",
             # "; ", because two of the four states hold a comma: this line is the
             # tally of the exact partition NO_DATA_SENTENCES is built on, and a
             # reader has to be able to see where one state ends and the next
@@ -808,7 +884,7 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
         "key": "uniprot",
         "title": "STEP 4  UniProt  what are those proteins, exactly?",
         "lines": [
-            f"{s4['asked_about']} accessions on SINGLE PROTEIN targets asked about; "
+            f"{agree(s4['asked_about'], 'accession')} on SINGLE PROTEIN targets asked about; "
             f"{s4['returned']} returned"
             + (f"; {s4['asked_about'] - s4['returned']} NOT RESOLVED (obsolete or merged)"
                if s4["returned"] < s4["asked_about"] else ""),
@@ -821,8 +897,9 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
             # commonest few, so the proteins it leaves out are counted and
             # disclosed rather than left to look like nothing.
             f"organisms the proteins come from: {counts_prose(s4['organisms'])}"
-            + (f", and {_organism_remainder(s4)} more proteins from organisms not listed "
-               f"(the {len(s4['organisms'])} commonest are shown)"
+            + (f", and {agree(_organism_remainder(s4), 'more protein')} from organisms not "
+               f"listed (the {agree(len(s4['organisms']), 'commonest', 'are', plural='commonest')}"
+               f" shown)"
                if _organism_remainder(s4) else ""),
             "(human and non-human targets are counted separately nowhere yet -- a rat PDE10A "
             "measurement is not a human result)",
@@ -883,7 +960,7 @@ def plant_view(result: dict, live: bool = False) -> dict:
             # ("MEASURED ACTIVITY, NOT A DRUG"), and a reader counting items in
             # the line must not have to guess which commas are separators.
             "tally": dict(result["verdict_tally"]),
-            "tally_line": (f"across all {len(survivors)} survivors: "
+            "tally_line": (f"across all {agree(len(survivors), 'survivor')}: "
                            f"{counts_prose(result['verdict_tally'], separator='; ')}"),
         },
         "ledger": _ledger(result, live),

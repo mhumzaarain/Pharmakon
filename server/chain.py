@@ -207,7 +207,8 @@ def step2_coconut(taxon: str) -> dict:
                 rows += 1
                 seen.setdefault(r["identifier"], r)
         note = (f"union of sweeps at page sizes {present.number_list(used[:-1])}, then one row "
-                f"per query over all {total} rows, which added {len(seen) - before} more; "
+                f"per query over all {present.agree(total, 'row')}, which added "
+                f"{len(seen) - before} more; "
                 f"COCONUT's row order is not stable between requests, so no single query shape "
                 f"returns everything")
 
@@ -258,7 +259,7 @@ def primary_metabolite_reason(mol: Chem.Mol, organism_count: int | None) -> str 
     if only_cho and rings == 0 and carbons >= 8 and oxygens <= 4:
         return "class: aliphatic lipid (fatty acid, fatty alcohol, alkane)"
     if organism_count is not None and organism_count >= UBIQUITOUS_ORGANISM_COUNT:
-        return f"ubiquitous: reported in {organism_count} organisms"
+        return f"ubiquitous: reported in {present.agree(organism_count, 'organism')}"
     return None
 
 
@@ -694,7 +695,7 @@ def _counts_phrase(n: int, k: int) -> str:
     single-protein targets, 39 with potency values. Singular when a count is 1,
     because one target is the common case in this data and "1 single-protein
     targets" is a log line, not a sentence."""
-    return (f"{n} single-protein target{'' if n == 1 else 's'}, "
+    return (f"{present.agree(n, 'single-protein target')}, "
             f"{k} with {'a potency value' if k == 1 else 'potency values'}")
 
 
@@ -749,7 +750,7 @@ def _no_data_phrase(m: dict) -> str:
     n, _k, _p = _headline_counts(m)
     state = m["state"]
     if state == "measured":
-        return (f"{n} single-protein target{'' if n == 1 else 's'} tested and not one record "
+        return (f"{present.agree(n, 'single-protein target')} tested and not one record "
                 f"carries a potency value")
     if state == "no ChEMBL record":
         return "this structure is not in ChEMBL, so nothing has been measured on it"
@@ -880,16 +881,18 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                         "concentration-response assay built for this target")
         tails.append("best value from a screening assay")
     if m.get("proteins_at_1uM_or_better", 0) >= PROMISCUOUS_PROTEINS:
-        artifact.append(f"potent against {m['proteins_at_1uM_or_better']} unrelated single "
-                        f"proteins at 1 uM or better, which is implausible for one mechanism")
+        potent = present.agree(m["proteins_at_1uM_or_better"], "unrelated single protein")
+        artifact.append(f"potent against {potent} at 1 uM or better, which is implausible "
+                        f"for one mechanism")
         tails.append(f"{p} of them at 1 uM or better, implausible for one mechanism")
     if m.get("top_is_screening"):
         caveats.append("the highest-potency record is a screening 'Potency' readout; "
                        "a developed assay for that target would carry more weight")
     if not exact and ch["match"] == "connectivity class":
         caveats.append(f"COCONUT's stereochemistry for this entry is not in ChEMBL; "
-                       f"{ch.get('forms_in_chembl')} forms share the connectivity block and the "
-                       f"evidence below is the range across all of them, not one isomer's")
+                       f"{present.agree(ch.get('forms_in_chembl'), 'form', 'share')} the "
+                       f"connectivity block and the evidence below is the range across all of "
+                       f"them, not one isomer's")
 
     # Three different things, deliberately not collapsed:
     #   tested      ChEMBL has records against single proteins
@@ -898,7 +901,7 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     tested = m["state"] == "measured"
     quantified = tested and m.get("proteins_with_potency", 0) > 0
     if tested:
-        because.append(f"{m['proteins_tested']} single proteins tested, "
+        because.append(f"{present.agree(m['proteins_tested'], 'single protein')} tested, "
                        f"{m['proteins_with_potency']} with a potency value, "
                        f"{m['proteins_at_1uM_or_better']} at 1 uM or better")
         if m["best"]:
@@ -947,15 +950,17 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                 "headline": f"Already investigated, not developed into a drug {DASH} {counts}, "
                             f"{p} at 1 uM or better"
                             + (f"; {strongest}." if strongest else "."),
-                "because": because + [f"drug-like shape: QED {d['qed']}, "
-                                      f"{d['lipinski_violations']} Lipinski violations"],
+                "because": because + [
+                    f"drug-like shape: QED {d['qed']}, "
+                    f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"],
                 "caveats": caveats + not_a_new_lead
                 + ["worth investigating. Not a claim that it works."]}
 
     if strong:  # connectivity class only: skeleton level, never compound level
         return {"verdict": "SKELETON HAS MEASURED ACTIVITY",
                 "headline": f"The skeleton has measured activity, this isomer is unverified "
-                            f"{DASH} measured across {len(m['forms'])} ChEMBL forms sharing the "
+                            f"{DASH} measured across "
+                            f"{present.agree(len(m['forms']), 'ChEMBL form')} sharing the "
                             f"{skeleton} connectivity block: {counts}, {p} at 1 uM or better"
                             + (f"; {strongest}." if strongest else "."),
                 # The clause is built in present.py, with the rest of the copy:
@@ -968,8 +973,8 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
 
     # Nothing quantitative was observed. Say exactly which kind of nothing it is:
     # tested-without-a-number is not the same as never looked at.
-    nothing = (f"tested against {m['proteins_tested']} single protein(s), but not one record "
-               f"carries a potency value" if tested else m["state"])
+    nothing = (f"tested against {present.agree(m['proteins_tested'], 'single protein')}, but "
+               f"not one record carries a potency value" if tested else m["state"])
     # The pair first: an unclassified state raises here, before any sentence about
     # it has been built. Both verdicts below quote `phrase` for the numbers.
     lead, no_data_caveat = _no_data_sentences(m)
@@ -995,8 +1000,9 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
             # the sentence a reader sees first has to say which kind of nothing it
             # is, and its caveat comes from the same lookup so the two agree.
             "headline": f"{lead} {DASH} {phrase}.",
-            "because": [nothing] + ([f"drug-like shape: QED {d['qed']}, "
-                                     f"{d['lipinski_violations']} Lipinski violations"]
+            "because": [nothing] + ([
+                f"drug-like shape: QED {d['qed']}, "
+                f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"]
                                     if d["qed"] >= 0.5 else
                                     [f"QED {d['qed']} is low; shape is not promising either"]),
             "caveats": caveats + [no_data_caveat]}
@@ -1199,10 +1205,7 @@ def detail(c: dict, proteins: dict[str, dict] | None = None) -> None:
     # form". They read "-" now, as they already did in the view.
     for f in a["forms"]:
         print(f"        form {f['chembl_id']:<16} {f['pref_name'][:28]:<28} "
-              f"max_phase={f['max_phase']:<5} "
-              + (f"top pChEMBL {f['top_pchembl']}  {f['proteins_tested']} proteins, "
-                 f"{f['proteins_at_1uM_or_better']} at <=1uM" if f["answered"] else "")
-              + f"  {f['url']}")
+              f"max_phase={f['max_phase']:<5} {f['counts_line']}  {f['url']}")
     if not a["measured"]:
         print(f"      {a['state']}")
     if a["records_line"]:

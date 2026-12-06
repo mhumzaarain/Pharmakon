@@ -152,7 +152,9 @@ def test_no_chembl_record_is_nothing_measured(compound):
 def test_nothing_measured_notes_drug_like_shape_when_qed_high(compound):
     c = compound(state="no ChEMBL record", qed=0.5, viol=1, best=[])
     v = verdict(c, {})
-    assert v["because"][1] == "drug-like shape: QED 0.5, 1 Lipinski violations"
+    # "1 Lipinski violations" until the agreement helper; the count and its noun
+    # agree now, here as everywhere a number meets a word.
+    assert v["because"][1] == "drug-like shape: QED 0.5, 1 Lipinski violation"
     # UPDATED in Task 5 fix round 2. This pinned one caveat for every kind of
     # nothing, including a compound that WAS tested and whose record simply
     # carries no number -- "nobody has looked" is false there, and it was being

@@ -2420,7 +2420,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 2 single protein(s), but not one record carries a potency value",
+     "tested against 2 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.51, 0 Lipinski violations"
     ],
     "caveats": [
@@ -2505,7 +2505,7 @@
     "verdict": "MEASURED ACTIVITY, NOT A DRUG",
     "headline": "Already investigated, not developed into a drug — 1 single-protein target, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 6.56 from an EC50 assay.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 1 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 1 at 1 uM or better",
      "strongest: pChEMBL 6.56 EC50 against Mu-type opioid receptor [Homo sapiens]",
      "drug-like shape: QED 0.86, 0 Lipinski violations"
     ],
@@ -2794,7 +2794,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 3 single protein(s), but not one record carries a potency value",
+     "tested against 3 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.9, 0 Lipinski violations"
     ],
     "caveats": [
@@ -3374,7 +3374,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.9, 0 Lipinski violations"
     ],
     "caveats": [
@@ -4070,7 +4070,7 @@
     "headline": "Probable assay artifact — 1 single-protein target, 1 with a potency value, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.",
     "because": [
      "PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays",
-     "1 single proteins tested, 1 with a potency value, 1 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 1 at 1 uM or better",
      "strongest: pChEMBL 6.22 EC50 against Beta-2 adrenergic receptor [Rattus norvegicus]"
     ],
     "caveats": []
@@ -4847,7 +4847,7 @@
     "verdict": "MEASURED, NOT ACTIVE",
     "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 4.85 IC50 against Sodium-dependent dopamine transporter [Rattus norvegicus]",
      "potency values exist but none reaches 1 uM"
     ],
@@ -4948,7 +4948,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "QED 0.43 is low; shape is not promising either"
     ],
     "caveats": [
@@ -5078,7 +5078,7 @@
      "drug-like shape: QED 0.87, 0 Lipinski violations"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
@@ -5861,7 +5861,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.55, 0 Lipinski violations"
     ],
     "caveats": [
@@ -6285,7 +6285,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.6, 0 Lipinski violations"
     ],
     "caveats": [
@@ -6370,7 +6370,7 @@
     "verdict": "MEASURED, NOT ACTIVE",
     "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 5.25 EC50 against Mu-type opioid receptor [Homo sapiens]",
      "potency values exist but none reaches 1 uM"
     ],
@@ -6657,7 +6657,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 2 single protein(s), but not one record carries a potency value",
+     "tested against 2 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.9, 0 Lipinski violations"
     ],
     "caveats": [
@@ -7262,7 +7262,7 @@
     "verdict": "MEASURED, NOT ACTIVE",
     "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 4.3 IC50 against Transcriptional activator Myb [Gallus gallus]",
      "potency values exist but none reaches 1 uM"
     ],
@@ -7636,7 +7636,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.89, 0 Lipinski violations"
     ],
     "caveats": [
@@ -9002,7 +9002,7 @@
     "verdict": "MEASURED, NOT ACTIVE",
     "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 4.38 Ki against S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase [Glycine max]",
      "potency values exist but none reaches 1 uM"
     ],
@@ -9235,7 +9235,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 2 single protein(s), but not one record carries a potency value",
+     "tested against 2 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.69, 0 Lipinski violations"
     ],
     "caveats": [
@@ -9957,7 +9957,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 5 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 5 single protein(s), but not one record carries a potency value",
+     "tested against 5 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.63, 0 Lipinski violations"
     ],
     "caveats": [
@@ -10058,7 +10058,7 @@
      "drug-like shape: QED 0.6, 0 Lipinski violations"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
@@ -10622,7 +10622,7 @@
     "verdict": "MEASURED, NOT ACTIVE",
     "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 5.6 IC50 against NADPH oxidase 2 [Homo sapiens]",
      "potency values exist but none reaches 1 uM"
     ],
@@ -10730,7 +10730,7 @@
      "drug-like shape: QED 0.9, 0 Lipinski violations"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
@@ -11142,7 +11142,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 7 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 7 single protein(s), but not one record carries a potency value",
+     "tested against 7 single proteins, but not one record carries a potency value",
      "QED 0.35 is low; shape is not promising either"
     ],
     "caveats": [
@@ -11597,7 +11597,7 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's"
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's"
     ]
    },
    "chembl": {
@@ -11791,7 +11791,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.71, 0 Lipinski violations"
     ],
     "caveats": [
@@ -12064,7 +12064,7 @@
     "verdict": "PRECURSOR TO A KNOWN DRUG",
     "headline": "In the skeleton family of an approved drug — 1 single-protein target tested and not one record carries a potency value; family CNP0144618 contains morphine (CHEMBL70).",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "another COCONUT entry in skeleton family CNP0144618 is an approved drug: morphine (CHEMBL70)"
     ],
     "caveats": [
@@ -12674,7 +12674,7 @@
      "QED 0.48 is low; shape is not promising either"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
@@ -13235,7 +13235,7 @@
      "QED 0.12 is low; shape is not promising either"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
@@ -13319,7 +13319,7 @@
     "verdict": "MEASURED, NOT ACTIVE",
     "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 4.38 Ki against S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase [Glycine max]",
      "potency values exist but none reaches 1 uM"
     ],
@@ -14674,7 +14674,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 5 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 5 single protein(s), but not one record carries a potency value",
+     "tested against 5 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.63, 0 Lipinski violations"
     ],
     "caveats": [
@@ -14771,7 +14771,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 2 single protein(s), but not one record carries a potency value",
+     "tested against 2 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.61, 0 Lipinski violations"
     ],
     "caveats": [
@@ -15759,7 +15759,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.61, 0 Lipinski violations"
     ],
     "caveats": [
@@ -15904,7 +15904,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 2 single protein(s), but not one record carries a potency value",
+     "tested against 2 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.61, 0 Lipinski violations"
     ],
     "caveats": [
@@ -16005,7 +16005,7 @@
      "drug-like shape: QED 0.86, 0 Lipinski violations"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
@@ -16449,7 +16449,7 @@
     "verdict": "MEASURED, NOT ACTIVE",
     "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 4.6 IC50 against Solute carrier family 22 member 1 [Homo sapiens]",
      "potency values exist but none reaches 1 uM"
     ],
@@ -16610,7 +16610,7 @@
     "verdict": "MEASURED ACTIVITY, NOT A DRUG",
     "headline": "Already investigated, not developed into a drug — 1 single-protein target, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 7.66 from a Ki assay.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 1 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 1 at 1 uM or better",
      "strongest: pChEMBL 7.66 Ki against Sigma non-opioid intracellular receptor 1 [Homo sapiens]",
      "drug-like shape: QED 0.73, 0 Lipinski violations"
     ],
@@ -16778,7 +16778,7 @@
      "QED 0.43 is low; shape is not promising either"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
@@ -17078,7 +17078,7 @@
     "verdict": "MEASURED, NOT ACTIVE",
     "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 4.75 IC50 against RNA-directed RNA polymerase [Hepacivirus hominis]",
      "potency values exist but none reaches 1 uM"
     ],
@@ -17372,7 +17372,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "QED 0.45 is low; shape is not promising either"
     ],
     "caveats": [
@@ -18440,7 +18440,7 @@
     "verdict": "MEASURED ACTIVITY, NOT A DRUG",
     "headline": "Already investigated, not developed into a drug — 1 single-protein target, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 8.05 from an IC50 assay.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 1 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 1 at 1 uM or better",
      "strongest: pChEMBL 8.05 IC50 against Sigma non-opioid intracellular receptor 1 [Rattus norvegicus]",
      "drug-like shape: QED 0.83, 0 Lipinski violations"
     ],
@@ -19106,11 +19106,11 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 4 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 4 single protein(s), but not one record carries a potency value",
+     "tested against 4 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.87, 0 Lipinski violations"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "a missing number is not absence of effect: somebody looked, and no record reports a potency value"
     ]
    },
@@ -19386,7 +19386,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 2 single protein(s), but not one record carries a potency value",
+     "tested against 2 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.61, 0 Lipinski violations"
     ],
     "caveats": [
@@ -19543,7 +19543,7 @@
     "verdict": "MEASURED ACTIVITY, NOT A DRUG",
     "headline": "Already investigated, not developed into a drug — 1 single-protein target, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 6.53 from an EC50 assay.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 1 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 1 at 1 uM or better",
      "strongest: pChEMBL 6.53 EC50 against Mu-type opioid receptor [Homo sapiens]",
      "drug-like shape: QED 0.79, 0 Lipinski violations"
     ],
@@ -19644,7 +19644,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 3 single protein(s), but not one record carries a potency value",
+     "tested against 3 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.85, 0 Lipinski violations"
     ],
     "caveats": [
@@ -19789,7 +19789,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.63, 0 Lipinski violations"
     ],
     "caveats": [
@@ -20170,7 +20170,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.55, 1 Lipinski violations"
+     "drug-like shape: QED 0.55, 1 Lipinski violation"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -20772,7 +20772,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.52, 0 Lipinski violations"
     ],
     "caveats": [
@@ -21085,7 +21085,7 @@
     "verdict": "MEASURED, NOT ACTIVE",
     "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 4.95 EC50 against Mas-related G-protein coupled receptor member X2 [Homo sapiens]",
      "potency values exist but none reaches 1 uM"
     ],
@@ -21330,7 +21330,7 @@
     "verdict": "PRECURSOR TO A KNOWN DRUG",
     "headline": "In the skeleton family of an approved drug — 1 single-protein target tested and not one record carries a potency value; family CNP0135844 contains naloxone (CHEMBL80).",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "another COCONUT entry in skeleton family CNP0135844 is an approved drug: naloxone (CHEMBL80)"
     ],
     "caveats": [
@@ -21498,7 +21498,7 @@
     "headline": "Probable assay artifact — 1 single-protein target, 1 with a potency value, best value from a screening assay.",
     "because": [
      "every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target",
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 5.6 Potency against Cytochrome P450 3A4 [Homo sapiens]"
     ],
     "caveats": [
@@ -21755,7 +21755,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.84, 0 Lipinski violations"
     ],
     "caveats": [
@@ -21897,11 +21897,11 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.89, 0 Lipinski violations"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "a missing number is not absence of effect: somebody looked, and no record reports a potency value"
     ]
    },
@@ -21984,7 +21984,7 @@
     "verdict": "MEASURED ACTIVITY, NOT A DRUG",
     "headline": "Already investigated, not developed into a drug — 1 single-protein target, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 7.55 from an EC50 assay.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 1 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 1 at 1 uM or better",
      "strongest: pChEMBL 7.55 EC50 against Mu-type opioid receptor [Homo sapiens]",
      "drug-like shape: QED 0.78, 0 Lipinski violations"
     ],
@@ -22089,7 +22089,7 @@
      "drug-like shape: QED 0.85, 0 Lipinski violations"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
@@ -22350,7 +22350,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 2 single protein(s), but not one record carries a potency value",
+     "tested against 2 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.61, 0 Lipinski violations"
     ],
     "caveats": [
@@ -22451,7 +22451,7 @@
      "drug-like shape: QED 0.89, 0 Lipinski violations"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
@@ -22743,7 +22743,7 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's"
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's"
     ]
    },
    "chembl": {
@@ -22983,7 +22983,7 @@
     "verdict": "MEASURED, NOT ACTIVE",
     "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 5.26 EC50 against Mas-related G-protein coupled receptor member X2 [Homo sapiens]",
      "potency values exist but none reaches 1 uM"
     ],
@@ -23486,7 +23486,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "QED 0.32 is low; shape is not promising either"
     ],
     "caveats": [
@@ -23797,7 +23797,7 @@
     "verdict": "MEASURED, NOT ACTIVE",
     "headline": "Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.",
     "because": [
-     "1 single proteins tested, 1 with a potency value, 0 at 1 uM or better",
+     "1 single protein tested, 1 with a potency value, 0 at 1 uM or better",
      "strongest: pChEMBL 4.92 EC50 against Mas-related G-protein coupled receptor member X2 [Homo sapiens]",
      "potency values exist but none reaches 1 uM"
     ],
@@ -23957,7 +23957,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.55, 1 Lipinski violations"
+     "drug-like shape: QED 0.55, 1 Lipinski violation"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -24136,7 +24136,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 2 single protein(s), but not one record carries a potency value",
+     "tested against 2 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.61, 0 Lipinski violations"
     ],
     "caveats": [
@@ -24293,7 +24293,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.71, 0 Lipinski violations"
     ],
     "caveats": [
@@ -25380,7 +25380,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 3 single protein(s), but not one record carries a potency value",
+     "tested against 3 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.85, 0 Lipinski violations"
     ],
     "caveats": [
@@ -25962,11 +25962,11 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "tested against 1 single protein(s), but not one record carries a potency value",
+     "tested against 1 single protein, but not one record carries a potency value",
      "drug-like shape: QED 0.82, 0 Lipinski violations"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "a missing number is not absence of effect: somebody looked, and no record reports a potency value"
     ]
    },
@@ -26526,7 +26526,7 @@
      "QED 0.49 is low; shape is not promising either"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
@@ -28058,7 +28058,7 @@
      "QED 0.49 is low; shape is not promising either"
     ],
     "caveats": [
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
@@ -28328,7 +28328,7 @@
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
-     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's"
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's"
     ]
    },
    "chembl": {
@@ -29032,7 +29032,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 10 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 10 single protein(s), but not one record carries a potency value",
+     "tested against 10 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.65, 0 Lipinski violations"
     ],
     "caveats": [
@@ -29948,7 +29948,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 2 single protein(s), but not one record carries a potency value",
+     "tested against 2 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.9, 0 Lipinski violations"
     ],
     "caveats": [
@@ -30647,7 +30647,7 @@
     "verdict": "NOTHING MEASURED",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
-     "tested against 2 single protein(s), but not one record carries a potency value",
+     "tested against 2 single proteins, but not one record carries a potency value",
      "drug-like shape: QED 0.62, 0 Lipinski violations"
     ],
     "caveats": [
