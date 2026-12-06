@@ -1,0 +1,30 @@
+[project]
+name = "pharmakon"
+version = "0.1.0"
+description = "Ask public chemistry databases which of a plant's compounds look like drug candidates."
+requires-python = ">=3.11"
+dependencies = [
+    "rdkit",
+    "fastapi",
+    "uvicorn[standard]",
+    "jinja2",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# The existing code was written before ruff was adopted; these four rules fire on
+# 25 stylistic spots in server/ and tests/, which are frozen verified evidence.
+ignore = [
+    "ISC004",  # implicit string concatenation inside collections is the house style for long prose
+    "I001",    # import ordering in existing modules; not worth churning frozen files
+    "PERF102", # dict .items() vs .values() micro-style, no behavioural effect
+    "RUF019",  # key-check-then-index style, no behavioural effect
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
