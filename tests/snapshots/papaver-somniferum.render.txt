@@ -273,11 +273,13 @@ phthalic acid            CNP0324589.0   | QED 0.69  MW  166.1  logP  1.08  Ro5 v
       caveat: recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
 (+)-codeine              CNP0247089.5   | QED 0.80  MW  299.4  logP   1.5  Ro5 violations 0  PAINS none               | phase -   | compound|   1 protein,   1 with potency,   0 at <=1uM; best pChEMBL 5.26 EC50 Mas-related G-protein coupled receptor member X2
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
-      caveat: skeleton family CNP0247089 does contain an approved drug (codeine (CHEMBL485)), so this may be a less active relative of it
+      caveat: NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one
+      caveat: nothing measured here reached 1 uM, so it may be a less active relative of codeine (CHEMBL485)
 (3R)-6,7-dimethoxy-3-(4- CNP0236036.3   | QED 0.71  MW  413.4  logP  2.88  Ro5 violations 0  PAINS none               | phase -   | compound|   1 protein,   1 with potency,   0 at <=1uM; best pChEMBL 5.6 Potency Cytochrome P450 3A4
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
       caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
-      caveat: skeleton family CNP0236036 does contain an approved drug (noscapine (CHEMBL364713)), so this may be a less active relative of it
+      caveat: NOT a new lead: skeleton family CNP0236036 already contains an approved drug (noscapine (CHEMBL364713)), so this is a relative of a developed compound, not an untouched one
+      caveat: nothing measured here reached 1 uM, so it may be a less active relative of noscapine (CHEMBL364713)
       caveat: recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
 (3R,6S,11S,12S,15R,16R)- CNP0224096.11  | QED 0.45  MW  426.7  logP  8.17  Ro5 violations 1  PAINS none               | phase -   | skeleton|   1 protein,   1 with potency,   0 at <=1uM; best pChEMBL 4.38 Ki S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
@@ -295,10 +297,12 @@ Coclaurine               CNP0183208.2   | QED 0.81  MW  285.3  logP  2.54  Ro5 v
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 d-Naloxone               CNP0135844.3   | QED 0.80  MW  327.4  logP   1.3  Ro5 violations 0  PAINS none               | phase -   | compound|   1 protein,   1 with potency,   0 at <=1uM; best pChEMBL 5.6 IC50 NADPH oxidase 2
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
-      caveat: skeleton family CNP0135844 does contain an approved drug (naloxone (CHEMBL80)), so this may be a less active relative of it
+      caveat: NOT a new lead: skeleton family CNP0135844 already contains an approved drug (naloxone (CHEMBL80)), so this is a relative of a developed compound, not an untouched one
+      caveat: nothing measured here reached 1 uM, so it may be a less active relative of naloxone (CHEMBL80)
 Gnoscopine               CNP0236036.0   | QED 0.71  MW  413.4  logP  2.88  Ro5 violations 0  PAINS none               | phase -   | compound|   7 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.62 IC50 Bile salt export pump
       Measured and not active — 7 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
-      caveat: skeleton family CNP0236036 does contain an approved drug (noscapine (CHEMBL364713)), so this may be a less active relative of it
+      caveat: NOT a new lead: skeleton family CNP0236036 already contains an approved drug (noscapine (CHEMBL364713)), so this is a relative of a developed compound, not an untouched one
+      caveat: nothing measured here reached 1 uM, so it may be a less active relative of noscapine (CHEMBL364713)
 Hydrocotarnine hydrobrom CNP0491607.0   | QED 0.79  MW  302.2  logP  1.99  Ro5 violations 0  PAINS none               | phase -   | compound|  11 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.15 Potency Beta-lactamase
       Measured and not active — 11 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
       caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
@@ -1149,7 +1153,8 @@ WHERE THE NAMED COMPOUNDS LANDED
       because   1 single protein tested, 1 with a potency value, 0 at 1 uM or better
       because   strongest: pChEMBL 5.26 EC50 against Mas-related G-protein coupled receptor member X2 [Homo sapiens]
       because   potency values exist but none reaches 1 uM
-      caveat    skeleton family CNP0247089 does contain an approved drug (codeine (CHEMBL485)), so this may be a less active relative of it
+      caveat    NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one
+      caveat    nothing measured here reached 1 uM, so it may be a less active relative of codeine (CHEMBL485)
     DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
       QED 0.80  MW 299.4  logP 1.5  Ro5 violations 0  PAINS none  HBD 1  HBA 4  TPSA 41.9  rotatable bonds 1
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)

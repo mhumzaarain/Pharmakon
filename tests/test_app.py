@@ -53,13 +53,15 @@ POPPY = "/plant/papaver-somniferum"
 SURVIVORS = 259          # rows the committed result renders; the file is frozen
 HELD = 366               # every compound in it, the 107 the local filter dropped included
 WITH_CAVEATS = 95        # of those rows, the ones carrying a caveat beside the verdict
-# Rows whose family mark uses the "NOT a new lead" wording. 16 until Task 12:
-# CNP0236036.3 left PROBABLY AN ASSAY ARTIFACT for MEASURED, NOT ACTIVE, whose
-# own family wording is "a less active relative". It is still marked, by the
-# same noscapine lookup -- asserted below, so a drop cannot hide in this number.
-FAMILY_MARKED = 15
-# The row that changed wording rather than losing the mark.
-REWORDED_FAMILY_MARK = "CNP0236036.3"
+# Rows whose family mark uses the "NOT a new lead" wording. 16 until Task 12,
+# then 19: MEASURED, NOT ACTIVE used to word the mark for itself ("may be a
+# less active relative"), which the Task 12 review ruled a regression, so its
+# four family rows now carry the literal mark like every other verdict. One of
+# them, CNP0236036.3, is also one of the 16 rows the gate moved.
+FAMILY_MARKED = 19
+# The four that gained the literal mark, and the one of them that moved verdict.
+MEASURED_NOT_ACTIVE_FAMILY = ["CNP0135844.3", "CNP0236036.0", "CNP0236036.3", "CNP0247089.5"]
+MOVED_BY_THE_GATE = "CNP0236036.3"
 STRONG_AND_MARKED = 4    # of those, the ones whose own measured evidence is strong anyway
 
 # Four compounds whose pages are what Task 10 is for, each carrying a different
@@ -682,17 +684,30 @@ def test_a_family_mark_shows_even_where_the_compound_s_own_evidence_is_strong(
         assert as_rendered(next(c for c in v["verdict"]["caveats_beside"]
                                 if "NOT a new lead" in c)) in outside_details
 
-    # The row that changed wording when Task 12 moved it out of the artifact
-    # verdict. A compound in a drug family stays marked whichever branch it
-    # lands in, so this asserts the mark by the drug's name rather than by the
-    # sentence that happens to carry it -- a decrement of FAMILY_MARKED with no
-    # mark behind it would be exactly the quiet drop this test exists to catch.
-    reworded = next(v for v in rows if v["identifier"] == REWORDED_FAMILY_MARK)
-    assert reworded["verdict"]["verdict"] == "MEASURED, NOT ACTIVE"
-    mark = next(c for c in reworded["verdict"]["caveats_beside"]
-                if "noscapine (CHEMBL364713)" in c)
-    assert "less active relative" in mark
-    assert as_rendered(mark) in outside_details
+    # MEASURED, NOT ACTIVE's four family rows, named rather than counted. This
+    # branch used to soften the mark into "may be a less active relative of it",
+    # and because that sentence still named the drug, every family-mark test in
+    # the suite passed on it. So these assert the literal wording, and that the
+    # weaker reading sits after the mark rather than in place of it.
+    by_id = {v["identifier"]: v for v in rows}
+    for identifier in MEASURED_NOT_ACTIVE_FAMILY:
+        v = by_id[identifier]["verdict"]
+        assert v["verdict"] == "MEASURED, NOT ACTIVE", identifier
+        beside = v["caveats_beside"]
+        mark = [c for c in beside if c.startswith("NOT a new lead: ")]
+        weaker = [c for c in beside if "may be a less active relative of" in c]
+        assert len(mark) == 1 and len(weaker) == 1, (identifier, beside)
+        assert beside.index(mark[0]) < beside.index(weaker[0]), identifier
+        assert as_rendered(mark[0]) in outside_details, identifier
+        assert as_rendered(weaker[0]) in outside_details, identifier
+        # Neither sentence claims the compound looked active.
+        assert "apparent activity" not in mark[0] + weaker[0], identifier
+    # One of the four is also a row the new gate moved out of the artifact verdict,
+    # so it carries the mark, the weaker reading and the demoted signal, in that
+    # order and all three beside the verdict.
+    moved = by_id[MOVED_BY_THE_GATE]["verdict"]["caveats_beside"]
+    assert [i for i, c in enumerate(moved) if c.startswith("NOT a new lead: ")] < \
+           [i for i, c in enumerate(moved) if c.startswith("recorded, not applied; ")]
 
 
 def test_the_two_columns_sit_under_separate_heading_groups(page):

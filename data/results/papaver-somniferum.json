@@ -10189,7 +10189,8 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "skeleton family CNP0236036 does contain an approved drug (noscapine (CHEMBL364713)), so this may be a less active relative of it"
+     "NOT a new lead: skeleton family CNP0236036 already contains an approved drug (noscapine (CHEMBL364713)), so this is a relative of a developed compound, not an untouched one",
+     "nothing measured here reached 1 uM, so it may be a less active relative of noscapine (CHEMBL364713)"
     ]
    },
    "chembl": {
@@ -10630,7 +10631,8 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "skeleton family CNP0135844 does contain an approved drug (naloxone (CHEMBL80)), so this may be a less active relative of it"
+     "NOT a new lead: skeleton family CNP0135844 already contains an approved drug (naloxone (CHEMBL80)), so this is a relative of a developed compound, not an untouched one",
+     "nothing measured here reached 1 uM, so it may be a less active relative of naloxone (CHEMBL80)"
     ]
    },
    "chembl": {
@@ -21509,7 +21511,8 @@
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
-     "skeleton family CNP0236036 does contain an approved drug (noscapine (CHEMBL364713)), so this may be a less active relative of it",
+     "NOT a new lead: skeleton family CNP0236036 already contains an approved drug (noscapine (CHEMBL364713)), so this is a relative of a developed compound, not an untouched one",
+     "nothing measured here reached 1 uM, so it may be a less active relative of noscapine (CHEMBL364713)",
      "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
@@ -22996,7 +22999,8 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "skeleton family CNP0247089 does contain an approved drug (codeine (CHEMBL485)), so this may be a less active relative of it"
+     "NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one",
+     "nothing measured here reached 1 uM, so it may be a less active relative of codeine (CHEMBL485)"
     ]
    },
    "chembl": {
