@@ -370,6 +370,7 @@ VERDICTS  top 20 rows
           strongest: pChEMBL 10.4 Ki against Kappa-type opioid receptor [Homo sapiens]
           per form: CHEMBL1907075 top pChEMBL None; CHEMBL3580442 top pChEMBL None; CHEMBL452845 top pChEMBL None; CHEMBL4758814 top pChEMBL 9.55; CHEMBL511142/BUPRENORPHINE top pChEMBL 10.4
      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 5 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+     caveat: NOT a new lead: skeleton family CNP0079857 already contains an approved drug (BUPRENORPHINE (CHEMBL511142)), so this is a relative of a developed compound, not an untouched one
      caveat: cannot reach the top tier: which isomer this record refers to is unknown
  11  pentazocine              CNP0261583.2   compound  MEASURED ACTIVITY, NOT A DRUG
      why: 14 single proteins tested, 10 with a potency value, 9 at 1 uM or better

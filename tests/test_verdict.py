@@ -699,26 +699,117 @@ def test_the_family_mark_is_the_same_sentence_wherever_it_appears(compound):
     assert len(marks) == 1
 
 
-def test_every_poppy_compound_in_a_drug_family_carries_the_mark(poppy):
-    """32 of the 259 are in a family that contains an approved drug. The 10 that
-    ARE that drug need no mark -- the family is named for them, and their headline
-    says "Approved drug". The other 22 must all name the drug somewhere."""
+def _approved_forms(c):
+    """The compound's own ChEMBL forms at phase >= 4, read straight off the record.
+
+    Deliberately not _approved_drug_in_own_class: this is the independent witness
+    the tests below judge that function's output against.
+    """
+    return [f for f in c["activity"].get("forms") or []
+            if f.get("max_phase") is not None and float(f["max_phase"]) >= 4]
+
+
+def test_a_compound_whose_own_record_shows_an_approved_drug_is_marked(poppy):
+    """Review C1, and the population is derived WITHOUT drug_skeletons.
+
+    The old version of this file enumerated families via `ds.get(...)` + `continue`,
+    so a family the builder never registered was skipped rather than failed, and
+    the suite validated the family mark against the same source it was testing.
+    This asks the compounds' own records instead: whoever stores an approved form
+    at phase >= 4 is a relative of an approved drug, whatever drug_skeletons knows.
+
+    The real case: CNP0079857.4 / .3 (buprenorphine) store
+    `class_contains_approved_drug: true` and an approved BUPRENORPHINE form, yet
+    CNP0079857 is absent from drug_skeletons because its only exact member
+    (CNP0079857.5) has max_phase None. Before the fix these two shipped
+    SKELETON HAS MEASURED ACTIVITY at pChEMBL 10.4 with no mark at all.
+    """
     ds = poppy["drug_skeletons"]
-    marked, is_the_drug = 0, 0
+    marked, is_the_drug, population = 0, 0, 0
+    for c in poppy["compounds"]:
+        if not isinstance(c.get("verdict"), dict):
+            continue
+        forms = _approved_forms(c)
+        agg = c["activity"].get("aggregates") or {}
+        # The flag and the forms are the same fact by construction; disagreement
+        # would mean the aggregates do not describe the record they sit on.
+        assert bool(forms) == bool(agg.get("class_contains_approved_drug")), c["identifier"]
+        if not forms:
+            continue
+        population += 1
+        v = verdict(c, ds)
+        if v["verdict"] == "APPROVED DRUG":
+            is_the_drug += 1   # this IS the drug; the family is named for it
+            continue
+        mark = [x for x in v["caveats"] if "NOT a new lead" in x]
+        assert mark, (c["identifier"], v["verdict"], "no NOT-a-new-lead caveat")
+        # and it must name a real drug, not an empty parenthesis
+        named = ds.get(c["identifier"].split(".")[0])
+        assert named or any(f["chembl_id"] in mark[0] for f in forms), c["identifier"]
+        marked += 1
+    assert (population, marked, is_the_drug) == (20, 10, 10)
+
+
+def test_the_buprenorphine_family_is_marked_without_being_in_drug_skeletons(poppy):
+    """C1 pinned to the exact records, so a regression names itself."""
+    ds = poppy["drug_skeletons"]
+    by_id = {c["identifier"]: c for c in poppy["compounds"]}
+    assert "CNP0079857" not in ds                                   # still not registered
+    assert by_id["CNP0079857.5"]["activity"]["max_phase"] is None   # which is why
+    for ident, drug in [("CNP0079857.4", "CHEMBL511142"),
+                        ("CNP0079857.3", "CHEMBL2368861")]:
+        v = verdict(by_id[ident], ds)
+        assert v["verdict"] == "SKELETON HAS MEASURED ACTIVITY", ident
+        mark = [x for x in v["caveats"] if "NOT a new lead" in x]
+        assert len(mark) == 1, ident
+        assert drug in mark[0] and "BUPRENORPHINE" in mark[0], (ident, mark)
+
+
+def test_every_poppy_compound_in_a_drug_family_carries_the_mark(poppy):
+    """Review I1: the population is the UNION of both witnesses, and no branch
+    skips a compound silently.
+
+      skeleton in drug_skeletons            32  (COCONUT prefixes, exact members only)
+      own class contains an approved drug   20  (the compound's own ChEMBL forms)
+      both                                  18
+      union                                 34  = 10 that ARE the drug + 24 relatives
+
+    Was (22, 10) when the population came from drug_skeletons alone. The 24 is the
+    number that moved, and it moved because two compounds stopped being skipped.
+    """
+    ds = poppy["drug_skeletons"]
+    marked, is_the_drug, by_source = 0, 0, collections.Counter()
     for c in poppy["compounds"]:
         if not isinstance(c.get("verdict"), dict):
             continue
         family = ds.get(c["identifier"].split(".")[0])
-        if family is None:
+        forms = _approved_forms(c)
+        if family:
+            by_source["drug_skeletons"] += 1
+        if forms:
+            by_source["own class"] += 1
+        if not (family or forms):
             continue
+        by_source["union"] += 1
         v = verdict(c, ds)
         if v["verdict"] == "APPROVED DRUG":
             is_the_drug += 1
             continue
-        assert family in " ".join([v["headline"]] + v["because"] + v["caveats"]), \
+        # Named from whichever witness exists, checked against the raw record: the
+        # drug_skeletons label, or the ChEMBL id of an approved form of its own.
+        #
+        # `because` is excluded on purpose. A connectivity-class verdict dumps a
+        # "per form:" line there listing every ChEMBL id in the class, including
+        # the approved one, so searching it would let this test pass on a compound
+        # that names the drug only incidentally and makes no claim about the
+        # family at all -- which is exactly how C1 hid. The headline and the
+        # caveats are where a reader is told something.
+        text = " ".join([v["headline"]] + v["caveats"])
+        assert (family and family in text) or any(f["chembl_id"] in text for f in forms), \
             (c["identifier"], v["verdict"])
         marked += 1
-    assert (marked, is_the_drug) == (22, 10)
+    assert (marked, is_the_drug) == (24, 10)
+    assert by_source == {"drug_skeletons": 32, "own class": 20, "union": 34}
 
 
 def test_the_poppy_verdict_tally_is_unmoved(poppy):

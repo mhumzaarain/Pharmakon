@@ -781,6 +781,67 @@ def _no_data_phrase(m: dict) -> str:
     return f"{records} activity records exist and none of them is against a single protein"
 
 
+def _approved_drug_in_own_class(m: dict) -> str | None:
+    """The approved drug in THIS compound's own ChEMBL connectivity class, named
+    from its own forms, or None.
+
+    `aggregates.class_contains_approved_drug` is the authority on whether there is
+    one -- it is computed from the same forms, at the same time as the rest of the
+    aggregates -- and this picks the form to name. Read tolerantly, because
+    verdict() is also re-run over activity dicts that predate `aggregates`; the
+    flag is `max(form max_phase) >= 4` by construction, so the fallback is exact,
+    not an approximation.
+
+    Deterministic on purpose: earliest approval first, then ChEMBL id. A result
+    file has to regenerate byte for byte from the same cache, so a sentence may
+    not depend on dict iteration order.
+    """
+    agg = m.get("aggregates")
+    forms = [f for f in m.get("forms") or []
+             if f.get("max_phase") is not None and float(f["max_phase"]) >= 4]
+    if agg is not None and not agg.get("class_contains_approved_drug"):
+        return None
+    if not forms:
+        return None
+    f = min(forms, key=lambda f: (f.get("first_approval") or 9999, f["chembl_id"]))
+    return f"{f.get('pref_name') or '(no name)'} ({f['chembl_id']})"
+
+
+def _family_drug(c: dict, drug_skeletons: dict[str, str]) -> str | None:
+    """The approved drug this compound is a relative of, named, or None.
+
+    Two sources, deliberately a UNION rather than a replacement, because neither
+    contains the other and each catches cases the other cannot:
+
+      drug_skeletons              built from COCONUT skeleton prefixes, and only
+                                  from *exact*-match members at phase >= 4 (see
+                                  run_chain). It sees families whose approved
+                                  member this compound's own ChEMBL class does
+                                  not contain -- 14 compounds in poppy.
+      class_contains_approved_drug this compound's own ChEMBL connectivity class,
+                                  whatever matched it. It sees families whose only
+                                  exact member has no phase, so run_chain never
+                                  registered them -- 2 compounds in poppy.
+
+    Review C1: buprenorphine (CNP0079857.4) stored
+    `class_contains_approved_drug: true` and an approved BUPRENORPHINE form at
+    phase 4.0 beside a pChEMBL 10.4 skeleton verdict, and shipped with no mark,
+    because CNP0079857's only exact member (CNP0079857.5) has max_phase None. A
+    compound whose own record says its class contains an approved drug may not
+    ship unmarked. Sourcing the mark from the flag ALONE would have been a
+    regression: it would drop the mark from the 14 compounds the skeleton source
+    is the only witness for.
+
+    `drug_skeletons` is preferred when both answer, so the family keeps one name
+    across its members. It is NOT widened here: it also decides PRECURSOR TO A
+    KNOWN DRUG, and widening it would move compounds between verdicts.
+    """
+    skeleton = c["identifier"].split(".")[0]
+    if skeleton in drug_skeletons:
+        return drug_skeletons[skeleton]
+    return _approved_drug_in_own_class(c["activity"])
+
+
 def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     """Assign one verdict and list, in plain terms, what it rests on.
 
@@ -813,9 +874,14 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     # stated on one verdict and quietly dropped on another. The exceptions are
     # APPROVED DRUG, which is the drug the family is named for, and NO VERDICT,
     # which claims nothing about the compound at all.
+    #
+    # Which drug, and whether there is one, comes from _family_drug -- never from
+    # `drug_skeletons` alone, which review C1 showed misses a family whose only
+    # exact member carries no phase.
+    family_drug = _family_drug(c, drug_skeletons)
     not_a_new_lead = ([f"NOT a new lead: skeleton family {skeleton} already contains an approved "
-                       f"drug ({drug_skeletons[skeleton]}), so this is a relative of a developed "
-                       f"compound, not an untouched one"] if skeleton in drug_skeletons else [])
+                       f"drug ({family_drug}), so this is a relative of a developed "
+                       f"compound, not an untouched one"] if family_drug else [])
 
     # Things that make measured activity untrustworthy, tested before it is believed.
     # Each reason carries the clause the headline ends with, so the sentence a
@@ -886,10 +952,13 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                 "headline": f"Measured and not active {DASH} {counts}, none reaching 1 uM: "
                             f"a negative result, not missing data.",
                 "because": because + ["potency values exist but none reaches 1 uM"],
+                # Same source as the mark above, for the same reason: two routes to
+                # one fact is how they come to disagree. No poppy compound differs
+                # between the two sources on this verdict today, so this changes
+                # nothing in the committed file -- it closes the same blind spot.
                 "caveats": caveats + ([f"skeleton family {skeleton} does contain an approved "
-                                       f"drug ({drug_skeletons[skeleton]}), so this may be a "
-                                       f"less active relative of it"]
-                                      if skeleton in drug_skeletons else [])}
+                                       f"drug ({family_drug}), so this may be a "
+                                       f"less active relative of it"] if family_drug else [])}
 
     if strong and exact:
         # The headline reports what was measured and nothing else: the QED below

@@ -9487,6 +9487,7 @@
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 5 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "NOT a new lead: skeleton family CNP0079857 already contains an approved drug (BUPRENORPHINE (CHEMBL511142)), so this is a relative of a developed compound, not an untouched one",
      "cannot reach the top tier: which isomer this record refers to is unknown"
     ]
    },
@@ -29306,6 +29307,7 @@
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "NOT a new lead: skeleton family CNP0079857 already contains an approved drug (BUPRENORPHINE HYDROCHLORIDE (CHEMBL2368861)), so this is a relative of a developed compound, not an untouched one",
      "cannot reach the top tier: which isomer this record refers to is unknown"
     ]
    },
