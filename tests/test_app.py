@@ -23,11 +23,13 @@ import http.client
 import json
 import pathlib
 import re
+import shutil
 import socket
 import urllib.request
 
 import pytest
 from conftest import c_with_state
+from fastapi.templating import Jinja2Templates
 from fastapi.testclient import TestClient
 from jinja2 import StrictUndefined
 from markupsafe import escape
@@ -483,6 +485,94 @@ def test_the_stylesheet_guard_catches_each_way_round_it(injection):
     source = APP_CSS.read_text("utf-8")
     assert _style_violations(source) == []
     assert _style_violations(source + "\n" + injection), injection
+
+
+# -------------------------------------- and the honesty furniture must be there
+# Everything above forbids. Nothing above requires, and the honesty rules are
+# requirements. A reviewer mutation-tested the templates and found that
+# `{% if not view.phase_note %}` is grammar-legal: it deletes the provenance
+# line and the phase legend, and all 287 tests still passed.
+#
+# Those are the two a reader is least able to do without. The provenance line is
+# what stops a committed result reading as a live query, and the legend is what
+# stops "4*" reading as "this compound is an approved drug", which is the most
+# consequential misreading this page can produce. A guard on how text is
+# composed cannot protect text that has to be there at all.
+#
+# So: the sentence itself, found in the rendered HTML -- not an element that
+# could be emptied, and not a class name. Each one is proved the way the
+# injections were, by deleting it from the template and rendering again through
+# the real route.
+REQUIRED_ON_THE_PAGE = (
+    ("provenance", present.FILE_SOURCE),
+    ("verdict preamble", present.VERDICT_PREAMBLE),
+    ("two columns, never combined", present.TABLE_TITLE),
+    ("sort order", present.SORT_NOTE),
+    ("phase legend", present.PHASE_NOTE),
+    ("filter note", present.PAGE["filter_note"]),
+)
+# The line of plant.html that carries each, for the deletion proofs.
+CARRIED_BY = {
+    "provenance": '  <p class="note">{{ view.header.provenance }}</p>\n',
+    "verdict preamble": "  <p>{{ view.verdicts.paragraph }}</p>\n",
+    "two columns, never combined": "  <h2>{{ view.table.title }}</h2>\n",
+    "sort order": '  <p class="note">{{ view.sort_note }}</p>\n',
+    "phase legend": '  <p class="note">{{ view.phase_note }}</p>\n',
+    "filter note": '    <p class="note">{{ page.filter_note }}</p>\n',
+}
+
+
+def _absent(html: str) -> list[str]:
+    return [name for name, text in REQUIRED_ON_THE_PAGE if as_rendered(text) not in html]
+
+
+def test_the_page_carries_every_piece_of_its_honesty_furniture(page):
+    """Not "an element with this class exists": the words themselves."""
+    assert _absent(page) == []
+
+
+def _page_with_template_edited(tmp_path, monkeypatch, old: str, new: str) -> str:
+    """The real route and the real view, with one edit to plant.html.
+
+    The templates are copied so the repository's own are never touched, and the
+    app's `templates` is swapped for one reading the copy.
+    """
+    directory = tmp_path / "templates"
+    shutil.copytree(TEMPLATE_DIR, directory, dirs_exist_ok=True)
+    target = directory / "plant.html"
+    source = target.read_text("utf-8")
+    assert old in source, f"plant.html no longer contains {old!r}"
+    target.write_text(source.replace(old, new), "utf-8")
+    mutated = Jinja2Templates(directory=directory)
+    mutated.env.undefined = StrictUndefined
+    monkeypatch.setattr("server.app.templates", mutated)
+    response = client.get(POPPY)
+    assert response.status_code == 200
+    return response.text
+
+
+@pytest.mark.parametrize("name", list(CARRIED_BY))
+def test_deleting_any_piece_of_the_furniture_is_caught(tmp_path, monkeypatch, name):
+    """Exactly that piece, and nothing else, goes missing: this fails if the
+    assertion is really pinning something else on the page."""
+    html = _page_with_template_edited(tmp_path, monkeypatch, CARRIED_BY[name], "")
+    assert _absent(html) == [name]
+
+
+def test_the_mutation_that_passed_287_tests_is_caught(tmp_path, monkeypatch):
+    """The reviewer's own edit, verbatim in form: a grammar-legal condition that
+    is never true, which silently removes the provenance line and the phase
+    legend while every guard above still passes."""
+    html = _page_with_template_edited(
+        tmp_path, monkeypatch,
+        CARRIED_BY["provenance"],
+        "{% if not view.phase_note %}" + CARRIED_BY["provenance"] + "{% endif %}")
+    assert _absent(html) == ["provenance"]
+    html = _page_with_template_edited(
+        tmp_path, monkeypatch,
+        CARRIED_BY["phase legend"],
+        "{% if not view.phase_note %}" + CARRIED_BY["phase legend"] + "{% endif %}")
+    assert _absent(html) == ["phase legend"]
 
 
 # ------------------------------------------------------ the honesty rules, in HTML
