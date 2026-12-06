@@ -1,0 +1,196 @@
+"""The one formatting layer, tested against the committed poppy result.
+
+What these tests are for: the CLI and the page (Tasks 9-11) must say the same
+thing about the same compound, so every user-visible string comes from
+present.py. These tests pin the claims that would be easiest to break while
+reformatting -- the two columns stay separate, a skeleton-level phase keeps its
+star, a name is never shortened, and the four kinds of nothing never read alike.
+"""
+import json
+
+from conftest import c_with_state, compound_with_nones, find
+from server import chain
+from server.present import compound_view, plant_view
+
+
+def test_the_two_columns_are_separate_values(poppy):
+    v = compound_view(find(poppy, "CNP0102713.0"), poppy["proteins"])
+    assert "drug_likeness" in v and "activity" in v
+    assert not any("score" in k for k in v)      # nothing merges them
+
+
+def test_skeleton_evidence_marks_max_phase_with_a_star(poppy):
+    v = compound_view(find(poppy, "CNP0144618.5"), poppy["proteins"])
+    assert v["phase"].endswith("*")
+    assert v["attrs"]["evidence"] == "skeleton"
+
+
+def test_compound_evidence_phase_has_no_star(poppy):
+    v = compound_view(find(poppy, "CNP0144618.2"), poppy["proteins"])
+    assert v["phase"] == "4.0"
+
+
+def test_names_are_not_truncated(poppy):
+    """row() truncates to 24 chars for the terminal. The page must not."""
+    long = next(c for c in poppy["compounds"] if len(c.get("name") or "") > 24)
+    assert compound_view(long, poppy["proteins"])["name"] == long["name"]
+
+
+def test_outage_state_is_not_the_same_string_as_nothing_measured():
+    """Review Focus 3: an outage must never read as absence of data."""
+    out = compound_view(c_with_state("ChEMBL DID NOT ANSWER (unknown, not "
+                                     "'nothing measured')"), {})
+    none = compound_view(c_with_state("no ChEMBL record"), {})
+    assert out["activity"]["state"] != none["activity"]["state"]
+    assert "DID NOT ANSWER" in out["activity"]["state"]
+    assert out["attrs"]["measured"] == "no"
+
+
+def test_none_fields_never_render_as_the_string_None():
+    """Review Focus 4: pref_name, organism, first_approval and name are nullable."""
+    v = compound_view(compound_with_nones(), {})
+    assert "None" not in json.dumps(v)
+
+
+def test_caveats_survive_into_the_view(poppy):
+    v = compound_view(find(poppy, "CNP0144618.5"), poppy["proteins"])
+    assert any("isomer" in x for x in v["verdict"]["caveats"])
+
+
+def test_plant_view_keeps_the_existing_sort_order(poppy):
+    """chain.py:917 sorts on (-at_1uM, -with_potency, name), defaulting to -1.
+    present.py must not change the order; the CLI snapshot depends on it."""
+    keys = [(-r["activity"].get("proteins_at_1uM_or_better", -1),
+             -r["activity"].get("proteins_with_potency", -1),
+             r["label"].lower()) for r in plant_view(poppy)["rows"]]
+    assert keys == sorted(keys)
+
+
+def test_the_sort_order_is_labelled_as_not_a_score(poppy):
+    """Ordering by the activity column is the one place a reader could mistake
+    a sort for a ranking, so the page says so, as the terminal does."""
+    assert "not a score" in plant_view(poppy)["sort_note"]
+
+
+# ------------------------------------------------- the three evidence classes
+def test_an_undeclared_record_is_called_undeclared_not_the_other_two():
+    """`best[*]["type"]` is nullable: ChEMBL leaves standard_type unset on real
+    records. Poppy holds none today (0 of 431), so only a built record proves the
+    path. Quantified, screening and undeclared are three different claims about
+    what was measured, and the unknown one may not be promoted into either.
+    """
+    c = c_with_state("measured", records_all=2, records_single_protein=2, proteins_tested=1,
+                     proteins_with_potency=1, proteins_at_1uM_or_better=1,
+                     best=[{"pchembl": 7.0, "type": None, "target": "Mu-type opioid receptor",
+                            "organism": "Homo sapiens", "target_chembl_id": "CHEMBL233",
+                            "uniprot": [], "form": "CHEMBL70"}])
+    a = compound_view(c, {})["activity"]
+    assert a["records"][0]["type"] == "undeclared"
+    assert a["records"][0]["assay_class"] == "undeclared"
+    assert a["assay_class"] == "undeclared"
+    assert "undeclared" in a["strongest"]
+    assert a["assay_types"] == {"quantified": 0, "screening": 0, "undeclared": 2}
+
+
+def test_screening_only_false_is_not_a_claim_that_anything_was_quantified():
+    """`screening_only` is False whenever `best` is empty or holds only undeclared
+    records -- it means "not all screening", never "therefore quantified". The
+    evidence class is read from the records themselves.
+    """
+    c = c_with_state("measured", screening_only=False, records_all=2, records_single_protein=2,
+                     proteins_tested=1, proteins_with_potency=1, proteins_at_1uM_or_better=0,
+                     best=[{"pchembl": 5.0, "type": None, "target": "Mu-type opioid receptor",
+                            "organism": "Homo sapiens", "target_chembl_id": "CHEMBL233",
+                            "uniprot": [], "form": "CHEMBL70"}])
+    a = compound_view(c, {})["activity"]
+    assert a["screening_only"] is False
+    assert a["assay_class"] == "undeclared"
+    assert a["assay_types"]["quantified"] == 0
+    assert "quantified" not in a["summary"]
+
+
+def test_a_screening_readout_is_still_named_potency(poppy):
+    """The third class keeps ChEMBL's own word, because the terminal has always
+    printed it and 'screening' would be this tool editing a database's label."""
+    a = compound_view(find(poppy, "CNP0102713.0"), poppy["proteins"])["activity"]
+    assert a["records"][0]["type"] == "Potency"
+    assert a["records"][0]["assay_class"] == "screening"
+
+
+def test_the_screening_type_literal_matches_the_chain_that_classified_it():
+    """present.py imports nothing from chain.py, so that `python server/chain.py`
+    keeps working with only server/ on sys.path. This pins the one domain literal
+    the two therefore both hold."""
+    from server import present
+    assert present.SCREENING_TYPE == chain.SCREENING_TYPE
+
+
+# ------------------------------------------------------- the four kinds of nothing
+def test_the_four_kinds_of_nothing_all_read_differently():
+    """"no data", "no activity", "tested with no number" and "an outage" are four
+    separate claims; collapsing any two of them is the defect this project exists
+    to avoid."""
+    states = ["no ChEMBL record", "in ChEMBL, nothing measured",
+              "records exist, none on a single protein", "measured",
+              "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')"]
+    seen = [compound_view(c_with_state(s), {})["activity"]["state"] for s in states]
+    assert len(set(seen)) == len(states)
+
+
+def test_an_outage_is_never_counted_as_tested_or_measured():
+    c = c_with_state("ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')")
+    a = compound_view(c, {})["activity"]
+    assert a["measured"] is False
+    assert "proteins_tested" not in a      # no count is asserted where none was made
+    assert a["assay_types"] is None        # and no aggregates exist to read
+
+
+# ------------------------------------------------------------------ the plant view
+def test_every_survivor_carries_the_headline_a_reader_has_to_see(poppy):
+    """Task 5 wrote one self-explaining sentence per verdict and Task 6 froze it
+    into the result file. A row without it is a row the page cannot explain."""
+    rows = plant_view(poppy)["rows"]
+    assert len(rows) == poppy["filter"]["survivors"]
+    assert all(r["verdict"]["headline"] for r in rows)
+
+
+def test_the_filter_table_does_not_shorten_its_examples(poppy):
+    """render() clips the example list to 90 characters to fit a terminal line.
+    The page gets all of them, for the same reason names are not truncated."""
+    view = plant_view(poppy)
+    longest = max(view["filtered"]["dropped"], key=lambda d: len(d["examples"]))
+    assert longest["examples"] in " ".join(
+        b["examples"] for b in view["filtered"]["dropped"])
+    assert len(longest["examples"]) > 60
+
+
+def test_the_class_range_is_labelled_as_a_range_not_one_potency(poppy):
+    v = compound_view(find(poppy, "CNP0144618.0"), poppy["proteins"])
+    assert "read as a range, not as one compound's potency" in v["activity"]["class_range"]
+
+
+def test_connectivity_evidence_speaks_about_the_skeleton_not_the_compound(poppy):
+    """Confidence rule: connectivity-only evidence may say the skeleton has
+    measured activity. It may never say this compound does."""
+    v = compound_view(find(poppy, "CNP0144618.5"), poppy["proteins"])
+    assert v["attrs"]["evidence"] == "skeleton"
+    assert "skeleton has measured activity" in v["verdict"]["headline"].lower()
+
+
+def test_the_attribute_set_is_exactly_the_agreed_keys(poppy):
+    """No drug-likeness band, and no other label chain.py does not compute: a
+    `data-` attribute is where an invented verdict would hide."""
+    v = compound_view(find(poppy, "CNP0102713.0"), poppy["proteins"])
+    assert set(v["attrs"]) == {"verdict", "evidence", "pains", "violations", "qed", "phase",
+                               "measured"}
+    assert v["attrs"] == {"verdict": "MEASURED ACTIVITY, NOT A DRUG", "evidence": "compound",
+                          "pains": "no", "violations": "0", "qed": "0.68", "phase": "3.0",
+                          "measured": "yes"}
+
+
+def test_a_filtered_out_compound_says_so_rather_than_claiming_no_activity(poppy):
+    dropped = next(c for c in poppy["compounds"] if "dropped" in c)
+    v = compound_view(dropped, poppy["proteins"])
+    assert v["activity"]["state"] == "not looked up (filtered out)"
+    assert v["verdict"] is None
+    assert v["attrs"]["verdict"] == "-"

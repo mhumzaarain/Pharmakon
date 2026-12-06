@@ -36,6 +36,11 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import QED, Crippen, Descriptors, Lipinski, rdMolDescriptors
 from rdkit.Chem.FilterCatalog import FilterCatalog, FilterCatalogParams
 
+try:  # `python server/chain.py` puts server/ on sys.path, not the repository root
+    from server import present
+except ImportError:  # ... so the script path reaches it as a plain module
+    import present  # type: ignore[no-redef]
+
 RDLogger.DisableLog("rdApp.*")
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -640,21 +645,14 @@ def step4_uniprot(targets: dict[str, dict]) -> dict:
 
 
 # ------------------------------------------------------------------- verdicts
-# Eight verdicts, strongest evidence first, with NO VERDICT last because it is
-# not a result at all. Every string verdict() can return is in here: the CLI and
-# the page look the gloss up by verdict string, and a missing entry renders as a
-# bare label. Nothing here says a compound will work as a drug; the strongest
-# thing any of them says is "already investigated" or "worth investigating".
-VERDICTS = {
-    "APPROVED DRUG": "this exact structure is an approved drug",
-    "MEASURED ACTIVITY, NOT A DRUG": "drug-like, with real measured activity, not developed",
-    "SKELETON HAS MEASURED ACTIVITY": "the skeleton is active; this isomer is unverified",
-    "PROBABLY AN ASSAY ARTIFACT": "looks active, but the evidence is the kind that misleads",
-    "MEASURED, NOT ACTIVE": "it was measured and it was weak -- a result, not an absence",
-    "PRECURSOR TO A KNOWN DRUG": "nothing measured on it; its skeleton family contains a drug",
-    "NOTHING MEASURED": "absence of data, not absence of effect",
-    "NO VERDICT": "a database did not answer -- an outage, not a finding",
-}
+# The eight verdict strings verdict() can return, each with the gloss a reader
+# sees beside it. Both live in present.py, with every other user-visible string,
+# and are re-exported here because the keys are this function's contract: a
+# verdict string verdict() returns and present.VERDICTS does not hold renders as
+# a bare label. Nothing in them says a compound will work as a drug; the
+# strongest thing any of them says is "already investigated" or "worth
+# investigating".
+VERDICTS = present.VERDICTS
 
 # Every headline is one sentence: the verdict in words, an em dash, then the
 # numbers that triggered it. It is the primary verdict line the page shows, so it
@@ -1058,8 +1056,9 @@ def slug(name: str) -> str:
     return "".join(c if c.isalnum() else "-" for c in name.lower()).strip("-")
 
 
-def label(c: dict) -> str:
-    return c.get("name") or c.get("iupac_name") or "(no name)"
+# What to call a compound is a display choice, so it is present.py's; it is used
+# here too, to name the examples a result file keeps for each drop reason.
+label = present.label
 
 
 def _compound_record(c: dict) -> dict:
@@ -1159,175 +1158,134 @@ def build_result(query: str, s1: dict, s2: dict, compounds: list[dict], survivor
 
 
 # ---------------------------------------------------------------------- print
-def row(c: dict) -> str:
-    d, m = c["drug_likeness"], c["activity"]
-    # A class-level max_phase belongs to SOME form in the connectivity class, not
-    # necessarily to this compound. It is starred so the two never look alike.
-    phase = m.get("max_phase")
-    phase = (f"{phase}*" if phase is not None and m.get("evidence_level") == "skeleton"
-             else phase)
+# Not one sentence below is written here. Every string a reader sees is built in
+# present.py, which the page (Tasks 9-11) calls for the same strings; what stays
+# here is terminal layout -- column widths, the 24-character name column, the
+# 90-character example clip, indentation -- and two raw numeric dumps whose exact
+# shape the render snapshot froze, each marked where it appears.
+def row(v: dict) -> str:
+    """One line of the side-by-side table, from one present.compound_view.
+
+    The name is clipped to its column HERE and nowhere else: the view keeps it
+    whole, because the page shows the same string and a clipped name is data
+    loss. The two columns are padded apart and never summed.
+    """
+    d, a = v["drug_likeness"], v["activity"]
     left = (f"QED {d['qed']:.2f}  MW {d['mw']:>6}  logP {d['logp']:>5}  "
             f"Ro5 viol {d['lipinski_violations']}  PAINS {'YES' if d['pains'] else 'no '}")
-    if m["state"] != "measured":
-        right = m["state"]
-    else:
-        top = m["best"][0] if m["best"] else None
-        right = (f"{m['proteins_tested']:>3} proteins, {m['proteins_with_potency']:>3} "
-                 f"with potency, {m['proteins_at_1uM_or_better']:>3} at <=1uM"
-                 + (f"; best pChEMBL {top['pchembl']} {top['type']} {top['target']}" if top else ""))
-    return (f"{label(c)[:24]:<24} {c['identifier']:<14} | {left} | "
-            f"phase {str(phase if phase is not None else '-'):<4}| "
-            f"{(m.get('evidence_level') or '-'):<8}| {right}")
+    return (f"{v['label'][:24]:<24} {v['identifier']:<14} | {left} | "
+            f"phase {v['phase']:<4}| {a['evidence_level']:<8}| "
+            f"{present.activity_summary(a, width=3)}")
 
 
 def detail(c: dict, proteins: dict[str, dict] | None = None) -> None:
-    d = c["drug_likeness"]
-    m, ch = c.get("activity") or {"state": "not looked up (filtered out)"}, c.get("chembl") or {}
-    print(f"\n  {label(c)}   {c['identifier']}   reported in {c.get('organism_count')} organisms")
-    print(f"    COCONUT   {c['inchi_key']}  "
-          f"https://coconut.naturalproducts.net/compounds/{c['identifier']}")
-    if "dropped" in c:
-        print(f"    FILTERED OUT before ChEMBL: {c['dropped']}")
-    if "verdict" in c:
-        v = c["verdict"]
-        print(f"    VERDICT   {v['verdict']}  -- {VERDICTS.get(v['verdict'], '')}")
-        for b in v["because"]:
+    v = present.compound_view(c, proteins or {})
+    d, a, vd = c["drug_likeness"], v["activity"], v["verdict"]
+    print(f"\n  {v['label']}   {v['identifier']}   {v['organisms']}")
+    print(f"    COCONUT   {c['inchi_key']}  {v['coconut_url']}")
+    if "dropped" in v:
+        print(f"    {v['dropped']}")
+    if vd:
+        print(f"    VERDICT   {vd['verdict']}  -- {vd['gloss']}")
+        for b in vd["because"]:
             print(f"      because   {b}")
-        for b in v["caveats"]:
+        # Beside the verdict, in the same block, before any evidence: a caveat
+        # qualifies the verdict and is not something to find further down.
+        for b in vd["caveats"]:
             print(f"      caveat    {b}")
-    print("    DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)")
+    print(f"    {present.DRUG_LIKENESS_HEADING}")
+    # Raw numbers, terminal only: a dump of what RDKit computed, in RDKit's own
+    # precision. The page reads v["drug_likeness"] instead.
     print(f"      QED {d['qed']}  MW {d['mw']}  logP {d['logp']}  HBD {d['hbd']}  HBA {d['hba']}  "
           f"TPSA {d['tpsa']}  rotatable {d['rot_bonds']}  Lipinski violations "
           f"{d['lipinski_violations']}  PAINS {d['pains'] or 'none'}")
-    print("    MEASURED ACTIVITY (ChEMBL, single-protein targets only)")
-    if not ch:
-        print(f"      {m['state']}")
+    print(f"    {present.ACTIVITY_HEADING}")
+    if not a["match_line"]:
+        print(f"      {a['state']}")
         return
-    print(f"      match: {ch['match']}  evidence level: {m.get('evidence_level') or '-'}"
-          + (f"   ({ch['forms_in_chembl']} ChEMBL forms share this connectivity block; "
-             f"stereochemistry NOT matched, so no single form is attributed)"
-             if ch.get("forms_in_chembl") else ""))
-    for f in m.get("forms", []):
+    print(f"      {a['match_line']}")
+    # The second raw dump, terminal only, and the one place "None" still reaches
+    # this screen: ChEMBL's per-form fields verbatim, including the ones it left
+    # unset. The snapshot froze it in this shape. The page renders a["forms"],
+    # where a missing name or phase is "-".
+    for f in (c.get("activity") or {}).get("forms", []):
         print(f"        form {f['chembl_id']:<16} {str(f.get('pref_name'))[:28]:<28} "
               f"max_phase={str(f.get('max_phase')):<5} "
               + (f"top pChEMBL {f['top_pchembl']}  {f['proteins_tested']} proteins, "
                  f"{f['proteins_at_1uM_or_better']} at <=1uM" if "top_pchembl" in f else "")
-              + f"  https://www.ebi.ac.uk/chembl/explore/compound/{f['chembl_id']}")
-    if m["state"] != "measured":
-        print(f"      {m['state']}")
-    if "records_all" in m:
-        span = [f["top_pchembl"] for f in m["forms"] if f.get("top_pchembl") is not None]
-        print(f"      {m['records_all']} activity records across {len(m['forms'])} form(s); "
-              f"{m['records_single_protein']} on single proteins")
-        if len(span) > 1:
-            print(f"      top pChEMBL across the class ranges {min(span)} to {max(span)} "
-                  f"-- read as a range, not as one compound's potency")
-        print(f"      {m['proteins_tested']} proteins tested; {m['proteins_with_potency']} with a "
-              f"potency value; {m['proteins_at_1uM_or_better']} at 1 uM or better")
-        for b in m["best"]:
-            print(f"        pChEMBL {b['pchembl']:<5} {b['type']:<7} {b['target']} [{b['organism']}] "
-                  f"{b['target_chembl_id']}  via form {b['form']}")
-            for acc in b["uniprot"]:
-                p = (proteins or {}).get(acc)
-                if p:
-                    print(f"          UniProt {acc} {p['entry']}  {p['name']}"
-                          f"  gene {p['gene'] or '-'}  [{p['organism']}]"
-                          f"{'  reviewed' if p['reviewed'] else ''}  {p['record']}")
-                    if p["function"]:
-                        print(f"            function: {p['function'][:150]}")
-                else:
-                    print(f"          UniProt {acc} (not returned by UniProt)")
-        print(f"      excluded from all counts: {m['excluded_target_types'] or 'nothing'}")
+              + f"  {present.chembl_url(f['chembl_id'])}")
+    if not a["measured"]:
+        print(f"      {a['state']}")
+    if a["records_line"]:
+        print(f"      {a['records_line']}")
+        if a["class_range"]:
+            print(f"      {a['class_range']}")
+        print(f"      {a['tested_line']}")
+        for r in a["records"]:
+            print(f"        pChEMBL {r['pchembl']:<5} {r['type']:<7} {r['target']} "
+                  f"[{r['organism']}] {r['target_chembl_id']}  via form {r['form']}")
+            for p in r["proteins"]:
+                print(f"          {p['line']}")
+                if p["function"]:
+                    print(f"            {present.function_line(p['function'], 150)}")
+        print(f"      {a['excluded_line']}")
 
 
 def render(result: dict, show: str = "", top: int = 20, live: bool = False) -> None:
-    """Print a result. Identical whether it was just fetched or read from disk."""
-    s1, s2 = result["step1_gbif"], result["step2_coconut"]
-    f, s3, s4 = result["filter"], result["step3_chembl"], result["step4_uniprot"]
-    compounds = result["compounds"]
-    survivors = [c for c in compounds if "dropped" not in c]
-    proteins = result["proteins"]
+    """Print a result. Identical whether it was just fetched or read from disk.
 
-    print(f"QUERY  {result['query']!r}")
-    print(f"       {'fetched live just now' if live else 'read from a committed result file; '
-                                                         'no API calls were made'}"
-          f"   (databases answered on {result['retrieved']})\n")
+    Every string printed comes from present.plant_view, so the page shows the
+    same sentences; the widths, the indentation and the clips are this
+    function's, and they stop at the edge of a string.
+    """
+    view = present.plant_view(result, live=live)
+    compounds, proteins = result["compounds"], result["proteins"]
+    cols = view["table"]["columns"]
 
-    print("STEP 1  GBIF     is this an accepted plant name?")
-    print(f"        {s1['matched_name']}  status={s1['status']}  rank={s1['rank']}  "
-          f"match={s1['match_type']} (confidence {s1['confidence']})  family={s1['family']}")
-    print(f"        accepted name: {s1['accepted_name']}   {s1['record']}\n")
+    print(f"QUERY  {view['header']['query']!r}")
+    print(f"       {view['header']['provenance']}\n")
 
-    print("STEP 2  COCONUT  which compounds are reported in it?")
-    print(f"        {s2['distinct']} distinct molecules; COCONUT reports {s2['total']} rows"
-          f"{'' if s2['ok'] else '   INCOMPLETE'}")
-    print(f"        {s2['rows_fetched']} rows fetched over {s2['passes']} passes at "
-          f"{s2['page_sizes']}; {s2['repeated_rows']} were repeats of a molecule already returned")
-    print(f"        {s2['note']}")
-    print(f"        = {s2['skeletons']} skeletons once stereo variants of one structure "
-          f"are counted together\n")
+    for step in view["steps"]:
+        print(step["title"])
+        for line in step["lines"]:
+            print(f"        {line}")
+        if step is view["filtered"]:
+            # Counts in columns, and the examples clipped to the line: both are
+            # this terminal's, which is why the view keeps the examples whole.
+            for b in step["dropped"]:
+                print(f"        {b['n']:>4}  {b['reason']:<62} e.g. {b['examples'][:90]}")
+            print(f"        {step['survivors']['n']:>4}  {step['survivors']['text']}")
+            print(f"        {step['buckets_line']}")
+        print()
 
-    print("FILTER  drop primary metabolites (local rules; nothing is dropped silently)")
-    for reason, b in sorted(f["dropped_by_reason"].items(), key=lambda kv: -kv[1]["n"]):
-        print(f"        {b['n']:>4}  {reason:<62} e.g. {', '.join(b['examples'])[:90]}")
-    print(f"        {f['survivors']:>4}  SURVIVE and go on to drug-likeness and ChEMBL")
-    print("        organism-count distribution of all fetched: "
-          + "  ".join(f"{k}: {v}" for k, v in f["organism_count_buckets"].items()) + "\n")
-    print(f"RDKIT   drug-likeness computed for {f['survivors']} survivors (local, no calls)\n")
+    print(view["table"]["title"])
+    print(f"{cols['compound']:<24} {cols['identifier']:<14} | {cols['drug_likeness']:<58} | "
+          f"{cols['chembl']:<10}| {cols['evidence']:<8}| {cols['activity']}")
+    for v in view["rows"]:
+        print(row(v))
+    print(f"  ({view['sort_note']})")
+    print(f"  ({view['phase_note']})")
 
-    print("STEP 3  ChEMBL   what has each survivor been tested against?")
-    print(f"        match to ChEMBL: {s3['match']}")
-    print(f"        {s3['forms']} ChEMBL forms in all; a connectivity class keeps every form, "
-          f"so no isomer is guessed")
-    print(f"        activity state:  {s3['activity_state']}")
-    print(f"        distinct targets seen: {s3['targets_seen']}, by type: "
-          f"{s3['targets_by_type']}\n")
-
-    print("STEP 4  UniProt  what are those proteins, exactly?")
-    print(f"        {s4['asked_about']} accessions on SINGLE PROTEIN targets asked about; "
-          f"{s4['returned']} returned"
-          + (f"; {s4['asked_about'] - s4['returned']} NOT RESOLVED (obsolete or merged)"
-             if s4["returned"] < s4["asked_about"] else ""))
-    print(f"        reviewed (SwissProt): {s4['reviewed']}; with a function annotation: "
-          f"{s4['with_function']}; with Reactome pathways: {s4['with_reactome']}")
-    print(f"        organisms the proteins come from: {s4['organisms']}")
-    print("        (human and non-human targets are counted separately nowhere yet -- a rat "
-          "PDE10A measurement is not a human result)\n")
-
-    ordered = sorted(survivors, key=lambda c: (-c["activity"].get("proteins_at_1uM_or_better", -1),
-                                               -c["activity"].get("proteins_with_potency", -1),
-                                               label(c).lower()))
-
-    print("SIDE BY SIDE  (two separate columns; they are never combined into one number)")
-    print(f"{'compound':<24} {'COCONUT id':<14} | {'DRUG-LIKENESS: computed from structure':<58} | "
-          f"{'ChEMBL':<10}| {'evidence':<8}| MEASURED ACTIVITY: ChEMBL, single proteins only")
-    for c in ordered:
-        print(row(c))
-    print("  (rows are listed by the activity column only so that measured compounds come first;"
-          " this is a sort order, not a score)")
-    print("  (phase 4* means some form in the connectivity class is an approved drug -- NOT that"
-          " this compound is one)")
-
-    print(f"\nVERDICTS  top {top} rows")
-    print("  No verdict says a compound will work as a drug. The strongest any of them says is")
-    print("  'already investigated' or 'worth investigating'. Volume of records measures")
-    print("  research attention, not efficacy.")
-    print(f"\n{'#':>3}  {'compound':<24} {'COCONUT id':<14} {'evidence':<9} VERDICT")
-    for i, c in enumerate(ordered[:top], 1):
-        v = c["verdict"]
-        print(f"{i:>3}  {label(c)[:24]:<24} {c['identifier']:<14} "
-              f"{(c['activity'].get('evidence_level') or '-'):<9} {v['verdict']}")
-        print(f"     why: {v['because'][0]}")
-        for b in v["because"][1:]:
+    print(f"\n{present.verdicts_title(top)}")
+    for line in view["verdicts"]["preamble"]:
+        print(f"  {line}")
+    print(f"\n{'#':>3}  {cols['compound']:<24} {cols['identifier']:<14} "
+          f"{cols['evidence']:<9} {cols['verdict']}")
+    for i, v in enumerate(view["rows"][:top], 1):
+        vd = v["verdict"]
+        print(f"{i:>3}  {v['label'][:24]:<24} {v['identifier']:<14} "
+              f"{v['activity']['evidence_level']:<9} {vd['verdict']}")
+        print(f"     why: {vd['because'][0]}")
+        for b in vd["because"][1:]:
             print(f"          {b}")
-        for b in v["caveats"]:
+        for b in vd["caveats"]:
             print(f"     caveat: {b}")
-    print(f"\n  across all {len(survivors)} survivors: {result['verdict_tally']}")
+    print(f"\n  {view['verdicts']['tally_line']}")
 
     wanted = [w.strip().lower() for w in show.split(",") if w.strip()]
     if wanted:
-        print("\nWHERE THE NAMED COMPOUNDS LANDED")
-        position = {c["identifier"]: i for i, c in enumerate(ordered, 1)}
+        print(f"\n{present.SHOW_TITLE}")
+        position = {v["identifier"]: i for i, v in enumerate(view["rows"], 1)}
         known = result.get("resolved_names") or {}
         for w in wanted:
             # Names resolved when the result was built need no call. A name that
@@ -1335,33 +1293,28 @@ def render(result: dict, show: str = "", top: int = 20, live: bool = False) -> N
             key = known.get(w)
             if key is None:
                 if not live:
-                    print(f"\n   ({w!r} was not resolved when this result was built; "
-                          f"asking PubChem for its InChIKey -- one call)")
+                    print(f"\n   ({present.pubchem_lookup_note(w)})")
                 key = resolve_name(w)
             if key is None:
-                print(f"\n== {w.upper()}: PubChem could not resolve this name")
+                print(f"\n== {w.upper()}: {present.UNRESOLVED_NAME}")
                 continue
             hits = [c for c in compounds if c["inchi_key"][:14] == key[:14]]
             exact = [c for c in hits if c["inchi_key"] == key]
             print(f"\n== {w.upper()}  (PubChem: {key})")
-            print(f"   COCONUT lists {len(hits)} record(s) with this skeleton for the plant; "
-                  f"{len(exact)} with exactly this stereochemistry")
-            if hits and not exact:
-                print("   NO COCONUT ENTRY HAS THIS COMPOUND'S STEREOCHEMISTRY, so nothing below "
-                      "can be attributed to this isomer; read it at skeleton level only.")
+            for line in present.lookup_lines(len(hits), len(exact)):
+                print(f"   {line}")
             for c in hits:
                 if "drug_likeness" not in c:
                     continue
                 detail(c, proteins)
                 if c["identifier"] in position:
-                    print(f"    listed at row {position[c['identifier']]} of {len(ordered)}")
+                    print(f"    {present.listed_at(position[c['identifier']], len(view['rows']))}")
 
-    print("\nCALL LEDGER")
-    if not live:
-        print("  no calls: this run read a committed result file. Use --refresh to fetch live.")
-    for e in result["calls"]:
-        print(f"  step {e['step']:<3} {e['database']:<8} {e['succeeded']}/{e['calls']} succeeded"
-              + (f", {e['skipped']} SKIPPED because the service was down" if e["skipped"] else ""))
+    print(f"\n{view['ledger']['title']}")
+    if view["ledger"]["note"]:
+        print(f"  {view['ledger']['note']}")
+    for e in view["ledger"]["entries"]:
+        print(f"  step {e['step']:<3} {e['database']:<8} {e['text']}")
 
 
 # ----------------------------------------------------------------------- live

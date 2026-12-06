@@ -91,6 +91,85 @@ def compound(activity):
     return make
 
 
+def find(result: dict, identifier: str) -> dict:
+    """The one compound record in `result` with this COCONUT identifier.
+
+    Raises rather than returning None: a test that asserts about a compound the
+    data no longer contains is a test that passes for the wrong reason.
+    """
+    for c in result["compounds"]:
+        if c["identifier"] == identifier:
+            return c
+    raise KeyError(f"no compound {identifier!r} in this result: the data changed under a "
+                   f"test that is now about nothing")
+
+
+def _compound_around(activity: dict, **over) -> dict:
+    """A stored compound record, in `_compound_record`'s shape, around one activity dict."""
+    base = {"identifier": "CNP0000001.0", "skeleton": "CNP0000001", "name": "test compound",
+            "iupac_name": None, "inchi_key": "AAAAAAAAAAAAAA-BBBBBBBBBB-C",
+            "smiles": "CCO", "organism_count": 3,
+            "drug_likeness": {"mw": 300.0, "logp": 1.5, "hbd": 1, "hba": 3, "tpsa": 40.0,
+                              "rot_bonds": 2, "qed": 0.7, "lipinski_violations": 0, "pains": []},
+            "chembl": {"match": "exact", "evidence_level": "compound", "forms_in_chembl": None},
+            "activity": activity}
+    return {**base, **over}
+
+
+def c_with_state(state: str, **over) -> dict:
+    """A stored compound record whose `activity["state"]` is `state`.
+
+    The activity dict keeps measured_activity()'s shape for that state, which the
+    views are read against: the two ChEMBL DID NOT ANSWER states carry no
+    `aggregates` and none of the counts at all -- see _zero_aggregates' invariant
+    -- while every other state carries both. `over` sets activity fields, so a
+    test states only the record it is varying.
+    """
+    m: dict = {"state": state, "evidence_level": None, "forms": []}
+    if not state.startswith("ChEMBL DID NOT ANSWER"):
+        m.update(NOTHING_COUNTED)
+        m.update({"screening_only": False, "top_is_screening": False, "max_phase": None,
+                  "excluded_target_types": {}})
+        if state != "no ChEMBL record":
+            m["evidence_level"] = "compound"
+    m.update(over)
+    if "aggregates" not in m and not m["state"].startswith("ChEMBL DID NOT ANSWER"):
+        m["aggregates"] = _aggregates_for(m)
+    return _compound_around(m)
+
+
+def compound_with_nones() -> dict:
+    """A compound whose nullable display fields are all null at once.
+
+    `name` (26 of poppy's 366 have none), a form's `pref_name` (147 of 245) and
+    its `first_approval` (228 of 245), and a best record's `organism` are all
+    nullable where the databases answer with nothing. Every one of them reaches a
+    reader through some string, so the test asserts over the whole serialised
+    view rather than field by field.
+    """
+    m = {"state": "measured", "evidence_level": "compound", "records_all": 4,
+         "records_single_protein": 4, "proteins_tested": 1, "proteins_with_potency": 1,
+         "proteins_at_1uM_or_better": 1, "screening_only": False, "top_is_screening": False,
+         "max_phase": None,
+         "best": [{"pchembl": 7.5, "type": "Ki", "target": "Mu-type opioid receptor",
+                   "organism": None, "target_chembl_id": "CHEMBL233", "uniprot": [],
+                   "form": "CHEMBL70"}],
+         "forms": [{"chembl_id": "CHEMBL70", "pref_name": None, "max_phase": None,
+                    "first_approval": None, "inchi_key": None, "records_single_protein": 4,
+                    "proteins_tested": 1, "top_pchembl": 7.5, "proteins_at_1uM_or_better": 1}],
+         "excluded_target_types": {}}
+    m["aggregates"] = _aggregates_for(m)
+    return _compound_around(
+        m, name=None, iupac_name=None,
+        verdict={"verdict": "MEASURED ACTIVITY, NOT A DRUG",
+                 "headline": "Already investigated, not developed into a drug — 1 "
+                             "single-protein target, 1 with a potency value, 1 at 1 uM or "
+                             "better; strongest pChEMBL 7.5 from a Ki assay.",
+                 "because": ["1 single proteins tested, 1 with a potency value, 1 at 1 uM "
+                             "or better"],
+                 "caveats": ["worth investigating. Not a claim that it works."]})
+
+
 @pytest.fixture
 def targets():
     """Target lookup in step3_targets' shape. A spec value is a type string or a
