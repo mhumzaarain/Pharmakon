@@ -118,7 +118,7 @@ def _claims(poppy, foxglove) -> list[tuple[str, str, tuple]]:
          r"primary-metabolite filter",
          (s2["total"], survivors)),
         ("the headline finding",
-         r"### (\d+) of (\d+) compounds have no potency value on record",
+         r"### (\d+) of (\d+) compounds have no single-protein potency value",
          (nothing_measured, survivors)),
         ("not in ChEMBL at all",
          r"\| not in ChEMBL at all [^|]*\|\s*(\d+)\s*\|",

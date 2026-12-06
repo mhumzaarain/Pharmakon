@@ -1448,13 +1448,21 @@ def test_no_sentence_this_suite_looks_for_can_be_emptied_unnoticed(
     served a blank where a claim belongs. `_says`'s guard is what fails, and it
     fails naming the real fault.
     """
+    was = read()
+    assert was, "the constant is already empty, so emptying it proves nothing"
     empty(monkeypatch)
-    assert read() == ""
+    assert read() == "", "the constant was not actually emptied, so nothing below is proved"
     page = page_of(monkeypatch, tmp_path)
     with pytest.raises(AssertionError, match="is empty"):
         _says(read(), page)
-    # And the blank really would have reached a reader: the old `in` is True.
-    assert read() in page
+    # What a reader actually loses, which is the claim worth asserting: the
+    # sentence is gone from the page, and the page still renders -- so the old
+    # `assert <constant> in page` passed while serving a blank where a claim
+    # belongs. Asserting `read() in page` here instead would be a tautology on
+    # an empty string, and that is the defect this test is about: it gets no
+    # exemption for appearing inside the fix for it.
+    assert as_rendered(was) not in page
+    assert "<html" in page or "<!DOCTYPE" in page
 
 
 def test_a_row_without_a_verdict_says_so_rather_than_showing_an_empty_cell(

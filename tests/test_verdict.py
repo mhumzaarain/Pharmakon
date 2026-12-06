@@ -1304,6 +1304,15 @@ def test_the_mark_is_applied_after_the_branch_table_and_not_inside_it():
     shared caveats and the mark are prefixed once at the single exit. A branch
     that wrote `caveats + ...` for itself would be back inside the old shape, so
     the source is read: the only `caveats +` in the function is that one exit.
+
+    The exit search WALKS the whole function body. It read `outer.body` -- direct
+    children only -- until the re-review, so a `return` placed inside any `if`
+    at the top level of `verdict()` was invisible to the one test whose entire
+    purpose is "no return bypasses the exit". The reviewer inserted exactly that
+    and this test passed. The behavioural sweeps over both plants and over every
+    branch did catch it, so the protection held; but a positional test for a
+    structural property is the same mistake in miniature as a comment asserting
+    a property the code does not have.
     """
     import ast
     import inspect
@@ -1326,11 +1335,26 @@ def test_the_mark_is_applied_after_the_branch_table_and_not_inside_it():
         value = node.value.values[keys.index("caveats")]
         names = {n.id for n in ast.walk(value) if isinstance(n, ast.Name)}
         assert not names & forbidden, (keys, sorted(names))
-    # And the exit does read all three, exactly once.
-    exits = [n for n in outer.body if isinstance(n, ast.Return)]
-    assert len(exits) == 1
+    # And there is exactly ONE return in verdict() outside the branch table,
+    # found by walking the entire body rather than listing its direct children,
+    # so a return nested in an `if` cannot hide from this.
+    inside_chosen = {id(n) for n in ast.walk(inner[0])}
+    exits = [n for n in ast.walk(outer)
+             if isinstance(n, ast.Return) and id(n) not in inside_chosen]
+    assert len(exits) == 1, (f"{len(exits)} returns bypass the branch table; "
+                             f"the mark and the shared caveats are applied at one of them")
+    # That one exit assembles the verdict's own caveats with the mark and the
+    # shared list, and the shared list is the gated name, not `caveats` raw.
     assembled = {n.id for n in ast.walk(exits[0]) if isinstance(n, ast.Name)}
-    assert {"caveats", "mark", "out"} <= assembled, sorted(assembled)
+    assert {"shared", "mark", "out"} <= assembled, sorted(assembled)
+    # The outage gate on the shared caveats (review N1) is at that same exit,
+    # which is what keeps it from being something each branch must remember.
+    gate = [n for n in ast.walk(outer)
+            if isinstance(n, ast.Assign) and {t.id for t in n.targets
+                                              if isinstance(t, ast.Name)} == {"shared"}]
+    assert len(gate) == 1, "the shared-caveat gate moved or was renamed"
+    assert isinstance(gate[0].value, ast.IfExp), ast.dump(gate[0])
+    assert "is_outage" in ast.unparse(gate[0].value.test)
 
 
 def test_an_approved_drug_with_nothing_at_1um_gains_no_qualifying_caveat(compound):
@@ -1364,3 +1388,57 @@ def test_an_approved_drug_with_nothing_at_1um_gains_no_qualifying_caveat(compoun
     got = verdict(strong, {})
     assert got["verdict"] == "APPROVED DRUG"
     assert len([x for x in got["caveats"] if x.startswith("this qualifies the measured ")]) == 2
+
+
+def test_an_outage_on_a_connectivity_class_match_ships_no_caveat_about_the_evidence(compound):
+    """Review N1, and this wave introduced it.
+
+    Moving the outage return INTO `chosen()` put it below the shared-caveat block
+    for the first time, so a step-3c outage on a connectivity-class match shipped
+    the stereochemistry caveat beside NO VERDICT -- a sentence ending "the
+    evidence below is the range across all of them, not one isomer's" on a row
+    whose whole claim is that there is no evidence. Measured: 1 caveat before the
+    wave, 2 at the head that introduced it.
+
+    The path is real, not hypothetical. `measured_activity`'s third return is
+    taken when the forms are known and step 3c's activity paging did not
+    complete; it sets an outage state and LEAVES `chembl["match"]` alone, so the
+    match is still "connectivity class" when `verdict()` reads it. Zero committed
+    rows are in that state today, which is why it is tested from a record rather
+    than from a plant.
+    """
+    c = compound(match="connectivity class", state=present.outage_state("ChEMBL"))
+    # The record really is the shape the defect needs: an outage that kept the
+    # connectivity-class match. Asserted, so this cannot pass by being the wrong row.
+    assert present.is_outage(c["activity"]["state"])
+    assert c["chembl"]["match"] == "connectivity class"
+    v = verdict(c, {})
+    assert v["verdict"] == "NO VERDICT"
+    assert v["caveats"] == ["this is an outage, not a finding"]
+    assert not [x for x in v["caveats"] if "stereochemistry" in x or "evidence below" in x]
+
+
+def test_the_same_row_without_the_outage_does_carry_the_stereochemistry_caveat(compound):
+    """The other direction, so the gate above is not a licence to drop a caveat
+    that belongs. The caveat is right on every connectivity-class row that has
+    evidence; it is wrong only where there is none."""
+    c = compound(match="connectivity class", state="no ChEMBL record")
+    assert not present.is_outage(c["activity"]["state"])
+    v = verdict(c, {})
+    assert v["verdict"] != "NO VERDICT"
+    stereo = [x for x in v["caveats"] if "stereochemistry" in x]
+    assert len(stereo) == 1, v["caveats"]
+    assert "the evidence below is the range across all of them" in stereo[0]
+
+
+def test_no_outage_row_in_either_plant_carries_a_caveat_about_evidence(poppy, foxglove):
+    """And over the committed data, both plants. Zero rows are in the state
+    today, so the loop asserts its own population rather than passing on an
+    empty sweep -- the vacuity this branch has now shipped nine times."""
+    rows = [c for v in (poppy, foxglove) for c in v["compounds"]
+            if "dropped" not in c and c["verdict"]["verdict"] == "NO VERDICT"]
+    for c in rows:
+        assert c["verdict"]["caveats"] == ["this is an outage, not a finding"], c["identifier"]
+    # Stated as the measurement it is: if a future run ships an outage row, this
+    # test starts checking it, and the count below says it was not checking one.
+    assert len(rows) == 0, f"{len(rows)} outage rows now ship; the loop above now tests them"

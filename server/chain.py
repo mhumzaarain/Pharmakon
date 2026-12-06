@@ -1045,10 +1045,16 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
         # An outage first, and before anything reads `aggregates`: none exist on
         # this path and none are read, because zeros here would assert knowledge
         # we do not have (see _zero_aggregates for the invariant). The database
-        # named is the one that refused -- see present.outage_state. NO VERDICT is
-        # mark-exempt, and the shared caveats are empty on an outage record
-        # (nothing is screening, and `match` is "lookup failed" rather than a
-        # connectivity class), so this verdict ships with the one caveat below.
+        # named is the one that refused -- see present.outage_state.
+        #
+        # NO VERDICT ships exactly the one caveat below. That is enforced at the
+        # exit, which drops the shared caveats on an outage, and NOT by any
+        # property of this record: the comment here used to claim `match` is
+        # always "lookup failed" on an outage, which is false -- a step-3c
+        # outage keeps a connectivity-class match, and the stereochemistry
+        # caveat therefore fired on a row with no evidence (review N1). A
+        # comment asserting a property the code does not have is the pathology
+        # R-W3 was about, so this one states where the property is enforced.
         if present.is_outage(m["state"]):
             down = present.outage_database(m["state"])
             return {"verdict": "NO VERDICT",
@@ -1252,9 +1258,24 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     # mark's position is the one it has always had on the four branches that
     # remembered it, so the two it was missing from gain a caveat and no row's
     # existing caveats are reordered.
+    #
+    # Review N1, and this wave introduced it: moving the outage return INTO
+    # `chosen()` put it below the shared-caveat block for the first time, so a
+    # step-3c outage on a connectivity-class match shipped the stereochemistry
+    # caveat on a NO VERDICT row -- a sentence that says "the evidence below is
+    # the range across all of them" about a row with no evidence. The third
+    # return in `measured_activity` sets an outage state and leaves `match`
+    # alone, which is why `ch["match"]` is still "connectivity class" there.
+    #
+    # So the shared caveats are dropped WHOLESALE on an outage rather than
+    # gated one by one, for the same reason the mark is applied here rather than
+    # per branch: every one of them qualifies evidence, an outage has none, and a
+    # shared caveat added later must not have to remember this. Gated on the
+    # same predicate the branch itself tests, so the two cannot disagree.
     out = chosen()
     mark = [] if out["verdict"] in MARK_EXEMPT_VERDICTS else not_a_new_lead
-    return {**out, "caveats": caveats + mark + out["caveats"]}
+    shared = [] if present.is_outage(m["state"]) else caveats
+    return {**out, "caveats": shared + mark + out["caveats"]}
 
 
 # ----------------------------------------------------------------- the result

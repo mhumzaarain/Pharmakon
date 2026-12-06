@@ -27,11 +27,16 @@ Codeine has the *better-looking* molecule and roughly a thousandfold weaker
 measured potency. Any single "drug-likeness score" would have hidden that, so
 the two are reported as separate columns and never combined.
 
-### 161 of 259 compounds have no potency value on record
+### 161 of 259 compounds have no single-protein potency value
 
 That is the real finding about natural-product screening, and it is reported as
 its own verdict — `NOTHING MEASURED`, which says a number is missing, not that
-the compound is inactive.
+the compound is inactive. "No single-protein potency value" and not "no potency
+value on record": the last 32 rows below have activity records in ChEMBL, and
+what this tool will not do is read a number measured against a cell line, a
+tissue or an unspecified target as potency against a protein. Those rows may
+well carry a number somewhere; this tool does not count it, and says so rather
+than reporting an absence it has not established.
 
 It is not one claim but four, and each row's own headline says which of the four
 it is:
