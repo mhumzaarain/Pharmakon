@@ -687,7 +687,7 @@ Thebainone               CNP0309559.1   | QED 0.86  MW  299.4  logP  2.04  Ro5 v
       No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.
 Thebaol                  CNP0309366.0   | QED 0.71  MW  254.3  logP  3.72  Ro5 violations 0  PAINS none               | phase -   | -       | no ChEMBL record
       No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.
-  (rows are listed by the activity column only so that measured compounds come first; this is a sort order, not a score)
+  (rows are listed by the activity column only so that measured compounds come first; this is a sort order, not a score -- and the counts it orders by are not all counts of the same thing: a skeleton row's are the whole connectivity class's, pooled across the ChEMBL forms sharing that skeleton, while a compound row's are that compound's own, so a skeleton row can sit above a compound measured in its own right)
   (phase 4* means some form in the connectivity class is an approved drug -- NOT that this compound is one; phase ? means ChEMBL records development whose phase it does not state, which is not the same as the - of nothing recorded)
 
 VERDICTS  top 20 rows

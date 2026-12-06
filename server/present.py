@@ -154,8 +154,22 @@ COLUMNS = {
 
 # The one place a reader could mistake an ordering for a ranking, so both
 # readers say that it is not one.
+# The second clause is a disclosure and not a fix. The order is by two counts,
+# and those counts do not mean the same thing from row to row: on a skeleton row
+# they are the connectivity class's, pooled over every ChEMBL form that shares
+# the skeleton, and on a compound row they are that compound's own. In this
+# plant's data the top row is one of those -- 143-70-4, whose 17 proteins at
+# 1 uM or better are six forms' union, above morphine's 16, which are morphine's.
+# Re-ranking to make the numbers comparable would mean inventing a weighting
+# between class evidence and compound evidence, which is the single invented
+# number this tool exists without. So the row order stays as it is and says what
+# it is: anybody comparing two rows is told what the two numbers are counts of.
 SORT_NOTE = ("rows are listed by the activity column only so that measured compounds come "
-             "first; this is a sort order, not a score")
+             "first; this is a sort order, not a score -- and the counts it orders by are not "
+             "all counts of the same thing: a skeleton row's are the whole connectivity "
+             "class's, pooled across the ChEMBL forms sharing that skeleton, while a compound "
+             "row's are that compound's own, so a skeleton row can sit above a compound "
+             "measured in its own right")
 PHASE_NOTE = ("phase 4* means some form in the connectivity class is an approved drug -- NOT "
               "that this compound is one; phase ? means ChEMBL records development whose phase "
               "it does not state, which is not the same as the - of nothing recorded")

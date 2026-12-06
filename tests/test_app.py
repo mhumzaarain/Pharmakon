@@ -565,6 +565,27 @@ def test_the_page_says_the_order_is_not_a_score_and_records_are_not_efficacy(pag
     assert as_rendered(present.PAGE["filter_note"]) in page
 
 
+def test_the_page_says_the_ordered_counts_are_not_counts_of_the_same_thing(poppy, page):
+    """The top row is 143-70-4, a skeleton row whose 17 proteins at 1 uM or
+    better are six ChEMBL forms' union, above morphine's 16, which are
+    morphine's own. The order is by those counts, so a reader comparing two rows
+    has to be told that the two numbers are counts of different things.
+
+    This is disclosed and not corrected on purpose: making them comparable would
+    mean weighting class evidence against compound evidence, which is the one
+    invented number this tool exists without.
+    """
+    assert as_rendered(present.SORT_NOTE) in page
+    assert "not all counts of the same thing" in page
+    rows = present.plant_view(poppy)["rows"]
+    top, morphine = rows[0], next(v for v in rows if v["label"] == "morphine")
+    assert top["activity"]["evidence_level"] == "skeleton"
+    assert len(top["activity"]["forms"]) > 1
+    assert morphine["activity"]["evidence_level"] == "compound"
+    assert (top["activity"]["proteins_at_1uM_or_better"]
+            > morphine["activity"]["proteins_at_1uM_or_better"])
+
+
 def test_a_sentinel_phase_is_shown_as_unknown_and_never_as_a_number(page):
     """ChEMBL's -1.0 is a flag wearing a number's clothes. Every phase on the
     page comes from present.phase_text, so the page shows "?" -- distinct from
