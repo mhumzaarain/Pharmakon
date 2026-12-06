@@ -1,0 +1,11 @@
+plant_name,genus,compound_name,approved_drug_name,drugcentral_id,qed,np_likeness,wound_evidence
+Abelmoschus esculentus,Abelmoschus,2-[3-[(6-imino-2-methyl-1~{H}-pyrimidin-5-yl)m...,thiamine,2832,0.70,-0.14,[wounds]
+Abelmoschus esculentus,Abelmoschus,(2~{S})-2-amino-3-(1~{H}-indol-3-yl)propanoic ...,tryptophan,2780,0.70,0.39,[wounds]
+Abelmoschus esculentus,Abelmoschus,nicotinic acid,nicotinic acid,2835,0.60,-0.71,[wounds]
+Abelmoschus esculentus,Abelmoschus,(2~{S})-2-amino-4-methylsulfanyl-butanoic acid,methionine,3347,0.60,0.34,[wounds]
+Abelmoschus esculentus,Abelmoschus,"4,5-bis(hydroxymethyl)-2-methyl-pyridin-3-ol",pyridoxine,2836,0.59,0.64,[wounds]
+Ziziphus jujuba,Ziziphus,"2-(3,4-dihydroxyphenyl)-5,7-dihydroxy-3-[(2~{S...",rutoside,3535,0.14,2.01,[Respiratory tract anti-inflammatory]
+Ziziphus mauritiana,Ziziphus,~{N}-ethyl-3-phenyl-norbornan-2-amine,fencamfamin,1146,0.82,0.41,[Wounds]
+Ziziphus mauritiana,Ziziphus,"2-(3,4-dihydroxyphenyl)-3,5,7-trihydroxy-chrom...",quercetin,3514,0.43,1.70,[Wounds]
+Ziziphus mauritiana,Ziziphus,"2-(3,4-dihydroxyphenyl)-5,7-dihydroxy-3-[(2~{S...",rutoside,3535,0.14,2.01,[Wounds]
+Zygophyllum simplex,Zygophyllum,"(3~{S},8~{S},9~{S},10~{R},13~{R},14~{S},17~{R}...",sitosterol,2451,0.44,2.68,[wounds]

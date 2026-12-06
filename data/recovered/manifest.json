@@ -1,0 +1,304 @@
+{
+  "source_notebook": "plantgraph/notebooks/Results/Final_Results.ipynb",
+  "tables": [
+    {
+      "table": "01_mediterranean_plant_locations",
+      "notebook_cell": 7,
+      "columns": [
+        "plant_name",
+        "countries"
+      ],
+      "rows_recovered": 10,
+      "rows_in_original_query": 40586,
+      "rows_elided_by_pandas": true,
+      "cells_truncated_by_pandas": {
+        "countries": 2
+      }
+    },
+    {
+      "table": "02_count_wound_plants_and_diseases",
+      "notebook_cell": 10,
+      "columns": [
+        "wound_healing_mediterranean_plants",
+        "associated_disease_entries"
+      ],
+      "rows_recovered": 1,
+      "rows_in_original_query": 1,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {}
+    },
+    {
+      "table": "03_wound_plants_by_property_count",
+      "notebook_cell": 13,
+      "columns": [
+        "plant_name",
+        "genus",
+        "therapeutic_properties",
+        "property_count"
+      ],
+      "rows_recovered": 10,
+      "rows_in_original_query": 100,
+      "rows_elided_by_pandas": true,
+      "cells_truncated_by_pandas": {
+        "therapeutic_properties": 7
+      }
+    },
+    {
+      "table": "04_count_plants_and_compounds",
+      "notebook_cell": 16,
+      "columns": [
+        "plants",
+        "compounds"
+      ],
+      "rows_recovered": 1,
+      "rows_in_original_query": 1,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {}
+    },
+    {
+      "table": "05_top_compounds_by_qed",
+      "notebook_cell": 19,
+      "columns": [
+        "plant_name",
+        "genus",
+        "compound_name",
+        "mol_weight_da",
+        "drug_likeness_qed",
+        "np_likeness",
+        "alogp",
+        "sample_properties",
+        "sort_qed"
+      ],
+      "rows_recovered": 50,
+      "rows_in_original_query": 50,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {
+        "compound_name": 46,
+        "sample_properties": 14
+      }
+    },
+    {
+      "table": "06_plant_evidence_compound",
+      "notebook_cell": 22,
+      "columns": [
+        "plant_name",
+        "genus",
+        "compound_name",
+        "mol_weight_da",
+        "qed_score",
+        "np_score",
+        "wound_healing_evidence"
+      ],
+      "rows_recovered": 10,
+      "rows_in_original_query": 100,
+      "rows_elided_by_pandas": true,
+      "cells_truncated_by_pandas": {
+        "compound_name": 7,
+        "wound_healing_evidence": 3
+      }
+    },
+    {
+      "table": "07_chemical_classes",
+      "notebook_cell": 25,
+      "columns": [
+        "chemical_class",
+        "compound_count",
+        "plant_count"
+      ],
+      "rows_recovered": 20,
+      "rows_in_original_query": 20,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {}
+    },
+    {
+      "table": "08_combined_score_candidates",
+      "notebook_cell": 28,
+      "columns": [
+        "plant_name",
+        "compound_name",
+        "mol_weight_da",
+        "qed",
+        "np_score",
+        "combined_score",
+        "wound_evidence"
+      ],
+      "rows_recovered": 30,
+      "rows_in_original_query": 30,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {
+        "compound_name": 30,
+        "wound_evidence": 5
+      }
+    },
+    {
+      "table": "09_approved_drug_matches",
+      "notebook_cell": 31,
+      "columns": [
+        "plant_name",
+        "genus",
+        "compound_name",
+        "approved_drug_name",
+        "drugcentral_id",
+        "qed",
+        "np_likeness",
+        "wound_evidence"
+      ],
+      "rows_recovered": 10,
+      "rows_in_original_query": 2654,
+      "rows_elided_by_pandas": true,
+      "cells_truncated_by_pandas": {
+        "compound_name": 6
+      }
+    },
+    {
+      "table": "10_count_approved_drug_matches",
+      "notebook_cell": 34,
+      "columns": [
+        "mediterranean_wound_healing_plants",
+        "compounds_matching_approved_drug",
+        "unique_approved_drugs_found"
+      ],
+      "rows_recovered": 1,
+      "rows_in_original_query": 1,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {}
+    },
+    {
+      "table": "11_plants_by_approved_drug_matches",
+      "notebook_cell": 37,
+      "columns": [
+        "plant_name",
+        "matched_compounds",
+        "approved_drugs",
+        "drug_names",
+        "wound_evidence"
+      ],
+      "rows_recovered": 30,
+      "rows_in_original_query": 30,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {
+        "drug_names": 28,
+        "wound_evidence": 13
+      }
+    },
+    {
+      "table": "12_lipinski_filter",
+      "notebook_cell": 40,
+      "columns": [
+        "plant_name",
+        "genus",
+        "compound_name",
+        "mol_weight_da",
+        "alogp",
+        "hbd",
+        "hba",
+        "tpsa",
+        "qed",
+        "np_score",
+        "wound_evidence"
+      ],
+      "rows_recovered": 10,
+      "rows_in_original_query": 100,
+      "rows_elided_by_pandas": true,
+      "cells_truncated_by_pandas": {
+        "compound_name": 7,
+        "wound_evidence": 4
+      }
+    },
+    {
+      "table": "13_np_classifier_pathways",
+      "notebook_cell": 43,
+      "columns": [
+        "np_pathway",
+        "np_superclass",
+        "np_class",
+        "compound_count",
+        "plant_count",
+        "avg_qed",
+        "avg_np_score"
+      ],
+      "rows_recovered": 5,
+      "rows_in_original_query": 5,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {}
+    },
+    {
+      "table": "14_compounds_shared_across_plants",
+      "notebook_cell": 46,
+      "columns": [
+        "compound_name",
+        "plant_count",
+        "source_plants",
+        "mol_weight_da",
+        "qed",
+        "np_score",
+        "combined_score",
+        "shared_wound_evidence"
+      ],
+      "rows_recovered": 50,
+      "rows_in_original_query": 50,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {
+        "compound_name": 23,
+        "source_plants": 50,
+        "shared_wound_evidence": 47
+      }
+    },
+    {
+      "table": "15_genus_productivity",
+      "notebook_cell": 49,
+      "columns": [
+        "genus",
+        "species_count",
+        "compound_count",
+        "lipinski_compliant",
+        "avg_qed",
+        "avg_np_score"
+      ],
+      "rows_recovered": 30,
+      "rows_in_original_query": 30,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {}
+    },
+    {
+      "table": "16_ec_codes",
+      "notebook_cell": 52,
+      "columns": [
+        "ec_code",
+        "compound_name",
+        "plant_name",
+        "qed",
+        "np_score",
+        "wound_evidence"
+      ],
+      "rows_recovered": 50,
+      "rows_in_original_query": 50,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {}
+    },
+    {
+      "table": "17_novel_candidates_not_approved",
+      "notebook_cell": 54,
+      "columns": [
+        "plant_name",
+        "genus",
+        "compound_name",
+        "mol_weight_da",
+        "alogp",
+        "hbd",
+        "hba",
+        "tpsa",
+        "qed",
+        "np_score",
+        "wound_evidence"
+      ],
+      "rows_recovered": 50,
+      "rows_in_original_query": 50,
+      "rows_elided_by_pandas": false,
+      "cells_truncated_by_pandas": {
+        "compound_name": 46,
+        "wound_evidence": 13
+      }
+    }
+  ]
+}

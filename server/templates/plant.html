@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+{% block main %}
+<p class="back"><a href="/">{{ page.all_plants }}</a></p>
+
+<section class="provenance">
+  <h2>{{ view.header.query }}</h2>
+  <p class="note">{{ view.header.provenance }}</p>
+</section>
+
+<section class="rules">
+  <h2>{{ page.verdict_rules }}</h2>
+  <p>{{ view.verdicts.paragraph }}</p>
+  <p class="tally">{{ view.verdicts.tally_line }}</p>
+</section>
+
+<section class="side-by-side">
+  <h2>{{ view.table.title }}</h2>
+  <p class="note">{{ view.sort_note }}</p>
+  <p class="note">{{ view.phase_note }}</p>
+
+  <form class="filters" id="filters">
+    <p class="note">{{ page.filter_note }}</p>
+    {% for f in filters %}
+    <label>
+      <span>{{ f.heading }}</span>
+      <select data-filter="{{ f.key }}">
+        <option value="">{{ page.any }}</option>
+        {% for o in f.options %}<option value="{{ o }}">{{ o }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endfor %}
+    <label>
+      <span>{{ page.name_filter }}</span>
+      <input type="search" id="name-filter" autocomplete="off">
+    </label>
+    <label>
+      <span>{{ page.qed_filter }}</span>
+      <input type="number" id="qed-filter" min="0" max="1" step="0.01" autocomplete="off">
+    </label>
+  </form>
+  <p class="no-match" id="no-match" hidden>{{ page.no_match }}</p>
+
+  <table class="rows" id="rows">
+    <thead>
+      <tr class="groups">
+        <th colspan="{{ view.table.spans.compound }}" scope="colgroup"
+            class="group-compound">{{ view.table.columns.compound }}</th>
+        <th colspan="{{ view.table.spans.structure }}" scope="colgroup"
+            class="group-structure">{{ page.drug_likeness_heading }}</th>
+        <th colspan="{{ view.table.spans.measured }}" scope="colgroup"
+            class="group-measured">{{ page.activity_heading }}</th>
+      </tr>
+      <tr class="headings">
+        <th scope="col">{{ view.table.columns.compound }}</th>
+        <th scope="col">{{ view.table.columns.identifier }}</th>
+        {% for c in columns %}
+        <th scope="col" class="group-structure">{{ c.heading }}</th>
+        {% endfor %}
+        <th scope="col" class="group-measured">{{ view.table.columns.chembl }}</th>
+        <th scope="col" class="group-measured">{{ view.table.columns.evidence }}</th>
+        <th scope="col" class="group-measured">{{ view.table.columns.activity }}</th>
+      </tr>
+    </thead>
+    {% for v in view.rows %}
+    <tbody class="compound"
+      {% for key, value in v.attrs.items() %} data-{{ key }}="{{ value }}"{% endfor %}>
+      <tr class="numbers">
+        <th scope="row" class="name"><a href="{{ v.page_url }}">{{ v.label }}</a></th>
+        <td class="identifier"><a href="{{ v.coconut_url }}">{{ v.identifier }}</a></td>
+        {% for c in v.drug_likeness.cells %}
+        <td class="number group-structure cell-{{ c.key }}">{{ c.text }}</td>
+        {% endfor %}
+        <td class="number group-measured">{{ v.phase }}</td>
+        <td class="group-measured">{{ v.activity.evidence_level }}</td>
+        <td class="group-measured activity">{{ v.activity.summary }}</td>
+      </tr>
+      <tr class="verdict">
+        <td colspan="{{ view.table.spans.all }}">
+          {% if v.verdict %}
+          <p class="headline">
+            <span class="label">{{ v.verdict.verdict }}</span>
+            <span class="gloss">{{ v.verdict.gloss }}</span>
+          </p>
+          <p class="sentence">{{ v.verdict.headline }}</p>
+          {% for c in v.verdict.caveats_beside %}
+          <p class="caveat">
+            <span class="label">{{ page.caveat }}</span> <span>{{ c }}</span>
+          </p>
+          {% endfor %}
+          {% else %}
+          <p class="headline"><span class="label">{{ page.no_verdict }}</span></p>
+          {% endif %}
+
+          <details class="evidence">
+            <summary>{{ page.evidence_toggle }}</summary>
+
+            {% if v.verdict %}
+            {% for b in v.verdict.because %}
+            <p class="because">
+              <span class="label">{{ page.because }}</span> <span>{{ b }}</span>
+            </p>
+            {% endfor %}
+            {% endif %}
+
+            <dl class="identity">
+              {% for i in v.identity %}
+              <dt>{{ i.heading }}</dt><dd class="wrap">{{ i.text }}</dd>
+              {% endfor %}
+              <dt>{{ page.coconut }}</dt>
+              <dd><a href="{{ v.coconut_url }}">{{ v.identifier }}</a></dd>
+            </dl>
+            <p class="note">{{ v.organisms }}</p>
+
+            <h4>{{ page.drug_likeness_heading }}</h4>
+            <dl class="structure">
+              {% for c in v.drug_likeness.all_cells %}
+              <dt>{{ c.heading }}</dt><dd>{{ c.text }}</dd>
+              {% endfor %}
+            </dl>
+            <p class="note">{{ v.drug_likeness.caveat }}</p>
+
+            <h4>{{ page.activity_heading }}</h4>
+            {% if v.activity.match_line %}<p class="note">{{ v.activity.match_line }}</p>{% endif %}
+            {% if not v.activity.measured %}<p class="state">{{ v.activity.state }}</p>{% endif %}
+            {% if v.activity.records_line %}<p>{{ v.activity.records_line }}</p>{% endif %}
+            {% if v.activity.class_range %}
+            <p class="note">{{ v.activity.class_range }}</p>
+            {% endif %}
+            {% if v.activity.tested_line %}<p>{{ v.activity.tested_line }}</p>{% endif %}
+            {% if v.activity.assay_types_line %}<p>{{ v.activity.assay_types_line }}</p>{% endif %}
+            {% if v.activity.excluded_line %}
+            <p class="note">{{ v.activity.excluded_line }}</p>
+            {% endif %}
+
+            {% if v.activity.records %}
+            <h4>{{ page.records_title }}</h4>
+            {% if v.activity.records_shown_line %}
+            <p class="note">{{ v.activity.records_shown_line }}</p>
+            {% endif %}
+            <ol class="records">
+              {% for r in v.activity.records %}
+              <li class="record">
+                <dl>
+                  <dt>{{ page.record_pchembl }}</dt><dd>{{ r.pchembl }}</dd>
+                  <dt>{{ page.record_type }}</dt><dd class="assay-type">{{ r.type }}</dd>
+                  <dt>{{ page.record_target }}</dt><dd>{{ r.target }}</dd>
+                  <dt>{{ page.record_organism }}</dt><dd>{{ r.organism }}</dd>
+                  <dt>{{ page.record_target_id }}</dt><dd>{{ r.target_chembl_id }}</dd>
+                  <dt>{{ page.record_form }}</dt><dd>{{ r.form }}</dd>
+                </dl>
+                {% if r.proteins %}
+                <p class="label">{{ page.record_proteins }}</p>
+                <ul class="proteins">
+                  {% for p in r.proteins %}
+                  <li>
+                    <p class="wrap">{{ p.line }}</p>
+                    {% if p.function_line %}
+                    <p class="note wrap">{{ p.function_line }}</p>
+                    {% endif %}
+                  </li>
+                  {% endfor %}
+                </ul>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ol>
+            {% endif %}
+
+            {% if v.activity.forms %}
+            <h4>{{ page.forms_title }}</h4>
+            <ul class="forms">
+              {% for f in v.activity.forms %}
+              <li class="form">
+                <dl>
+                  <dt>{{ page.form_id }}</dt><dd><a href="{{ f.url }}">{{ f.chembl_id }}</a></dd>
+                  {% for c in f.cells %}
+                  <dt>{{ c.heading }}</dt><dd class="wrap">{{ c.text }}</dd>
+                  {% endfor %}
+                </dl>
+                {% if not f.answered %}<p class="state">{{ page.form_no_counts }}</p>{% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </details>
+        </td>
+      </tr>
+    </tbody>
+    {% endfor %}
+  </table>
+</section>
+
+<section class="steps">
+  <h2>{{ page.steps_title }}</h2>
+  {% for step in view.steps %}
+  <article class="step">
+    <h3>{{ step.title }}</h3>
+    {% for line in step.lines %}<p>{{ line }}</p>{% endfor %}
+    {% if step.dropped %}
+    <table class="dropped">
+      <thead>
+        <tr>
+          {% for h in step.columns %}
+          <th scope="col">{{ h }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in step.dropped %}
+        <tr>
+          <td class="number">{{ b.n }}</td>
+          <td>{{ b.reason }}</td>
+          <td class="wrap">{{ b.examples }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="survivors">
+          <td class="number">{{ step.survivors.n }}</td>
+          <td colspan="{{ step.spans.rest }}">{{ step.survivors.text }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">{{ step.buckets_line }}</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+
+<section class="ledger">
+  <h2>{{ view.ledger.title }}</h2>
+  {% if view.ledger.note %}<p class="note">{{ view.ledger.note }}</p>{% endif %}
+  <table class="calls">
+    <thead>
+      <tr>
+        <th scope="col">{{ page.ledger_step }}</th>
+        <th scope="col">{{ page.ledger_database }}</th>
+        <th scope="col">{{ page.ledger_calls }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in view.ledger.entries %}
+      <tr><td>{{ e.step }}</td><td>{{ e.database }}</td><td>{{ e.text }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

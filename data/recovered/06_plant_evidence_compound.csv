@@ -1,0 +1,11 @@
+plant_name,genus,compound_name,mol_weight_da,qed_score,np_score,wound_healing_evidence
+Avicennia marina,Avicennia,"2-[(2~{S})-4,9-dimethoxy-2,3-dihydrobenzo[f]be...",288.34,0.94,1.96,[blotch & wound]
+Avicennia marina,Avicennia,"2-[(2~{R})-4,9-dimethoxy-2,3-dihydrobenzo[f]be...",288.34,0.94,1.96,[blotch & wound]
+Cannabis sativa,Cannabis,"2,3,6,7-tetramethoxy-9,10-dihydrophenanthren-4-ol",316.35,0.94,1.07,[Agent containing flavonoid derivatives for tr...
+Dioscorea communis,Dioscorea,"2,6,7-trimethoxy-9,10-dihydrophenanthren-4-ol",286.33,0.94,1.02,[Urinary anti-inflammatory [37]]
+Dioscorea communis,Dioscorea,"3,5,7-trimethoxy-9,10-dihydrophenanthren-2-ol",286.33,0.94,1.17,[Urinary anti-inflammatory [37]]
+Portulaca oleracea,Portulaca,"5-hydroxy-3-[(2-hydroxyphenyl)methyl]-6,7-dime...",330.34,0.90,1.64,"[diminish inflammation, For wounds]"
+Portulaca oleracea,Portulaca,"3-[(2-hydroxyphenyl)methyl]-5,6,7-trimethoxy-c...",344.36,0.90,1.38,"[diminish inflammation, For wounds]"
+Achyranthes aspera,Achyranthes,(2~{S})-5-hydroxy-2-(4-hydroxyphenyl)-7-methox...,286.28,0.89,1.50,"[Wound, and wounds, Leaf paste is applied topi..."
+Alcea rosea,Alcea,"(1~{R},4~{a}~{S},10~{a}~{R})-7-isopropyl-1,4~{...",314.43,0.89,1.61,"[Alcea rosea L., Inflammation of liver and kid..."
+Argemone mexicana,Argemone,"(13~{a}~{S})-3,10-dimethoxy-6,8,13,13~{a}-tetr...",327.38,0.89,1.26,[Wound]

@@ -1,0 +1,12 @@
+# Previous repository, kept alongside for reference only. Never commit it:
+# it has its own .git, a .env and a virtualenv.
+plantgraph/
+
+__pycache__/
+*.pyc
+.venv/
+
+# Raw API response bodies, keyed by request hash. NEVER commit this: it is
+# how repositories get enormous. The small per-plant result in data/results/
+# is the artifact that gets committed instead.
+.cache/

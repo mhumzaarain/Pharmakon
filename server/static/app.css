@@ -1,0 +1,149 @@
+/* Layout only. Not one word a reader reads is written in this file, and nothing
+   here is a judgment: there is no colour that means "good compound", because
+   grading a compound is exactly what this tool refuses to do. The two column
+   groups are tinted apart to keep them visibly separate -- never merged, never
+   adjacent to a combined figure -- and the verdict, its headline and its caveats
+   sit in flowing text under each row, where they cannot be collapsed away. */
+
+:root {
+  --ink: #1b1b1b;
+  --paper: #fbfaf7;
+  --rule: #d8d3c7;
+  --quiet: #595349;
+  --structure: #f1f4f8;   /* computed from structure */
+  --measured: #f5f1e8;    /* measured in ChEMBL */
+  --flag: #7a3b12;
+}
+
+[hidden] { display: none !important; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 1.5rem 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+a { color: #1a4f7a; }
+
+.masthead { border-bottom: 2px solid var(--rule); padding: 1.25rem 0 0.75rem; }
+.masthead h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.04em; }
+.masthead h1 a { color: inherit; text-decoration: none; }
+.tagline, .note, .meta { color: var(--quiet); }
+.tagline { margin: 0.25rem 0 0; max-width: 72ch; }
+
+main { max-width: 100%; }
+section { margin: 2rem 0; }
+h2 { font-size: 1.05rem; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
+h3 { font-size: 0.95rem; margin: 1.25rem 0 0.35rem; }
+h4 { font-size: 0.85rem; letter-spacing: 0.04em; margin: 1rem 0 0.25rem; color: var(--quiet); }
+p { margin: 0.35rem 0; }
+.note, .meta { font-size: 0.85rem; max-width: 100ch; }
+
+.refused {
+  border-left: 4px solid var(--flag);
+  background: #fdf6f1;
+  padding: 0.75rem 1rem;
+  max-width: 100ch;
+}
+
+.plants { list-style: none; padding: 0; }
+.plants li { padding: 0.4rem 0; border-bottom: 1px solid var(--rule); max-width: 90ch; }
+.plants a { font-weight: 600; }
+.unreadable { color: var(--flag); font-weight: 600; }
+
+/* ------------------------------------------------------- the side-by-side table */
+.filters { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: flex-end;
+           margin: 0.75rem 0; }
+.filters .note { flex: 1 1 100%; margin: 0; }
+.filters label { display: flex; flex-direction: column; font-size: 0.8rem;
+                 color: var(--quiet); gap: 0.15rem; }
+.filters select, .filters input { font: inherit; font-size: 0.85rem; padding: 0.15rem 0.25rem;
+                                  max-width: 32ch; }
+.no-match { border-left: 4px solid var(--flag); padding: 0.5rem 0.75rem; max-width: 100ch; }
+/* The QED threshold's label is a whole sentence, because a filter that reads a
+   number has to say what it does with a compound that has none. It wraps instead
+   of stretching the row of controls. */
+.filters label { max-width: 48ch; }
+
+table { border-collapse: collapse; width: 100%; }
+.rows { font-size: 0.85rem; }
+.rows th, .rows td { padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+.rows thead th { border-bottom: 1px solid var(--rule); font-size: 0.75rem;
+                 letter-spacing: 0.03em; }
+.rows tr.groups th { border-bottom: 2px solid var(--rule); }
+.group-structure { background: var(--structure); }
+.group-measured { background: var(--measured); }
+/* The gap is the point: two columns, with a visible seam between them. */
+.group-structure:first-of-type, .rows tr.groups .group-structure { border-left: 3px solid #fff; }
+.rows tr.groups .group-measured, .rows .group-measured:first-of-type {
+  border-left: 3px solid #fff;
+}
+
+tbody.compound { border-bottom: 1px solid var(--rule); }
+tbody.compound:nth-of-type(even) .numbers { background: rgba(0, 0, 0, 0.015); }
+/* A long name wraps; it is never shortened. One name in the poppy data is 496
+   characters and all of it is in the markup. */
+.name { max-width: 26ch; overflow-wrap: anywhere; font-weight: 600; }
+.identifier { white-space: nowrap; }
+.number { text-align: right; font-variant-numeric: tabular-nums;
+          font-family: ui-monospace, Consolas, monospace; }
+/* The PAINS cell is in the structure group but holds substructure names, not a
+   number: "none", or "catechol_A(92), quinone_A(370)". */
+.cell-pains_text { text-align: left; font-family: inherit; overflow-wrap: anywhere;
+                   max-width: 20ch; }
+.activity { min-width: 34ch; }
+.wrap { overflow-wrap: anywhere; }
+
+tr.verdict td { padding: 0 0.5rem 0.75rem 0.5rem; }
+.headline { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; margin: 0; }
+.headline .label { font-weight: 700; letter-spacing: 0.03em; }
+.headline .gloss { color: var(--quiet); font-size: 0.85rem; }
+.sentence { max-width: 110ch; }
+/* Beside the verdict, in the same block, never behind the toggle below it. */
+.caveat { max-width: 110ch; border-left: 3px solid var(--flag); padding-left: 0.6rem;
+          font-size: 0.85rem; }
+.caveat .label { color: var(--flag); font-weight: 700; text-transform: uppercase;
+                 font-size: 0.72rem; letter-spacing: 0.08em; }
+.state { font-weight: 600; }
+
+.evidence { margin: 0.5rem 0 0; }
+.evidence summary { cursor: pointer; font-size: 0.8rem; color: var(--quiet); }
+.evidence > *:not(summary) { margin-left: 1rem; }
+.evidence dl { display: grid; grid-template-columns: max-content minmax(0, 1fr);
+               gap: 0.1rem 0.75rem; margin: 0.25rem 0 0.5rem 1rem; max-width: 110ch; }
+.evidence dt { color: var(--quiet); font-size: 0.8rem; }
+.evidence dd { margin: 0; }
+.records, .forms, .proteins { margin: 0.25rem 0 0.5rem 1rem; padding-left: 1rem; }
+.records li, .forms li { margin-bottom: 0.4rem; }
+.because { max-width: 110ch; font-size: 0.9rem; }
+.because .label { color: var(--quiet); font-size: 0.75rem; letter-spacing: 0.06em;
+                  text-transform: uppercase; }
+
+/* ------------------------------------------------- one compound on its own page */
+/* The same two tints as the table's column groups, for the same reason: the
+   structure numbers and the measured ones are separate claims, and a reader who
+   arrived here from a link has not seen the table's seam between them. */
+.one-compound { max-width: 130ch; }
+.one-compound dl { display: grid; grid-template-columns: max-content minmax(0, 1fr);
+                   gap: 0.1rem 0.75rem; margin: 0.25rem 0 0.5rem; max-width: 110ch; }
+.one-compound dt { color: var(--quiet); font-size: 0.8rem; }
+.one-compound dd { margin: 0; }
+.one-compound section.group-structure, .one-compound section.group-measured {
+  padding: 0.75rem 1rem; border-left: 3px solid var(--rule);
+}
+.one-compound h3 { font-size: 0.85rem; letter-spacing: 0.04em; color: var(--quiet); }
+
+/* ------------------------------------------------------------ steps and ledger */
+.dropped, .calls { font-size: 0.85rem; max-width: 140ch; }
+.dropped th, .dropped td, .calls th, .calls td { padding: 0.2rem 0.6rem; text-align: left;
+                                                 vertical-align: top; }
+.dropped thead th, .calls thead th { border-bottom: 1px solid var(--rule); }
+.dropped tr.survivors { font-weight: 600; }
+
+.colophon { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 0.75rem; }
+.colophon p { color: var(--quiet); font-size: 0.8rem; }
+.back { font-size: 0.85rem; }
