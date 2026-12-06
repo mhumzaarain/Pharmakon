@@ -36,12 +36,17 @@ the same claim as "inactive".
 | Verdict | Count |
 |---|---|
 | `NOTHING MEASURED` — absence of data, not absence of effect | **161** |
+| `MEASURED, NOT ACTIVE` — tested, and it was weak | 32 |
 | `MEASURED ACTIVITY, NOT A DRUG` — worth investigating | 25 |
-| `MEASURED, NOT ACTIVE` — tested, and it was weak | 25 |
-| `PROBABLY AN ASSAY ARTIFACT` — looks active, evidence is the misleading kind | 20 |
+| `PROBABLY AN ASSAY ARTIFACT` — looks active, evidence is the misleading kind | 13 |
 | `SKELETON HAS MEASURED ACTIVITY` — the isomer is unverified | 13 |
 | `APPROVED DRUG` | 10 |
 | `PRECURSOR TO A KNOWN DRUG` | 5 |
+
+`MEASURED, NOT ACTIVE` was 25 and the artifact count 20 until the artifact
+verdict was gated on something having reached 1 µM; seven rows that nothing
+measured as active moved across. The live numbers are always
+`verdict_tally` in `data/results/papaver-somniferum.json`.
 
 ### Four of the five morphine records have stereochemistry nobody can confirm
 
@@ -131,8 +136,9 @@ caveat on the row rather than quietly counted as strength.
 ### A dead service must never look like absence of data
 
 ChEMBL returned HTTP 500 on every endpoint, `status.json` included, for about an
-hour during development. Reporting that as "nothing measured" would have been a
-false negative on every compound in the run. There is now a circuit breaker
+hour during development. Reporting that as "nothing measured" would have
+asserted, of every compound in the run, something no data supported — false for
+some of them and unearned for the rest. There is now a circuit breaker
 (after four consecutive failures a database is treated as down for the rest of
 the run and later calls are recorded as skipped, not retried for hours) and a
 distinct state: `ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')`.
@@ -142,14 +148,29 @@ history rather than a property of the data today. Commit `a193f6a` holds
 `data/results/digitalis-purpurea.json` as captured while UniChem was returning
 HTTP 500 — 9 of 146 calls failed — and nine foxglove rows shipped in it as `NO
 VERDICT`, headlined "an outage, not a finding", with no claim about the compound
-either way; four of the nine later resolved to "not in ChEMBL" and five to a
-connectivity class, so reporting them as "nothing measured" would have been a
-false negative on each. Those rows also named the wrong database (they said
-ChEMBL, which had answered every call it was given), which is the defect
-`650e3a6` fixed. The re-run in `5a8d80b` found UniChem up and repaired all nine,
-so no committed row demonstrates the path any more; it is pinned by tests
-instead, which is the right place for it, since whether a public database is up
-is not ours to fix.
+either way.
+
+The re-run in `5a8d80b` found UniChem up and answered all nine, so we now know
+what each of them was. **Three** of the nine do carry evidence that "nothing
+measured" would have denied: `CNP0142639.7` and `CNP0213332.1` have 5 and 7
+potency values and read `PROBABLY AN ASSAY ARTIFACT`, and `CNP0150344.0` reads
+`SKELETON HAS MEASURED ACTIVITY`. The other **six** turned out to have nothing
+to report — four have no ChEMBL record at all, one was tested with no potency
+value, and one has records but none against a single protein — so for them
+"nothing measured" would have been the right answer.
+
+That is the real defence of the rule, and it is a stronger one than "the other
+label would have been wrong". During an outage you do not know which six you
+are looking at. A claim you cannot support is wrong even when it later turns out
+true: six of these rows would have been correct by luck, asserted on evidence
+nobody had, and three would have been outright false negatives. `NO VERDICT` is
+the only one of the nine answers that was actually earned at the time.
+
+Those rows also named the wrong database — they said ChEMBL, which had answered
+every call it was given — which is the defect `650e3a6` fixed. No committed row
+demonstrates the outage path any more; it is pinned by tests instead, which is
+the right place for it, since whether a public database is up is not ours to
+fix.
 
 ---
 
@@ -256,7 +277,7 @@ These are the reason the tool exists, not a disclaimer bolted on.
 | `APPROVED DRUG` | exact InChIKey match, ChEMBL `max_phase` 4 |
 | `MEASURED ACTIVITY, NOT A DRUG` | exact match, potency ≤ 1 µM on a single protein |
 | `SKELETON HAS MEASURED ACTIVITY` | connectivity-class match only — isomer unverified |
-| `PROBABLY AN ASSAY ARTIFACT` | something reached 1 µM, **and** PAINS, screening-only potency, or 20+ potent unrelated proteins |
+| `PROBABLY AN ASSAY ARTIFACT` | 1 µM reached, **and** PAINS, screening-only, or 20+ potent |
 | `MEASURED, NOT ACTIVE` | potency values exist, none reaches 1 µM |
 | `PRECURSOR TO A KNOWN DRUG` | nothing quantified on it, skeleton family has a `max_phase` 4 entry |
 | `NOTHING MEASURED` | no ChEMBL record, or no single-protein potency value |
