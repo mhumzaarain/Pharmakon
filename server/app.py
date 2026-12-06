@@ -31,6 +31,13 @@ and `RESULTS_DIR` from chain.py and nothing else from it: not `fetch`, not
 to look like absence of data. The compound route reads the same file the plant
 route does and asks nobody anything: clicking through to the evidence is a
 different view of a result already on disk, not a second lookup.
+
+The search route keeps the same rule. `names.resolve_committed` compares the
+typed name against the entries `_available()` built from those files, and
+`urllib.parse.parse_qsl` reads the submitted form out of the request body --
+string handling, which is the only part of `urllib` reachable here. A name this
+build cannot resolve is answered with a sentence about this checkout, never a
+lookup: the tiers that would ask GBIF are phase 3 and are not here.
 """
 
 from __future__ import annotations
