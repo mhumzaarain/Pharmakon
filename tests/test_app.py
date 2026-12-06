@@ -190,10 +190,17 @@ def test_a_second_plant_renders_from_its_committed_result():
     r = client.get(FOXGLOVE)
     assert r.status_code == 200 and "Digitalis purpurea" in r.text
     assert r.text.count('<tbody class="compound"') == FOXGLOVE_SURVIVORS
-    # Its own digoxin and digitoxin are approved drugs, so the family rule fires
-    # here, and the outage path reaches a committed file for the first time.
+    # Its own digoxin, digitoxin, acetyldigitoxin and deslanoside are approved
+    # drugs, so the family rule fires here on their relatives.
     assert "APPROVED DRUG" in r.text and "digoxin" in r.text
-    assert "NO VERDICT" in r.text
+    assert "NOT a new lead" in unescape(r.text)
+    # The first run of this plant hit nine UniChem HTTP 500s and shipped nine
+    # NO VERDICT rows; re-running once UniChem recovered resolved all nine, so
+    # there is no outage in this file to assert about. The outage path is pinned
+    # by tests instead of by data -- see test_an_outage_never_reads_like_absence
+    # _of_data here and the attribution tests in test_verdict.py -- which is
+    # where it belongs, since whether a public database is up is not ours to fix.
+    assert "NO VERDICT" not in r.text
 
 
 def test_index_now_lists_both_plants():

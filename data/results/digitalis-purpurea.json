@@ -80,16 +80,14 @@
  "step3_chembl": {
   "match": {
    "exact": 33,
-   "lookup failed": 9,
-   "not in ChEMBL": 78,
-   "connectivity class": 59
+   "not in ChEMBL": 82,
+   "connectivity class": 64
   },
-  "forms": 186,
+  "forms": 194,
   "activity_state": {
-   "measured": 58,
-   "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')": 9,
-   "no ChEMBL record": 78,
-   "records exist, none on a single protein": 34
+   "measured": 62,
+   "no ChEMBL record": 82,
+   "records exist, none on a single protein": 35
   },
   "targets_seen": 620,
   "targets_by_type": {
@@ -143,12 +141,11 @@
   "gitoxin": "LKRDZKPBAOKJBT-CNPIRKNPSA-N"
  },
  "verdict_tally": {
-  "NOTHING MEASURED": 120,
-  "PROBABLY AN ASSAY ARTIFACT": 20,
-  "SKELETON HAS MEASURED ACTIVITY": 18,
-  "NO VERDICT": 9,
+  "NOTHING MEASURED": 126,
+  "PROBABLY AN ASSAY ARTIFACT": 21,
+  "SKELETON HAS MEASURED ACTIVITY": 19,
   "MEASURED ACTIVITY, NOT A DRUG": 5,
-  "APPROVED DRUG": 3,
+  "APPROVED DRUG": 4,
   "PRECURSOR TO A KNOWN DRUG": 3,
   "MEASURED, NOT ACTIVE": 1
  },
@@ -1506,24 +1503,44 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NO VERDICT",
-    "headline": "No verdict — ChEMBL did not answer for this compound, so there is nothing to report either way: an outage, not a finding.",
+    "verdict": "NOTHING MEASURED",
+    "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
-     "ChEMBL did not answer for this compound"
+     "no ChEMBL record",
+     "QED 0.19 is low; shape is not promising either"
     ],
     "caveats": [
-     "this is an outage, not a finding"
+     "absence of data, not absence of effect: nobody has looked"
     ]
    },
    "chembl": {
-    "match": "lookup failed",
+    "match": "not in ChEMBL",
     "evidence_level": null,
     "forms_in_chembl": null
    },
    "activity": {
-    "state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
+    "state": "no ChEMBL record",
     "evidence_level": null,
-    "forms": []
+    "forms": [],
+    "aggregates": {
+     "single_protein_targets": 0,
+     "with_pchembl": 0,
+     "at_1uM_or_better": 0,
+     "best_quantified": null,
+     "best_screening_pchembl": null,
+     "species": {
+      "human": 0,
+      "rat": 0,
+      "mouse": 0,
+      "other": 0
+     },
+     "assay_types": {
+      "quantified": 0,
+      "screening": 0,
+      "undeclared": 0
+     },
+     "class_contains_approved_drug": false
+    }
    }
   },
   {
@@ -4717,24 +4734,69 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NO VERDICT",
-    "headline": "No verdict — ChEMBL did not answer for this compound, so there is nothing to report either way: an outage, not a finding.",
+    "verdict": "NOTHING MEASURED",
+    "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
-     "ChEMBL did not answer for this compound"
+     "tested against 1 single protein, but not one record carries a potency value",
+     "QED 0.1 is low; shape is not promising either"
     ],
     "caveats": [
-     "this is an outage, not a finding"
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "a missing number is not absence of effect: somebody looked, and no record reports a potency value"
     ]
    },
    "chembl": {
-    "match": "lookup failed",
-    "evidence_level": null,
-    "forms_in_chembl": null
+    "match": "connectivity class",
+    "evidence_level": "skeleton",
+    "forms_in_chembl": 1
    },
    "activity": {
-    "state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
-    "evidence_level": null,
-    "forms": []
+    "state": "measured",
+    "evidence_level": "skeleton",
+    "records_all": 4,
+    "records_single_protein": 2,
+    "proteins_tested": 1,
+    "proteins_with_potency": 0,
+    "proteins_at_1uM_or_better": 0,
+    "screening_only": false,
+    "top_is_screening": false,
+    "best": [],
+    "max_phase": null,
+    "aggregates": {
+     "single_protein_targets": 1,
+     "with_pchembl": 0,
+     "at_1uM_or_better": 0,
+     "best_quantified": null,
+     "best_screening_pchembl": null,
+     "species": {
+      "human": 1,
+      "rat": 0,
+      "mouse": 0,
+      "other": 0
+     },
+     "assay_types": {
+      "quantified": 0,
+      "screening": 2,
+      "undeclared": 0
+     },
+     "class_contains_approved_drug": false
+    },
+    "forms": [
+     {
+      "chembl_id": "CHEMBL3391988",
+      "pref_name": null,
+      "max_phase": null,
+      "first_approval": null,
+      "inchi_key": "XVAPNQFQPDAROQ-IVKIZQIVSA-N",
+      "records_single_protein": 2,
+      "proteins_tested": 1,
+      "top_pchembl": null,
+      "proteins_at_1uM_or_better": 0
+     }
+    ],
+    "excluded_target_types": {
+     "UNCHECKED": 2
+    }
    }
   },
   {
@@ -6824,24 +6886,142 @@
     ]
    },
    "verdict": {
-    "verdict": "NO VERDICT",
-    "headline": "No verdict — ChEMBL did not answer for this compound, so there is nothing to report either way: an outage, not a finding.",
+    "verdict": "PROBABLY AN ASSAY ARTIFACT",
+    "headline": "Probable assay artifact — 8 single-protein targets, 5 with potency values, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.",
     "because": [
-     "ChEMBL did not answer for this compound"
+     "PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays",
+     "every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target",
+     "8 single proteins tested, 5 with a potency value, 2 at 1 uM or better",
+     "strongest: pChEMBL 7.0 Potency against 3-hydroxyacyl-CoA dehydrogenase type-2 [Homo sapiens]"
     ],
     "caveats": [
-     "this is an outage, not a finding"
+     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's"
     ]
    },
    "chembl": {
-    "match": "lookup failed",
-    "evidence_level": null,
-    "forms_in_chembl": null
+    "match": "connectivity class",
+    "evidence_level": "skeleton",
+    "forms_in_chembl": 2
    },
    "activity": {
-    "state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
-    "evidence_level": null,
-    "forms": []
+    "state": "measured",
+    "evidence_level": "skeleton",
+    "records_all": 30,
+    "records_single_protein": 10,
+    "proteins_tested": 8,
+    "proteins_with_potency": 5,
+    "proteins_at_1uM_or_better": 2,
+    "screening_only": true,
+    "top_is_screening": true,
+    "best": [
+     {
+      "pchembl": 7.0,
+      "type": "Potency",
+      "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL4159",
+      "uniprot": [
+       "Q99714"
+      ],
+      "form": "CHEMBL510539"
+     },
+     {
+      "pchembl": 6.3,
+      "type": "Potency",
+      "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL2903",
+      "uniprot": [
+       "P16050"
+      ],
+      "form": "CHEMBL510539"
+     },
+     {
+      "pchembl": 5.1,
+      "type": "Potency",
+      "target": "Cytochrome P450 3A4",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL340",
+      "uniprot": [
+       "P08684"
+      ],
+      "form": "CHEMBL510539"
+     },
+     {
+      "pchembl": 4.65,
+      "type": "Potency",
+      "target": "Aldehyde dehydrogenase 1A1",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL3577",
+      "uniprot": [
+       "P00352"
+      ],
+      "form": "CHEMBL510539"
+     },
+     {
+      "pchembl": 4.5,
+      "type": "Potency",
+      "target": "Mitogen-activated protein kinase 1",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL4040",
+      "uniprot": [
+       "P28482"
+      ],
+      "form": "CHEMBL510539"
+     }
+    ],
+    "max_phase": 1.0,
+    "aggregates": {
+     "single_protein_targets": 8,
+     "with_pchembl": 5,
+     "at_1uM_or_better": 2,
+     "best_quantified": null,
+     "best_screening_pchembl": 7.0,
+     "species": {
+      "human": 6,
+      "rat": 1,
+      "mouse": 0,
+      "other": 1
+     },
+     "assay_types": {
+      "quantified": 2,
+      "screening": 8,
+      "undeclared": 0
+     },
+     "class_contains_approved_drug": false
+    },
+    "forms": [
+     {
+      "chembl_id": "CHEMBL393090",
+      "pref_name": "ECHINACOSIDE",
+      "max_phase": 1.0,
+      "first_approval": null,
+      "inchi_key": "FSBUXLDOLNLABB-ZBMJVRRDSA-N",
+      "records_single_protein": 2,
+      "proteins_tested": 2,
+      "top_pchembl": null,
+      "proteins_at_1uM_or_better": 0
+     },
+     {
+      "chembl_id": "CHEMBL510539",
+      "pref_name": null,
+      "max_phase": null,
+      "first_approval": null,
+      "inchi_key": "FSBUXLDOLNLABB-ISAKITKMSA-N",
+      "records_single_protein": 8,
+      "proteins_tested": 6,
+      "top_pchembl": 7.0,
+      "proteins_at_1uM_or_better": 2
+     }
+    ],
+    "excluded_target_types": {
+     "UNCHECKED": 2,
+     "CELL-LINE": 12,
+     "ORGANISM": 4,
+     "NON-MOLECULAR": 1,
+     "UNKNOWN": 1
+    }
    }
   },
   {
@@ -9366,16 +9546,16 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "PROBABLY AN ASSAY ARTIFACT",
-    "headline": "Probable assay artifact — 32 single-protein targets, 2 with potency values, best value from a screening assay.",
+    "verdict": "APPROVED DRUG",
+    "headline": "Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1982.",
     "because": [
-     "every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target",
+     "ChEMBL max_phase 4.0, first approved 1982",
      "32 single proteins tested, 2 with a potency value, 1 at 1 uM or better",
      "strongest: pChEMBL 7.1 Potency against Microtubule-associated protein tau [Homo sapiens]"
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
-     "NOT a new lead: skeleton family CNP0116456 already contains an approved drug (deslanoside (CHEMBL1614)), so this is a relative of a developed compound, not an untouched one"
+     "this qualifies the measured evidence below and not the approval: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -9867,24 +10047,103 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NO VERDICT",
-    "headline": "No verdict — ChEMBL did not answer for this compound, so there is nothing to report either way: an outage, not a finding.",
+    "verdict": "SKELETON HAS MEASURED ACTIVITY",
+    "headline": "The skeleton has measured activity, this isomer is unverified — measured across 2 ChEMBL forms sharing the CNP0150344 connectivity block: 7 single-protein targets, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 6.46 from an AC50 assay.",
     "because": [
-     "ChEMBL did not answer for this compound"
+     "the CNP0150344 connectivity class has measured activity",
+     "7 single proteins tested, 1 with a potency value, 1 at 1 uM or better",
+     "strongest: pChEMBL 6.46 AC50 against Paired box protein Pax-8 [Homo sapiens]",
+     "per form: CHEMBL3391717 top pChEMBL 6.46; CHEMBL4740585 top pChEMBL -"
     ],
     "caveats": [
-     "this is an outage, not a finding"
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "cannot reach the top tier: which isomer this record refers to is unknown"
     ]
    },
    "chembl": {
-    "match": "lookup failed",
-    "evidence_level": null,
-    "forms_in_chembl": null
+    "match": "connectivity class",
+    "evidence_level": "skeleton",
+    "forms_in_chembl": 2
    },
    "activity": {
-    "state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
-    "evidence_level": null,
-    "forms": []
+    "state": "measured",
+    "evidence_level": "skeleton",
+    "records_all": 87,
+    "records_single_protein": 10,
+    "proteins_tested": 7,
+    "proteins_with_potency": 1,
+    "proteins_at_1uM_or_better": 1,
+    "screening_only": false,
+    "top_is_screening": false,
+    "best": [
+     {
+      "pchembl": 6.46,
+      "type": "AC50",
+      "target": "Paired box protein Pax-8",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL2362980",
+      "uniprot": [
+       "Q06710"
+      ],
+      "form": "CHEMBL3391717"
+     }
+    ],
+    "max_phase": null,
+    "aggregates": {
+     "single_protein_targets": 7,
+     "with_pchembl": 1,
+     "at_1uM_or_better": 1,
+     "best_quantified": {
+      "pchembl": 6.46,
+      "type": "AC50",
+      "target": "Paired box protein Pax-8",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL2362980"
+     },
+     "best_screening_pchembl": null,
+     "species": {
+      "human": 7,
+      "rat": 0,
+      "mouse": 0,
+      "other": 0
+     },
+     "assay_types": {
+      "quantified": 1,
+      "screening": 9,
+      "undeclared": 0
+     },
+     "class_contains_approved_drug": false
+    },
+    "forms": [
+     {
+      "chembl_id": "CHEMBL3391717",
+      "pref_name": null,
+      "max_phase": null,
+      "first_approval": null,
+      "inchi_key": "YFGQJKBUXPKSAW-YSTAXILLSA-N",
+      "records_single_protein": 10,
+      "proteins_tested": 7,
+      "top_pchembl": 6.46,
+      "proteins_at_1uM_or_better": 1
+     },
+     {
+      "chembl_id": "CHEMBL4740585",
+      "pref_name": null,
+      "max_phase": null,
+      "first_approval": null,
+      "inchi_key": "YFGQJKBUXPKSAW-QIQGBYHRSA-N",
+      "records_single_protein": 0,
+      "proteins_tested": 0,
+      "top_pchembl": null,
+      "proteins_at_1uM_or_better": 0
+     }
+    ],
+    "excluded_target_types": {
+     "UNCHECKED": 11,
+     "CELL-LINE": 62,
+     "NON-MOLECULAR": 2,
+     "ORGANISM": 2
+    }
    }
   },
   {
@@ -13474,24 +13733,69 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NO VERDICT",
-    "headline": "No verdict — ChEMBL did not answer for this compound, so there is nothing to report either way: an outage, not a finding.",
+    "verdict": "NOTHING MEASURED",
+    "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
-     "ChEMBL did not answer for this compound"
+     "records exist, none on a single protein",
+     "QED 0.38 is low; shape is not promising either"
     ],
     "caveats": [
-     "this is an outage, not a finding"
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
     ]
    },
    "chembl": {
-    "match": "lookup failed",
-    "evidence_level": null,
-    "forms_in_chembl": null
+    "match": "connectivity class",
+    "evidence_level": "skeleton",
+    "forms_in_chembl": 1
    },
    "activity": {
-    "state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
-    "evidence_level": null,
-    "forms": []
+    "state": "records exist, none on a single protein",
+    "evidence_level": "skeleton",
+    "records_all": 2,
+    "records_single_protein": 0,
+    "proteins_tested": 0,
+    "proteins_with_potency": 0,
+    "proteins_at_1uM_or_better": 0,
+    "screening_only": false,
+    "top_is_screening": false,
+    "best": [],
+    "max_phase": null,
+    "aggregates": {
+     "single_protein_targets": 0,
+     "with_pchembl": 0,
+     "at_1uM_or_better": 0,
+     "best_quantified": null,
+     "best_screening_pchembl": null,
+     "species": {
+      "human": 0,
+      "rat": 0,
+      "mouse": 0,
+      "other": 0
+     },
+     "assay_types": {
+      "quantified": 0,
+      "screening": 0,
+      "undeclared": 0
+     },
+     "class_contains_approved_drug": false
+    },
+    "forms": [
+     {
+      "chembl_id": "CHEMBL455613",
+      "pref_name": null,
+      "max_phase": null,
+      "first_approval": null,
+      "inchi_key": "HHXYJYBYNZMZKX-PYQRSULMSA-N",
+      "records_single_protein": 0,
+      "proteins_tested": 0,
+      "top_pchembl": null,
+      "proteins_at_1uM_or_better": 0
+     }
+    ],
+    "excluded_target_types": {
+     "ORGANISM": 2
+    }
    }
   },
   {
@@ -14528,24 +14832,44 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NO VERDICT",
-    "headline": "No verdict — ChEMBL did not answer for this compound, so there is nothing to report either way: an outage, not a finding.",
+    "verdict": "NOTHING MEASURED",
+    "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
-     "ChEMBL did not answer for this compound"
+     "no ChEMBL record",
+     "QED 0.35 is low; shape is not promising either"
     ],
     "caveats": [
-     "this is an outage, not a finding"
+     "absence of data, not absence of effect: nobody has looked"
     ]
    },
    "chembl": {
-    "match": "lookup failed",
+    "match": "not in ChEMBL",
     "evidence_level": null,
     "forms_in_chembl": null
    },
    "activity": {
-    "state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
+    "state": "no ChEMBL record",
     "evidence_level": null,
-    "forms": []
+    "forms": [],
+    "aggregates": {
+     "single_protein_targets": 0,
+     "with_pchembl": 0,
+     "at_1uM_or_better": 0,
+     "best_quantified": null,
+     "best_screening_pchembl": null,
+     "species": {
+      "human": 0,
+      "rat": 0,
+      "mouse": 0,
+      "other": 0
+     },
+     "assay_types": {
+      "quantified": 0,
+      "screening": 0,
+      "undeclared": 0
+     },
+     "class_contains_approved_drug": false
+    }
    }
   },
   {
@@ -14568,24 +14892,163 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NO VERDICT",
-    "headline": "No verdict — ChEMBL did not answer for this compound, so there is nothing to report either way: an outage, not a finding.",
+    "verdict": "PROBABLY AN ASSAY ARTIFACT",
+    "headline": "Probable assay artifact — 19 single-protein targets, 7 with potency values, best value from a screening assay.",
     "because": [
-     "ChEMBL did not answer for this compound"
+     "every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target",
+     "19 single proteins tested, 7 with a potency value, 2 at 1 uM or better",
+     "strongest: pChEMBL 6.5 Potency against Prelamin-A/C [Homo sapiens]"
     ],
     "caveats": [
-     "this is an outage, not a finding"
+     "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
+     "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's"
     ]
    },
    "chembl": {
-    "match": "lookup failed",
-    "evidence_level": null,
-    "forms_in_chembl": null
+    "match": "connectivity class",
+    "evidence_level": "skeleton",
+    "forms_in_chembl": 2
    },
    "activity": {
-    "state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
-    "evidence_level": null,
-    "forms": []
+    "state": "measured",
+    "evidence_level": "skeleton",
+    "records_all": 112,
+    "records_single_protein": 26,
+    "proteins_tested": 19,
+    "proteins_with_potency": 7,
+    "proteins_at_1uM_or_better": 2,
+    "screening_only": true,
+    "top_is_screening": true,
+    "best": [
+     {
+      "pchembl": 6.5,
+      "type": "Potency",
+      "target": "Prelamin-A/C",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL1293235",
+      "uniprot": [
+       "P02545"
+      ],
+      "form": "CHEMBL2069121"
+     },
+     {
+      "pchembl": 6.0,
+      "type": "Potency",
+      "target": "Hemoglobin subunit beta",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL4331",
+      "uniprot": [
+       "P68871"
+      ],
+      "form": "CHEMBL2069121"
+     },
+     {
+      "pchembl": 5.65,
+      "type": "Potency",
+      "target": "Nuclear receptor ROR-gamma",
+      "organism": "Mus musculus",
+      "target_chembl_id": "CHEMBL1293231",
+      "uniprot": [
+       "P51450"
+      ],
+      "form": "CHEMBL2069121"
+     },
+     {
+      "pchembl": 5.4,
+      "type": "Potency",
+      "target": "Survival motor neuron protein",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL1293232",
+      "uniprot": [
+       "Q16637"
+      ],
+      "form": "CHEMBL2069121"
+     },
+     {
+      "pchembl": 5.4,
+      "type": "Potency",
+      "target": "Ubiquitin carboxyl-terminal hydrolase 2",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL1293227",
+      "uniprot": [
+       "O75604"
+      ],
+      "form": "CHEMBL2069121"
+     },
+     {
+      "pchembl": 5.15,
+      "type": "Potency",
+      "target": "Aldehyde dehydrogenase 1A1",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL3577",
+      "uniprot": [
+       "P00352"
+      ],
+      "form": "CHEMBL2069121"
+     },
+     {
+      "pchembl": 4.85,
+      "type": "Potency",
+      "target": "Microtubule-associated protein tau",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL1293224",
+      "uniprot": [
+       "P10636"
+      ],
+      "form": "CHEMBL2069121"
+     }
+    ],
+    "max_phase": null,
+    "aggregates": {
+     "single_protein_targets": 19,
+     "with_pchembl": 7,
+     "at_1uM_or_better": 2,
+     "best_quantified": null,
+     "best_screening_pchembl": 6.5,
+     "species": {
+      "human": 18,
+      "rat": 0,
+      "mouse": 1,
+      "other": 0
+     },
+     "assay_types": {
+      "quantified": 2,
+      "screening": 24,
+      "undeclared": 0
+     },
+     "class_contains_approved_drug": false
+    },
+    "forms": [
+     {
+      "chembl_id": "CHEMBL109317",
+      "pref_name": "GITOXIN",
+      "max_phase": null,
+      "first_approval": null,
+      "inchi_key": "LKRDZKPBAOKJBT-CNPIRKNPSA-N",
+      "records_single_protein": 13,
+      "proteins_tested": 11,
+      "top_pchembl": null,
+      "proteins_at_1uM_or_better": 0
+     },
+     {
+      "chembl_id": "CHEMBL2069121",
+      "pref_name": null,
+      "max_phase": null,
+      "first_approval": null,
+      "inchi_key": "LKRDZKPBAOKJBT-SNXTUQRFSA-N",
+      "records_single_protein": 13,
+      "proteins_tested": 8,
+      "top_pchembl": 6.5,
+      "proteins_at_1uM_or_better": 2
+     }
+    ],
+    "excluded_target_types": {
+     "UNKNOWN": 5,
+     "UNCHECKED": 13,
+     "CELL-LINE": 64,
+     "ORGANISM": 3,
+     "PROTEIN COMPLEX": 1
+    }
    }
   },
   {
@@ -15189,24 +15652,44 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NO VERDICT",
-    "headline": "No verdict — ChEMBL did not answer for this compound, so there is nothing to report either way: an outage, not a finding.",
+    "verdict": "NOTHING MEASURED",
+    "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
-     "ChEMBL did not answer for this compound"
+     "no ChEMBL record",
+     "QED 0.3 is low; shape is not promising either"
     ],
     "caveats": [
-     "this is an outage, not a finding"
+     "absence of data, not absence of effect: nobody has looked"
     ]
    },
    "chembl": {
-    "match": "lookup failed",
+    "match": "not in ChEMBL",
     "evidence_level": null,
     "forms_in_chembl": null
    },
    "activity": {
-    "state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
+    "state": "no ChEMBL record",
     "evidence_level": null,
-    "forms": []
+    "forms": [],
+    "aggregates": {
+     "single_protein_targets": 0,
+     "with_pchembl": 0,
+     "at_1uM_or_better": 0,
+     "best_quantified": null,
+     "best_screening_pchembl": null,
+     "species": {
+      "human": 0,
+      "rat": 0,
+      "mouse": 0,
+      "other": 0
+     },
+     "assay_types": {
+      "quantified": 0,
+      "screening": 0,
+      "undeclared": 0
+     },
+     "class_contains_approved_drug": false
+    }
    }
   },
   {
@@ -15826,24 +16309,44 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NO VERDICT",
-    "headline": "No verdict — ChEMBL did not answer for this compound, so there is nothing to report either way: an outage, not a finding.",
+    "verdict": "NOTHING MEASURED",
+    "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
-     "ChEMBL did not answer for this compound"
+     "no ChEMBL record",
+     "drug-like shape: QED 0.61, 0 Lipinski violations"
     ],
     "caveats": [
-     "this is an outage, not a finding"
+     "absence of data, not absence of effect: nobody has looked"
     ]
    },
    "chembl": {
-    "match": "lookup failed",
+    "match": "not in ChEMBL",
     "evidence_level": null,
     "forms_in_chembl": null
    },
    "activity": {
-    "state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
+    "state": "no ChEMBL record",
     "evidence_level": null,
-    "forms": []
+    "forms": [],
+    "aggregates": {
+     "single_protein_targets": 0,
+     "with_pchembl": 0,
+     "at_1uM_or_better": 0,
+     "best_quantified": null,
+     "best_screening_pchembl": null,
+     "species": {
+      "human": 0,
+      "rat": 0,
+      "mouse": 0,
+      "other": 0
+     },
+     "assay_types": {
+      "quantified": 0,
+      "screening": 0,
+      "undeclared": 0
+     },
+     "class_contains_approved_drug": false
+    }
    }
   },
   {
@@ -19439,7 +19942,7 @@
    "database": "PubChem",
    "calls": 4,
    "succeeded": 4,
-   "live": 4,
+   "live": 0,
    "skipped": 0
   },
   {
@@ -19447,7 +19950,7 @@
    "database": "GBIF",
    "calls": 1,
    "succeeded": 1,
-   "live": 1,
+   "live": 0,
    "skipped": 0
   },
   {
@@ -19455,7 +19958,7 @@
    "database": "COCONUT",
    "calls": 15,
    "succeeded": 15,
-   "live": 15,
+   "live": 0,
    "skipped": 0
   },
   {
@@ -19463,7 +19966,7 @@
    "database": "ChEMBL",
    "calls": 9,
    "succeeded": 9,
-   "live": 9,
+   "live": 0,
    "skipped": 0
   },
   {
@@ -19471,23 +19974,23 @@
    "database": "ChEMBL",
    "calls": 3,
    "succeeded": 3,
-   "live": 3,
+   "live": 2,
    "skipped": 0
   },
   {
    "step": "3b",
    "database": "UniChem",
    "calls": 146,
-   "succeeded": 137,
-   "live": 145,
+   "succeeded": 146,
+   "live": 9,
    "skipped": 0
   },
   {
    "step": "3c",
    "database": "ChEMBL",
-   "calls": 115,
-   "succeeded": 115,
-   "live": 106,
+   "calls": 116,
+   "succeeded": 116,
+   "live": 1,
    "skipped": 0
   },
   {
@@ -19495,7 +19998,7 @@
    "database": "ChEMBL",
    "calls": 16,
    "succeeded": 16,
-   "live": 16,
+   "live": 0,
    "skipped": 0
   },
   {
@@ -19503,7 +20006,7 @@
    "database": "UniProt",
    "calls": 7,
    "succeeded": 7,
-   "live": 7,
+   "live": 0,
    "skipped": 0
   }
  ]
