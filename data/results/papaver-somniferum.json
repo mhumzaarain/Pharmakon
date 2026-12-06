@@ -31,7 +31,7 @@
   ],
   "rows_fetched": 2562,
   "repeated_rows": 2196,
-  "note": "union of sweeps at page sizes [100, 99, 90, 80, 75, 60], then one row per query over all 366 rows, which added 6 more; COCONUT's row order is not stable between requests, so no single query shape returns everything",
+  "note": "union of sweeps at page sizes 100, 99, 90, 80, 75 and 60, then one row per query over all 366 rows, which added 6 more; COCONUT's row order is not stable between requests, so no single query shape returns everything",
   "distinct": 366,
   "skeletons": 260
  },
@@ -9483,7 +9483,7 @@
      "the CNP0079857 connectivity class has measured activity",
      "22 single proteins tested, 10 with a potency value, 9 at 1 uM or better",
      "strongest: pChEMBL 10.4 Ki against Kappa-type opioid receptor [Homo sapiens]",
-     "per form: CHEMBL1907075 top pChEMBL None; CHEMBL3580442 top pChEMBL None; CHEMBL452845 top pChEMBL None; CHEMBL4758814 top pChEMBL 9.55; CHEMBL511142/BUPRENORPHINE top pChEMBL 10.4"
+     "per form: CHEMBL1907075 top pChEMBL -; CHEMBL3580442 top pChEMBL -; CHEMBL452845 top pChEMBL -; CHEMBL4758814 top pChEMBL 9.55; CHEMBL511142/BUPRENORPHINE top pChEMBL 10.4"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 5 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -11232,7 +11232,7 @@
      "the CNP0236036 connectivity class has measured activity",
      "154 single proteins tested, 19 with a potency value, 4 at 1 uM or better",
      "strongest: pChEMBL 6.9 Potency against Cytochrome P450 2C9 [Homo sapiens]",
-     "per form: CHEMBL1570261 top pChEMBL 5.6; CHEMBL1618357 top pChEMBL None; CHEMBL1623561 top pChEMBL None; CHEMBL364713/NOSCAPINE top pChEMBL 6.9; CHEMBL402487 top pChEMBL 4.62"
+     "per form: CHEMBL1570261 top pChEMBL 5.6; CHEMBL1618357 top pChEMBL -; CHEMBL1623561 top pChEMBL -; CHEMBL364713/NOSCAPINE top pChEMBL 6.9; CHEMBL402487 top pChEMBL 4.62"
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
@@ -12347,7 +12347,7 @@
      "the CNP0261583 connectivity class has measured activity",
      "29 single proteins tested, 16 with a potency value, 15 at 1 uM or better",
      "strongest: pChEMBL 8.79 Ki against Sigma non-opioid intracellular receptor 1 [Cavia porcellus]",
-     "per form: CHEMBL100116/PENTAZOCINE top pChEMBL 8.66; CHEMBL1740351 top pChEMBL None; CHEMBL1907489 top pChEMBL None; CHEMBL2311194 top pChEMBL 8.54; CHEMBL305593 top pChEMBL 8.77; CHEMBL3275537 top pChEMBL None; CHEMBL3275543 top pChEMBL None; CHEMBL397705/REL-PENTAZOCINE top pChEMBL 8.05; CHEMBL5289078 top pChEMBL 8.51; CHEMBL560 top pChEMBL 8.66; CHEMBL60542/(+)-PENTAZOCINE top pChEMBL 8.79"
+     "per form: CHEMBL100116/PENTAZOCINE top pChEMBL 8.66; CHEMBL1740351 top pChEMBL -; CHEMBL1907489 top pChEMBL -; CHEMBL2311194 top pChEMBL 8.54; CHEMBL305593 top pChEMBL 8.77; CHEMBL3275537 top pChEMBL -; CHEMBL3275543 top pChEMBL -; CHEMBL397705/REL-PENTAZOCINE top pChEMBL 8.05; CHEMBL5289078 top pChEMBL 8.51; CHEMBL560 top pChEMBL 8.66; CHEMBL60542/(+)-PENTAZOCINE top pChEMBL 8.79"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 11 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -12758,7 +12758,7 @@
      "the CNP0144618 connectivity class has measured activity",
      "54 single proteins tested, 20 with a potency value, 17 at 1 uM or better",
      "strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]",
-     "per form: CHEMBL1888905 top pChEMBL None; CHEMBL2133708 top pChEMBL None; CHEMBL2139208 top pChEMBL None; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85"
+     "per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -13030,7 +13030,7 @@
      "the CNP0262911 connectivity class has measured activity",
      "5 single proteins tested, 3 with a potency value, 1 at 1 uM or better",
      "strongest: pChEMBL 6.33 IC50 against D(2) dopamine receptor [Homo sapiens]",
-     "per form: CHEMBL235212/(S)-RETICULINE top pChEMBL 6.33; CHEMBL401501/(R)-RETICULINE top pChEMBL None"
+     "per form: CHEMBL235212/(S)-RETICULINE top pChEMBL 6.33; CHEMBL401501/(R)-RETICULINE top pChEMBL -"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -15226,7 +15226,7 @@
      "the CNP0144618 connectivity class has measured activity",
      "54 single proteins tested, 20 with a potency value, 17 at 1 uM or better",
      "strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]",
-     "per form: CHEMBL1888905 top pChEMBL None; CHEMBL2133708 top pChEMBL None; CHEMBL2139208 top pChEMBL None; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85"
+     "per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -18044,7 +18044,7 @@
      "the CNP0247089 connectivity class has measured activity",
      "94 single proteins tested, 7 with a potency value, 2 at 1 uM or better",
      "strongest: pChEMBL 6.98 IC50 against Mu-type opioid receptor [Homo sapiens]",
-     "per form: CHEMBL2448883 top pChEMBL 5.71; CHEMBL4747028 top pChEMBL None; CHEMBL485/CODEINE top pChEMBL 6.98; CHEMBL5665410 top pChEMBL 5.26"
+     "per form: CHEMBL2448883 top pChEMBL 5.71; CHEMBL4747028 top pChEMBL -; CHEMBL485/CODEINE top pChEMBL 6.98; CHEMBL5665410 top pChEMBL 5.26"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 4 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -18547,7 +18547,7 @@
      "the CNP0135844 connectivity class has measured activity",
      "154 single proteins tested, 23 with a potency value, 14 at 1 uM or better",
      "strongest: pChEMBL 9.66 Kd against Mu-type opioid receptor [Homo sapiens]",
-     "per form: CHEMBL1377090 top pChEMBL 4.9; CHEMBL1398463 top pChEMBL 4.45; CHEMBL1482236 top pChEMBL 8.0; CHEMBL1585944 top pChEMBL 6.15; CHEMBL3249799 top pChEMBL 5.6; CHEMBL374339 top pChEMBL None; CHEMBL5665401 top pChEMBL None; CHEMBL80/NALOXONE top pChEMBL 9.66"
+     "per form: CHEMBL1377090 top pChEMBL 4.9; CHEMBL1398463 top pChEMBL 4.45; CHEMBL1482236 top pChEMBL 8.0; CHEMBL1585944 top pChEMBL 6.15; CHEMBL3249799 top pChEMBL 5.6; CHEMBL374339 top pChEMBL -; CHEMBL5665401 top pChEMBL -; CHEMBL80/NALOXONE top pChEMBL 9.66"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 8 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -23207,7 +23207,7 @@
      "the CNP0236036 connectivity class has measured activity",
      "154 single proteins tested, 19 with a potency value, 4 at 1 uM or better",
      "strongest: pChEMBL 6.9 Potency against Cytochrome P450 2C9 [Homo sapiens]",
-     "per form: CHEMBL1570261 top pChEMBL 5.6; CHEMBL1618357 top pChEMBL None; CHEMBL1623561 top pChEMBL None; CHEMBL364713/NOSCAPINE top pChEMBL 6.9; CHEMBL402487 top pChEMBL 4.62"
+     "per form: CHEMBL1570261 top pChEMBL 5.6; CHEMBL1618357 top pChEMBL -; CHEMBL1623561 top pChEMBL -; CHEMBL364713/NOSCAPINE top pChEMBL 6.9; CHEMBL402487 top pChEMBL 4.62"
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
@@ -24990,7 +24990,7 @@
      "the CNP0247089 connectivity class has measured activity",
      "94 single proteins tested, 7 with a potency value, 2 at 1 uM or better",
      "strongest: pChEMBL 6.98 IC50 against Mu-type opioid receptor [Homo sapiens]",
-     "per form: CHEMBL2448883 top pChEMBL 5.71; CHEMBL4747028 top pChEMBL None; CHEMBL485/CODEINE top pChEMBL 6.98; CHEMBL5665410 top pChEMBL 5.26"
+     "per form: CHEMBL2448883 top pChEMBL 5.71; CHEMBL4747028 top pChEMBL -; CHEMBL485/CODEINE top pChEMBL 6.98; CHEMBL5665410 top pChEMBL 5.26"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 4 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -29303,7 +29303,7 @@
      "the CNP0079857 connectivity class has measured activity",
      "10 single proteins tested, 3 with a potency value, 3 at 1 uM or better",
      "strongest: pChEMBL 9.05 IC50 against Delta-type opioid receptor [Homo sapiens]",
-     "per form: CHEMBL1894325 top pChEMBL None; CHEMBL2368861/BUPRENORPHINE HYDROCHLORIDE top pChEMBL 9.05; CHEMBL3560792 top pChEMBL None"
+     "per form: CHEMBL1894325 top pChEMBL -; CHEMBL2368861/BUPRENORPHINE HYDROCHLORIDE top pChEMBL 9.05; CHEMBL3560792 top pChEMBL -"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",

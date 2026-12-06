@@ -56,6 +56,12 @@ CHEMBL_COMPOUND = "https://www.ebi.ac.uk/chembl/explore/compound/{chembl_id}"
 # so must not be able to disagree about which records those are.
 SCREENING_TYPE = "Potency"
 UNDECLARED = "undeclared"
+
+# ChEMBL's max_phase sentinel for a compound it holds clinical development for
+# without stating which phase. Kept apart from a missing phase on purpose: see
+# phase_value_text.
+UNSTATED_PHASE = -1.0
+PHASE_UNSTATED = "?"
 ASSAY_CLASSES = ("quantified", "screening", UNDECLARED)
 
 # Eight verdicts, strongest evidence first, with NO VERDICT last because it is
@@ -149,7 +155,8 @@ COLUMNS = {
 SORT_NOTE = ("rows are listed by the activity column only so that measured compounds come "
              "first; this is a sort order, not a score")
 PHASE_NOTE = ("phase 4* means some form in the connectivity class is an approved drug -- NOT "
-              "that this compound is one")
+              "that this compound is one; phase ? means ChEMBL records development whose phase "
+              "it does not state, which is not the same as the - of nothing recorded")
 # Hard-wrapped for the terminal; the page joins them back into one paragraph.
 VERDICT_PREAMBLE_LINES = (
     "No verdict says a compound will work as a drug. The strongest any of them says is",
@@ -231,6 +238,30 @@ def number_list(values, final: str = " and ") -> str:
     return ", ".join(nums[:-1]) + final + nums[-1]
 
 
+def pchembl_text(value) -> str:
+    """One pChEMBL value, or the marker for a form that carries none. Never None."""
+    return MISSING if value is None else f"{value}"
+
+
+def phase_value_text(phase) -> str:
+    """One ChEMBL max_phase as a reader sees it.
+
+        None    "-"   ChEMBL records no clinical development for this structure
+        -1.0    "?"   ChEMBL records development and does not state the phase
+        else    the number
+
+    A negative development phase does not exist: -1.0 is ChEMBL's sentinel, and
+    printing it is printing a flag wearing a number's clothes. The two markers
+    stay apart because they are different claims -- nothing recorded is not the
+    same as recorded without a phase -- and neither is a measurement.
+    """
+    if phase is None:
+        return MISSING
+    if float(phase) == UNSTATED_PHASE:
+        return PHASE_UNSTATED
+    return f"{phase}"
+
+
 def phase_text(m: dict) -> str:
     """The ChEMBL development phase, starred when it is the connectivity class's
     and not this compound's.
@@ -238,10 +269,22 @@ def phase_text(m: dict) -> str:
     A class-level max_phase belongs to SOME form sharing the skeleton, not
     necessarily to this structure, so the two never render alike. See PHASE_NOTE.
     """
-    phase = m.get("max_phase")
-    if phase is None:
-        return MISSING
-    return f"{phase}*" if m.get("evidence_level") == "skeleton" else f"{phase}"
+    text = phase_value_text(m.get("max_phase"))
+    if text == MISSING:
+        return text
+    return f"{text}*" if m.get("evidence_level") == "skeleton" else text
+
+
+def per_form_clause(forms: list) -> str:
+    """The per-form summary a skeleton verdict carries in `because`.
+
+    chain.verdict() composes this into the result file, and both readers print it
+    from there, so it is copy and it is built here: it used to interpolate a form
+    with no potency value as "top pChEMBL None".
+    """
+    return "per form: " + "; ".join(
+        f"{f['chembl_id']}{'/' + f['pref_name'] if f.get('pref_name') else ''} "
+        f"top pChEMBL {pchembl_text(f.get('top_pchembl'))}" for f in forms)
 
 
 def counts_phrase(m: dict, width: int = 0) -> str:
@@ -369,9 +412,9 @@ def form_view(f: dict) -> dict:
     out = {
         "chembl_id": f["chembl_id"],
         "pref_name": f.get("pref_name") or MISSING,
-        "max_phase": MISSING if f.get("max_phase") is None else f"{f['max_phase']}",
+        "max_phase": phase_value_text(f.get("max_phase")),
         "answered": "top_pchembl" in f,
-        "top_pchembl": MISSING if f.get("top_pchembl") is None else f"{f['top_pchembl']}",
+        "top_pchembl": pchembl_text(f.get("top_pchembl")),
         "url": chembl_url(f["chembl_id"]),
     }
     if f.get("first_approval") is not None:
@@ -418,6 +461,11 @@ def activity_view(m: dict, chembl: dict | None = None,
     for key in COUNT_KEYS:
         if key in m:
             a[key] = m[key]
+    # The raw phase, for sorting and filtering, and only when there is one. The
+    # number a reader sees is phase_text's, which never prints ChEMBL's -1.0
+    # sentinel as though it were a phase.
+    if m.get("max_phase") is not None:
+        a["max_phase"] = m["max_phase"]
     a["counts"] = counts_phrase(a) if a["measured"] else ""
     a["strongest"] = strongest_phrase(a)
     a["summary"] = activity_summary(a)
@@ -588,6 +636,17 @@ def listed_at(position: int, of: int) -> str:
     return f"listed at row {position} of {of}"
 
 
+def _organism_remainder(s4: dict) -> int:
+    """How many returned proteins the stored organism tally does not account for.
+
+    `step4_uniprot["organisms"]` keeps the commonest few, so the counts in it sum
+    to less than the proteins UniProt returned. The difference is exact and the
+    only honest thing to do with it is say it: a truncated distribution that does
+    not disclose its own truncation reads as complete.
+    """
+    return max(0, (s4.get("returned") or 0) - sum((s4.get("organisms") or {}).values()))
+
+
 def _steps(result: dict) -> tuple[list[dict], dict]:
     """The step blocks in the order a reader reads them, and the filter block.
 
@@ -670,8 +729,13 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
             # Which species a measurement came from is evidence about what the
             # number means: 310 human and 45 rat is a different claim from the
             # reverse, which is why the schema counts them apart. It does not
-            # belong behind Python syntax.
-            f"organisms the proteins come from: {counts_prose(s4['organisms'])}",
+            # belong behind Python syntax -- and the stored tally is the
+            # commonest few, so the proteins it leaves out are counted and
+            # disclosed rather than left to look like nothing.
+            f"organisms the proteins come from: {counts_prose(s4['organisms'])}"
+            + (f", and {_organism_remainder(s4)} more proteins from organisms not listed "
+               f"(the {len(s4['organisms'])} commonest are shown)"
+               if _organism_remainder(s4) else ""),
             "(human and non-human targets are counted separately nowhere yet -- a rat PDE10A "
             "measurement is not a human result)",
         ],

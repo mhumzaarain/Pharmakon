@@ -187,8 +187,11 @@ def step2_coconut(taxon: str) -> dict:
         if total is not None and len(seen) >= total:
             break
 
+    # The note is stored and then printed to a reader, so the page sizes go
+    # through present.number_list rather than str(list).
     note = (f"one sweep at {used[0]} returned every row COCONUT reports" if len(used) == 1
-            else f"union of sweeps at page sizes {used}; no single sweep returns all rows")
+            else f"union of sweeps at page sizes {present.number_list(used)}; no single sweep "
+                 f"returns all rows")
     if total is not None and len(seen) < total <= COCONUT_ROW_PARTITION_LIMIT:
         # Last resort: one row per query, so no sub-query has a second page for a
         # row to fall through. Probed on Papaver somniferum this returns only 326
@@ -203,9 +206,10 @@ def step2_coconut(taxon: str) -> dict:
             for r in block.get("data", []):
                 rows += 1
                 seen.setdefault(r["identifier"], r)
-        note = (f"union of sweeps at page sizes {used[:-1]}, then one row per query over all "
-                f"{total} rows, which added {len(seen) - before} more; COCONUT's row order is "
-                f"not stable between requests, so no single query shape returns everything")
+        note = (f"union of sweeps at page sizes {present.number_list(used[:-1])}, then one row "
+                f"per query over all {total} rows, which added {len(seen) - before} more; "
+                f"COCONUT's row order is not stable between requests, so no single query shape "
+                f"returns everything")
 
     return {"ok": total is not None and len(seen) >= total, "total": total,
             "passes": len(used), "page_sizes": used, "rows_fetched": rows,
@@ -954,10 +958,11 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                             f"{DASH} measured across {len(m['forms'])} ChEMBL forms sharing the "
                             f"{skeleton} connectivity block: {counts}, {p} at 1 uM or better"
                             + (f"; {strongest}." if strongest else "."),
+                # The clause is built in present.py, with the rest of the copy:
+                # it is stored here but printed to a reader, and it used to
+                # interpolate a form with no potency value as "top pChEMBL None".
                 "because": [f"the {skeleton} connectivity class has measured activity"] + because
-                + [f"per form: " + "; ".join(
-                    f"{f['chembl_id']}{'/' + f['pref_name'] if f['pref_name'] else ''} "
-                    f"top pChEMBL {f['top_pchembl']}" for f in m["forms"])],
+                + [present.per_form_clause(m["forms"])],
                 "caveats": caveats + not_a_new_lead
                 + ["cannot reach the top tier: which isomer this record refers to is unknown"]}
 

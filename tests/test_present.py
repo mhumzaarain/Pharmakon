@@ -189,6 +189,70 @@ def test_a_sequence_of_numbers_is_prose_and_keeps_its_order():
     assert present.number_list([]) == ""
 
 
+def test_the_phase_sentinel_is_rendered_as_unknown_not_as_a_number():
+    """ChEMBL writes max_phase -1.0 for a compound it records development for
+    without stating the phase. A negative development phase does not exist, so
+    -1.0 is a flag, and printing it prints a flag as though it were a
+    measurement. It also must not collapse into the "-" of nothing recorded:
+    those are two different claims."""
+    assert present.phase_value_text(None) == "-"
+    assert present.phase_value_text(-1.0) == "?"
+    assert present.phase_value_text(4.0) == "4.0"
+    assert present.phase_value_text(None) != present.phase_value_text(-1.0)
+    # The class marker survives on the sentinel too: whose phase it is, is a
+    # separate question from whether the phase is stated.
+    assert present.phase_text({"max_phase": -1.0, "evidence_level": "skeleton"}) == "?*"
+    assert present.phase_text({"max_phase": -1.0, "evidence_level": "compound"}) == "?"
+
+
+def test_no_poppy_row_shows_a_negative_phase(poppy):
+    rows = plant_view(poppy)["rows"]
+    sentinels = [r for r in rows if r["activity"].get("max_phase") == -1.0]
+    assert len(sentinels) == 4
+    assert all(r["phase"].startswith("?") for r in sentinels)
+    assert not any("-1" in r["phase"] for r in rows)
+    assert "phase ? means ChEMBL records development whose phase it does not state" \
+        in plant_view(poppy)["phase_note"]
+
+
+def test_a_form_with_no_potency_value_is_not_described_as_None():
+    """`per_form_clause` is composed into the result file by chain.verdict() and
+    printed from there by both readers, so it is copy and it is built here."""
+    clause = present.per_form_clause([
+        {"chembl_id": "CHEMBL70", "pref_name": "MORPHINE", "top_pchembl": 9.85},
+        {"chembl_id": "CHEMBL1888905", "pref_name": None, "top_pchembl": None}])
+    assert clause == ("per form: CHEMBL70/MORPHINE top pChEMBL 9.85; "
+                      "CHEMBL1888905 top pChEMBL -")
+
+
+def test_no_stored_sentence_in_the_result_file_says_None_or_shows_a_repr(poppy):
+    """The committed file holds sentences, and Task 9 renders `because` to a
+    reader. A repr frozen into data is a repr presentation cannot reach."""
+    stored = [poppy["step2_coconut"]["note"]]
+    for c in poppy["compounds"]:
+        v = c.get("verdict") or {}
+        stored += list(v.get("because") or []) + list(v.get("caveats") or [])
+        if v.get("headline"):
+            stored.append(v["headline"])
+    assert len(stored) > 1000
+    for s in stored:
+        assert "None" not in s
+        assert "{'" not in s and "': " not in s
+
+
+def test_the_organism_tally_discloses_what_it_leaves_out(poppy):
+    """The stored tally is the commonest few, so the proteins it does not account
+    for are counted and said. A truncated distribution that does not disclose its
+    own truncation reads as complete."""
+    line = next(line for s in plant_view(poppy)["steps"] for line in s["lines"]
+                if line.startswith("organisms the proteins come from"))
+    s4 = poppy["step4_uniprot"]
+    assert present._organism_remainder(s4) == s4["returned"] - sum(s4["organisms"].values())
+    assert "and 37 more proteins from organisms not listed (the 8 commonest are shown)" in line
+    # Nothing to disclose, nothing said.
+    assert present._organism_remainder({"returned": 3, "organisms": {"Homo sapiens": 3}}) == 0
+
+
 def test_a_pains_hit_renders_as_names_not_a_python_list(capsys):
     """Every poppy compound reached by --show is PAINS-free, so the only proof
     that a hit prints as names is a built one. `pains_text` existing but unused

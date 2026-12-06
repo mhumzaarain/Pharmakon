@@ -8,7 +8,7 @@ STEP 1  GBIF     is this an accepted plant name?
 STEP 2  COCONUT  which compounds are reported in it?
         366 distinct molecules; COCONUT reports 366 rows
         2562 rows fetched over 7 passes at page sizes 100, 99, 90, 80, 75, 60 and 1; 2196 were repeats of a molecule already returned
-        union of sweeps at page sizes [100, 99, 90, 80, 75, 60], then one row per query over all 366 rows, which added 6 more; COCONUT's row order is not stable between requests, so no single query shape returns everything
+        union of sweeps at page sizes 100, 99, 90, 80, 75 and 60, then one row per query over all 366 rows, which added 6 more; COCONUT's row order is not stable between requests, so no single query shape returns everything
         = 260 skeletons once stereo variants of one structure are counted together
 
 FILTER  drop primary metabolites (local rules; nothing is dropped silently)
@@ -32,7 +32,7 @@ STEP 3  ChEMBL   what has each survivor been tested against?
 STEP 4  UniProt  what are those proteins, exactly?
         439 accessions on SINGLE PROTEIN targets asked about; 439 returned
         reviewed (SwissProt): 415; with a function annotation: 419; with Reactome pathways: 357
-        organisms the proteins come from: 310 Homo sapiens, 45 Rattus norvegicus, 18 Mus musculus, 9 Bos taurus, 8 Cavia porcellus, 6 (organism not stated), 3 Danio rerio, 3 Sus scrofa
+        organisms the proteins come from: 310 Homo sapiens, 45 Rattus norvegicus, 18 Mus musculus, 9 Bos taurus, 8 Cavia porcellus, 6 (organism not stated), 3 Danio rerio, 3 Sus scrofa, and 37 more proteins from organisms not listed (the 8 commonest are shown)
         (human and non-human targets are counted separately nowhere yet -- a rat PDE10A measurement is not a human result)
 
 SIDE BY SIDE  (two separate columns; they are never combined into one number)
@@ -262,7 +262,7 @@ Methylcodeine            CNP0104876.1   | QED 0.78  MW  313.4  logP  2.16  Ro5 v
       Measured and not active — 11 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.
       caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
       caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
-Hydrocotarnine           CNP0228987.0   | QED 0.72  MW  221.3  logP  1.41  Ro5 viol 0  PAINS no  | phase -1.0| compound|   7 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.7 AC50 Cytochrome P450 1A2
+Hydrocotarnine           CNP0228987.0   | QED 0.72  MW  221.3  logP  1.41  Ro5 viol 0  PAINS no  | phase ?   | compound|   7 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.7 AC50 Cytochrome P450 1A2
       Measured and not active — 7 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.
 Norswertianin            CNP0232729.0   | QED 0.36  MW  260.2  logP  1.77  Ro5 viol 0  PAINS YES | phase -   | compound|   2 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.15 IC50 Maltase-glucoamylase
       Probable assay artifact — 2 single-protein targets, 2 with potency values, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.
@@ -345,7 +345,7 @@ Thebaine Alkaloid        CNP0182162.2   | QED 0.84  MW  311.4  logP  2.42  Ro5 v
       caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (2R,3S,4S,5R,6S)-2-(hydr CNP0262538.2   | QED 0.52  MW  356.4  logP -0.47  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
-(4~{S},4~{a}~{R},7~{S},7 CNP0244879.3   | QED 0.85  MW  313.4  logP  1.89  Ro5 viol 0  PAINS no  | phase -1.0*| skeleton|   3 proteins,   0 with potency,   0 at <=1uM
+(4~{S},4~{a}~{R},7~{S},7 CNP0244879.3   | QED 0.85  MW  313.4  logP  1.89  Ro5 viol 0  PAINS no  | phase ?*  | skeleton|   3 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.
       caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (6~{a}~{R})-2,10-dimetho CNP0573149.1   | QED 0.82  MW  342.4  logP  3.01  Ro5 viol 0  PAINS no  | phase -   | skeleton|   1 proteins,   0 with potency,   0 at <=1uM
@@ -433,7 +433,7 @@ Dihydrosanguinarine      CNP0330371.0   | QED 0.62  MW  333.3  logP  3.91  Ro5 v
 dl-Codamine              CNP0301298.0   | QED 0.90  MW  343.4  logP  3.19  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.
       caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
-Ethylmorphine            CNP0244879.2   | QED 0.85  MW  313.4  logP  1.89  Ro5 viol 0  PAINS no  | phase -1.0| compound|   3 proteins,   0 with potency,   0 at <=1uM
+Ethylmorphine            CNP0244879.2   | QED 0.85  MW  313.4  logP  1.89  Ro5 viol 0  PAINS no  | phase ?   | compound|   3 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.
 HEROIN                   CNP0124033.2   | QED 0.45  MW  369.4  logP  1.99  Ro5 viol 0  PAINS no  | phase 3.0 | compound|   1 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
@@ -474,7 +474,7 @@ Normorphine              CNP0080160.5   | QED 0.61  MW  271.3  logP  0.86  Ro5 v
       caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Norsanguinarine          CNP0177070.0   | QED 0.46  MW  317.3  logP   4.0  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.
-NP740                    CNP0564339.0   | QED 0.57  MW  220.2  logP   1.1  Ro5 viol 0  PAINS no  | phase -1.0| compound| records exist, none on a single protein
+NP740                    CNP0564339.0   | QED 0.57  MW  220.2  logP   1.1  Ro5 viol 0  PAINS no  | phase ?   | compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.
 NSC406033                CNP0187393.0   | QED 0.89  MW  327.4  logP  2.87  Ro5 viol 0  PAINS no  | phase -   | skeleton|   1 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
@@ -688,7 +688,7 @@ Thebainone               CNP0309559.1   | QED 0.86  MW  299.4  logP  2.04  Ro5 v
 Thebaol                  CNP0309366.0   | QED 0.71  MW  254.3  logP  3.72  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
       No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.
   (rows are listed by the activity column only so that measured compounds come first; this is a sort order, not a score)
-  (phase 4* means some form in the connectivity class is an approved drug -- NOT that this compound is one)
+  (phase 4* means some form in the connectivity class is an approved drug -- NOT that this compound is one; phase ? means ChEMBL records development whose phase it does not state, which is not the same as the - of nothing recorded)
 
 VERDICTS  top 20 rows
   No verdict says a compound will work as a drug. The strongest any of them says is
@@ -700,7 +700,7 @@ VERDICTS  top 20 rows
      why: the CNP0144618 connectivity class has measured activity
           54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
           strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
-          per form: CHEMBL1888905 top pChEMBL None; CHEMBL2133708 top pChEMBL None; CHEMBL2139208 top pChEMBL None; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
+          per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
      caveat: NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
      caveat: cannot reach the top tier: which isomer this record refers to is unknown
@@ -708,7 +708,7 @@ VERDICTS  top 20 rows
      why: the CNP0144618 connectivity class has measured activity
           54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
           strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
-          per form: CHEMBL1888905 top pChEMBL None; CHEMBL2133708 top pChEMBL None; CHEMBL2139208 top pChEMBL None; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
+          per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
      caveat: NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
      caveat: cannot reach the top tier: which isomer this record refers to is unknown
@@ -720,7 +720,7 @@ VERDICTS  top 20 rows
      why: the CNP0261583 connectivity class has measured activity
           29 single proteins tested, 16 with a potency value, 15 at 1 uM or better
           strongest: pChEMBL 8.79 Ki against Sigma non-opioid intracellular receptor 1 [Cavia porcellus]
-          per form: CHEMBL100116/PENTAZOCINE top pChEMBL 8.66; CHEMBL1740351 top pChEMBL None; CHEMBL1907489 top pChEMBL None; CHEMBL2311194 top pChEMBL 8.54; CHEMBL305593 top pChEMBL 8.77; CHEMBL3275537 top pChEMBL None; CHEMBL3275543 top pChEMBL None; CHEMBL397705/REL-PENTAZOCINE top pChEMBL 8.05; CHEMBL5289078 top pChEMBL 8.51; CHEMBL560 top pChEMBL 8.66; CHEMBL60542/(+)-PENTAZOCINE top pChEMBL 8.79
+          per form: CHEMBL100116/PENTAZOCINE top pChEMBL 8.66; CHEMBL1740351 top pChEMBL -; CHEMBL1907489 top pChEMBL -; CHEMBL2311194 top pChEMBL 8.54; CHEMBL305593 top pChEMBL 8.77; CHEMBL3275537 top pChEMBL -; CHEMBL3275543 top pChEMBL -; CHEMBL397705/REL-PENTAZOCINE top pChEMBL 8.05; CHEMBL5289078 top pChEMBL 8.51; CHEMBL560 top pChEMBL 8.66; CHEMBL60542/(+)-PENTAZOCINE top pChEMBL 8.79
      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 11 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
      caveat: NOT a new lead: skeleton family CNP0261583 already contains an approved drug (Talwin (CHEMBL100116)), so this is a relative of a developed compound, not an untouched one
      caveat: cannot reach the top tier: which isomer this record refers to is unknown
@@ -728,7 +728,7 @@ VERDICTS  top 20 rows
      why: the CNP0135844 connectivity class has measured activity
           154 single proteins tested, 23 with a potency value, 14 at 1 uM or better
           strongest: pChEMBL 9.66 Kd against Mu-type opioid receptor [Homo sapiens]
-          per form: CHEMBL1377090 top pChEMBL 4.9; CHEMBL1398463 top pChEMBL 4.45; CHEMBL1482236 top pChEMBL 8.0; CHEMBL1585944 top pChEMBL 6.15; CHEMBL3249799 top pChEMBL 5.6; CHEMBL374339 top pChEMBL None; CHEMBL5665401 top pChEMBL None; CHEMBL80/NALOXONE top pChEMBL 9.66
+          per form: CHEMBL1377090 top pChEMBL 4.9; CHEMBL1398463 top pChEMBL 4.45; CHEMBL1482236 top pChEMBL 8.0; CHEMBL1585944 top pChEMBL 6.15; CHEMBL3249799 top pChEMBL 5.6; CHEMBL374339 top pChEMBL -; CHEMBL5665401 top pChEMBL -; CHEMBL80/NALOXONE top pChEMBL 9.66
      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 8 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
      caveat: NOT a new lead: skeleton family CNP0135844 already contains an approved drug (naloxone (CHEMBL80)), so this is a relative of a developed compound, not an untouched one
      caveat: cannot reach the top tier: which isomer this record refers to is unknown
@@ -759,7 +759,7 @@ VERDICTS  top 20 rows
      why: the CNP0079857 connectivity class has measured activity
           22 single proteins tested, 10 with a potency value, 9 at 1 uM or better
           strongest: pChEMBL 10.4 Ki against Kappa-type opioid receptor [Homo sapiens]
-          per form: CHEMBL1907075 top pChEMBL None; CHEMBL3580442 top pChEMBL None; CHEMBL452845 top pChEMBL None; CHEMBL4758814 top pChEMBL 9.55; CHEMBL511142/BUPRENORPHINE top pChEMBL 10.4
+          per form: CHEMBL1907075 top pChEMBL -; CHEMBL3580442 top pChEMBL -; CHEMBL452845 top pChEMBL -; CHEMBL4758814 top pChEMBL 9.55; CHEMBL511142/BUPRENORPHINE top pChEMBL 10.4
      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 5 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
      caveat: NOT a new lead: skeleton family CNP0079857 already contains an approved drug (BUPRENORPHINE (CHEMBL511142)), so this is a relative of a developed compound, not an untouched one
      caveat: cannot reach the top tier: which isomer this record refers to is unknown
@@ -842,7 +842,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       because   the CNP0144618 connectivity class has measured activity
       because   54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
       because   strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
-      because   per form: CHEMBL1888905 top pChEMBL None; CHEMBL2133708 top pChEMBL None; CHEMBL2139208 top pChEMBL None; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
+      because   per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
       caveat    COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
       caveat    NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
       caveat    cannot reach the top tier: which isomer this record refers to is unknown
@@ -899,7 +899,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       because   the CNP0144618 connectivity class has measured activity
       because   54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
       because   strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
-      because   per form: CHEMBL1888905 top pChEMBL None; CHEMBL2133708 top pChEMBL None; CHEMBL2139208 top pChEMBL None; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
+      because   per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
       caveat    COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
       caveat    NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
       caveat    cannot reach the top tier: which isomer this record refers to is unknown
@@ -1090,7 +1090,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       because   the CNP0247089 connectivity class has measured activity
       because   94 single proteins tested, 7 with a potency value, 2 at 1 uM or better
       because   strongest: pChEMBL 6.98 IC50 against Mu-type opioid receptor [Homo sapiens]
-      because   per form: CHEMBL2448883 top pChEMBL 5.71; CHEMBL4747028 top pChEMBL None; CHEMBL485/CODEINE top pChEMBL 6.98; CHEMBL5665410 top pChEMBL 5.26
+      because   per form: CHEMBL2448883 top pChEMBL 5.71; CHEMBL4747028 top pChEMBL -; CHEMBL485/CODEINE top pChEMBL 6.98; CHEMBL5665410 top pChEMBL 5.26
       caveat    COCONUT's stereochemistry for this entry is not in ChEMBL; 4 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
       caveat    NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one
       caveat    cannot reach the top tier: which isomer this record refers to is unknown
@@ -1171,7 +1171,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       because   the CNP0247089 connectivity class has measured activity
       because   94 single proteins tested, 7 with a potency value, 2 at 1 uM or better
       because   strongest: pChEMBL 6.98 IC50 against Mu-type opioid receptor [Homo sapiens]
-      because   per form: CHEMBL2448883 top pChEMBL 5.71; CHEMBL4747028 top pChEMBL None; CHEMBL485/CODEINE top pChEMBL 6.98; CHEMBL5665410 top pChEMBL 5.26
+      because   per form: CHEMBL2448883 top pChEMBL 5.71; CHEMBL4747028 top pChEMBL -; CHEMBL485/CODEINE top pChEMBL 6.98; CHEMBL5665410 top pChEMBL 5.26
       caveat    COCONUT's stereochemistry for this entry is not in ChEMBL; 4 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
       caveat    NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one
       caveat    cannot reach the top tier: which isomer this record refers to is unknown
