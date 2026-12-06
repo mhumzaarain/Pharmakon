@@ -322,3 +322,105 @@ def test_record_counts_and_excluded_types_are_summed_over_forms(form, act, targe
     assert m["excluded_target_types"] == {"CELL-LINE": 3, "ORGANISM": 1}
     assert m["proteins_tested"] == 2         # T1 shared by A and C: union, not a sum
     assert [f["records_single_protein"] for f in m["forms"]] == [2, 1, 1]
+
+
+# ------------------- a well-formed answer containing nothing is not a finding
+# Review C3/C4, and the sweep behind them. `fetch` returns None for a refusal and
+# that was handled everywhere. What was not: an HTTP 200 whose parsed body does
+# not carry the key the caller reads. `answered(data, key)` is the one test now
+# used at every fetch site, and these pin both of its directions -- a MISSING key
+# is an outage, a key present and EMPTY is a finding.
+def test_answered_separates_a_missing_key_from_an_empty_one():
+    from server.chain import answered
+    assert answered({"sources": []}, "sources") is True          # looked, found none
+    assert answered({"sources": None}, "sources") is True        # looked, found none
+    assert answered({}, "sources") is False                      # said nothing
+    assert answered({"error": "x"}, "sources") is False
+    assert answered(None, "sources") is False
+
+
+def test_a_unichem_200_with_no_sources_key_is_an_outage_not_absence_from_chembl(monkeypatch):
+    """C4. `data.get("sources") or []` collapsed two different claims.
+
+    "UniChem says no ChEMBL entry shares this connectivity block" is a finding.
+    "UniChem returned a body that says nothing" is an outage. The second used to
+    fall through to {"match": "not in ChEMBL"}, which measured_activity treats as
+    an answer and gives _zero_aggregates -- so the row affirmatively asserted
+    absence from ChEMBL on the strength of a response that said nothing, and
+    _zero_aggregates' invariant ("aggregates present iff ChEMBL answered") was
+    violated because nothing had answered.
+    """
+    from server import chain
+    monkeypatch.setattr(chain, "fetch", _fake_fetch({
+        ("3a", "ChEMBL"): {"molecules": []},
+        ("3b", "UniChem"): {},                      # HTTP 200, and no `sources`
+    }))
+    compounds = _molecules(KEY)
+    chain.step3_molecules(compounds)
+    rec = compounds[0]["chembl"]
+    assert rec["match"] == "lookup failed" and rec["database"] == "UniChem"
+    m = measured_activity(rec, {})
+    assert present.is_outage(m["state"]) and "aggregates" not in m
+    # And not one word of the absence claim it used to make.
+    assert m["state"] != "no ChEMBL record"
+
+
+def test_a_chembl_200_with_no_molecules_key_is_an_outage_for_that_batch(monkeypatch):
+    """The same shape at step 3a, where `data["molecules"]` raised KeyError."""
+    from server import chain
+    monkeypatch.setattr(chain, "fetch", _fake_fetch({("3a", "ChEMBL"): {}}))
+    compounds = _molecules(KEY)
+    chain.step3_molecules(compounds)
+    assert compounds[0]["chembl"] == {"match": "lookup failed", "evidence_level": None,
+                                      "forms": [], "database": "ChEMBL"}
+
+
+def test_a_chembl_200_with_no_activities_key_leaves_the_form_unanswered(monkeypatch):
+    """Step 3c. A page that did not arrive may not read as the complete list."""
+    from server import chain
+    monkeypatch.setattr(chain, "fetch", _fake_fetch({("3c", "ChEMBL"): {}}))
+    compounds = [{"chembl": {"match": "exact", "evidence_level": "compound",
+                             "forms": [{"molecule": {"molecule_chembl_id": "CHEMBL70"}}]}}]
+    chain.step3_activities(compounds)
+    form = compounds[0]["chembl"]["forms"][0]
+    assert form["complete"] is False and form["activity_total"] is None
+    m = measured_activity(compounds[0]["chembl"], {})
+    assert present.is_outage(m["state"]) and "aggregates" not in m
+
+
+def test_a_gbif_200_with_no_match_type_does_not_read_as_an_accepted_name(monkeypatch):
+    """A body with no `matchType` used to yield ok=True with every field None.
+
+    run_chain's guard tests `match_type == "NONE"`, so None passed it and the run
+    swept COCONUT for the typed name as though GBIF had accepted it -- a step-1
+    line on the page claiming a resolution nobody made.
+    """
+    from server import chain
+    monkeypatch.setattr(chain, "fetch", lambda *a, **k: {})
+    assert chain.step1_gbif("Papaver somniferum") == {"ok": False}
+    monkeypatch.setattr(chain, "fetch", lambda *a, **k: {"matchType": "NONE"})
+    assert chain.step1_gbif("zzz")["ok"] is True       # GBIF answered: no match
+
+
+def test_a_coconut_200_with_no_data_block_is_a_page_that_did_not_arrive(monkeypatch):
+    """Step 2. `data["data"] if data else None` raised KeyError on a 200 with no
+    `data` block; the sweep treats a missing page as missing, and `ok` stays
+    False unless the union reaches COCONUT's own total, so a page that did not
+    arrive can never read as a complete sweep.
+
+    The body is non-empty on purpose. `{}` is falsy, so `if data else None`
+    happens to handle it; the shape that broke is a 200 that says something
+    other than the answer -- an error envelope, a rate-limit notice -- which is
+    truthy and has no `data` block.
+    """
+    from server import chain
+    monkeypatch.setattr(chain, "fetch", lambda *a, **k: {"message": "too many requests"})
+    assert chain._coconut_page("Papaver somniferum", 100, 1) is None
+    s2 = chain.step2_coconut("Papaver somniferum")
+    assert s2["ok"] is False and s2["total"] is None and s2["compounds"] == []
+    # A real page still comes through.
+    monkeypatch.setattr(chain, "fetch", lambda *a, **k: {
+        "data": {"total": 1, "last_page": 1,
+                 "data": [{"identifier": "CNP0000001.0"}]}})
+    s2 = chain.step2_coconut("Papaver somniferum")
+    assert s2["ok"] is True and [c["identifier"] for c in s2["compounds"]] == ["CNP0000001.0"]

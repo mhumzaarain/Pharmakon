@@ -832,3 +832,29 @@ def test_a_filtered_out_compound_says_so_rather_than_claiming_no_activity(poppy)
     assert v["activity"]["state"] == "not looked up (filtered out)"
     assert v["verdict"] is None
     assert v["attrs"]["verdict"] == "-"
+
+
+def test_a_uniprot_200_with_no_results_key_is_not_reported_as_obsolete(monkeypatch, poppy):
+    """Review C3, the half 696c8a4 left open.
+
+    `data is None` was handled; `data == {}` was not. `data.get("results", [])`
+    yielded nothing, the batch was never added to `unanswered`, and the shortfall
+    arithmetic below reported up to 50 live, reviewed SwissProt accessions as
+    "NOT RESOLVED (obsolete or merged)" -- telling a reader the accession is dead
+    when UniProt had simply not answered.
+    """
+    from server import chain
+    targets = {"CHEMBL1": {"target_type": "SINGLE PROTEIN",
+                           "target_components": [{"accession": "P35367"},     # ADRA1A
+                                                 {"accession": "P08172"}]}}   # CHRM2
+    monkeypatch.setattr(chain, "fetch", lambda *a, **k: {})      # HTTP 200, no `results`
+    s4 = chain.step4_uniprot(targets)
+    assert s4["asked_about"] == 2 and s4["proteins"] == {}
+    assert s4["unanswered"] == ["P08172", "P35367"]
+    # And the sentence a reader gets says an outage, not an obsolete accession.
+    result = dict(poppy, step4_uniprot={**poppy["step4_uniprot"], "asked_about": 2,
+                                        "returned": 0, "unanswered": 2})
+    line = next(line for s in plant_view(result)["steps"] for line in s["lines"]
+                if "SINGLE PROTEIN targets asked about" in line)
+    assert "2 NOT ANSWERED by UniProt (an outage, not a dead accession)" in line
+    assert "NOT RESOLVED" not in line and "obsolete" not in line

@@ -119,10 +119,35 @@ def fetch(step: str, database: str, url: str, body: dict | None = None) -> dict 
     return data
 
 
+def answered(data: dict | None, key: str) -> bool:
+    """Did this parsed response actually answer, as opposed to parse?
+
+    One helper at every fetch site, because this file has now shipped the same
+    defect three times through three different doors: `(data or {})` in step 3b,
+    `(data or {})` in step 4 (696c8a4), and then -- found by the final review --
+    `data.get("sources") or []` in step 3b again (C4) and `data.get("results",
+    [])` in step 4 again (C3). Each time an HTTP 200 whose body does not carry
+    the key was read as an affirmative absence: "not in ChEMBL", "obsolete or
+    merged". "no data", "no activity" and "an outage" are three distinct claims
+    in this tool, and a well-formed answer containing nothing is the third.
+
+    A key PRESENT and empty is an answer and returns True: `sources: []` means
+    UniChem looked and found none, which is a finding. Only a missing key is an
+    outage. `fetch` already returns None for a refusal, so callers test both --
+    the two conditions are different failures and are kept visibly apart.
+    """
+    return isinstance(data, dict) and key in data
+
+
 # --------------------------------------------------------------------- step 1
 def step1_gbif(name: str) -> dict:
     data = fetch("1", "GBIF", f"{GBIF_MATCH}?name={urllib.parse.quote(name)}")
-    if data is None:
+    if data is None or not answered(data, "matchType"):
+        # A 200 with no `matchType` used to yield ok=True with every field None,
+        # and run_chain's guard tests `== "NONE"`, so the run went on and swept
+        # COCONUT for the typed name as though GBIF had accepted it. GBIF's
+        # match endpoint always states a matchType; a body without one did not
+        # answer, and the run stops rather than inventing a taxon.
         return {"ok": False}
     out = {
         "ok": True,
@@ -165,7 +190,11 @@ def _coconut_page(taxon: str, limit: int, page: int) -> dict | None:
     data = fetch("2", "COCONUT", COCONUT_SEARCH,
                  {"type": "tags", "tagType": "organisms", "query": taxon,
                   "limit": limit, "page": page})
-    return data["data"] if data else None
+    # A 200 whose body has no `data` block raised KeyError here. It is a page
+    # that did not arrive, which is what None already means to the caller: the
+    # sweep moves on and `ok` stays False unless the union reaches COCONUT's own
+    # total, so a missing page cannot read as a complete sweep.
+    return data["data"] if answered(data, "data") else None
 
 
 def step2_coconut(taxon: str) -> dict:
@@ -338,7 +367,7 @@ def step3_molecules(compounds: list[dict]) -> None:
         batch = keys[i:i + 20]
         data = fetch("3a", "ChEMBL", f"{CHEMBL}/molecule.json?limit=100"
                      f"&molecule_structures__standard_inchi_key__in={','.join(batch)}")
-        if data is None:
+        if data is None or not answered(data, "molecules"):
             failed.update(dict.fromkeys(batch, "ChEMBL"))
             continue
         for mol in data["molecules"]:
@@ -353,10 +382,20 @@ def step3_molecules(compounds: list[dict]) -> None:
             continue
         data = fetch("3b", "UniChem", UNICHEM_CONNECTIVITY,
                      {"type": "inchikey", "compound": key, "searchComponents": False})
-        if data is None:
+        if data is None or not answered(data, "sources"):
+            # Review C4. `data is None` was handled; a 200 whose body does not
+            # contain the key was not, and it collapsed two different claims --
+            # "UniChem says no ChEMBL entry shares this connectivity block"
+            # (legitimately `sources: []`) and "UniChem returned a body that
+            # says nothing". The second fell through the `else` below to
+            # {"match": "not in ChEMBL"}, which measured_activity treats as an
+            # ANSWER and gives _zero_aggregates -- violating that function's own
+            # invariant ("aggregates present if and only if ChEMBL answered")
+            # and publishing an absence from ChEMBL on the strength of nothing.
+            # `sources: []` and `sources: null` keep their current meaning.
             failed[key] = "UniChem"
             continue
-        loose[key] = sorted({s["compoundId"] for s in data.get("sources") or []
+        loose[key] = sorted({s["compoundId"] for s in data["sources"] or []
                              if s.get("shortName") == "chembl"})
     wanted = sorted({cid for ids in loose.values() for cid in ids})  # every form, not the first
     by_id: dict[str, dict] = {}
@@ -371,7 +410,7 @@ def step3_molecules(compounds: list[dict]) -> None:
         batch_ids = wanted[i:i + 40]
         data = fetch("3b", "ChEMBL", f"{CHEMBL}/molecule.json?limit=100"
                      f"&molecule_chembl_id__in={','.join(batch_ids)}")
-        if data is None:
+        if data is None or not answered(data, "molecules"):
             unanswered_ids.update(batch_ids)
             continue
         for mol in data["molecules"]:
@@ -413,7 +452,13 @@ def step3_activities(compounds: list[dict]) -> None:
                 while total is None or offset < total:
                     data = fetch("3c", "ChEMBL", f"{CHEMBL}/activity.json?limit=1000&offset={offset}"
                                  f"&molecule_chembl_id={mid}&only={ACTIVITY_FIELDS}")
-                    if data is None:
+                    if data is None or not (answered(data, "activities")
+                                            and answered(data, "page_meta")):
+                        # A page without either key is a page that did not
+                        # arrive. `ok` False makes the form unanswered, which
+                        # _form_stats turns into an outage for the whole
+                        # compound -- never a shorter list of activities read as
+                        # the complete one.
                         ok = False
                         break
                     total = data["page_meta"]["total_count"]
@@ -433,7 +478,13 @@ def step3_targets(compounds: list[dict]) -> dict[str, dict]:
         batch = ids[i:i + 40]
         data = fetch("3d", "ChEMBL", f"{CHEMBL}/target.json?limit=100"
                      f"&target_chembl_id__in={','.join(batch)}&only={TARGET_FIELDS}")
-        if data is None:
+        if data is None or not answered(data, "targets"):
+            # A batch that did not answer leaves its target ids out of `targets`,
+            # and _form_stats then marks every form referencing one unanswered,
+            # which becomes NO VERDICT for that compound. That is the protection;
+            # what it does not cover is step4_uniprot asking about fewer
+            # accessions, so the page's protein tally reads complete (review I2,
+            # left open and recorded in the fix report).
             continue
         for t in data["targets"]:
             targets[t["target_chembl_id"]] = t
@@ -669,10 +720,16 @@ def step4_uniprot(targets: dict[str, dict]) -> dict:
         q = urllib.parse.quote(" OR ".join(f"accession:{a}" for a in batch))
         data = fetch("4", "UniProt", f"{UNIPROT_SEARCH}?query={q}&size=500"
                      f"&fields={UNIPROT_FIELDS}&format=json")
-        if data is None:
+        if data is None or not answered(data, "results"):
+            # Review C3. `data is None` was handled by 696c8a4; `data == {}` was
+            # not. `data.get("results", [])` yielded nothing, the batch was not
+            # added to `unanswered`, and present.py's shortfall arithmetic then
+            # reported up to 50 live, reviewed accessions as "NOT RESOLVED
+            # (obsolete or merged)" -- the exact sentence 696c8a4's own comment
+            # calls out, reached through the other door.
             unanswered.extend(batch)
             continue
-        for r in data.get("results", []):
+        for r in data["results"]:
             names = r.get("proteinDescription", {}).get("recommendedName", {})
             function = next((t["value"] for c in r.get("comments", [])
                              if c.get("commentType") == "FUNCTION"
