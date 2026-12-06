@@ -37,7 +37,7 @@ from jinja2 import StrictUndefined
 from markupsafe import escape
 
 from server import present
-from server.app import RESULTS_DIR, _result_path, app, templates
+from server.app import RESULTS_DIR, _available, _result_path, _typed_name, app, templates
 from server.chain import SCHEMA, SchemaMismatch, load_result
 
 client = TestClient(app)
@@ -316,12 +316,29 @@ CARRIES_THE_INPUT = '  <input type="text" id="q" name="q">\n'
 
 
 def test_the_index_template_has_a_form_with_a_text_input_named_q():
-    """The absent element, required rather than merely not forbidden."""
+    """The absent element, required rather than merely not forbidden.
+
+    Asserted as one element and not as three independent substrings (review
+    finding 7): the input and the button are inside the `<form>` that posts to
+    /search, because an input outside it would break submission and satisfy
+    every separate assertion.
+    """
     source = INDEX_HTML.read_text("utf-8")
-    assert INPUT_NAMED_Q.search(source), "index.html has no input named q"
-    assert 'method="post"' in source and 'action="/search"' in source
-    assert re.search(r'<label[^>]*\bfor="q"', source), "the input is not labelled"
-    assert re.search(r'<button[^>]*type="submit"', source), "the form cannot be submitted"
+    form = re.search(r"<form\b[^>]*>(.*?)</form>", source, flags=re.DOTALL)
+    assert form, "index.html has no form at all"
+    opening, inside = form.group(0)[:form.group(0).index(">") + 1], form.group(1)
+    assert 'method="post"' in opening and 'action="/search"' in opening
+    assert INPUT_NAMED_Q.search(inside), "the form holds no input named q"
+    assert re.search(r'<label[^>]*\bfor="q"', inside), "the input is not labelled"
+    assert re.search(r'<button[^>]*type="submit"', inside), "the form cannot be submitted"
+    assert INPUT_NAMED_Q.findall(source) == INPUT_NAMED_Q.findall(inside)
+    # Review finding 2: the route reads the body with `parse_qsl`, which reads
+    # one encoding. `enctype="multipart/form-data"` here would make every search
+    # report an unreadable submission, and no test would notice, because
+    # TestClient posts urlencoded whatever the template says.
+    enctype = re.search(r'enctype="([^"]*)"', opening)
+    assert enctype is None or enctype.group(1) == "application/x-www-form-urlencoded", (
+        f'enctype={enctype.group(1)!r} is not what server/app.py:_typed_name can read')
 
 
 def test_the_box_is_in_the_page_a_reader_gets_and_needs_no_javascript():
@@ -445,24 +462,95 @@ def test_an_exact_name_lands_on_that_plant_s_committed_page():
     assert followed.text.count('<tbody class="compound"') == SURVIVORS
 
 
-@pytest.mark.parametrize("typed", ["papaver-somniferum", "  PAPAVER SOMNIFERUM  ", "papaver",
-                                   "somniferum", "Digitalis purpurea", "purpurea"])
-def test_the_ways_a_committed_plant_can_be_typed_all_land_on_its_page(typed):
+@pytest.mark.parametrize("typed,where", [
+    ("papaver-somniferum", POPPY),
+    ("  PAPAVER SOMNIFERUM  ", POPPY),
+    ("papaver", POPPY),
+    ("somniferum", POPPY),
+    ("digitalis-purpurea", FOXGLOVE),
+    ("Digitalis purpurea", FOXGLOVE),
+    ("purpurea", FOXGLOVE),
+])
+def test_the_ways_a_committed_plant_can_be_typed_all_land_on_its_page(typed, where):
+    """Each typed name pinned to the page it must reach. Review finding 4: this
+    accepted `location in (POPPY, FOXGLOVE)`, which a route redirecting to
+    `entries[0]` for every hit would have satisfied six times over."""
     r = client.post("/search", data={"q": typed}, follow_redirects=False)
     assert r.status_code == 303
-    assert r.headers["location"] in (POPPY, FOXGLOVE)
+    assert r.headers["location"] == where
 
 
-def test_a_name_that_matches_nothing_is_a_200_with_all_three_claims(monkeypatch, tmp_path):
+def _claims_in(sentence: str, *claims: str) -> None:
+    """Each claim is in this sentence, and none of them is the empty string.
+
+    `_says`'s guard, applied to a composed sentence instead of a page: `"" in x`
+    is True for every x, so an emptied constant would make the check pass while
+    the sentence said nothing.
+    """
+    assert sentence, "the sentence under test is empty, so `in` would pass on any claim"
+    for claim in claims:
+        assert claim, "the claim under test is empty, so `in` would pass on any sentence"
+        assert claim in sentence, f"{claim[:40]!r}... is not in the sentence"
+
+
+def test_the_no_match_sentence_itself_states_all_three_claims():
+    """Critical 1 of the Task 14 review, and the ninth of this shape in the repo.
+
+    This was `assert _says(SEARCH_ONLY_COMMITTED, page)` and the same for the
+    third claim -- against the WHOLE no-match page. But `PAGE["search_scope"]`
+    renders claims 1 and 3 beside the box on every render of `/`, the no-match
+    render included, so both assertions were satisfied by the scope note and not
+    by the sentence they were written about: with `no_search_match` emitting
+    claim 2 alone, both still passed. The duplication is required copy (the box
+    must state its reach before anybody types, and the answer must state all
+    three), so it is paid for here instead: the composition is asserted against
+    the string the function returns, where nothing else can satisfy it.
+    """
+    sentence = present.no_search_match("opium poppy", ["one-plant", "another-plant"])
+    _claims_in(sentence, present.NO_SEARCH_MATCH, present.SEARCH_ONLY_COMMITTED,
+               present.SEARCH_NOT_EVIDENCE, present.SEARCH_NEEDS_THE_TIERS,
+               present.PLANTS_THAT_DO)
+    assert "'opium poppy'" in sentence              # the name it is talking about
+    assert "one-plant, another-plant" in sentence   # and what does exist
+    assert present.NOTHING_TYPED not in sentence    # something WAS typed
+
+
+def test_the_blank_box_sentence_states_all_three_claims_too():
+    """A blank box is told the same three things, because they are no less true
+    of it -- and it is not told that a name matched nothing, because no name was
+    submitted to match."""
+    sentence = present.no_search_match("   ", ["one-plant"])
+    _claims_in(sentence, present.NOTHING_TYPED, present.SEARCH_ONLY_COMMITTED,
+               present.SEARCH_NOT_EVIDENCE, present.SEARCH_NEEDS_THE_TIERS,
+               present.PLANTS_THAT_DO)
+    assert present.NO_SEARCH_MATCH not in sentence
+    assert "''" not in sentence
+
+
+def test_the_several_sentence_names_the_plants_it_matched():
+    sentence = present.several_search_matches("papaver", ["Papaver somniferum",
+                                                          "Papaver orientale"])
+    _claims_in(sentence, present.MATCHED_SEVERAL, "'papaver'",
+               "Papaver somniferum, Papaver orientale")
+
+
+def test_a_name_that_matches_nothing_is_a_200_with_that_whole_sentence(monkeypatch, tmp_path):
     """NOT a 404, and not through the refusal handler. The plant may well exist;
     this build has not run it, and those are different claims -- so the page says
-    which one this is, in a sentence that also names what is here."""
+    which one this is, in a sentence that also names what is here.
+
+    The sentence is asserted whole, built with the slugs the route would have
+    passed: a template rendering half of it, or rendering the scope note where
+    the answer belongs, fails here. Claim 2 is also asserted on its own, because
+    it is the one claim nothing else on this page states.
+    """
     page = _no_match_search_page(monkeypatch, tmp_path)
+    available = [e["slug"] for e in _available()]
+    assert available == ["digitalis-purpurea", "papaver-somniferum"]
+    assert _says(present.no_search_match("opium poppy", available), page)
+    assert _says(present.SEARCH_NOT_EVIDENCE, page)
     assert _says(present.NO_SEARCH_MATCH, page)
     assert _says("'opium poppy'", page)              # the name it is talking about
-    assert _says(present.SEARCH_ONLY_COMMITTED, page)
-    assert _says(present.SEARCH_NOT_EVIDENCE, page)
-    assert _says(present.SEARCH_NEEDS_THE_TIERS, page)
     # Never a dead end: the plants that do ship are named in the same sentence,
     # the way `unknown_plant` names them, and linked below it.
     assert _says(present.PLANTS_THAT_DO, page)
@@ -479,16 +567,18 @@ def test_a_blank_box_never_searched_so_it_cannot_have_found_nothing(monkeypatch,
     page = _nothing_typed_search_page(monkeypatch, tmp_path)
     assert _says(present.NOTHING_TYPED, page)
     assert _does_not_say(present.NO_SEARCH_MATCH, page)
-    # The reach of the box is still stated, because it is still true.
-    assert _says(present.SEARCH_ONLY_COMMITTED, page)
-    assert _says(present.SEARCH_NEEDS_THE_TIERS, page)
+    # Whole, not claim by claim: claims 1 and 3 are also beside the box, so
+    # asserting them alone here would be satisfied by the scope note -- which is
+    # Critical 1 of the review, and this is the same defect one page over.
+    assert _says(present.no_search_match("   ", [e["slug"] for e in _available()]), page)
 
 
 def test_a_name_matching_two_committed_plants_is_a_choice_and_never_a_guess(
         monkeypatch, tmp_path):
     page = _several_search_page(monkeypatch, tmp_path)
+    assert _says(present.several_search_matches(
+        "papaver", ["Papaver orientale", "Papaver somniferum"]), page)
     assert _says(present.MATCHED_SEVERAL, page)
-    assert _says("Papaver somniferum", page) and _says("Papaver orientale", page)
     # Both are offered, each linked to its own page, and neither was chosen.
     assert 'href="/plant/papaver-somniferum"' in page
     assert 'href="/plant/papaver-orientale"' in page
@@ -525,17 +615,67 @@ def test_searching_makes_no_network_call_even_with_everything_sabotaged(monkeypa
 
 
 def test_the_search_route_imports_no_step_and_opens_no_socket():
-    """The namespace proof, extended to the module's new import: `names` is the
-    only thing added, and nothing that fetches is reachable through it."""
-    source = APP_PY.read_text("utf-8")
-    tree = ast.parse(source)
+    """The namespace proof, extended to the module's new import.
+
+    What the route added to app.py is `server.names`, and what that module
+    imports is the whole of what the route can reach through it. Both statement
+    kinds are collected (review finding 5: the first version read only
+    `ImportFrom`, so a plain `import socket` in names.py would have passed it),
+    and the near-tautological `server.chain.` prefix check it also carried is
+    gone -- `test_the_app_imports_nothing_from_the_chain_that_could_fetch` is the
+    real guard on what comes out of chain.py, and it pins the exact four names.
+    """
+    tree = ast.parse(APP_PY.read_text("utf-8"))
     modules = {node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)}
     assert "server.names" in modules
-    assert not {m for m in modules if m and m.startswith("server.chain.")}
-    names_source = (ROOT / "server" / "names.py").read_text("utf-8")
-    names_imports = {node.module for node in ast.walk(ast.parse(names_source))
-                     if isinstance(node, ast.ImportFrom)}
-    assert names_imports == {"__future__"}
+    names_tree = ast.parse((ROOT / "server" / "names.py").read_text("utf-8"))
+    imported = {node.module for node in ast.walk(names_tree)
+                if isinstance(node, ast.ImportFrom)}
+    imported |= {alias.name for node in ast.walk(names_tree) if isinstance(node, ast.Import)
+                 for alias in node.names}
+    assert imported == {"__future__"}
+
+
+def test_a_submission_this_build_cannot_read_says_that_and_not_nothing_typed():
+    """Review finding 3. A body in an encoding this route cannot read is a third
+    state: something arrived and was not understood. Reporting it as "no plant
+    name was typed" is a claim about the reader, and a false one -- the same rule
+    that keeps "no data", "no activity" and "an outage" three claims.
+
+    Unreachable from the shipped form, which posts urlencoded and is pinned to
+    that by `test_the_index_template_has_a_form_with_a_text_input_named_q`. This
+    is the path a changed enctype would take, and what it would say.
+    """
+    for label, kwargs in (("json", {"json": {"q": "papaver somniferum"}}),
+                          ("multipart", {"files": {"q": ("q.txt", b"papaver somniferum")}}),
+                          ("plain text", {"content": b"papaver somniferum",
+                                          "headers": {"content-type": "text/plain"}})):
+        r = client.post("/search", follow_redirects=False, **kwargs)
+        assert r.status_code == 400, label
+        assert _says(present.UNREADABLE_SUBMISSION, r.text), label
+        assert _does_not_say(present.NOTHING_TYPED, r.text), label
+        assert _does_not_say(present.NO_SEARCH_MATCH, r.text), label
+        # And it is still a page, with the box on it, not a traceback.
+        assert INPUT_NAMED_Q.search(r.text), label
+        assert "Traceback" not in r.text, label
+
+
+@pytest.mark.parametrize("body,content_type,expected", [
+    (b"q=papaver+somniferum", "application/x-www-form-urlencoded", "papaver somniferum"),
+    (b"q=papaver%20somniferum", "application/x-www-form-urlencoded", "papaver somniferum"),
+    (b"q=", "application/x-www-form-urlencoded", ""),
+    (b"q=a&q=b", "application/x-www-form-urlencoded", "a"),
+    (b"other=1", "application/x-www-form-urlencoded", ""),
+    (b"", "application/x-www-form-urlencoded", ""),
+    (b'{"q": "papaver"}', "application/json", None),
+    (b"q=papaver", "multipart/form-data; boundary=x", None),
+    (b"&&&", "application/x-www-form-urlencoded", None),
+    (b"q=papaver", "APPLICATION/X-WWW-FORM-URLENCODED; charset=UTF-8", "papaver"),
+])
+def test_what_each_shape_of_submitted_body_reads_as(body, content_type, expected):
+    """The three answers, at the one function that decides between them: a name,
+    nothing typed (""), and a body that could not be read (None)."""
+    assert _typed_name(body, content_type) == expected
 
 
 def test_unknown_slug_is_a_helpful_404():
@@ -1797,6 +1937,10 @@ EMPTIABLE_SENTENCES = (
      lambda: present.MATCHED_SEVERAL,
      lambda mp: mp.setattr(present, "MATCHED_SEVERAL", ""),
      _several_search_page),
+    ("a submitted form this build cannot read",
+     lambda: present.UNREADABLE_SUBMISSION,
+     lambda mp: mp.setattr(present, "UNREADABLE_SUBMISSION", ""),
+     lambda mp, tp: client.post("/search", json={"q": "papaver"}).text),
 )
 
 

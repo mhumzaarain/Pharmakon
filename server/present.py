@@ -1439,6 +1439,14 @@ def unreadable_result(message: str) -> str:
 # its answer cannot come to say different things about the same reach.
 NO_SEARCH_MATCH = "No committed result matches"
 NOTHING_TYPED = "No plant name was typed, so nothing was searched for."
+# The third state, and the reason it is not the second. Something arrived and
+# this build could not read it, which is a fact about the submission; saying "no
+# plant name was typed" there would be a false statement about the reader, who
+# may well have typed one. Review finding 3: the same rule that keeps "no data",
+# "no activity" and "an outage" apart, one claim further forward.
+UNREADABLE_SUBMISSION = ("This build could not read the submitted form, so no plant name "
+                         "reached it. That is a fact about the submission and not about any "
+                         "plant: the box posts a form, and this page reads nothing else.")
 MATCHED_SEVERAL = ("matches more than one committed plant, so this build offers the choice "
                    "rather than guessing which was meant:")
 

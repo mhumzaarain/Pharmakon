@@ -137,8 +137,11 @@ def index(request: Request) -> HTMLResponse:
     return _index(request)
 
 
-def _typed_name(body: bytes) -> str:
-    """The `q` field of a submitted form, read off the request body.
+URLENCODED = "application/x-www-form-urlencoded"
+
+
+def _typed_name(body: bytes, content_type: str) -> str | None:
+    """The `q` field of a submitted form, or None when the body cannot be read.
 
     `request.form()` would be the obvious call and is not used: Starlette asserts
     `python-multipart` is installed before it looks at the content type, so a
@@ -147,12 +150,19 @@ def _typed_name(body: bytes) -> str:
     form posts by default -- `urllib.parse` splits strings and cannot open
     anything, which is the only property of it this module cares about.
 
-    A body in any other encoding yields no `q`, which reads as nothing typed:
-    that is the honest answer, since nothing was typed that this route could
-    read, and `present.NOTHING_TYPED` says exactly that rather than reporting a
-    search that found nothing.
+    None is a THIRD answer and not a blank one. A body this route cannot read
+    means something arrived and was not understood, which is a fact about the
+    submission; returning "" would have the page say "no plant name was typed",
+    which is a claim about the reader, and may be false. The same rule that
+    keeps "no data", "no activity" and "an outage" apart (review finding 3).
     """
+    if not body:
+        return ""
+    if content_type.split(";")[0].strip().lower() != URLENCODED:
+        return None
     fields = parse_qsl(body.decode("utf-8", "replace"), keep_blank_values=True)
+    if not fields:
+        return None
     return next((value for name, value in fields if name == "q"), "")
 
 
@@ -176,8 +186,15 @@ async def search(request: Request) -> Response:
     nothing is NOT a 404 and does not go through the refusal handler: the plant
     may well exist, this build has not run it, and those are different claims --
     the sentence `present.no_search_match` builds says which one this is.
+
+    A body this route cannot read IS a refusal, and a different one again: it is
+    the only path here that raises, because nothing was searched and nothing was
+    typed as far as this build can tell. Saying either of those instead would be
+    a third claim collapsed into one of the first two.
     """
-    typed = _typed_name(await request.body())
+    typed = _typed_name(await request.body(), request.headers.get("content-type", ""))
+    if typed is None:
+        raise HTTPException(400, present.UNREADABLE_SUBMISSION)
     entries = _available()
     found = resolve_committed(typed, entries)
     if found["kind"] == "exact" and len(found["matches"]) == 1:
