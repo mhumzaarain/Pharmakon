@@ -940,11 +940,25 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                            f"{b['target']} [{b['organism']}]")
     measured = quantified
 
-    if artifact and measured:
-        return {"verdict": "PROBABLY AN ASSAY ARTIFACT",
-                "headline": f"Probable assay artifact {DASH} {counts}, {tails[0]}.",
-                "because": artifact + because, "caveats": caveats + not_a_new_lead}
-
+    # APPROVED DRUG comes FIRST, ahead of the artifact heuristic.
+    #
+    # Review of the foxglove run: deslanoside (CNP0116456.1) is an exact ChEMBL
+    # match at max_phase 4.0 -- a cardiac glycoside in clinical use -- and it
+    # shipped as "Probable assay artifact", because its only two potency values
+    # are screening readouts and the artifact branch used to be tested first. A
+    # medicine was described to a reader as probably an artifact.
+    #
+    # The heuristic exists to catch compounds that LOOK active and are not. An
+    # exact structure match at phase 4 is not such a compound: it is a drug, and
+    # a promiscuous or screening-only measured profile does not make it otherwise.
+    # So approval decides the verdict, and the artifact signal is demoted to a
+    # caveat rather than discarded -- the same move this file makes everywhere
+    # else, and it keeps the information without the false headline.
+    #
+    # Gated on `artifact and measured`, which is exactly the predicate that used
+    # to produce the artifact verdict, so no row gains a caveat that would not
+    # have had the verdict. All ten of poppy's approved compounds have an empty
+    # `artifact`, so poppy does not move: verified, not assumed.
     phase = m.get("max_phase")
     if exact and phase is not None and float(phase) >= 4:
         year = m["forms"][0]["first_approval"] if m["forms"] else None
@@ -954,7 +968,15 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                             + (f", first approved {year}." if year else "."),
                 "because": [f"ChEMBL max_phase {phase}"
                             + (f", first approved {year}" if year else "")]
-                + because, "caveats": caveats}
+                + because,
+                "caveats": caveats + ([f"this qualifies the measured evidence below and not the "
+                                       f"approval: {reason}" for reason in artifact]
+                                      if measured else [])}
+
+    if artifact and measured:
+        return {"verdict": "PROBABLY AN ASSAY ARTIFACT",
+                "headline": f"Probable assay artifact {DASH} {counts}, {tails[0]}.",
+                "because": artifact + because, "caveats": caveats + not_a_new_lead}
 
     strong = measured and m["proteins_at_1uM_or_better"] > 0
 

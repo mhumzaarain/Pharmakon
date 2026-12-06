@@ -89,9 +89,46 @@ def test_pains_without_potency_values_is_not_an_artifact(compound):
     assert verdict(c, {})["verdict"] == "NOTHING MEASURED"
 
 
-def test_artifact_outranks_approved_drug(compound):
+def test_approved_drug_outranks_the_artifact_heuristic(compound):
+    """An approved drug is never called a probable artifact.
+
+    This test asserted the opposite until the foxglove run showed what that
+    meant: deslanoside (CNP0116456.1), an exact ChEMBL match at max_phase 4.0
+    and a cardiac glycoside in clinical use, shipped reading "Probable assay
+    artifact" because its only two potency values are screening readouts.
+
+    The heuristic is for compounds that LOOK active and are not. A structure
+    ChEMBL holds at phase 4 is a drug whatever its measured profile looks like,
+    so approval decides the verdict -- and the signal is kept, as a caveat that
+    says which of the two claims it qualifies.
+    """
     c = compound(pains=["quinone_A(370)"], max_phase=4.0, forms=[MORPHINE_FORM])
-    assert verdict(c, {})["verdict"] == "PROBABLY AN ASSAY ARTIFACT"
+    v = verdict(c, {})
+    assert v["verdict"] == "APPROVED DRUG"
+    demoted = [x for x in v["caveats"] if "PAINS substructure (quinone_A(370))" in x]
+    assert len(demoted) == 1
+    # It qualifies the evidence, not the approval, and says so in those words.
+    assert demoted[0].startswith("this qualifies the measured evidence below and not the "
+                                 "approval: ")
+    # And the headline is still the approval and nothing else: drug-likeness,
+    # measured activity and this caveat are three claims, never one sentence.
+    assert "artifact" not in v["headline"] and "PAINS" not in v["headline"]
+
+
+def test_an_approved_drug_with_nothing_quantified_gains_no_artifact_caveat(compound):
+    """The caveat is gated on the same predicate the artifact verdict was.
+
+    A PAINS substructure says a *measurement* may be an artifact. Where nothing
+    was quantified there is no measurement for it to qualify, so the caveat
+    would be a sentence about nothing. This is also what keeps poppy still: all
+    ten of its approved compounds have an empty artifact list.
+    """
+    c = compound(pains=["quinone_A(370)"], max_phase=4.0, forms=[MORPHINE_FORM],
+                 proteins_tested=1, proteins_with_potency=0, proteins_at_1uM_or_better=0,
+                 best=[])
+    v = verdict(c, {})
+    assert v["verdict"] == "APPROVED DRUG"
+    assert not [x for x in v["caveats"] if "qualifies the measured evidence" in x]
 
 
 def test_screening_only_potency_is_an_artifact(compound):
