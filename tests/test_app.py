@@ -43,6 +43,7 @@ TEMPLATE_DIR = ROOT / "server" / "templates"
 TEMPLATES = sorted(TEMPLATE_DIR.glob("*.html"))
 APP_PY = ROOT / "server" / "app.py"
 APP_JS = ROOT / "server" / "static" / "app.js"
+APP_CSS = ROOT / "server" / "static" / "app.css"
 
 POPPY = "/plant/papaver-somniferum"
 SURVIVORS = 259          # rows the committed result renders; the file is frozen
@@ -285,45 +286,98 @@ def test_the_app_imports_nothing_from_the_chain_that_could_fetch():
     assert not {n for n in used if n.startswith("step")}
 
 
-# ----------------------------------------------- no formatting outside present
-@pytest.mark.parametrize("path", TEMPLATES, ids=[p.name for p in TEMPLATES])
-def test_a_template_holds_no_prose_of_its_own(path):
-    """Take the markup and the placeholders out of a template and nothing should
-    be left. Every word a reader reads therefore came from present.py, and there
-    is no second place a claim about a compound could be written."""
-    source = path.read_text("utf-8")
-    without_jinja = re.sub(r"\{\{.*?\}\}|\{%.*?%\}", "", source, flags=re.DOTALL)
-    without_markup = re.sub(r"<[^>]*>", "", without_jinja, flags=re.DOTALL)
-    assert without_markup.strip() == ""
-
-
+# ------------------------------------------ nothing composed outside present
+# Four guards stood here and each was weaker than its name; a reviewer found
+# five plausible edits that passed all of them.
+#
+#   * prose in title=, aria-label= or alt=, because the prose guard strips tags
+#     and so never saw an attribute value -- yet a browser shows a title= on
+#     hover and a screen reader reads an aria-label= out loud;
+#   * {% for v in view.rows[:20] %} and {% for v in view.rows|reverse %}, a
+#     template deciding which compounds exist and in what order they are read;
+#   * textContent +=, .append("...") and setAttribute("title", ...) in the
+#     script, none of which the old assignment regex matched;
+#   * app.css, which had no guard at all, where `content:` writes words onto the
+#     page and [data-verdict="APPROVED DRUG"] styles a row by the claim it
+#     carries -- colour is a second verdict, and nothing would catch it drifting.
+#
+# A guard that the first edit somebody would plausibly make walks straight
+# through asserts nothing. Each one below is now a whitelist of what is allowed
+# rather than a list of what is not, and each is proved by injection: the
+# hostile edit is applied to the real file and the guard must report it.
+JINJA = r"\{\{.*?\}\}|\{%.*?%\}"
+# Attributes a browser shows or a screen reader reads out. Their values are
+# words to a reader, so they are held to the same rule as a text node.
+SPEAKING_ATTRIBUTE = re.compile(
+    r'\b(title|alt|placeholder|label|summary|value|download|content|aria-[\w-]+)\s*=\s*"'
+    r'([^"]*)"')
+# The one literal attribute value in these templates that no reader is ever
+# shown: a layout instruction to the browser itself.
+NOT_PROSE = {("content", "width=device-width, initial-scale=1")}
 PLAIN_LOOKUP = re.compile(r"^[A-Za-z_]\w*(\.[A-Za-z_]\w*)*$")
+# What a {% %} tag may say, in full. A whitelist and not a blacklist of `set`
+# and `macro`: control flow over a plain lookup, and the one call the markup
+# needs. No slice, no filter, no literal, no comparison, no arithmetic -- so a
+# template can neither choose which rows a reader sees nor judge a value.
+TAG = re.compile(r"""^(?: extends\s+"[\w.]+"
+                       | block\s+\w+ | endblock
+                       | for\s+\w+(?:\s*,\s*\w+)?\s+in\s+\w+(?:\.\w+)*(?:\.items\(\))? | endfor
+                       | (?:if|elif)\s+(?:not\s+)?\w+(?:\.\w+)* | else | endif)$""",
+                 re.VERBOSE)
+
+
+def _template_violations(source: str) -> list[str]:
+    """Every way this template could put a word, or a choice, in front of a
+    reader that is not the plain placement of a string present.py built."""
+    bad = []
+    for attr, raw in SPEAKING_ATTRIBUTE.findall(source):
+        if (attr, raw) not in NOT_PROSE and re.sub(JINJA, "", raw, flags=re.DOTALL).strip():
+            bad.append(f'prose in an attribute a reader is shown: {attr}="{raw}"')
+    text = re.sub(r"<[^>]*>", "", re.sub(JINJA, "", source, flags=re.DOTALL), flags=re.DOTALL)
+    if text.strip():
+        bad.append(f"prose outside a tag: {' '.join(text.split())[:60]!r}")
+    for expression in re.findall(r"\{\{(.*?)\}\}", source, flags=re.DOTALL):
+        if not PLAIN_LOOKUP.match(expression.strip()):
+            bad.append(f"placed expression is not a plain lookup: {expression.strip()!r}")
+    for tag in re.findall(r"\{%(.*?)%\}", source, flags=re.DOTALL):
+        if not TAG.match(tag.strip()):
+            bad.append(f"tag is more than control flow over a lookup: {tag.strip()!r}")
+    return bad
 
 
 @pytest.mark.parametrize("path", TEMPLATES, ids=[p.name for p in TEMPLATES])
-def test_every_placed_expression_is_a_plain_lookup(path):
-    """No concatenation, no filter, no literal, no arithmetic: a template places
-    a value present.py already built, or it does not place it. This is what makes
-    "the templates compute nothing" checkable instead of a claim."""
-    for expression in re.findall(r"\{\{(.*?)\}\}", path.read_text("utf-8"), flags=re.DOTALL):
-        assert PLAIN_LOOKUP.match(expression.strip()), expression
+def test_a_template_places_present_s_strings_and_decides_nothing(path):
+    """Every word a reader reads came from present.py, and the template chose
+    neither which rows to show nor what order to read them in."""
+    assert _template_violations(path.read_text("utf-8")) == []
 
 
-CONTROL = ("extends ", "block ", "endblock", "for ", "endfor", "if ", "elif ", "else",
-           "endif")
+# Each of these is an edit somebody could make in good faith; the first three
+# passed all four of the old guards.
+TEMPLATE_INJECTIONS = [
+    '<span title="a promising lead">{{ view.header.query }}</span>',
+    '<img alt="an approved drug" src="/static/mark.png">',
+    '<button aria-label="show only the weak ones">{{ page.any }}</button>',
+    '<td value="probably inactive">{{ page.any }}</td>',
+    "{% for v in view.rows[:20] %}{% endfor %}",
+    "{% for v in view.rows|reverse %}{% endfor %}",
+    "{% for v in view.rows|sort(attribute='activity.records') %}{% endfor %}",
+    "{% set promising = view.rows %}",
+    "{{ view.rows|length }}",
+    '{% if v.drug_likeness.qed > 0.5 %}{% endif %}',
+    '{% if v.verdict.verdict == "APPROVED DRUG" %}{% endif %}',
+    "{{ v.activity.records|length }} records",
+    "<p>these three are the ones worth a closer look</p>",
+]
 
 
-@pytest.mark.parametrize("path", TEMPLATES, ids=[p.name for p in TEMPLATES])
-def test_the_only_logic_in_a_template_is_control_flow(path):
-    """`{% set %}` and `{% macro %}` are how formatting creeps back into a
-    template, so neither is allowed; the one string literal permitted is the name
-    of the template being extended."""
-    for tag in re.findall(r"\{%(.*?)%\}", path.read_text("utf-8"), flags=re.DOTALL):
-        body = tag.strip()
-        assert body.startswith(CONTROL), body
-        assert "~" not in body
-        if not body.startswith("extends"):
-            assert "'" not in body and '"' not in body
+@pytest.mark.parametrize("injection", TEMPLATE_INJECTIONS)
+def test_the_template_guard_catches_each_way_round_it(injection):
+    """Proof by injection, as for the repr shapes: the hostile edit goes into the
+    real template and the guard has to name it."""
+    source = (TEMPLATE_DIR / "plant.html").read_text("utf-8")
+    assert _template_violations(source) == []
+    assert _template_violations(source + injection), injection
 
 
 def test_undefined_is_strict_so_a_blank_can_never_stand_in_for_a_number():
@@ -332,14 +386,103 @@ def test_undefined_is_strict_so_a_blank_can_never_stand_in_for_a_number():
     assert templates.env.undefined is StrictUndefined
 
 
+# Writing text, building a node to hold text, or formatting a number: three
+# names for the same forbidden thing, and the old guard caught only the first of
+# them, only when written with a bare `=`.
+FORBIDDEN_JS = ("innerHTML", "outerHTML", "insertAdjacentHTML", "insertAdjacentText",
+                "document.write", "createElement", "createTextNode", "createComment",
+                "appendChild", "insertBefore", "replaceChild", "replaceChildren", "cloneNode",
+                ".append(", ".prepend(", ".before(", ".after(", "setAttribute",
+                "toFixed", "toPrecision", "toLocaleString", "Intl.", "Math.",
+                "fetch(", "XMLHttpRequest", "localStorage", "sessionStorage",
+                "alert(", "eval(", "new Function")
+# An assignment to anything a reader can read, by `=` or by `+=`. `hidden` and
+# `dataset` are not here on purpose: hiding a row is this file's whole job.
+JS_WRITE = re.compile(r"\b(textContent|innerText|outerText|nodeValue|innerHTML|value|title"
+                      r"|alt|label|placeholder|src|href)\s*\+?=[^=]")
+# Every string literal in the file, one at a time, because a pattern that
+# allowed itself to run from one literal into the next would report the code
+# between them and find a sentence in every file.
+JS_STRING = re.compile(r"\"([^\"\\\n]*)\"|'([^'\\\n]*)'")
+
+
+def _script_violations(source: str) -> list[str]:
+    source = _without_comments(source)
+    bad = [f"forbidden: {f}" for f in FORBIDDEN_JS if f in source]
+    bad += [f"writes text: {m.group(0)!r}" for m in JS_WRITE.finditer(source)]
+    for m in JS_STRING.finditer(source):
+        literal = m.group(1) if m.group(1) is not None else m.group(2)
+        # A string with a space in it is a sentence, not a selector or an event
+        # name. "use strict" is the one exception and no reader is shown it.
+        if " " in literal and literal != "use strict":
+            bad.append(f"holds a sentence: {literal!r}")
+    return bad
+
+
 def test_the_script_only_shows_and_hides():
     """The page's one anti-goal in JavaScript is a second implementation of the
-    verdict rules. A file that cannot write text cannot hold one."""
-    source = _without_comments(APP_JS.read_text("utf-8"))
-    for forbidden in ("innerHTML", "insertAdjacentHTML", "document.write", "createElement",
-                      "createTextNode", "Math.", "fetch(", "XMLHttpRequest"):
-        assert forbidden not in source
-    assert re.search(r"(textContent|innerText|value)\s*=[^=]", source) is None
+    verdict rules. A file that cannot write text, cannot build a node to hold
+    text, cannot format a number and cannot hold a sentence cannot hold one."""
+    assert _script_violations(APP_JS.read_text("utf-8")) == []
+
+
+SCRIPT_INJECTIONS = [
+    'cell.textContent += " (weak)";',
+    'cell.append("weak evidence");',
+    'cell.setAttribute("title", "weak evidence");',
+    'cell.innerHTML = name;',
+    'var shown = document.createElement("span");',
+    'var q = (0.7).toFixed(2);',
+    'alert("no rows match this filter");',
+    'row.title = "promising";',
+    'var note = "this one looks promising";',
+]
+
+
+@pytest.mark.parametrize("injection", SCRIPT_INJECTIONS)
+def test_the_script_guard_catches_each_way_round_it(injection):
+    source = APP_JS.read_text("utf-8")
+    assert _script_violations(source) == []
+    assert _script_violations(source + "\n" + injection), injection
+
+
+# The stylesheet had no guard at all. Two things a stylesheet can do that no
+# other file here is allowed to: write words onto the page with `content:`, and
+# say what a verdict means by styling the attribute that carries it.
+CSS_CONTENT = re.compile(r"(?:^|[\s;{])content\s*:")
+CSS_CLAIM = re.compile(r"\[\s*data-[\w-]+\s*[~^$*|]?=")
+
+
+def _style_violations(source: str) -> list[str]:
+    source = _without_comments(source)
+    bad = [f"writes text onto the page: {m.group(0)!r}" for m in CSS_CONTENT.finditer(source)]
+    bad += [f"styles a row by the claim it carries: {m.group(0)!r}"
+            for m in CSS_CLAIM.finditer(source)]
+    return bad
+
+
+def test_the_stylesheet_writes_no_words_and_judges_no_row():
+    """Colour applied by verdict is a second verdict: it would be read as one,
+    it would be written here rather than in present.py, and nothing would catch
+    it drifting from the Python. [hidden] is the one attribute this file selects
+    on, and it carries no value."""
+    assert _style_violations(APP_CSS.read_text("utf-8")) == []
+
+
+STYLE_INJECTIONS = [
+    '.caveat::after { content: " (probably fine)"; }',
+    'tbody.compound[data-verdict="APPROVED DRUG"] { background: #e8f5e9; }',
+    '[data-measured="no"] .headline { opacity: 0.5; }',
+    'tbody[data-verdict^="APPROVED"] td { font-weight: 700; }',
+    '.name::before { content: "* "; }',
+]
+
+
+@pytest.mark.parametrize("injection", STYLE_INJECTIONS)
+def test_the_stylesheet_guard_catches_each_way_round_it(injection):
+    source = APP_CSS.read_text("utf-8")
+    assert _style_violations(source) == []
+    assert _style_violations(source + "\n" + injection), injection
 
 
 # ------------------------------------------------------ the honesty rules, in HTML
