@@ -1,0 +1,141 @@
+"""The page: a local FastAPI app that renders one committed result.
+
+    GET /                  the plants a committed result file exists for
+    GET /plant/{slug}      that plant's verdicts, with the evidence underneath
+
+Start it with `uv run uvicorn server.app:app --port 8000`.
+
+Two rules shape every line below.
+
+**Nothing here formats anything.** A route loads a result from disk, hands it to
+`present.plant_view`, and passes the view model to a template. Every string a
+reader sees was built in present.py -- the same strings `chain.render()` prints,
+so the terminal and the browser cannot say different things about one compound.
+The templates place those strings and compute nothing; tests/test_app.py proves
+it by stripping the markup out of every template and asserting that no prose is
+left in them.
+
+**No request touches the network.** This module imports `load_result`, `slug`
+and `RESULTS_DIR` from chain.py and nothing else from it: not `fetch`, not
+`run_chain`, not a step function. A result file on disk is the only input, and
+`plant_view(result, live=False)` says so on the page, because an upstream outage
+must never be able to look like absence of data. Fetching live is Task 10's, on
+an explicit request, and it will not be grafted into these two routes.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from jinja2 import StrictUndefined
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from server import present
+from server.chain import RESULTS_DIR, SchemaMismatch, load_result, slug
+
+HERE = Path(__file__).resolve().parent
+
+app = FastAPI(title=present.PAGE["title"], docs_url=None, redoc_url=None, openapi_url=None)
+app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+
+templates = Jinja2Templates(directory=HERE / "templates")
+# A missing or misspelled field raises instead of rendering empty. A blank where
+# a count belongs is the failure mode this whole tool is written against, and
+# Jinja's default would print one silently.
+templates.env.undefined = StrictUndefined
+
+
+def _results_dir() -> Path:
+    """Where the committed results live, read per request.
+
+    A module-level copy would freeze the directory at import time, which is also
+    what makes it untestable; this way a test can point the app at a temporary
+    directory, and a newly committed plant appears without a restart.
+    """
+    return RESULTS_DIR
+
+
+def _available() -> list[dict]:
+    """Every committed result file, listed whether or not it can be rendered.
+
+    A file this build cannot read is named and labelled, never skipped: a plant
+    quietly missing from the list would be the silent failure `SchemaMismatch`
+    exists to make loud.
+    """
+    out = []
+    for path in sorted(_results_dir().glob("*.json")):
+        try:
+            result = load_result(path)
+        except (SchemaMismatch, json.JSONDecodeError, OSError) as e:
+            out.append({"slug": path.stem, "ok": False,
+                        "text": present.unreadable_result(f"{path.name}: {e}")})
+            continue
+        out.append({"slug": path.stem, "ok": True, **present.result_entry(result)})
+    return out
+
+
+def _result_path(name: str) -> Path | None:
+    """The file for one slug, or None when there is no such plant.
+
+    `slug(name) != name` rejects anything that is not already a slug, which also
+    makes "../../secrets" unreachable: the route reads one directory and no
+    constructed path can leave it.
+    """
+    if not name or slug(name) != name:
+        return None
+    path = _results_dir() / f"{name}.json"
+    return path if path.is_file() else None
+
+
+def _context(request: Request, **extra) -> dict:
+    return {"request": request, "page": present.PAGE, **extra}
+
+
+@app.get("/", response_class=HTMLResponse)
+def index(request: Request) -> HTMLResponse:
+    return templates.TemplateResponse(
+        request, "index.html",
+        _context(request, title=present.page_title(), plants=_available(), error=None))
+
+
+@app.get("/plant/{name}", response_class=HTMLResponse)
+def plant(request: Request, name: str) -> HTMLResponse:
+    path = _result_path(name)
+    if path is None:
+        # Names what does exist, in the same sentence: a 404 here is a typo, not
+        # a dead end.
+        raise HTTPException(404, present.unknown_plant(name, [p["slug"] for p in _available()]))
+    try:
+        result = load_result(path)
+    except SchemaMismatch as e:
+        # Refuse rather than half-render. A stale file has no headlines and no
+        # aggregates, and a page showing blanks where counts belong would carry
+        # this tool's authority with none of its evidence.
+        raise HTTPException(500, str(e)) from e
+    # live=False: this result came off the disk, and the page says so.
+    view = present.plant_view(result, live=False)
+    return templates.TemplateResponse(
+        request, "plant.html",
+        _context(request, title=present.page_title(view["header"]["query"]), view=view,
+                 columns=present.drug_likeness_columns(),
+                 filters=present.filter_options(view["rows"])))
+
+
+@app.exception_handler(StarletteHTTPException)
+def http_error(request: Request, exc: StarletteHTTPException) -> HTMLResponse:
+    """Any refused request, rendered as the index with the reason on it.
+
+    The list of plants is the answer to most of them, so it is shown rather than
+    described, and the reason is the message the route raised -- never a
+    traceback, and never an empty page.
+    """
+    return templates.TemplateResponse(
+        request, "index.html",
+        _context(request, title=present.page_title(), plants=_available(),
+                 error=present.refusal(exc.status_code, exc.detail)),
+        status_code=exc.status_code)

@@ -40,6 +40,8 @@ tests/test_present.py.
 
 from __future__ import annotations
 
+import http
+
 # A value a database did not give us. Rendered as this, or left out of the view
 # entirely -- never as str(None), which reads to a user as though None were the
 # answer.
@@ -209,6 +211,22 @@ def assay_type_text(record_type: str | None) -> str:
     return UNDECLARED if record_type is None else record_type
 
 
+def assay_types_line(assay_types: dict | None) -> str | None:
+    """How many counted records declared each of the three assay classes.
+
+    All three classes, every time, zeros included, and in ASSAY_CLASSES' own
+    order rather than largest-first: "0 quantified" is the fact that stops a
+    reader assuming the undeclared records were quantified, and a tally that
+    silently dropped its zeros would read as though the class had not been
+    considered. None where ChEMBL did not answer -- there is nothing to classify
+    and a row of zeros there would be a count we never made.
+    """
+    if not assay_types:
+        return None
+    return "records by what the assay declared: " + ", ".join(
+        f"{assay_types.get(k, 0)} {k}" for k in ASSAY_CLASSES)
+
+
 def counts_prose(counts: dict, separator: str = ", ", empty: str = "nothing") -> str:
     """A count-by-name tally as prose: "734 ORGANISM, 120 UNCHECKED, 85 ADMET".
 
@@ -374,6 +392,9 @@ def protein_view(accession: str, p: dict | None) -> dict:
         "reviewed": reviewed,
         "record": p.get("record") or MISSING,
         "function": p.get("function") or None,
+        # The labelled annotation, unclipped: the terminal passes its own limit
+        # to function_line, the page places this one and lets CSS wrap it.
+        "function_line": function_line(p["function"]) if p.get("function") else None,
         "line": (f"UniProt {accession} {p.get('entry') or MISSING}  {p.get('name') or MISSING}"
                  f"  gene {p.get('gene') or MISSING}  [{organism}]"
                  f"{'  reviewed' if reviewed else ''}  {p.get('record') or MISSING}"),
@@ -395,6 +416,28 @@ def record_view(b: dict, proteins: dict[str, dict] | None = None) -> dict:
         "proteins": [protein_view(acc, (proteins or {}).get(acc))
                      for acc in b.get("uniprot") or []],
     }
+
+
+# One ChEMBL form's values, labelled, in the order a reader reads them. The
+# page iterates this instead of asking each field whether it exists, so a field
+# ChEMBL did not answer for is absent from the list rather than rendered as a
+# blank or as "-".
+FORM_FIELDS = (("pref_name", "name"), ("max_phase", "max phase"),
+               ("first_approval", "first approved"), ("top_pchembl", "top pChEMBL"),
+               ("records_single_protein", "records on single proteins"),
+               ("proteins_tested", "proteins tested"),
+               ("proteins_at_1uM_or_better", "at 1 uM or better"))
+# What is left of that list for a form stored on an outage path: an id, a name
+# and a phase, and no counts at all. "-" would say ChEMBL recorded nothing; the
+# truth is that we never got an answer, which the page states in its own words.
+FORM_FIELDS_UNANSWERED = FORM_FIELDS[:3]
+
+
+def form_cells(out: dict) -> list[dict]:
+    """A form view's labelled values, and only the ones there is an answer for."""
+    fields = FORM_FIELDS if out["answered"] else FORM_FIELDS_UNANSWERED
+    return [{"key": k, "heading": h, "text": value_text(out[k])}
+            for k, h in fields if k in out]
 
 
 def form_view(f: dict) -> dict:
@@ -422,6 +465,7 @@ def form_view(f: dict) -> dict:
     for key in ("records_single_protein", "proteins_tested", "proteins_at_1uM_or_better"):
         if f.get(key) is not None:
             out[key] = f[key]
+    out["cells"] = form_cells(out)
     return out
 
 
@@ -466,6 +510,7 @@ def activity_view(m: dict, chembl: dict | None = None,
     # sentinel as though it were a phase.
     if m.get("max_phase") is not None:
         a["max_phase"] = m["max_phase"]
+    a["assay_types_line"] = assay_types_line(a["assay_types"])
     a["counts"] = counts_phrase(a) if a["measured"] else ""
     a["strongest"] = strongest_phrase(a)
     a["summary"] = activity_summary(a)
@@ -538,6 +583,37 @@ def verdict_view(v: dict | None) -> dict | None:
             "caveats_beside": caveats_beside(v)}
 
 
+def value_text(value) -> str:
+    """One computed number as a reader sees it. Never str(None)."""
+    return MISSING if value is None else f"{value}"
+
+
+# The structure column as cells: which RDKit numbers it shows, in which order,
+# under which heading. One definition, so a table's headings and its rows cannot
+# drift apart, and so that a page gets labelled strings rather than raw floats to
+# format itself. `cells` is the narrow set the side-by-side table shows -- the
+# same five the terminal's row() prints -- and `all_cells` is every number RDKit
+# computed, for a reader who opens the evidence.
+#
+# Every heading names a property of the structure. None of them is a grade, a
+# band or a score, because combining them into one would be the invented
+# classification this column exists without.
+DRUG_LIKENESS_COLUMNS = (("qed", "QED"), ("mw", "MW"), ("logp", "logP"),
+                         ("lipinski_violations", "Ro5 violations"), ("pains_text", "PAINS"))
+DRUG_LIKENESS_ALL = DRUG_LIKENESS_COLUMNS + (
+    ("hbd", "HBD"), ("hba", "HBA"), ("tpsa", "TPSA"), ("rot_bonds", "rotatable bonds"))
+
+
+def drug_likeness_cells(d: dict, fields=DRUG_LIKENESS_COLUMNS) -> list[dict]:
+    """`fields` as (key, heading, text) cells, each text already a string."""
+    return [{"key": k, "heading": h, "text": value_text(d.get(k))} for k, h in fields]
+
+
+def drug_likeness_columns(fields=DRUG_LIKENESS_COLUMNS) -> list[dict]:
+    """The headings alone, for a table that writes its header row once."""
+    return [{"key": k, "heading": h} for k, h in fields]
+
+
 def drug_likeness_view(d: dict) -> dict:
     """The structure column. Computed locally from the structure, and a separate
     claim from anything measured -- the two are never combined into one number,
@@ -547,7 +623,13 @@ def drug_likeness_view(d: dict) -> dict:
     out["pains"] = list(d.get("pains") or [])
     out["pains_text"] = ", ".join(out["pains"]) or "none"
     out["caveat"] = "computed from structure, RDKit; says nothing about activity"
+    out["cells"] = drug_likeness_cells(out)
+    out["all_cells"] = drug_likeness_cells(out, DRUG_LIKENESS_ALL)
     return out
+
+
+IDENTITY_FIELDS = (("iupac_name", "IUPAC name"), ("inchi_key", "InChIKey"),
+                   ("smiles", "SMILES"))
 
 
 def compound_view(c: dict, proteins: dict[str, dict]) -> dict:
@@ -590,6 +672,12 @@ def compound_view(c: dict, proteins: dict[str, dict]) -> dict:
     for key in ("name", "iupac_name", "inchi_key", "smiles"):
         if c.get(key):
             out[key] = c[key]
+    # The identifiers as labelled rows, so a reader of the page gets the ones
+    # that exist and nothing standing in for the ones that do not: 26 of poppy's
+    # compounds have no `name` at all. A template cannot ask whether a key is
+    # there without deciding something, so the decision is made here.
+    out["identity"] = [{"key": k, "heading": h, "text": out[k]}
+                       for k, h in IDENTITY_FIELDS if k in out]
     if c.get("dropped"):
         out["dropped"] = f"FILTERED OUT before ChEMBL: {c['dropped']}"
     return out
@@ -740,7 +828,13 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
             "measurement is not a human result)",
         ],
     }
-    return [gbif, coconut, filtered, rdkit, chembl, uniprot], filtered
+    blocks = [gbif, coconut, filtered, rdkit, chembl, uniprot]
+    # Only the filter block has rows, and the page asks every block whether it
+    # has any. An absent key would be a page deciding what a block is; an empty
+    # list is this function saying so.
+    for block in blocks:
+        block.setdefault("dropped", [])
+    return blocks, filtered
 
 
 def _ledger(result: dict, live: bool) -> dict:
@@ -794,3 +888,166 @@ def plant_view(result: dict, live: bool = False) -> dict:
         },
         "ledger": _ledger(result, live),
     }
+
+
+# ------------------------------------------------------------------- the page
+# The page's own copy: the labels, headings and notes that only a browser shows.
+#
+# They live here for the same reason every other string does. A template that
+# wrote its own prose would be a second place a claim could be made, and the two
+# readers would be free to disagree -- so the templates hold markup and these
+# names, and nothing a reader can read is written in them. tests/test_app.py
+# enforces that by stripping the tags and the placeholders out of every template
+# and asserting that what is left is whitespace.
+#
+# Nothing here grades, ranks or combines anything. "filter_note" and "no_match"
+# exist because hiding rows is the one thing the page can do that the terminal
+# cannot, and a hidden row must not read as an absent compound.
+PAGE = {
+    "title": "Pharmakon",
+    "tagline": "which of a plant's compounds look like drug candidates, which are already "
+               "drugs, and what each verdict rests on",
+    "footer": "public data: GBIF, COCONUT, ChEMBL, UniProt, PubChem. Nothing on this page was "
+              "computed in the browser.",
+    "all_plants": "all plants",
+
+    "index_title": "PLANTS THAT SHIP WITH A COMMITTED RESULT",
+    "index_note": "each of these renders from a result file committed to this repository; "
+                  "opening one makes no API calls",
+    "index_empty": "no committed result file was found, so there is nothing to show yet -- "
+                   "which is a fact about this checkout, not about any plant",
+
+    "steps_title": "HOW THE ANSWER WAS ASSEMBLED",
+    "dropped_n": "how many",
+    "dropped_reason": "reason",
+    "dropped_examples": "examples",
+
+    "drug_likeness_heading": DRUG_LIKENESS_HEADING,
+    "activity_heading": ACTIVITY_HEADING,
+    "verdict_rules": "WHAT A VERDICT DOES AND DOES NOT SAY",
+    "caveat": "caveat",
+    "because": "because",
+    "no_verdict": "no verdict is recorded for this compound: a gap in this result, and not a "
+                  "finding about the compound",
+    "evidence_toggle": "the evidence underneath",
+
+    "filters": "show only",
+    "filter_note": "a filter hides rows and nothing else: it changes no verdict, and it does "
+                   "not rank anything",
+    "any": "any",
+    "name_filter": "name contains",
+    "no_match": "no row matches this filter. That is a fact about the filter, not about the "
+                "compounds -- clear it to see them again.",
+
+    # The identifiers' own headings are IDENTITY_FIELDS', and a ChEMBL form's
+    # are FORM_FIELDS': they are built into the view beside the values they
+    # label, so that a label and the value under it cannot come apart.
+    "coconut": "COCONUT record",
+
+    "records_title": "cited potency records",
+    "record_pchembl": "pChEMBL",
+    "record_type": "assay type",
+    "record_target": "target",
+    "record_organism": "organism",
+    "record_target_id": "ChEMBL target",
+    "record_form": "via ChEMBL form",
+    "record_proteins": "the proteins behind this record",
+
+    "forms_title": "ChEMBL forms matched",
+    "form_id": "ChEMBL id",
+    "form_no_counts": "ChEMBL did not answer for this form, so it carries no counts",
+
+    "ledger_step": "step",
+    "ledger_database": "database",
+    "ledger_calls": "calls",
+}
+
+# What a committed result file is called when it cannot be rendered. Listed, not
+# hidden: a file silently missing from the list would be the quiet failure the
+# schema guard exists to prevent.
+UNREADABLE_RESULT = "not listed as a plant, because this build cannot render it:"
+NO_SUCH_PLANT = "No committed result for"
+PLANTS_THAT_DO = "The plants that do ship with one:"
+
+
+def page_title(name: str | None = None) -> str:
+    """The browser tab's title. Built here so no template joins two strings."""
+    return PAGE["title"] if not name else f"{PAGE['title']} {DASH} {name}"
+
+
+def unknown_plant(wanted: str, available: list[str]) -> str:
+    """A slug with no committed result, and what does exist.
+
+    Never a dead end: the names that work are in the same sentence as the one
+    that did not, so a reader is never left guessing what to type.
+    """
+    have = ", ".join(available) or "none"
+    return f"{NO_SUCH_PLANT} {wanted!r}. {PLANTS_THAT_DO} {have}"
+
+
+def unreadable_result(message: str) -> str:
+    return f"{UNREADABLE_RESULT} {message}"
+
+
+# What a refused request says, where the web framework's own phrase would be the
+# only thing a reader got. "Not Found" is a status line, not copy: nobody here
+# wrote it, and it tells a reader nothing about this tool.
+REFUSALS = {
+    404: "there is nothing at that address",
+    405: "that is not something this page does",
+}
+DEFAULT_REFUSAL = "this request was refused, and the reason was not recorded"
+
+
+def refusal(status_code: int, detail: str | None = None) -> str:
+    """What to tell a reader about a refused request.
+
+    A detail a route raised is copy from this module and is passed through. A
+    detail the framework filled in from the status phrase is not copy at all, so
+    it is replaced by copy that somebody wrote.
+    """
+    try:
+        phrase = http.HTTPStatus(status_code).phrase
+    except ValueError:
+        phrase = None
+    if detail and detail != phrase:
+        return detail
+    return REFUSALS.get(status_code, DEFAULT_REFUSAL)
+
+
+def result_entry(result: dict) -> dict:
+    """One committed result as the index lists it: what was asked, how many
+    compounds survived the filter, and when the databases answered."""
+    survivors = result["filter"]["survivors"]
+    return {
+        "query": result["query"],
+        "retrieved": result["retrieved"],
+        "survivors": survivors,
+        "text": f"{survivors} compounds survive the filter; "
+                f"databases answered on {result['retrieved']}",
+    }
+
+
+# Which `attrs` a reader may filter rows by, and what to call each one. The
+# headings say what the value means: "measured" is yes where ChEMBL holds records
+# against single proteins, which is tested and is not active.
+FILTERS = (("verdict", "verdict"),
+           ("evidence", "evidence level"),
+           ("measured", "tested against single proteins"),
+           ("pains", "PAINS substructure"))
+
+
+def filter_options(rows: list[dict]) -> list[dict]:
+    """The filter controls, with the values these rows actually hold.
+
+    Taken from the rows rather than written out, so a control can never offer a
+    value no row carries, and the values themselves are `attrs` strings, built
+    above. Sorted, because a control's order is not evidence of anything.
+
+    The key is "options" and not "values": Jinja resolves `thing.values` to
+    dict.values before it looks for an item of that name, so a view model may
+    not hold a key that shadows a dict method.
+    """
+    return [{"key": key, "heading": heading,
+             "options": sorted({r["attrs"][key] for r in rows})}
+            for key, heading in FILTERS]

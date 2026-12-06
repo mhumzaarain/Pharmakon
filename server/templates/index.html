@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block main %}
+{% if error %}
+<p class="refused" role="alert">{{ error }}</p>
+{% endif %}
+<h2>{{ page.index_title }}</h2>
+<p class="note">{{ page.index_note }}</p>
+{% if plants %}
+<ul class="plants">
+{% for p in plants %}
+  <li>
+  {% if p.ok %}
+    <a href="/plant/{{ p.slug }}">{{ p.query }}</a>
+    <span class="meta">{{ p.text }}</span>
+  {% else %}
+    <span class="unreadable">{{ p.slug }}</span>
+    <span class="meta">{{ p.text }}</span>
+  {% endif %}
+  </li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="note">{{ page.index_empty }}</p>
+{% endif %}
+{% endblock %}
