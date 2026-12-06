@@ -246,6 +246,14 @@ the same strings in `server/present.py` — one copy layer, so the two readers
 cannot drift apart. Every row links to a page for that compound. Opening either
 fetches nothing.
 
+It opens with a search box, which resolves a typed name against the plants that
+already have a committed result file here — the scientific name, the genus, the
+species epithet or the slug — and nothing further. That limit is stated beside
+the box, because the curated alias table and the GBIF tiers that would answer a
+common name are not built yet: a typed name matching nothing says what this
+checkout holds and is not evidence about the plant. Submitting the box makes no
+API call either.
+
 ---
 
 ## The chain
