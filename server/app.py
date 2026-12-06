@@ -1,8 +1,16 @@
 """The page: a local FastAPI app that renders one committed result.
 
-    GET /                       the plants a committed result file exists for
-    GET /plant/{slug}           that plant's verdicts, with the evidence underneath
-    GET /plant/{slug}/{id}      one compound of it, and what its verdict rests on
+    GET  /                      the search box, and the plants a result file exists for
+    POST /search                a typed name, resolved against those result files
+    GET  /search                a bookmarked search URL, sent back to the box (303)
+    GET  /plant/{slug}          that plant's verdicts, with the evidence underneath
+    GET  /plant/{slug}/{id}     one compound of it, and what its verdict rests on
+
+The spec's route table names five more. They are phase 3, they need the
+network, and tests/test_app.py holds them in a named DEFERRED set with the spec
+line that defers each: a route that is neither registered here nor declared
+there fails the suite, which is the assertion whose absence let `/` ship with no
+search box at all.
 
 Start it with `uv run uvicorn server.app:app --port 8000`.
 
@@ -29,9 +37,10 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from urllib.parse import parse_qsl
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from jinja2 import StrictUndefined
@@ -39,6 +48,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from server import present
 from server.chain import RESULTS_DIR, SchemaMismatch, load_result, slug
+from server.names import resolve_committed
 
 HERE = Path(__file__).resolve().parent
 
@@ -118,6 +128,65 @@ def _index(request: Request, *, search: dict | None = None, error: str | None = 
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request) -> HTMLResponse:
     return _index(request)
+
+
+def _typed_name(body: bytes) -> str:
+    """The `q` field of a submitted form, read off the request body.
+
+    `request.form()` would be the obvious call and is not used: Starlette asserts
+    `python-multipart` is installed before it looks at the content type, so a
+    one-field form would cost this project a dependency it needs for nothing.
+    `parse_qsl` is the standard library's own reader for the encoding an HTML
+    form posts by default -- `urllib.parse` splits strings and cannot open
+    anything, which is the only property of it this module cares about.
+
+    A body in any other encoding yields no `q`, which reads as nothing typed:
+    that is the honest answer, since nothing was typed that this route could
+    read, and `present.NOTHING_TYPED` says exactly that rather than reporting a
+    search that found nothing.
+    """
+    fields = parse_qsl(body.decode("utf-8", "replace"), keep_blank_values=True)
+    return next((value for name, value in fields if name == "q"), "")
+
+
+@app.post("/search")
+async def search(request: Request) -> Response:
+    """A typed plant name, resolved against the committed results and nothing else.
+
+    The spec's `POST /search` is "a typed name -> tier 1/2/3 resolution". Tiers 2
+    and 3 and the curated alias table are phase 3 and need the network; what is
+    here is the tier that does not, and `names.resolve_committed` is the whole of
+    it. The `await` is for this request's own form body and nothing else: no
+    socket is opened, no chain step is imported, and the result files on disk are
+    the only thing consulted.
+
+    One exact match REDIRECTS, 303, rather than rendering the plant here. The
+    bookmarked URL stays the one the page is served from, and the box does not
+    become a second renderer free to disagree with `/plant/{slug}` about the same
+    committed file.
+
+    Everything else renders this same index, status 200. A name that matched
+    nothing is NOT a 404 and does not go through the refusal handler: the plant
+    may well exist, this build has not run it, and those are different claims --
+    the sentence `present.no_search_match` builds says which one this is.
+    """
+    typed = _typed_name(await request.body())
+    entries = _available()
+    found = resolve_committed(typed, entries)
+    if found["kind"] == "exact" and len(found["matches"]) == 1:
+        return RedirectResponse(present.plant_url(found["matches"][0]["slug"]), status_code=303)
+    return _index(request, search=present.search_view(found, [e["slug"] for e in entries]))
+
+
+@app.get("/search")
+def search_url_reloaded() -> Response:
+    """A bookmarked or reloaded /search, sent back to the box.
+
+    A 405 here would be the framework telling a reader their bookmark is "not
+    something this page does", when what they want -- the search box -- is one
+    redirect away.
+    """
+    return RedirectResponse("/", status_code=303)
 
 
 def _result(name: str) -> dict:
