@@ -241,9 +241,19 @@ def test_the_demoted_row_still_carries_its_family_mark(compound):
                  proteins_at_1uM_or_better=0)
     v = verdict(c, {"CNP0236036": "noscapine (CHEMBL364713)"})
     assert v["verdict"] == "MEASURED, NOT ACTIVE"
-    assert any("noscapine (CHEMBL364713)" in x for x in v["caveats"])
-    # And the demoted signal is beside it, not instead of it.
+    # The literal mark, not a softened restatement of it: the Task 12 review
+    # ruled the hedged wording this branch used to emit a regression, because
+    # "NOT a new lead" is the categorical conclusion and "may be a less active
+    # relative" is not.
+    assert any(x.startswith("NOT a new lead: skeleton family CNP0236036 already contains an "
+                            "approved drug (noscapine (CHEMBL364713)),") for x in v["caveats"])
+    # The weaker reading sits after it, not instead of it.
+    assert any("may be a less active relative of noscapine (CHEMBL364713)" in x
+               for x in v["caveats"])
+    # And the demoted artifact signal is beside both, not instead of either.
     assert any("recorded, not applied;" in x for x in v["caveats"])
+    # Nothing in the three sentences says this compound looked active.
+    assert "looked active" not in " ".join(v["caveats"])
 
 
 def test_top_screening_record_adds_caveat_without_demoting(compound):
@@ -262,11 +272,57 @@ def test_measured_but_weak_is_not_nothing_measured(compound):
 
 
 def test_weak_relative_of_a_drug_notes_the_family(compound):
+    """The mark first, in the words every other verdict uses, then the reading
+    that is specific to a negative result.
+
+    This branch used to word the mark for itself -- "may be a less active
+    relative" -- and that was the only place "NOT a new lead" was missing. The
+    hedged sentence dropped the categorical conclusion a reader needs, that this
+    is not a fresh discovery, so it is now the second caveat and not the mark.
+    """
     c = compound(identifier="CNP0144618.9", proteins_at_1uM_or_better=0)
     v = verdict(c, {"CNP0144618": "morphine (CHEMBL70)"})
     assert v["verdict"] == "MEASURED, NOT ACTIVE"
-    assert any("less active relative" in x and "morphine (CHEMBL70)" in x
-               for x in v["caveats"])
+    # The literal mark, character for character as every other branch emits it.
+    assert v["caveats"][0] == ("NOT a new lead: skeleton family CNP0144618 already contains an "
+                              "approved drug (morphine (CHEMBL70)), so this is a relative of a "
+                              "developed compound, not an untouched one")
+    # And the weaker reading after it, naming the negative result it rests on, so
+    # it cannot be read as the compound having looked active.
+    assert v["caveats"][1] == ("nothing measured here reached 1 uM, so it may be a less active "
+                              "relative of morphine (CHEMBL70)")
+
+
+def test_the_family_mark_is_one_string_on_every_verdict_that_carries_it(compound):
+    """The invariant the comment at the top of verdict() states: a compound whose
+    skeleton family contains an approved drug is marked in the SAME WORDS and the
+    same field, so the mark cannot be stated on one verdict and softened on
+    another. MEASURED, NOT ACTIVE was the one branch where that was false.
+
+    Not a loop over `VERDICTS`: each verdict is reached by the evidence shape
+    that produces it, so a branch cannot pass by never being visited.
+    """
+    skeletons = {"CNP0144618": "morphine (CHEMBL70)"}
+    mark = ("NOT a new lead: skeleton family CNP0144618 already contains an approved drug "
+            "(morphine (CHEMBL70)), so this is a relative of a developed compound, not an "
+            "untouched one")
+    shapes = {
+        # measured, nothing at 1 uM -> MEASURED, NOT ACTIVE
+        "MEASURED, NOT ACTIVE": {"proteins_at_1uM_or_better": 0},
+        # measured and potent, exact match -> MEASURED ACTIVITY, NOT A DRUG
+        "MEASURED ACTIVITY, NOT A DRUG": {"proteins_at_1uM_or_better": 2},
+        # potent with a PAINS substructure -> PROBABLY AN ASSAY ARTIFACT
+        "PROBABLY AN ASSAY ARTIFACT": {"pains": ["catechol_A(92)"],
+                                       "proteins_at_1uM_or_better": 2},
+        # potent, connectivity class only -> SKELETON HAS MEASURED ACTIVITY
+        "SKELETON HAS MEASURED ACTIVITY": {"match": "connectivity class",
+                                           "proteins_at_1uM_or_better": 2,
+                                           "forms": CONNECTIVITY_FORMS},
+    }
+    for expected, over in shapes.items():
+        v = verdict(compound(identifier="CNP0144618.9", **over), skeletons)
+        assert v["verdict"] == expected, over
+        assert mark in v["caveats"], (expected, v["caveats"])
 
 
 def test_tested_without_a_potency_value_is_not_called_measured(compound):
@@ -1023,6 +1079,15 @@ def test_every_poppy_compound_in_a_drug_family_carries_the_mark(poppy):
         text = " ".join([v["headline"]] + v["caveats"])
         assert (family and family in text) or any(f["chembl_id"] in text for f in forms), \
             (c["identifier"], v["verdict"])
+        # And in the SAME WORDS, not a softened version. This clause is Task 12's:
+        # the check above passes on any sentence naming the drug, which is how the
+        # MEASURED, NOT ACTIVE branch's "may be a less active relative of it" went
+        # unnoticed as a replacement for the mark. PRECURSOR TO A KNOWN DRUG is
+        # the one exception, and it is one by design: the family IS its verdict,
+        # stated in the headline, so a caveat repeating it would say it twice.
+        if v["verdict"] != "PRECURSOR TO A KNOWN DRUG":
+            assert any("NOT a new lead" in x for x in v["caveats"]), \
+                (c["identifier"], v["verdict"], v["caveats"])
         marked += 1
     assert (marked, is_the_drug) == (24, 10)
     assert by_source == {"drug_skeletons": 32, "own class": 20, "union": 34}

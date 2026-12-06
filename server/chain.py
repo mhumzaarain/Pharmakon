@@ -1023,17 +1023,35 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                 "headline": f"Measured and not active {DASH} {counts}, none reaching 1 uM: "
                             f"a negative result, not missing data.",
                 "because": because + ["potency values exist but none reaches 1 uM"],
-                # Same source as the mark above, for the same reason: two routes to
-                # one fact is how they come to disagree. No poppy compound differs
-                # between the two sources on this verdict today, so this changes
-                # nothing in the committed file -- it closes the same blind spot.
-                "caveats": caveats + ([f"skeleton family {skeleton} does contain an approved "
-                                       f"drug ({family_drug}), so this may be a "
-                                       f"less active relative of it"] if family_drug else [])
+                # The family mark is the SAME STRING here as on every other verdict
+                # that can carry one -- `not_a_new_lead`, built once above from
+                # _family_drug.
+                #
+                # This branch used to word it for itself: "skeleton family X does
+                # contain an approved drug (Y), so this may be a less active
+                # relative of it". Review of Task 12 ruled that a regression, and
+                # it is right. "NOT a new lead" is load-bearing wording, not a
+                # label: it is the one categorical conclusion a reader needs, that
+                # this is not a fresh discovery. The replacement hedged twice --
+                # "may be", "less active" -- and dropped it, and the mark exists
+                # precisely to survive a row whose own evidence reads encouragingly.
+                # The comment at the top of this function says every verdict
+                # reachable with a drug-family skeleton carries the mark "in the
+                # same words and the same field"; until now this branch was the one
+                # place that was not true.
+                #
+                # The weaker reading is kept, because it IS true of a row that was
+                # measured and not active and it is not true of the others -- but
+                # as a second caveat after the mark, never instead of it. It names
+                # the negative result it rests on, so it cannot be read as the
+                # compound having looked active.
+                "caveats": caveats + not_a_new_lead
+                + ([f"nothing measured here reached 1 uM, so it may be a less active relative "
+                    f"of {family_drug}"] if family_drug else [])
                 # The demoted artifact signal, beside the verdict and not behind a
                 # click. It is gated on `artifact`, which only the rows that used
                 # to carry the artifact verdict can satisfy here, so no existing
-                # MEASURED, NOT ACTIVE row gains a sentence.
+                # MEASURED, NOT ACTIVE row gains an artifact sentence.
                 + [f"recorded, not applied; nothing here reached 1 uM, so there is no apparent "
                    f"activity for it to explain away: {reason}" for reason in artifact]}
 
