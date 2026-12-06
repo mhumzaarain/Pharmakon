@@ -33,6 +33,10 @@
       <span>{{ page.name_filter }}</span>
       <input type="search" id="name-filter" autocomplete="off">
     </label>
+    <label>
+      <span>{{ page.qed_filter }}</span>
+      <input type="number" id="qed-filter" min="0" max="1" step="0.01" autocomplete="off">
+    </label>
   </form>
   <p class="no-match" id="no-match" hidden>{{ page.no_match }}</p>
 
@@ -61,7 +65,7 @@
     <tbody class="compound"
       {% for key, value in v.attrs.items() %} data-{{ key }}="{{ value }}"{% endfor %}>
       <tr class="numbers">
-        <th scope="row" class="name">{{ v.label }}</th>
+        <th scope="row" class="name"><a href="{{ v.page_url }}">{{ v.label }}</a></th>
         <td class="identifier"><a href="{{ v.coconut_url }}">{{ v.identifier }}</a></td>
         {% for c in v.drug_likeness.cells %}
         <td class="number group-structure cell-{{ c.key }}">{{ c.text }}</td>
@@ -130,6 +134,9 @@
 
             {% if v.activity.records %}
             <h4>{{ page.records_title }}</h4>
+            {% if v.activity.records_shown_line %}
+            <p class="note">{{ v.activity.records_shown_line }}</p>
+            {% endif %}
             <ol class="records">
               {% for r in v.activity.records %}
               <li class="record">

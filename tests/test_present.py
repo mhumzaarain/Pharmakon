@@ -490,7 +490,8 @@ def _composed_strings(result: dict) -> list[tuple[str, str]]:
                 (f"{i}.summary", a["summary"]), (f"{i}.counts", a["counts"]),
                 (f"{i}.state", a["state"])]
         out += [(f"{i}.{k}", a[k]) for k in ("records_line", "tested_line", "excluded_line",
-                                             "assay_types_line", "class_range", "match_line")
+                                             "assay_types_line", "class_range", "match_line",
+                                             "records_shown_line")
                 if a[k]]
         out += [(f"{i}.dl.{c['key']}", c["heading"]) for c in r["drug_likeness"]["all_cells"]]
         out += [(f"{i}.form.{c['key']}", c["heading"]) for f in a["forms"] for c in f["cells"]]

@@ -64,6 +64,10 @@ p { margin: 0.35rem 0; }
 .filters select, .filters input { font: inherit; font-size: 0.85rem; padding: 0.15rem 0.25rem;
                                   max-width: 32ch; }
 .no-match { border-left: 4px solid var(--flag); padding: 0.5rem 0.75rem; max-width: 100ch; }
+/* The QED threshold's label is a whole sentence, because a filter that reads a
+   number has to say what it does with a compound that has none. It wraps instead
+   of stretching the row of controls. */
+.filters label { max-width: 48ch; }
 
 table { border-collapse: collapse; width: 100%; }
 .rows { font-size: 0.85rem; }
@@ -118,6 +122,20 @@ tr.verdict td { padding: 0 0.5rem 0.75rem 0.5rem; }
 .because { max-width: 110ch; font-size: 0.9rem; }
 .because .label { color: var(--quiet); font-size: 0.75rem; letter-spacing: 0.06em;
                   text-transform: uppercase; }
+
+/* ------------------------------------------------- one compound on its own page */
+/* The same two tints as the table's column groups, for the same reason: the
+   structure numbers and the measured ones are separate claims, and a reader who
+   arrived here from a link has not seen the table's seam between them. */
+.one-compound { max-width: 130ch; }
+.one-compound dl { display: grid; grid-template-columns: max-content minmax(0, 1fr);
+                   gap: 0.1rem 0.75rem; margin: 0.25rem 0 0.5rem; max-width: 110ch; }
+.one-compound dt { color: var(--quiet); font-size: 0.8rem; }
+.one-compound dd { margin: 0; }
+.one-compound section.group-structure, .one-compound section.group-measured {
+  padding: 0.75rem 1rem; border-left: 3px solid var(--rule);
+}
+.one-compound h3 { font-size: 0.85rem; letter-spacing: 0.04em; color: var(--quiet); }
 
 /* ------------------------------------------------------------ steps and ledger */
 .dropped, .calls { font-size: 0.85rem; max-width: 140ch; }

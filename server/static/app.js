@@ -9,6 +9,15 @@
  * file may never grow into, because nothing would catch it drifting from the
  * Python.
  *
+ * What it does to a row is `hidden`, and nothing else. It does not reorder the
+ * rows, it does not count the survivors into the page, and it reads only the
+ * data- attributes present.compound_view put there, each of which is a string
+ * that same module already wrote into the row a reader is looking at. The one
+ * number it handles is the QED threshold: reading data-qed with parseFloat is a
+ * comparison against what the cell already says, not a second formatting of it,
+ * and a row whose QED is absent parses as NaN and fails the comparison -- it is
+ * hidden by the filter, which the filter's own label says it will be.
+ *
  * It is also optional: with JavaScript off, every row is already visible and
  * every verdict already rendered. The filters just stop responding.
  */
@@ -22,6 +31,7 @@
   var groups = Array.prototype.slice.call(table.querySelectorAll("tbody.compound"));
   var selects = Array.prototype.slice.call(filters.querySelectorAll("select[data-filter]"));
   var nameInput = document.getElementById("name-filter");
+  var qedInput = document.getElementById("qed-filter");
   var noMatch = document.getElementById("no-match");
 
   function nameOf(group) {
@@ -29,10 +39,11 @@
     return cell ? cell.textContent.toLowerCase() : "";
   }
 
-  function matches(group, wanted, needle) {
+  function matches(group, wanted, needle, floor) {
     for (var i = 0; i < wanted.length; i += 1) {
       if (group.dataset[wanted[i][0]] !== wanted[i][1]) { return false; }
     }
+    if (!isNaN(floor) && !(parseFloat(group.dataset.qed) >= floor)) { return false; }
     return needle === "" || nameOf(group).indexOf(needle) !== -1;
   }
 
@@ -42,9 +53,10 @@
       if (select.value !== "") { wanted.push([select.dataset.filter, select.value]); }
     });
     var needle = nameInput ? nameInput.value.trim().toLowerCase() : "";
+    var floor = qedInput ? parseFloat(qedInput.value) : NaN;
     var shown = 0;
     groups.forEach(function (group) {
-      var ok = matches(group, wanted, needle);
+      var ok = matches(group, wanted, needle, floor);
       group.hidden = !ok;
       if (ok) { shown += 1; }
     });
@@ -53,5 +65,6 @@
 
   selects.forEach(function (select) { select.addEventListener("change", apply); });
   if (nameInput) { nameInput.addEventListener("input", apply); }
+  if (qedInput) { qedInput.addEventListener("input", apply); }
   apply();
 }());

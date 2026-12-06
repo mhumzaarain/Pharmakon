@@ -28,7 +28,7 @@ import socket
 import urllib.request
 
 import pytest
-from conftest import c_with_state
+from conftest import c_with_state, find
 from fastapi.templating import Jinja2Templates
 from fastapi.testclient import TestClient
 from jinja2 import StrictUndefined
@@ -49,9 +49,21 @@ APP_CSS = ROOT / "server" / "static" / "app.css"
 
 POPPY = "/plant/papaver-somniferum"
 SURVIVORS = 259          # rows the committed result renders; the file is frozen
+HELD = 366               # every compound in it, the 107 the local filter dropped included
 WITH_CAVEATS = 94        # of those rows, the ones carrying a caveat beside the verdict
 FAMILY_MARKED = 16       # marked because their skeleton family contains an approved drug
 STRONG_AND_MARKED = 4    # of those, the ones whose own measured evidence is strong anyway
+
+# Four compounds whose pages are what Task 10 is for, each carrying a different
+# shape of evidence. The ids are the frozen file's own.
+MORPHINE = "CNP0144618.2"       # exact match, approved drug, 10 cited records of 19 proteins
+SKELETON = "CNP0144618.5"       # connectivity class: six ChEMBL forms and a range
+PAPAVERINE = "CNP0102713.0"     # measured, strongest value a screening readout
+FILTERED_OUT = "CNP0138044.0"   # dropped before ChEMBL: never looked up, not "no data"
+
+
+def compound_url(identifier: str) -> str:
+    return f"{POPPY}/{identifier}"
 
 
 def as_rendered(text: str) -> str:
@@ -531,22 +543,23 @@ def test_the_page_carries_every_piece_of_its_honesty_furniture(page):
     assert _absent(page) == []
 
 
-def _page_with_template_edited(tmp_path, monkeypatch, old: str, new: str) -> str:
-    """The real route and the real view, with one edit to plant.html.
+def _page_with_template_edited(tmp_path, monkeypatch, old: str, new: str,
+                               template: str = "plant.html", url: str = POPPY) -> str:
+    """The real route and the real view, with one edit to one template.
 
     The templates are copied so the repository's own are never touched, and the
     app's `templates` is swapped for one reading the copy.
     """
     directory = tmp_path / "templates"
     shutil.copytree(TEMPLATE_DIR, directory, dirs_exist_ok=True)
-    target = directory / "plant.html"
+    target = directory / template
     source = target.read_text("utf-8")
-    assert old in source, f"plant.html no longer contains {old!r}"
+    assert old in source, f"{template} no longer contains {old!r}"
     target.write_text(source.replace(old, new), "utf-8")
     mutated = Jinja2Templates(directory=directory)
     mutated.env.undefined = StrictUndefined
     monkeypatch.setattr("server.app.templates", mutated)
-    response = client.get(POPPY)
+    response = client.get(url)
     assert response.status_code == 200
     return response.text
 
@@ -802,3 +815,336 @@ def test_a_row_without_a_verdict_says_so_rather_than_showing_an_empty_cell(
     result["verdict_tally"] = {}
     text = _serve(monkeypatch, tmp_path, result)
     assert present.PAGE["no_verdict"] in text
+
+
+# ------------------------------------- the evidence on click, one compound deep
+# What Task 10 adds to the page: a page per compound, and controls that hide
+# rows. Both are places an honest tool is easy to make dishonest -- a disclosure
+# that shows ten records out of hundreds without saying so, and a filter that
+# quietly becomes a ranking -- so the tests below are about those two failures
+# and not about the markup.
+CITED_RECORDS = 431     # cited potency records across all 259 rows, one per protein
+ROWS_WITH_RECORDS = 92  # the rows that cite any
+CAPPED = 22             # rows showing the maximum of ten
+CAPPED_AND_HIDING = 18  # of those, the ones that really do hold more than ten
+
+
+@pytest.fixture(scope="session")
+def morphine_page():
+    """One compound's own page, rendered once. The exact match, the approved
+    drug, and the longest record list in the data."""
+    r = client.get(compound_url(MORPHINE))
+    assert r.status_code == 200
+    return r.text
+
+
+def _outside_details(html: str) -> str:
+    """What a reader of this page sees before clicking anything."""
+    stripped = re.sub(r"<details.*?</details>", "", html, flags=re.DOTALL)
+    assert "<details" in html and "<details" not in stripped
+    return stripped
+
+
+def test_compound_page_shows_the_evidence_behind_the_verdict(morphine_page):
+    """The verdict says "approved drug ... strongest pChEMBL 9.85". The page it
+    links to has to show the record that is: the ChEMBL form it came through, the
+    protein it was measured against, and the number itself."""
+    for expected in ["CHEMBL70", "P35372", "Mu-type opioid receptor", "9.85"]:
+        assert expected in morphine_page
+
+
+def test_connectivity_class_page_shows_every_form_and_the_range(poppy):
+    """A skeleton verdict is about a connectivity class, so its page shows every
+    ChEMBL form in that class and the span across them -- a range, never one
+    compound's potency."""
+    r = client.get(compound_url(SKELETON))
+    assert r.status_code == 200
+    assert "6 ChEMBL forms" in r.text
+    assert "range" in r.text.lower()
+    assert "CHEMBL409938" in r.text and "CHEMBL70" in r.text
+    forms = present.compound_view(find(poppy, SKELETON), poppy["proteins"])["activity"]["forms"]
+    assert len(forms) == 6
+    for f in forms:
+        assert f["chembl_id"] in r.text
+    # "this skeleton has", never "this compound has": the claim stays at the
+    # level the evidence was matched at.
+    assert "the skeleton has measured activity" in r.text.lower()
+
+
+def test_compound_page_justifies_the_verdict_from_committed_data():
+    """The governing schema rule, as a test: everything the verdict was computed
+    from is in the result file, so the page can show the working without asking
+    anybody anything."""
+    r = client.get(compound_url(PAPAVERINE))
+    assert r.status_code == 200
+    assert "single-protein targets" in r.text
+    assert "screening" in r.text.lower()
+    # And the two claims stay apart: the strongest value is a screening readout,
+    # which the caveat says in so many words rather than leaving it in a tally.
+    assert "screening &#39;Potency&#39; readout" in r.text
+
+
+def test_unknown_compound_id_is_a_404():
+    r = client.get(compound_url("CNP0000000.0"))
+    assert r.status_code == 404
+    # Names what does exist, as the unknown-plant refusal does: how many
+    # compounds this result holds, and where they are listed.
+    assert "CNP0000000.0" in r.text and f"{HELD} compounds" in r.text
+    assert "Traceback" not in r.text
+
+
+def test_an_unknown_plant_is_still_a_404_with_a_compound_on_the_end():
+    r = client.get("/plant/does-not-exist/CNP0144618.2")
+    assert r.status_code == 404
+    assert "papaver-somniferum" in r.text
+
+
+def test_a_compound_page_renders_with_every_way_out_of_the_process_sabotaged(monkeypatch):
+    """The same guarantee as the plant page: clicking through to the evidence
+    reads the file already on disk and cannot ask a database anything."""
+    def refuse(*a, **k):
+        raise AssertionError("rendering a committed result must not touch the network")
+
+    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+    monkeypatch.setattr(urllib.request, "urlopen", refuse)
+    monkeypatch.setattr(urllib.request.OpenerDirector, "open", refuse)
+    monkeypatch.setattr(http.client.HTTPConnection, "connect", refuse)
+    monkeypatch.setattr(http.client.HTTPSConnection, "connect", refuse)
+    r = client.get(compound_url(MORPHINE))
+    assert r.status_code == 200 and "CHEMBL70" in r.text
+
+
+def test_every_row_links_to_that_compound_s_own_page(poppy, page):
+    """The click-through: every row, not the interesting ones, and the address is
+    present.compound_url's -- no template joins a slug to an identifier."""
+    view = present.plant_view(poppy, plant="papaver-somniferum")
+    links = re.findall(r'<th scope="row" class="name"><a href="([^"]*)">', page)
+    assert len(links) == SURVIVORS
+    assert links == [v["page_url"] for v in view["rows"]]
+    assert f'href="{compound_url(MORPHINE)}"' in page
+    assert client.get(links[0]).status_code == 200
+
+
+def test_a_compound_the_filter_dropped_is_reachable_and_says_it_was_never_asked_about(poppy):
+    """107 of the 366 never reached ChEMBL. A page that 404'd on one would be
+    this tool hiding its own filtering; a page that showed "-" where ChEMBL's
+    phase goes would be claiming ChEMBL answered."""
+    r = client.get(compound_url(FILTERED_OUT))
+    assert r.status_code == 200
+    assert present.STATE_FILTERED_OUT in r.text
+    assert find(poppy, FILTERED_OUT)["dropped"] in r.text
+    # None of the other three kinds of nothing, and no phase at all.
+    assert "No data, which is not the same as no activity" not in r.text
+    assert "DID NOT ANSWER" not in r.text
+    assert present.PAGE["phase"] not in r.text
+    assert present.PAGE["no_verdict"] in r.text
+
+
+# ---------------------------------- a disclosure that shows a subset says so
+def test_the_compound_page_says_how_much_of_the_evidence_it_is_showing(poppy, morphine_page):
+    """Ten cited records under a heading read as all of them. Morphine's ten are
+    ten of 19 proteins carrying a potency value, out of 584 records on single
+    proteins, and the page says both numbers beside the ten."""
+    a = present.compound_view(find(poppy, MORPHINE), poppy["proteins"])["activity"]
+    assert morphine_page.count('<li class="record">') == len(a["records"]) == 10
+    assert a["proteins_with_potency"] == 19 and a["records_single_protein"] == 584
+    assert as_rendered(a["records_shown_line"]) in morphine_page
+    for stated in ("each of 10 proteins", "19 proteins carry a potency value",
+                   "584 records exist"):
+        assert stated in a["records_shown_line"]
+
+
+def test_no_record_list_on_the_plant_page_looks_more_complete_than_it_is(poppy, page):
+    """Every row that cites a record, not the capped ones: a line that appeared
+    only where something was hidden would make its own absence the signal, and a
+    reader cannot see an absence."""
+    view = present.plant_view(poppy)
+    blocks = page.split('<tbody class="compound"')[1:]
+    assert len(blocks) == SURVIVORS
+    cited = 0
+    for v, block in zip(view["rows"], blocks):
+        records = v["activity"]["records"]
+        assert block.count('<li class="record">') == len(records)
+        cited += len(records)
+        if records:
+            line = v["activity"]["records_shown_line"]
+            assert as_rendered(line) in block
+            assert f"each of {len(records)} protein" in line
+        else:
+            assert v["activity"]["records_shown_line"] is None
+    assert cited == CITED_RECORDS
+    assert sum(1 for v in view["rows"] if v["activity"]["records"]) == ROWS_WITH_RECORDS
+    capped = [v for v in view["rows"] if len(v["activity"]["records"]) == 10]
+    assert len(capped) == CAPPED
+    hiding = [v for v in capped if v["activity"]["proteins_with_potency"] > 10]
+    assert len(hiding) == CAPPED_AND_HIDING
+
+
+def test_a_disclosure_with_no_counts_behind_it_states_nothing(activity):
+    """The two ChEMBL DID NOT ANSWER states carry no counts at all, so there is
+    nothing to disclose and nothing is said: a zero here would be a count we
+    never made."""
+    outage = present.activity_view(
+        {"state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
+         "evidence_level": None, "forms": []})
+    assert outage["records"] == [] and outage["records_shown_line"] is None
+    # And where counts exist, the line counts what the view actually holds.
+    measured = present.activity_view(activity(proteins_with_potency=7,
+                                              records_single_protein=40))
+    assert measured["records_shown_line"] == (
+        "showing the strongest record for each of 1 protein; 7 proteins carry a potency "
+        "value, and 40 records exist on single-protein targets in all")
+
+
+# ------------------------------------- the compound page's own honesty furniture
+REQUIRED_ON_A_COMPOUND_PAGE = (
+    ("provenance", present.FILE_SOURCE),
+    ("which result this is", present.one_of_plant("Papaver somniferum")),
+    ("verdict preamble", present.VERDICT_PREAMBLE),
+    ("drug-likeness heading", present.DRUG_LIKENESS_HEADING),
+    ("measured-activity heading", present.ACTIVITY_HEADING),
+    ("phase legend", present.PHASE_NOTE),
+)
+CARRIED_BY_ON_A_COMPOUND = {
+    "provenance": '    <p class="note">{{ view.header.provenance }}</p>\n',
+    "which result this is": '    <p class="note">{{ view.plant.note }}</p>\n',
+    "verdict preamble": "    <p>{{ view.verdicts.paragraph }}</p>\n",
+    "drug-likeness heading": "    <h2>{{ page.drug_likeness_heading }}</h2>\n",
+    "measured-activity heading": "    <h2>{{ page.activity_heading }}</h2>\n",
+    "phase legend": '    <p class="note">{{ view.phase_note }}</p>\n',
+}
+
+
+def _absent_on_a_compound_page(html: str) -> list[str]:
+    return [name for name, text in REQUIRED_ON_A_COMPOUND_PAGE if as_rendered(text) not in html]
+
+
+def test_a_compound_page_carries_every_piece_of_its_honesty_furniture(morphine_page):
+    """A compound read on its own page has none of the table's context around it:
+    no provenance line above it, no legend under the phase, and nothing saying
+    what a verdict does not claim. So it carries its own, and they are the plant
+    page's own words."""
+    assert _absent_on_a_compound_page(morphine_page) == []
+
+
+@pytest.mark.parametrize("name", list(CARRIED_BY_ON_A_COMPOUND))
+def test_deleting_any_piece_of_the_compound_page_s_furniture_is_caught(
+        tmp_path, monkeypatch, name):
+    html = _page_with_template_edited(tmp_path, monkeypatch, CARRIED_BY_ON_A_COMPOUND[name], "",
+                                      template="compound.html", url=compound_url(MORPHINE))
+    assert _absent_on_a_compound_page(html) == [name]
+
+
+def test_the_two_columns_are_still_two_on_a_compound_page(morphine_page):
+    """Drug-likeness and measured activity, under their own headings, with no
+    third figure made out of both."""
+    assert re.search(r'(data-|class=")[^"]*(score|band|grade|rank)', morphine_page) is None
+    assert "QED" in morphine_page and "pChEMBL" in morphine_page
+
+
+@pytest.mark.parametrize("identifier", [SKELETON, PAPAVERINE])
+def test_a_compound_page_keeps_its_caveats_beside_the_verdict(poppy, identifier):
+    """The same rule as the table, on the page the table links to: a caveat
+    qualifies the verdict, so deleting every <details> may not take one with it.
+    Records and proteins are evidence, and those may sit underneath."""
+    v = present.compound_view(find(poppy, identifier), poppy["proteins"])["verdict"]
+    assert v["caveats_beside"]
+    outside = _outside_details(client.get(compound_url(identifier)).text)
+    assert as_rendered(v["headline"]) in outside
+    for caveat in v["caveats_beside"]:
+        assert as_rendered(caveat) in outside
+    for because in v["because"]:
+        assert as_rendered(because) in outside
+
+
+# ------------------------------------------- a filter hides rows and nothing else
+# 20 and 10 are the brief's two checks, and they are the verdict tally's own
+# numbers: filtering to a verdict leaves exactly the rows that already carried
+# it, because hiding is all the filter does.
+FILTER_LEAVES = {"PROBABLY AN ASSAY ARTIFACT": 20, "APPROVED DRUG": 10}
+
+
+def test_the_attributes_a_filter_reads_are_exactly_the_ones_present_wrote(poppy, page):
+    """The filter compares `data-` attributes, so what it can possibly do is
+    bounded by what those attributes are. Read back off the rendered markup,
+    attribute for attribute, all 259 rows."""
+    view = present.plant_view(poppy)
+    tags = re.findall(r'<tbody class="compound"((?:\s+data-[\w-]+="[^"]*")+)>', page)
+    assert len(tags) == SURVIVORS
+    rows = [dict(re.findall(r'data-([\w-]+)="([^"]*)"', tag)) for tag in tags]
+    assert rows == [v["attrs"] for v in view["rows"]]
+
+
+@pytest.mark.parametrize("verdict,left", sorted(FILTER_LEAVES.items()))
+def test_filtering_to_one_verdict_leaves_the_rows_that_already_carried_it(poppy, page,
+                                                                          verdict, left):
+    rows = [dict(re.findall(r'data-([\w-]+)="([^"]*)"', tag))
+            for tag in re.findall(r'<tbody class="compound"((?:\s+data-[\w-]+="[^"]*")+)>', page)]
+    kept = [r for r in rows if r["verdict"] == verdict]
+    assert len(kept) == left == poppy["verdict_tally"][verdict]
+    # Nothing is computed to get there: the rows left are a subset of the rows
+    # rendered, in the order they were rendered.
+    assert kept == [r for r in rows if r in kept]
+
+
+def test_no_filter_control_offers_a_value_no_row_carries(poppy, page):
+    """A control offering a value nothing matches would send a reader to an empty
+    table and tell them nothing about why. The options are the rows' own
+    `attrs` values, taken from the rows."""
+    held: dict[str, set] = {}
+    for v in present.plant_view(poppy)["rows"]:
+        for key, value in v["attrs"].items():
+            held.setdefault(key, set()).add(value)
+    controls = re.findall(r'<select data-filter="([^"]*)">(.*?)</select>', page, flags=re.DOTALL)
+    assert {key for key, _options in controls} == {key for key, _heading in present.FILTERS}
+    for key, options in controls:
+        offered = set(re.findall(r'<option value="([^"]*)">', options))
+        assert "" in offered                       # "any", which filters nothing
+        assert offered - {""} == held[key]
+
+
+def test_the_qed_the_threshold_compares_is_the_number_in_the_cell(page):
+    """The one filter that reads a number rather than matching a string. It reads
+    `data-qed`, which is present.qed_text's own two decimals -- the same string
+    the cell shows, so the threshold cannot disagree with what a reader sees."""
+    pairs = re.findall(r'data-qed="([^"]*)".*?'
+                       r'<td class="number group-structure cell-qed">([^<]*)</td>',
+                       page, flags=re.DOTALL)
+    assert len(pairs) == SURVIVORS
+    assert all(attribute == cell for attribute, cell in pairs)
+    assert all(re.fullmatch(r"\d\.\d\d", a) or a == present.MISSING for a, _c in pairs)
+    assert 'id="qed-filter"' in page
+    assert as_rendered(present.PAGE["qed_filter"]) in page
+
+
+def test_the_threshold_control_says_what_it_does_with_a_compound_that_has_no_qed():
+    """Hiding a row is not a judgment about it, and a reader has to be told which
+    of the two is happening: a missing QED parses as NaN and fails the
+    comparison, so the label says the row is hidden and not judged."""
+    assert "hidden by this filter, not judged by it" in present.PAGE["qed_filter"]
+
+
+def test_the_script_assigns_nothing_but_hidden_and_reads_only_data_attributes():
+    """The whole job, as the one property it writes. A second implementation of
+    the verdict rules would have to write something a reader can read, and this
+    file writes `hidden`."""
+    source = _without_comments(APP_JS.read_text("utf-8"))
+    assert set(re.findall(r"\.(\w+)\s*=[^=]", source)) == {"hidden"}
+    # The named attributes it reads: a select's own key, and the one number it
+    # compares. Every other read goes through dataset[...] with a key that came
+    # out of a control the server rendered.
+    assert set(re.findall(r"dataset\.(\w+)", source)) == {"filter", "qed"}
+    # Nothing sorts, nothing counts into the page, nothing scores.
+    for forbidden in ("sort", "reverse", "score", "rank", "grade"):
+        assert forbidden not in source
+
+
+def test_an_empty_filter_is_a_fact_about_the_filter_and_says_so_in_the_markup(page):
+    """The line is rendered by the server, hidden, before any filtering happens:
+    the script unhides a sentence present.py wrote and never writes one. And the
+    sentence is about the filter -- a page that said "no compounds" there would
+    be reporting an absence that does not exist."""
+    assert '<p class="no-match" id="no-match" hidden>' in page
+    assert as_rendered(present.PAGE["no_match"]) in page
+    assert "fact about the filter, not about the compounds" in present.PAGE["no_match"]
+    assert "clear it to see them again" in present.PAGE["no_match"]

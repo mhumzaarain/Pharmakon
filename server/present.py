@@ -51,6 +51,13 @@ NO_NAME = "(no name)"
 COCONUT_COMPOUND = "https://coconut.naturalproducts.net/compounds/{identifier}"
 CHEMBL_COMPOUND = "https://www.ebi.ac.uk/chembl/explore/compound/{chembl_id}"
 
+# This site's own two addresses. A URL is a composed string like any other, so
+# it is composed here: a template joining a slug to an identifier would be a
+# second place a link could be built, and the template guard would have to allow
+# string arithmetic to let it happen at all.
+PLANT_PAGE = "/plant/{plant}"
+COMPOUND_PAGE = "/plant/{plant}/{identifier}"
+
 # ChEMBL's standard_type for a screening readout: the value measured_activity()
 # classifies records by, and the word printed beside such a record. One
 # definition, which chain.py imports as chain.SCREENING_TYPE -- a screening
@@ -489,6 +496,21 @@ def chembl_url(chembl_id: str) -> str:
     return CHEMBL_COMPOUND.format(chembl_id=chembl_id)
 
 
+def plant_url(plant: str) -> str:
+    return PLANT_PAGE.format(plant=plant)
+
+
+def compound_url(plant: str, identifier: str) -> str:
+    """One compound's own page, under the plant whose result holds it.
+
+    `plant` is the slug the request came in on, not a name slugified here: the
+    page a reader is already looking at is the only honest parent for this link,
+    and re-deriving it from `result["query"]` would be a second answer to a
+    question the request has already settled.
+    """
+    return COMPOUND_PAGE.format(plant=plant, identifier=identifier)
+
+
 def protein_view(accession: str, p: dict | None) -> dict:
     """One protein a record was measured against, or the fact that UniProt did
     not return it -- which is a gap in the citation, not a silent omission."""
@@ -596,6 +618,34 @@ COUNT_KEYS = ("records_all", "records_single_protein", "proteins_tested",
               "proteins_with_potency", "proteins_at_1uM_or_better")
 
 
+def records_shown_line(a: dict) -> str | None:
+    """How much of the evidence a reader is actually looking at.
+
+    `best` is the ten strongest records, one per protein (chain.measured_activity
+    keeps `ranked[:10]`), and ten cited records under a heading read as all of
+    them unless the page says what they are ten of. Morphine's ten are ten of 19
+    proteins carrying a potency value, drawn from 584 records on single-protein
+    targets: a number that looks complete and is not is the defect this whole
+    tool is written against, so the disclosure carries both of the counts a
+    reader needs in order to see the shape of what is not shown.
+
+    Both counts always, even where nothing is being left out: a line that
+    appeared only when records were hidden would make its own absence the signal,
+    and a reader cannot see an absence.
+
+    None where there is nothing to disclose -- no cited records, or no counts
+    made at all (the two ChEMBL DID NOT ANSWER states), where any number here
+    would be one we never counted.
+    """
+    shown = len(a["records"])
+    if not shown or "proteins_with_potency" not in a or "records_single_protein" not in a:
+        return None
+    return (f"showing the strongest record for each of {agree(shown, 'protein')}; "
+            f"{agree(a['proteins_with_potency'], 'protein', 'carry')} a potency value, and "
+            f"{agree(a['records_single_protein'], 'record', 'exist')} on single-protein "
+            f"targets in all")
+
+
 def activity_view(m: dict, chembl: dict | None = None,
                   proteins: dict[str, dict] | None = None) -> dict:
     """The measured-activity column for one compound.
@@ -652,6 +702,10 @@ def activity_view(m: dict, chembl: dict | None = None,
         a["excluded_target_types"] = dict(m.get("excluded_target_types") or {})
         a["excluded_line"] = (f"excluded from all counts: "
                               f"{counts_prose(a['excluded_target_types'])}")
+    # Last, because it counts the records this view ended up holding and the
+    # counts it was given, which is exactly what a reader is being shown against
+    # what exists.
+    a["records_shown_line"] = records_shown_line(a)
     return a
 
 
@@ -781,13 +835,18 @@ IDENTITY_FIELDS = (("iupac_name", "IUPAC name"), ("inchi_key", "InChIKey"),
                    ("smiles", "SMILES"))
 
 
-def compound_view(c: dict, proteins: dict[str, dict]) -> dict:
+def compound_view(c: dict, proteins: dict[str, dict], plant: str | None = None) -> dict:
     """Everything either reader shows about one compound, as semantic strings.
 
     Unpadded and never truncated. The terminal clips the name to its 24-character
     column when it prints; a name clipped here would be data loss, and the page
     would show the clipped string -- one real name in this data is 357
     characters.
+
+    `plant` is the slug of the page this compound is being shown on, where there
+    is one: given it, the view carries `page_url`, the address of this compound's
+    own page. The terminal passes nothing and gets no link, which is why the key
+    is absent rather than empty -- a link to nowhere is worse than no link.
     """
     m = c.get("activity") or {"state": STATE_FILTERED_OUT}
     d = c.get("drug_likeness") or {}
@@ -818,6 +877,8 @@ def compound_view(c: dict, proteins: dict[str, dict]) -> dict:
             "measured": "yes" if m["state"] == "measured" else "no",
         },
     }
+    if plant:
+        out["page_url"] = compound_url(plant, c["identifier"])
     for key in ("name", "iupac_name", "inchi_key", "smiles"):
         if c.get(key):
             out[key] = c[key]
@@ -1001,26 +1062,38 @@ def _ledger(result: dict, live: bool) -> dict:
     }
 
 
-def plant_view(result: dict, live: bool = False) -> dict:
+def _header(result: dict, live: bool) -> dict:
+    """What was asked, and where the answers came from.
+
+    One definition for both pages: the compound page is as capable of implying a
+    live call that did not happen as the plant page is, and two copies of this
+    sentence would be two chances for one of them to stop being true.
+    """
+    source = LIVE_SOURCE if live else FILE_SOURCE
+    return {
+        "query": result["query"],
+        "retrieved": result["retrieved"],
+        "source": source,
+        "provenance": f"{source}   (databases answered on {result['retrieved']})",
+    }
+
+
+def plant_view(result: dict, live: bool = False, plant: str | None = None) -> dict:
     """Everything either reader shows about one plant's result.
 
     `rows` holds one `compound_view` per survivor, in the terminal's own order
     (see `sort_key`). `live` only changes what the view says about provenance:
     where the answers came from is part of the result, so neither reader may
-    imply a live call that did not happen.
+    imply a live call that did not happen. `plant` is the slug the page is served
+    at, which is what gives each row a link to its own page; the terminal passes
+    none and gets none.
     """
     steps, filtered = _steps(result)
     survivors = [c for c in result["compounds"] if "dropped" not in c]
     proteins = result.get("proteins") or {}
-    rows = [compound_view(c, proteins) for c in sorted(survivors, key=sort_key)]
-    source = LIVE_SOURCE if live else FILE_SOURCE
+    rows = [compound_view(c, proteins, plant) for c in sorted(survivors, key=sort_key)]
     return {
-        "header": {
-            "query": result["query"],
-            "retrieved": result["retrieved"],
-            "source": source,
-            "provenance": f"{source}   (databases answered on {result['retrieved']})",
-        },
+        "header": _header(result, live),
         "steps": steps,
         "filtered": filtered,
         "table": {"title": TABLE_TITLE, "columns": COLUMNS},
@@ -1038,6 +1111,39 @@ def plant_view(result: dict, live: bool = False) -> dict:
                            f"{counts_prose(result['verdict_tally'], separator='; ')}"),
         },
         "ledger": _ledger(result, live),
+    }
+
+
+def compound_page_view(result: dict, c: dict, plant: str, live: bool = False) -> dict:
+    """Everything the page for ONE compound shows.
+
+    The same `compound_view` the table row is built from, so the two cannot
+    disagree about the compound they are both about, with the furniture a page
+    showing a verdict on its own needs around it: where the answers came from,
+    what a verdict does and does not say, what a starred phase means, and the way
+    back to the plant whose result this is. None of it is new copy -- every
+    string here is the one the plant page already shows.
+
+    `verdicts` carries the preamble alone and no tally: a tally across 259
+    survivors is a fact about the plant, and on a page about one compound it
+    would read as a fact about this one.
+    """
+    compound = compound_view(c, result.get("proteins") or {}, plant)
+    return {
+        "header": _header(result, live),
+        "plant": {
+            "query": result["query"],
+            "url": plant_url(plant),
+            "note": one_of_plant(result["query"]),
+        },
+        "compound": compound,
+        # Lifted out of the compound view because it is there only for a compound
+        # the local filter dropped, and a template may not ask whether a key
+        # exists: absent, and this page would render nothing where the one fact
+        # about such a compound belongs.
+        "dropped": compound.get("dropped"),
+        "phase_note": PHASE_NOTE,
+        "verdicts": {"preamble": list(VERDICT_PREAMBLE_LINES), "paragraph": VERDICT_PREAMBLE},
     }
 
 
@@ -1087,6 +1193,12 @@ PAGE = {
                    "not rank anything",
     "any": "any",
     "name_filter": "name contains",
+    # The one filter that reads a number rather than matching a string, so it is
+    # the one that has to say what it does with a compound that has no number:
+    # hiding a row is not a judgment about it, and a reader has to be told which
+    # of the two is happening.
+    "qed_filter": "QED at least (a compound with no QED computed is hidden by this filter, "
+                  "not judged by it)",
     "no_match": "no row matches this filter. That is a fact about the filter, not about the "
                 "compounds -- clear it to see them again.",
 
@@ -1094,6 +1206,17 @@ PAGE = {
     # are FORM_FIELDS': they are built into the view beside the values they
     # label, so that a label and the value under it cannot come apart.
     "coconut": "COCONUT record",
+
+    # The compound page's own labels. Its two column headings, its verdict
+    # section and every sentence about the compound are the plant page's own,
+    # reused rather than reworded: a compound read on its own page and the same
+    # compound read in the table are one claim, and two wordings would be two.
+    # These three are what only that page needs -- the way back, the label on a
+    # value the table shows in a column of its own, and what is under the toggle
+    # there, which is the records and the proteins and not the whole evidence.
+    "this_plant": "every compound for this plant",
+    "phase": "ChEMBL development phase",
+    "compound_evidence": "the records and the proteins behind them",
 
     "records_title": "cited potency records",
     "record_pchembl": "pChEMBL",
@@ -1119,6 +1242,12 @@ PAGE = {
 UNREADABLE_RESULT = "not listed as a plant, because this build cannot render it:"
 NO_SUCH_PLANT = "No committed result for"
 PLANTS_THAT_DO = "The plants that do ship with one:"
+NO_SUCH_COMPOUND = "No compound with the identifier"
+# Not "every compound is linked": the plant page lists the survivors, and the
+# ones the local filter dropped are named there without being linked. A refusal
+# that overstated where to look would be the same defect as a page that did.
+COMPOUNDS_THAT_DO = ("The compounds that survive the filter are each linked from the plant's "
+                     "own page.")
 # The same fact in the one-word form a column needs, for `--list`. The word was
 # chain.main()'s own until the terminal and the page were made to agree.
 UNREADABLE_LABEL = "(unreadable)"
@@ -1141,6 +1270,24 @@ def unknown_plant(wanted: str, available: list[str]) -> str:
 
 def unreadable_result(message: str) -> str:
     return f"{UNREADABLE_RESULT} {message}"
+
+
+def one_of_plant(query: str) -> str:
+    """What this page is one of. A compound page shows one row's worth of a
+    result, and a reader who arrived at it directly has seen neither the plant it
+    belongs to nor the fact that nothing was fetched to build it."""
+    return f"one compound of the committed result for {query}; opening it makes no API calls"
+
+
+def unknown_compound(identifier: str, query: str, held: int) -> str:
+    """An identifier this result does not hold, and what it does hold.
+
+    The count, not the list: 366 identifiers in a refusal is not an answer to
+    anybody. It says how many exist and where they are, so a mistyped id is a
+    typo and not a dead end -- the same rule `unknown_plant` keeps.
+    """
+    return (f"{NO_SUCH_COMPOUND} {identifier!r} in the committed result for {query}, which "
+            f"holds {agree(held, 'compound')}. {COMPOUNDS_THAT_DO}")
 
 
 # What a refused request says, where the web framework's own phrase would be the

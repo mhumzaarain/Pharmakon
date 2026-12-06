@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block main %}
+<p class="back"><a href="/">{{ page.all_plants }}</a></p>
+<p class="back"><a href="{{ view.plant.url }}">{{ page.this_plant }}</a></p>
+
+<article class="one-compound">
+  <section class="provenance">
+    <h2>{{ view.compound.label }}</h2>
+    <p class="note">{{ view.plant.note }}</p>
+    <p class="note">{{ view.header.provenance }}</p>
+  </section>
+
+  <section class="rules">
+    <h2>{{ page.verdict_rules }}</h2>
+    <p>{{ view.verdicts.paragraph }}</p>
+
+    {% if view.dropped %}
+    <p class="state">{{ view.dropped }}</p>
+    {% endif %}
+
+    {% if view.compound.verdict %}
+    <p class="headline">
+      <span class="label">{{ view.compound.verdict.verdict }}</span>
+      <span class="gloss">{{ view.compound.verdict.gloss }}</span>
+    </p>
+    <p class="sentence">{{ view.compound.verdict.headline }}</p>
+    {% for c in view.compound.verdict.caveats_beside %}
+    <p class="caveat">
+      <span class="label">{{ page.caveat }}</span> <span>{{ c }}</span>
+    </p>
+    {% endfor %}
+    {% for b in view.compound.verdict.because %}
+    <p class="because">
+      <span class="label">{{ page.because }}</span> <span>{{ b }}</span>
+    </p>
+    {% endfor %}
+    {% else %}
+    <p class="headline"><span class="label">{{ page.no_verdict }}</span></p>
+    {% endif %}
+  </section>
+
+  <section class="identity">
+    <dl>
+      {% for i in view.compound.identity %}
+      <dt>{{ i.heading }}</dt><dd class="wrap">{{ i.text }}</dd>
+      {% endfor %}
+      <dt>{{ page.coconut }}</dt>
+      <dd><a href="{{ view.compound.coconut_url }}">{{ view.compound.identifier }}</a></dd>
+    </dl>
+    <p class="note">{{ view.compound.organisms }}</p>
+  </section>
+
+  <section class="group-structure">
+    <h2>{{ page.drug_likeness_heading }}</h2>
+    <dl>
+      {% for c in view.compound.drug_likeness.all_cells %}
+      <dt>{{ c.heading }}</dt><dd>{{ c.text }}</dd>
+      {% endfor %}
+    </dl>
+    <p class="note">{{ view.compound.drug_likeness.caveat }}</p>
+  </section>
+
+  <section class="group-measured">
+    <h2>{{ page.activity_heading }}</h2>
+    {% if view.dropped %}
+    <p class="state">{{ view.compound.activity.state }}</p>
+    {% else %}
+    <dl>
+      <dt>{{ page.phase }}</dt><dd class="number">{{ view.compound.phase }}</dd>
+    </dl>
+    <p class="note">{{ view.phase_note }}</p>
+
+    {% if view.compound.activity.match_line %}
+    <p class="note">{{ view.compound.activity.match_line }}</p>
+    {% endif %}
+    {% if not view.compound.activity.measured %}
+    <p class="state">{{ view.compound.activity.state }}</p>
+    {% endif %}
+    {% if view.compound.activity.records_line %}
+    <p>{{ view.compound.activity.records_line }}</p>
+    {% endif %}
+    {% if view.compound.activity.class_range %}
+    <p class="note">{{ view.compound.activity.class_range }}</p>
+    {% endif %}
+    {% if view.compound.activity.tested_line %}
+    <p>{{ view.compound.activity.tested_line }}</p>
+    {% endif %}
+    {% if view.compound.activity.assay_types_line %}
+    <p>{{ view.compound.activity.assay_types_line }}</p>
+    {% endif %}
+    {% if view.compound.activity.excluded_line %}
+    <p class="note">{{ view.compound.activity.excluded_line }}</p>
+    {% endif %}
+
+    <details class="evidence" open>
+      <summary>{{ page.compound_evidence }}</summary>
+
+      {% if view.compound.activity.records %}
+      <h3>{{ page.records_title }}</h3>
+      {% if view.compound.activity.records_shown_line %}
+      <p class="note">{{ view.compound.activity.records_shown_line }}</p>
+      {% endif %}
+      <ol class="records">
+        {% for r in view.compound.activity.records %}
+        <li class="record">
+          <dl>
+            <dt>{{ page.record_pchembl }}</dt><dd>{{ r.pchembl }}</dd>
+            <dt>{{ page.record_type }}</dt><dd class="assay-type">{{ r.type }}</dd>
+            <dt>{{ page.record_target }}</dt><dd>{{ r.target }}</dd>
+            <dt>{{ page.record_organism }}</dt><dd>{{ r.organism }}</dd>
+            <dt>{{ page.record_target_id }}</dt><dd>{{ r.target_chembl_id }}</dd>
+            <dt>{{ page.record_form }}</dt><dd>{{ r.form }}</dd>
+          </dl>
+          {% if r.proteins %}
+          <p class="label">{{ page.record_proteins }}</p>
+          <ul class="proteins">
+            {% for p in r.proteins %}
+            <li>
+              <p class="wrap">{{ p.line }}</p>
+              {% if p.function_line %}
+              <p class="note wrap">{{ p.function_line }}</p>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+
+      {% if view.compound.activity.forms %}
+      <h3>{{ page.forms_title }}</h3>
+      <ul class="forms">
+        {% for f in view.compound.activity.forms %}
+        <li class="form">
+          <dl>
+            <dt>{{ page.form_id }}</dt><dd><a href="{{ f.url }}">{{ f.chembl_id }}</a></dd>
+            {% for c in f.cells %}
+            <dt>{{ c.heading }}</dt><dd class="wrap">{{ c.text }}</dd>
+            {% endfor %}
+          </dl>
+          {% if not f.answered %}<p class="state">{{ page.form_no_counts }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </details>
+    {% endif %}
+  </section>
+</article>
+{% endblock %}

@@ -1,7 +1,8 @@
 """The page: a local FastAPI app that renders one committed result.
 
-    GET /                  the plants a committed result file exists for
-    GET /plant/{slug}      that plant's verdicts, with the evidence underneath
+    GET /                       the plants a committed result file exists for
+    GET /plant/{slug}           that plant's verdicts, with the evidence underneath
+    GET /plant/{slug}/{id}      one compound of it, and what its verdict rests on
 
 Start it with `uv run uvicorn server.app:app --port 8000`.
 
@@ -18,9 +19,10 @@ left in them.
 **No request touches the network.** This module imports `load_result`, `slug`
 and `RESULTS_DIR` from chain.py and nothing else from it: not `fetch`, not
 `run_chain`, not a step function. A result file on disk is the only input, and
-`plant_view(result, live=False)` says so on the page, because an upstream outage
-must never be able to look like absence of data. Fetching live is Task 10's, on
-an explicit request, and it will not be grafted into these two routes.
+`live=False` says so on every page, because an upstream outage must never be able
+to look like absence of data. The compound route reads the same file the plant
+route does and asks nobody anything: clicking through to the evidence is a
+different view of a result already on disk, not a second lookup.
 """
 
 from __future__ import annotations
@@ -103,27 +105,59 @@ def index(request: Request) -> HTMLResponse:
         _context(request, title=present.page_title(), plants=_available(), error=None))
 
 
-@app.get("/plant/{name}", response_class=HTMLResponse)
-def plant(request: Request, name: str) -> HTMLResponse:
+def _result(name: str) -> dict:
+    """The committed result for one slug, or the refusal a reader should see.
+
+    Both page routes load through this, so they cannot come to differ about what
+    a missing plant or a stale file means: a compound page that half-rendered a
+    schema-1 file would be the same failure as a plant page that did.
+    """
     path = _result_path(name)
     if path is None:
         # Names what does exist, in the same sentence: a 404 here is a typo, not
         # a dead end.
         raise HTTPException(404, present.unknown_plant(name, [p["slug"] for p in _available()]))
     try:
-        result = load_result(path)
+        return load_result(path)
     except SchemaMismatch as e:
         # Refuse rather than half-render. A stale file has no headlines and no
         # aggregates, and a page showing blanks where counts belong would carry
         # this tool's authority with none of its evidence.
         raise HTTPException(500, str(e)) from e
+
+
+@app.get("/plant/{name}", response_class=HTMLResponse)
+def plant(request: Request, name: str) -> HTMLResponse:
     # live=False: this result came off the disk, and the page says so.
-    view = present.plant_view(result, live=False)
+    view = present.plant_view(_result(name), live=False, plant=name)
     return templates.TemplateResponse(
         request, "plant.html",
         _context(request, title=present.page_title(view["header"]["query"]), view=view,
                  columns=present.drug_likeness_columns(),
                  filters=present.filter_options(view["rows"])))
+
+
+@app.get("/plant/{name}/{identifier}", response_class=HTMLResponse)
+def compound(request: Request, name: str, identifier: str) -> HTMLResponse:
+    """One compound's own page: the verdict, and the records it was read off.
+
+    The identifier is matched against the result's own compounds and is never
+    joined to a path, so there is nothing here for a hostile one to reach; the
+    plant slug goes through `_result_path` exactly as it does above.
+
+    Every compound in the file is reachable, not only the 259 survivors: a
+    compound the local filter dropped before ChEMBL says that about itself, and
+    a page that 404'd on one would be this tool hiding its own filtering.
+    """
+    result = _result(name)
+    found = next((c for c in result["compounds"] if c["identifier"] == identifier), None)
+    if found is None:
+        raise HTTPException(404, present.unknown_compound(identifier, result["query"],
+                                                          len(result["compounds"])))
+    view = present.compound_page_view(result, found, name, live=False)
+    return templates.TemplateResponse(
+        request, "compound.html",
+        _context(request, title=present.page_title(view["compound"]["label"]), view=view))
 
 
 @app.exception_handler(StarletteHTTPException)
