@@ -450,7 +450,8 @@ def step3_activities(compounds: list[dict]) -> None:
             if mid not in done:
                 acts, offset, total, ok = [], 0, None, True
                 while total is None or offset < total:
-                    data = fetch("3c", "ChEMBL", f"{CHEMBL}/activity.json?limit=1000&offset={offset}"
+                    data = fetch("3c", "ChEMBL",
+                                 f"{CHEMBL}/activity.json?limit=1000&offset={offset}"
                                  f"&molecule_chembl_id={mid}&only={ACTIVITY_FIELDS}")
                     if data is None or not (answered(data, "activities")
                                             and answered(data, "page_meta")):

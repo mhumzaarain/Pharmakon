@@ -137,6 +137,40 @@ def as_rendered(text: str) -> str:
     return str(escape(text))
 
 
+def _says(sentence: str, page: str) -> bool:
+    """One of our sentences is on the page -- and is a sentence.
+
+    Review I9, the eighth class of assertion on this branch that could not fail
+    the way it implied, and the only one that is four of them at once.
+    `assert present.PAGE["no_verdict"] in text` is VACUOUS the moment the
+    constant is empty, because `"" in x` is True for every x in Python. Emptying
+    `PAGE["no_verdict"]` left all 357 tests passing while 107 compound pages
+    would have served a blank where a claim belongs -- measured, not argued.
+    `REFUSALS[404]` and `UNREADABLE_RESULT` had the same shape, and
+    `COMPOUNDS_THAT_DO` was asserted nowhere at all.
+
+    So the repair is a function every such assertion goes through, not four
+    mended lines: the next one written in the old shape is the one that matters,
+    and a helper is what a reader copies. The non-emptiness is an `assert` and
+    not part of the returned bool, so the failure names the real fault -- an
+    empty constant -- instead of reporting that a page is missing a sentence
+    nobody wrote.
+
+    `test_no_sentence_this_suite_looks_for_can_be_emptied_unnoticed` empties each
+    of the five and requires the assertion to fail.
+    """
+    assert sentence, "the constant under test is empty, so `in` would pass on any page"
+    return as_rendered(sentence) in page
+
+
+def _does_not_say(sentence: str, page: str) -> bool:
+    """The mirror. `assert X not in page` FAILS when X is emptied rather than
+    passing, so it is not the same hazard -- but it stops testing what it names,
+    and the reason it fails would be a mystery. Same guard, same message."""
+    assert sentence, "the constant under test is empty, so `not in` would fail on any page"
+    return as_rendered(sentence) not in page
+
+
 @pytest.fixture(scope="session")
 def page():
     """The poppy page, rendered once.
@@ -292,7 +326,7 @@ def test_a_stale_schema_in_the_results_directory_refuses_rather_than_half_render
     monkeypatch.setattr("server.app.RESULTS_DIR", tmp_path)
     listed = client.get("/")
     assert listed.status_code == 200
-    assert "old-plant" in listed.text and present.UNREADABLE_RESULT in listed.text
+    assert "old-plant" in listed.text and _says(present.UNREADABLE_RESULT, listed.text)
     refused = client.get("/plant/old-plant")
     assert refused.status_code == 500
     assert "pharmakon/result/1" in refused.text and SCHEMA in refused.text
@@ -303,7 +337,23 @@ def test_an_address_the_app_does_not_serve_gets_our_words_not_the_frameworks():
     """Starlette's "Not Found" is a status phrase, not copy anybody wrote."""
     r = client.get("/no-such-page")
     assert r.status_code == 404
-    assert present.REFUSALS[404] in r.text and "Not Found" not in r.text
+    assert _says(present.REFUSALS[404], r.text) and "Not Found" not in r.text
+
+
+def test_a_mistyped_compound_id_is_told_where_the_compounds_are(poppy):
+    """Review I9: `COMPOUNDS_THAT_DO` was asserted nowhere in the suite, so the
+    sentence that keeps a refusal from being a dead end could have been deleted
+    outright with 357 green. It is also the one refusal that must NOT overstate:
+    the plant page links the survivors and names the filtered-out ones without
+    linking them, so "every compound is linked" would be the same defect as a
+    page that said it."""
+    r = client.get(compound_url("CNP0000000.0"))
+    assert r.status_code == 404
+    assert _says(present.COMPOUNDS_THAT_DO, r.text)
+    assert _says(present.NO_SUCH_COMPOUND, r.text)
+    # The count, not the list: 366 identifiers in a refusal answers nobody.
+    assert _says(f"holds {len(poppy['compounds'])} compounds", r.text)
+    assert "survive the filter" in present.COMPOUNDS_THAT_DO
 
 
 def test_the_static_files_are_served_from_the_repository_not_a_cdn():
@@ -610,6 +660,42 @@ def test_the_template_guard_catches_each_way_round_it(injection):
     source = (TEMPLATE_DIR / "plant.html").read_text("utf-8")
     assert _template_violations(source) == []
     assert _template_violations(source + injection), injection
+
+
+# --------------------------------------------- the lint that was never selected
+PYPROJECT = (ROOT / "pyproject.toml").read_text("utf-8")
+LINE_LIMIT = int(re.search(r"^line-length = (\d+)$", PYPROJECT, flags=re.MULTILINE).group(1))
+# Every Python file this repository ships, which is what the constraint is about
+# -- not the files one tool happened to be pointed at.
+SOURCE_FILES = sorted(p for p in ROOT.rglob("*.py")
+                      if not {".venv", "__pycache__", ".git", "build", "dist"} & set(p.parts))
+
+
+def test_no_source_line_is_longer_than_the_configured_limit():
+    """Review I10. `line-length = 100` was declared in pyproject.toml and never
+    enforced, because E501 was not among the rules this config selects. So "ruff
+    clean" was cited as proof of the constraint through 61 commits while six
+    lines over 100 shipped -- a gate cited as proof that does not check the
+    thing, which is the pattern the whole branch exists to catch, in miniature.
+    All six arrived in `e38216c`, inside this branch. (The review attributes it
+    to ruff's four-prefix default selection; measured, this config already
+    enabled 408 rules and E501 simply was not one of them. See pyproject.toml.)
+
+    Two halves, because selecting the rule fixes it only while somebody keeps
+    running ruff: E501 must be selected, AND the suite measures the lines itself
+    so the constraint holds whether or not a linter was run.
+    """
+    assert LINE_LIMIT == 100
+    assert len(SOURCE_FILES) >= 8, "found almost no source files, so this checks nothing"
+    over = [f"{p.relative_to(ROOT).as_posix()}:{i} ({len(line)} chars)"
+            for p in SOURCE_FILES
+            for i, line in enumerate(p.read_text("utf-8").splitlines(), start=1)
+            if len(line) > LINE_LIMIT]
+    assert over == [], f"{len(over)} lines over {LINE_LIMIT}: {over}"
+    # And the rule really is selected, so `ruff check` is proof of it again.
+    selected = re.search(r"^extend-select = \[([^\]]*)\]", PYPROJECT, flags=re.MULTILINE)
+    assert selected is not None, "nothing is extend-selected, so E501 cannot be"
+    assert '"E501"' in selected.group(1)
 
 
 def test_undefined_is_strict_so_a_blank_can_never_stand_in_for_a_number():
@@ -1297,6 +1383,80 @@ def _serve(monkeypatch, tmp_path, result: dict, name: str = "test-plant") -> str
     return r.text
 
 
+# ------------------------------- the sentences this suite looks for, and the
+# proof that looking for them is not vacuous.
+#
+# Review I9. Each entry is one constant, how to empty it, and how to reach a page
+# that must carry it. The pages are not all reachable from the committed poppy
+# file: a missing verdict is the schema's edge, an unreadable result needs a
+# stale schema on disk, and the two refusals need an address that is not served.
+# That is exactly why these four assertions sat alone, one per test, instead of
+# joining REQUIRED_ON_THE_PAGE -- and why emptying any of them was invisible.
+def _page_with_no_verdict(monkeypatch, tmp_path) -> str:
+    result = _one_compound_result(c_with_state("measured"))
+    del result["compounds"][0]["verdict"]
+    result["verdict_tally"] = {}
+    return _serve(monkeypatch, tmp_path, result)
+
+
+def _index_with_an_unreadable_result(monkeypatch, tmp_path) -> str:
+    (tmp_path / "old-plant.json").write_text(
+        json.dumps({"schema": "pharmakon/result/1", "compounds": []}), "utf-8")
+    monkeypatch.setattr("server.app.RESULTS_DIR", tmp_path)
+    return client.get("/").text
+
+
+EMPTIABLE_SENTENCES = (
+    ("a row whose verdict is missing",
+     lambda: present.PAGE["no_verdict"],
+     lambda mp: mp.setitem(present.PAGE, "no_verdict", ""),
+     _page_with_no_verdict),
+    ("a compound the filter dropped",
+     lambda: present.PAGE["no_verdict"],
+     lambda mp: mp.setitem(present.PAGE, "no_verdict", ""),
+     lambda mp, tp: client.get(compound_url(FILTERED_OUT)).text),
+    ("an address this app does not serve",
+     lambda: present.REFUSALS[404],
+     lambda mp: mp.setitem(present.REFUSALS, 404, ""),
+     lambda mp, tp: client.get("/no-such-page").text),
+    ("a result file this build cannot render",
+     lambda: present.UNREADABLE_RESULT,
+     lambda mp: mp.setattr(present, "UNREADABLE_RESULT", ""),
+     _index_with_an_unreadable_result),
+    ("where the surviving compounds are listed",
+     lambda: present.COMPOUNDS_THAT_DO,
+     lambda mp: mp.setattr(present, "COMPOUNDS_THAT_DO", ""),
+     lambda mp, tp: client.get(compound_url("CNP0000000.0")).text),
+)
+
+
+@pytest.mark.parametrize("name,read,_empty,page_of",
+                         EMPTIABLE_SENTENCES, ids=[e[0] for e in EMPTIABLE_SENTENCES])
+def test_each_such_sentence_is_on_its_page_and_is_a_sentence(
+        monkeypatch, tmp_path, name, read, _empty, page_of):
+    assert _says(read(), page_of(monkeypatch, tmp_path)), name
+
+
+@pytest.mark.parametrize("name,read,empty,page_of",
+                         EMPTIABLE_SENTENCES, ids=[e[0] for e in EMPTIABLE_SENTENCES])
+def test_no_sentence_this_suite_looks_for_can_be_emptied_unnoticed(
+        monkeypatch, tmp_path, name, read, empty, page_of):
+    """The proof, in the suite rather than in a mutation run that nobody reruns.
+
+    Empty the constant; the assertion that looks for it must fail. Before this,
+    emptying `PAGE["no_verdict"]` left 357 passing while 107 compound pages
+    served a blank where a claim belongs. `_says`'s guard is what fails, and it
+    fails naming the real fault.
+    """
+    empty(monkeypatch)
+    assert read() == ""
+    page = page_of(monkeypatch, tmp_path)
+    with pytest.raises(AssertionError, match="is empty"):
+        _says(read(), page)
+    # And the blank really would have reached a reader: the old `in` is True.
+    assert read() in page
+
+
 def test_a_row_without_a_verdict_says_so_rather_than_showing_an_empty_cell(
         monkeypatch, tmp_path):
     """Every poppy survivor carries a verdict, so this is the schema's edge and
@@ -1306,7 +1466,7 @@ def test_a_row_without_a_verdict_says_so_rather_than_showing_an_empty_cell(
     del result["compounds"][0]["verdict"]
     result["verdict_tally"] = {}
     text = _serve(monkeypatch, tmp_path, result)
-    assert present.PAGE["no_verdict"] in text
+    assert _says(present.PAGE["no_verdict"], text)
 
 
 # ------------------------------------- the evidence on click, one compound deep
@@ -1428,8 +1588,8 @@ def test_a_compound_the_filter_dropped_is_reachable_and_says_it_was_never_asked_
     # None of the other three kinds of nothing, and no phase at all.
     assert "No data, which is not the same as no activity" not in r.text
     assert "DID NOT ANSWER" not in r.text
-    assert present.PAGE["phase"] not in r.text
-    assert present.PAGE["no_verdict"] in r.text
+    assert _does_not_say(present.PAGE["phase"], r.text)
+    assert _says(present.PAGE["no_verdict"], r.text)
 
 
 # ---------------------------------- a disclosure that shows a subset says so

@@ -145,7 +145,8 @@ def main() -> None:
                     link["tables"].add(table)
                     link["basis"].add("shared-plants list")
             if table == DRUG_MATCH_TABLE:
-                conflicts.merge(rec, "approved_drug_name", row["approved_drug_name"], rec["name"], table)
+                conflicts.merge(rec, "approved_drug_name", row["approved_drug_name"],
+                                rec["name"], table)
                 conflicts.merge(rec, "drugcentral_id", row["drugcentral_id"], rec["name"], table)
             if "ec_code" in row:
                 ec_codes[key].add(row["ec_code"])
@@ -163,7 +164,8 @@ def main() -> None:
             merged_into[key] = hits[0]
     for src, dst in merged_into.items():
         a, b = raw[src], raw[dst]
-        for f in [*COMPOUND_NUMERIC, "plant_count_reported", "approved_drug_name", "drugcentral_id"]:
+        for f in [*COMPOUND_NUMERIC, "plant_count_reported", "approved_drug_name",
+                  "drugcentral_id"]:
             conflicts.merge(b, f, a.get(f, ""), f"compound {b['name']!r} (prefix merge)", "merge")
         b["tables"] |= a["tables"]
         b.setdefault("aliases", set()).add(a["name"])
@@ -329,11 +331,14 @@ def main() -> None:
             counts[r[field]] += 1
         return dict(sorted(counts.items()))
 
-    print(f"plants          {len(plants_out):>4}   in_wound_use_set: {tally(plants_out, 'in_wound_use_set')}")
-    print(f"compounds       {len(compounds_out):>4}   name_status: {tally(compounds_out, 'name_status')}")
+    print(f"plants          {len(plants_out):>4}   "
+          f"in_wound_use_set: {tally(plants_out, 'in_wound_use_set')}")
+    print(f"compounds       {len(compounds_out):>4}   "
+          f"name_status: {tally(compounds_out, 'name_status')}")
     print(f"                       drug_match_status: {tally(compounds_out, 'drug_match_status')}")
     print(f"                       lipinski_pass: {tally(compounds_out, 'lipinski_pass')}")
-    print(f"plant_compound  {len(plant_compound_out):>4}   link_basis: {tally(plant_compound_out, 'link_basis')}")
+    print(f"plant_compound  {len(plant_compound_out):>4}   "
+          f"link_basis: {tally(plant_compound_out, 'link_basis')}")
     print(f"uses            {len(uses_out):>4}   match_quality: {tally(uses_out, 'match_quality')}")
     collapsed = [c for c in compounds_out if c["distinct_compounds_at_least"] > 1]
     print(f"rows that provably hide more than one compound: {len(collapsed)} "

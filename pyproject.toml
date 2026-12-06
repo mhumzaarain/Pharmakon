@@ -20,6 +20,21 @@ dev = ["pytest", "ruff", "httpx"]
 line-length = 100
 
 [tool.ruff.lint]
+# Review I10. `line-length = 100` above was declared and never enforced. E501 is
+# not selected by default and `ignore` cannot add to it, so "ruff clean" was
+# cited as proof of the line-length constraint through 61 commits while six lines
+# over 100 shipped -- a gate cited as proof that does not check the thing, which
+# is the pattern this branch exists to catch, in miniature. All six arrived in
+# e38216c, inside this branch.
+#
+# Measured, because the review's stated mechanism ("E501 is not in ruff's
+# default selection, E4/E7/E9/F") does not match what this config resolves to:
+# `ruff check --show-settings` reports 408 rules enabled here before this line
+# and 409 after, so the selection was already wide and E501 was the one thing
+# missing from it. The conclusion stands either way -- `--select E501` found the
+# six that `ruff check` did not -- but the reason is "E501 was absent from a
+# large selection", not "the selection was four prefixes".
+extend-select = ["E501"]
 # Long prose sentences are built across source lines by implicit string concatenation,
 # so ISC004 is the one exemption. The rule exists to catch a missing comma, and here
 # that hazard is real: NO_DATA_SENTENCES, `caveats` and `because` are lists of prose
