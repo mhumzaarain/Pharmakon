@@ -11,6 +11,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+# Imported after the sys.path line above, which is what makes it importable.
+# `is_outage` is used by the builders below so that a test and the code under
+# test cannot come to disagree about what an outage state looks like.
+from server import present
+
 
 @pytest.fixture(scope="session")
 def poppy():
@@ -72,7 +77,7 @@ def activity():
         if over.get("state", base["state"]) == "no ChEMBL record":
             base.update(NOTHING_COUNTED)  # ChEMBL answered: there is nothing to count
         m = {**base, **over}
-        if "aggregates" not in m and not m["state"].startswith("ChEMBL DID NOT ANSWER"):
+        if "aggregates" not in m and not present.is_outage(m["state"]):
             m["aggregates"] = _aggregates_for(m)
         return m
     return make
@@ -120,20 +125,20 @@ def c_with_state(state: str, **over) -> dict:
     """A stored compound record whose `activity["state"]` is `state`.
 
     The activity dict keeps measured_activity()'s shape for that state, which the
-    views are read against: the two ChEMBL DID NOT ANSWER states carry no
+    views are read against: the two outage states carry no
     `aggregates` and none of the counts at all -- see _zero_aggregates' invariant
     -- while every other state carries both. `over` sets activity fields, so a
     test states only the record it is varying.
     """
     m: dict = {"state": state, "evidence_level": None, "forms": []}
-    if not state.startswith("ChEMBL DID NOT ANSWER"):
+    if not present.is_outage(state):
         m.update(NOTHING_COUNTED)
         m.update({"screening_only": False, "top_is_screening": False, "max_phase": None,
                   "excluded_target_types": {}})
         if state != "no ChEMBL record":
             m["evidence_level"] = "compound"
     m.update(over)
-    if "aggregates" not in m and not m["state"].startswith("ChEMBL DID NOT ANSWER"):
+    if "aggregates" not in m and not present.is_outage(m["state"]):
         m["aggregates"] = _aggregates_for(m)
     return _compound_around(m)
 

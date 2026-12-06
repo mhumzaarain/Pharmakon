@@ -322,19 +322,24 @@ def step3_molecules(compounds: list[dict]) -> None:
     entry sharing the connectivity block -- all of them are kept, because the
     source's stereochemistry is not trustworthy enough to pick one. Evidence
     from such a class can only be read at skeleton level.
+
+    `failed` maps a key to the database that refused to answer for it, because
+    two different services are asked here and an outage has to name the one that
+    actually failed. Foxglove's nine UniChem 500s were all reported as "ChEMBL
+    did not answer" while ChEMBL answered every call it was given.
     """
     by_key: dict[str, list[dict]] = defaultdict(list)
     for c in compounds:
         by_key[c["standard_inchi_key"]].append(c)
     keys = list(by_key)
     found: dict[str, dict] = {}
-    failed: set[str] = set()
+    failed: dict[str, str] = {}
     for i in range(0, len(keys), 20):
         batch = keys[i:i + 20]
         data = fetch("3a", "ChEMBL", f"{CHEMBL}/molecule.json?limit=100"
                      f"&molecule_structures__standard_inchi_key__in={','.join(batch)}")
         if data is None:
-            failed.update(batch)
+            failed.update(dict.fromkeys(batch, "ChEMBL"))
             continue
         for mol in data["molecules"]:
             found[mol["molecule_structures"]["standard_inchi_key"]] = mol
@@ -349,7 +354,7 @@ def step3_molecules(compounds: list[dict]) -> None:
         data = fetch("3b", "UniChem", UNICHEM_CONNECTIVITY,
                      {"type": "inchikey", "compound": key, "searchComponents": False})
         if data is None:
-            failed.add(key)
+            failed[key] = "UniChem"
             continue
         loose[key] = sorted({s["compoundId"] for s in data.get("sources") or []
                              if s.get("shortName") == "chembl"})
@@ -361,17 +366,21 @@ def step3_molecules(compounds: list[dict]) -> None:
         for mol in (data or {}).get("molecules", []):
             by_id[mol["molecule_chembl_id"]] = mol
 
+    def lookup_failed(database: str) -> dict:
+        return {"match": "lookup failed", "evidence_level": None, "forms": [],
+                "database": database}
+
     for key, group in by_key.items():
         if key in found:
             rec = {"match": "exact", "evidence_level": "compound",
                    "forms": [{"molecule": found[key]}]}
         elif key in failed:
-            rec = {"match": "lookup failed", "evidence_level": None, "forms": []}
+            rec = lookup_failed(failed[key])
         elif loose.get(key):
             forms = [{"molecule": by_id[cid]} for cid in loose[key] if cid in by_id]
             rec = ({"match": "connectivity class", "evidence_level": "skeleton",
                     "forms": forms, "forms_in_chembl": len(loose[key])}
-                   if forms else {"match": "lookup failed", "evidence_level": None, "forms": []})
+                   if forms else lookup_failed("ChEMBL"))
         else:
             rec = {"match": "not in ChEMBL", "evidence_level": None, "forms": []}
         for c in group:
@@ -422,7 +431,7 @@ def _zero_aggregates() -> dict:
     INVARIANT, which Task 7 may rely on: "aggregates" is present if and only if
     ChEMBL answered. "no ChEMBL record" is an answer -- it says this structure is
     not in ChEMBL -- so it carries these zeros, and `state` is what tells a
-    reader that nothing was there to count. The two ChEMBL DID NOT ANSWER paths
+    reader that nothing was there to count. The two DID NOT ANSWER paths
     carry no "aggregates" key at all, because zeros there would assert we know
     something we do not. A fresh dict each call: never share a mutable default.
     """
@@ -522,11 +531,15 @@ def measured_activity(chembl: dict, targets: dict[str, dict]) -> dict:
         return {"state": "no ChEMBL record", "evidence_level": None, "forms": [],
                 "aggregates": _zero_aggregates()}
     if chembl["match"] == "lookup failed" or not chembl["forms"]:
-        return {"state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
+        # Whichever service refused is named, from step3_molecules' own record of
+        # it. Defaults to ChEMBL only for a record written before that was kept.
+        return {"state": present.outage_state(chembl.get("database") or "ChEMBL"),
                 "evidence_level": None, "forms": []}
     stats = [_form_stats(f, targets) for f in chembl["forms"]]
     if not all(s["answered"] for s in stats):
-        return {"state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')",
+        # This one is always ChEMBL: the forms are known and it is the activity
+        # paging in step 3c that did not complete.
+        return {"state": present.outage_state("ChEMBL"),
                 "evidence_level": chembl["evidence_level"],
                 "forms": [{k: s.get(k) for k in ("chembl_id", "pref_name", "max_phase")}
                           for s in stats]}
@@ -835,13 +848,15 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     because: list[str] = []
     caveats: list[str] = []
 
-    if m["state"].startswith("ChEMBL DID NOT ANSWER"):
+    if present.is_outage(m["state"]):
         # No aggregates exist on this path and none are read: zeros here would
         # assert knowledge we do not have. See _zero_aggregates for the invariant.
+        # The database named is the one that refused -- see present.outage_state.
+        down = present.outage_database(m["state"])
         return {"verdict": "NO VERDICT",
-                "headline": f"No verdict {DASH} ChEMBL did not answer for this compound, so "
+                "headline": f"No verdict {DASH} {down} did not answer for this compound, so "
                             f"there is nothing to report either way: an outage, not a finding.",
-                "because": ["ChEMBL did not answer for this compound"],
+                "because": [f"{down} did not answer for this compound"],
                 "caveats": ["this is an outage, not a finding"]}
 
     n, k, p = _headline_counts(m)

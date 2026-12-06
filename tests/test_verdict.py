@@ -3,6 +3,7 @@ import collections
 
 import pytest
 
+from server import present
 from server.chain import (
     NO_DATA_SENTENCES,
     POTENT,
@@ -206,6 +207,27 @@ def test_outage_yields_no_verdict_not_a_finding(compound):
 def test_outage_outranks_pains(compound):
     c = compound(pains=["catechol_A(92)"], state="ChEMBL DID NOT ANSWER (x)")
     assert verdict(c, {})["verdict"] == "NO VERDICT"
+
+
+def test_the_no_verdict_sentence_names_the_database_that_failed(compound):
+    """Nine foxglove rows said ChEMBL was down. UniChem was down; ChEMBL answered
+    every call it was given. An outage reported against the wrong service is a
+    false provenance claim, and provenance is most of what this tool offers."""
+    c = compound(state=present.outage_state("UniChem"))
+    v = verdict(c, {})
+    assert v["verdict"] == "NO VERDICT"
+    assert "UniChem did not answer for this compound" in v["headline"]
+    assert v["because"] == ["UniChem did not answer for this compound"]
+    # Not one mention of a database that answered.
+    assert "ChEMBL" not in v["headline"] and "ChEMBL" not in " ".join(v["because"])
+    # The outage claim itself is unchanged.
+    assert "an outage, not a finding" in v["headline"]
+    assert v["caveats"] == ["this is an outage, not a finding"]
+
+
+def test_a_chembl_outage_still_names_chembl(compound):
+    v = verdict(compound(state=present.outage_state("ChEMBL")), {})
+    assert "ChEMBL did not answer for this compound" in v["headline"]
 
 
 def test_poppy_verdicts_rederive_from_stored_evidence(poppy):

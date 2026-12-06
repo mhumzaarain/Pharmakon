@@ -97,6 +97,46 @@ VERDICTS = {
 # `caveats_beside` matches on it.
 DASH = "—"  # em dash, written as an escape so this source stays ASCII
 
+# An outage names the service that actually failed.
+#
+# Foxglove, the first plant fetched live, is where this mattered: UniChem
+# returned nine HTTP 500s on its connectivity lookups, ChEMBL answered every
+# call it was given, and all nine rows nonetheless said "ChEMBL did not answer".
+# Reporting an outage rather than an absence was right; naming a service that
+# worked is a false provenance claim, and provenance is most of what this tool
+# offers. So the sentence is built from the database that refused, in one place,
+# and read back from the same marker.
+#
+# `is_outage` matches the marker rather than a whole string because the state
+# also carries the parenthetical, and because a result file written before this
+# change says "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')" -- which
+# still matches, still reads as an outage, and still carries no `aggregates`.
+OUTAGE_MARKER = " DID NOT ANSWER"
+
+
+def outage_state(database: str) -> str:
+    """The activity state for "we asked this database and it did not answer"."""
+    return f"{database}{OUTAGE_MARKER} (unknown, not 'nothing measured')"
+
+
+def is_outage(state: str) -> bool:
+    """Whether an activity state means a database did not answer.
+
+    The one test for the outage path, used by chain.verdict, the views and the
+    aggregates invariant alike, so none of them can come to disagree about what
+    counts as an outage.
+    """
+    return OUTAGE_MARKER in state
+
+
+def outage_database(state: str) -> str:
+    """Which database did not answer, from the state itself.
+
+    Read from the state and not stored beside it: two copies of one fact is how
+    they come to disagree, and the state is what both readers already carry.
+    """
+    return state.split(OUTAGE_MARKER)[0] or "a database"
+
 # The four kinds of nothing, classified ONCE, as matched pairs.
 #
 # Three rounds of review found the same defect three times -- a lead clause
@@ -634,7 +674,7 @@ def records_shown_line(a: dict) -> str | None:
     and a reader cannot see an absence.
 
     None where there is nothing to disclose -- no cited records, or no counts
-    made at all (the two ChEMBL DID NOT ANSWER states), where any number here
+    made at all (the two outage states, where a database did not answer), where any number here
     would be one we never counted.
     """
     shown = len(a["records"])
@@ -650,8 +690,8 @@ def activity_view(m: dict, chembl: dict | None = None,
                   proteins: dict[str, dict] | None = None) -> dict:
     """The measured-activity column for one compound.
 
-    A count appears only where one was made: the two ChEMBL DID NOT ANSWER
-    states carry no counts and no `aggregates` at all, and this view carries none
+    A count appears only where one was made: the two outage states carry no
+    counts and no `aggregates` at all, and this view carries none
     either, because a zero there would claim we know nothing was found.
     """
     agg = m.get("aggregates")

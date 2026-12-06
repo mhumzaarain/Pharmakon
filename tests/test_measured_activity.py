@@ -1,4 +1,5 @@
 """Pins what measured_activity() and _form_stats() do today."""
+from server import present
 from server.chain import _form_stats, measured_activity
 
 OUTAGE = "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')"
@@ -57,6 +58,71 @@ def test_lookup_failed_and_empty_forms_are_outages(targets):
                    {"match": "exact", "evidence_level": "compound", "forms": []}):
         m = measured_activity(chembl, targets({}))
         assert m == {"state": OUTAGE, "evidence_level": None, "forms": []}
+
+
+# ------------------------------- step 3's own record of who failed, and why
+# step3_molecules asks two different services, so it is the only place that
+# knows which one refused. These drive it with a fake `fetch` rather than
+# asserting about measured_activity's input, because the defect being pinned is
+# that step3_molecules threw the answer away.
+def _molecules(*keys):
+    return [{"standard_inchi_key": k} for k in keys]
+
+
+def _fake_fetch(answers):
+    """A `fetch` that answers per (step, database), or None to mean "it failed"."""
+    def fetch(step, database, url, body=None):
+        return answers[(step, database)]
+    return fetch
+
+
+KEY = "AAAAAAAAAAAAAA-BBBBBBBBBB-C"
+
+
+def test_a_failed_connectivity_search_names_unichem(monkeypatch):
+    from server import chain
+    monkeypatch.setattr(chain, "fetch", _fake_fetch({
+        ("3a", "ChEMBL"): {"molecules": []},
+        ("3b", "UniChem"): None,
+    }))
+    compounds = _molecules(KEY)
+    chain.step3_molecules(compounds)
+    assert compounds[0]["chembl"] == {"match": "lookup failed", "evidence_level": None,
+                                      "forms": [], "database": "UniChem"}
+
+
+def test_unichem_answering_with_no_chembl_members_is_not_an_outage(monkeypatch):
+    """The distinction the whole file exists for: UniChem answered, and the
+    answer was that ChEMBL holds nothing for this connectivity block."""
+    from server import chain
+    monkeypatch.setattr(chain, "fetch", _fake_fetch({
+        ("3a", "ChEMBL"): {"molecules": []},
+        ("3b", "UniChem"): {"sources": []},
+    }))
+    compounds = _molecules(KEY)
+    chain.step3_molecules(compounds)
+    assert compounds[0]["chembl"]["match"] == "not in ChEMBL"
+    assert measured_activity(compounds[0]["chembl"], {})["state"] == "no ChEMBL record"
+
+
+def test_the_outage_names_the_database_that_actually_failed(targets):
+    """UniChem's nine HTTP 500s on the foxglove run all read "ChEMBL did not
+    answer", while ChEMBL answered every call it was given. Reporting an outage
+    was right; naming a service that worked is a false provenance claim."""
+    m = measured_activity({"match": "lookup failed", "evidence_level": None, "forms": [],
+                           "database": "UniChem"}, targets({}))
+    assert m["state"] == "UniChem DID NOT ANSWER (unknown, not 'nothing measured')"
+    assert "ChEMBL" not in m["state"]
+    # Still an outage to everything that reads one, and still no counts.
+    assert present.is_outage(m["state"]) and "aggregates" not in m
+
+
+def test_an_outage_with_no_database_recorded_still_reads_as_one(targets):
+    """A result file written before the database was recorded says ChEMBL, which
+    is what it always said; it must keep loading and keep reading as an outage."""
+    m = measured_activity({"match": "lookup failed", "evidence_level": None, "forms": []},
+                          targets({}))
+    assert m["state"] == OUTAGE and present.is_outage(OUTAGE)
 
 
 def test_not_in_chembl_is_a_distinct_state(targets):
