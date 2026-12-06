@@ -49,10 +49,11 @@ NO_NAME = "(no name)"
 COCONUT_COMPOUND = "https://coconut.naturalproducts.net/compounds/{identifier}"
 CHEMBL_COMPOUND = "https://www.ebi.ac.uk/chembl/explore/compound/{chembl_id}"
 
-# ChEMBL's standard_type for a screening readout, and the same literal as
-# chain.SCREENING_TYPE, which classified the records this module reads.
-# test_the_screening_type_literal_matches_the_chain_that_classified_it pins the
-# two together, so the duplication cannot drift unnoticed.
+# ChEMBL's standard_type for a screening readout: the value measured_activity()
+# classifies records by, and the word printed beside such a record. One
+# definition, which chain.py imports as chain.SCREENING_TYPE -- a screening
+# readout is weaker evidence than a developed assay, and the two places that say
+# so must not be able to disagree about which records those are.
 SCREENING_TYPE = "Potency"
 UNDECLARED = "undeclared"
 ASSAY_CLASSES = ("quantified", "screening", UNDECLARED)
@@ -74,6 +75,55 @@ VERDICTS = {
     "NOTHING MEASURED": "absence of data, not absence of effect",
     "NO VERDICT": "a database did not answer -- an outage, not a finding",
 }
+
+# Every headline is one sentence: the verdict in words, an em dash, then the
+# numbers that triggered it. chain.verdict() builds them and the result file
+# stores them; the dash lives here because it is punctuation in copy, and because
+# `caveats_beside` matches on it.
+DASH = "—"  # em dash, written as an escape so this source stays ASCII
+
+# The four kinds of nothing, classified ONCE, as matched pairs.
+#
+# Three rounds of review found the same defect three times -- a lead clause
+# claiming "no data" printed beside a caveat saying somebody had looked -- because
+# the lead and the caveat each branched over `state` on their own, so nothing made
+# them agree and every fix only narrowed the window for the next disagreement.
+# They are one lookup now: one state in, a matched (lead, caveat) out, declared on
+# adjacent lines so a reader checks them against each other by eye and an editor
+# cannot change one without seeing the other.
+#
+# chain._no_data_sentences reads this table to build a headline and its caveat;
+# `caveats_beside` reads the same table to keep the pair from printing twice.
+#
+# The distinctions the pairs keep, none of which is "no activity":
+#   measured            somebody looked, and no record reports a number
+#   no ChEMBL record    nobody has looked: the structure is not in the database
+#   nothing measured    it is registered in the database and nobody has assayed it
+#   records exist...    somebody looked, but only at targets THIS TOOL excludes,
+#                       which is a fact about our filter, not about the world --
+#                       so it is disclosed rather than reported as an absence
+NO_DATA_SENTENCES: dict[str, tuple[str, str]] = {
+    "measured": (
+        "Tested, with no number reported",
+        "a missing number is not absence of effect: somebody looked, and no record "
+        "reports a potency value"),
+    "no ChEMBL record": (
+        "No data, which is not the same as no activity",
+        "absence of data, not absence of effect: nobody has looked"),
+    "in ChEMBL, nothing measured": (
+        "No data, which is not the same as no activity",
+        "absence of data, not absence of effect: the structure is registered in ChEMBL "
+        "and nobody has assayed it"),
+    "records exist, none on a single protein": (
+        "Tested, but only against targets this tool does not count",
+        "not absence of effect: the records ChEMBL holds are against targets that are "
+        "not single proteins, which this tool does not count"),
+}
+
+# Each paired caveat, keyed by its own text, with the lead clause it was written
+# as the partner of. Derived from the table above and never written out, so a
+# fifth pair declared there is covered here without being mentioned here.
+PAIRED_CAVEAT_LEADS = {caveat: lead for lead, caveat in NO_DATA_SENTENCES.values()}
 
 # A compound that never reached ChEMBL. Not "nothing measured" and not an
 # outage: this tool chose not to ask, and says so.
@@ -343,12 +393,49 @@ def activity_view(m: dict, chembl: dict | None = None,
     return a
 
 
+def caveats_beside(v: dict) -> list[str]:
+    """The caveats to render beside this verdict's headline: all of them, except
+    the one the headline itself already states.
+
+    Every caveat qualifies the verdict, so every caveat belongs beside it, on
+    every row -- a headline shown without its qualifier is the failure the rule
+    exists to prevent, and "NOT a new lead: this family already contains an
+    approved drug" is exactly the sentence that would go missing.
+
+    The single exception is structural, not editorial. NO_DATA_SENTENCES holds
+    matched (lead, caveat) pairs, and chain.verdict() opens a NOTHING MEASURED
+    headline with the lead -- so for those compounds the headline and its caveat
+    are two halves of one classification and the lead has already said it:
+
+        No data, which is not the same as no activity -- this structure is not
+        in ChEMBL, so nothing has been measured on it.
+        caveat: absence of data, not absence of effect: nobody has looked
+
+    Dropped per CAVEAT, never per row, and only when that caveat's own partner
+    lead opens this headline. A compound carrying a paired caveat beside any
+    other lead keeps it, and a NOTHING MEASURED compound that also carries a
+    family mark or an isomer caveat still shows those: no poppy compound is in
+    that position today, but Task 6 made the combination reachable, and a
+    per-row rule would hide the first one that appears.
+    """
+    kept = []
+    for caveat in v.get("caveats") or []:
+        lead = PAIRED_CAVEAT_LEADS.get(caveat)
+        if lead is not None and v["headline"].startswith(f"{lead} {DASH}"):
+            continue
+        kept.append(caveat)
+    return kept
+
+
 def verdict_view(v: dict | None) -> dict | None:
     """One verdict with its gloss, its headline, and the lines underneath it.
 
     `caveats` travels beside `verdict` and `headline`, in the same dict, because
     a caveat qualifies the verdict: a reader who sees the verdict has to see the
-    caveat in the same glance, not after a click.
+    caveat in the same glance, not after a click. `caveats_beside` is that same
+    list with the headline's own restatement of itself removed -- it is what
+    both readers print next to the headline; `caveats` stays complete, for
+    anything that shows a verdict without one.
     """
     if not v:
         return None
@@ -356,7 +443,8 @@ def verdict_view(v: dict | None) -> dict | None:
             "gloss": VERDICTS.get(v["verdict"], ""),
             "headline": v["headline"],
             "because": list(v.get("because") or []),
-            "caveats": list(v.get("caveats") or [])}
+            "caveats": list(v.get("caveats") or []),
+            "caveats_beside": caveats_beside(v)}
 
 
 def drug_likeness_view(d: dict) -> dict:

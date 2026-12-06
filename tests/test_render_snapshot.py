@@ -58,6 +58,17 @@ def test_every_survivor_s_headline_reaches_a_reader(poppy):
     assert len(survivors) == 259
 
 
+def test_every_caveat_that_qualifies_a_verdict_reaches_a_reader(poppy):
+    """A caveat qualifies the verdict, so it may not sit where the verdict is not.
+    The table shows a headline for all 259 rows, so it shows their caveats too --
+    except the one a NOTHING MEASURED headline states in its own lead."""
+    from server.present import plant_view
+    out = _render_bytes(poppy).decode("utf-8")
+    missing = [(r["identifier"], c) for r in plant_view(poppy)["rows"]
+               for c in r["verdict"]["caveats_beside"] if c not in out]
+    assert missing == []
+
+
 def test_render_makes_no_network_calls(poppy, capsys, monkeypatch):
     from server.chain import render
     monkeypatch.setattr("server.chain.fetch",

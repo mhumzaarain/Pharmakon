@@ -39,128 +39,213 @@ SIDE BY SIDE  (two separate columns; they are never combined into one number)
 compound                 COCONUT id     | DRUG-LIKENESS: computed from structure                     | ChEMBL    | evidence| MEASURED ACTIVITY: ChEMBL, single proteins only
 143-70-4                 CNP0144618.5   | QED 0.70  MW  285.3  logP   1.2  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  54 proteins,  20 with potency,  17 at <=1uM; best pChEMBL 9.85 IC50 Mu-type opioid receptor
       The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from an IC50 assay.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 Morphinan-3,6.alpha.-dio CNP0144618.0   | QED 0.70  MW  285.3  logP   1.2  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  54 proteins,  20 with potency,  17 at <=1uM; best pChEMBL 9.85 IC50 Mu-type opioid receptor
       The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from an IC50 assay.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 morphine                 CNP0144618.2   | QED 0.70  MW  285.3  logP   1.2  Ro5 viol 0  PAINS no  | phase 4.0 | compound|  48 proteins,  19 with potency,  16 at <=1uM; best pChEMBL 9.85 IC50 Mu-type opioid receptor
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1984.
 (+)-Pentazocine          CNP0261583.3   | QED 0.83  MW  285.4  logP  3.88  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  29 proteins,  16 with potency,  15 at <=1uM; best pChEMBL 8.79 Ki Sigma non-opioid intracellular receptor 1
       The skeleton has measured activity, this isomer is unverified — measured across 11 ChEMBL forms sharing the CNP0261583 connectivity block: 29 single-protein targets, 16 with potency values, 15 at 1 uM or better; strongest pChEMBL 8.79 from a Ki assay.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 11 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: NOT a new lead: skeleton family CNP0261583 already contains an approved drug (Talwin (CHEMBL100116)), so this is a relative of a developed compound, not an untouched one
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 4a,9-dihydroxy-3-prop-2- CNP0135844.0   | QED 0.80  MW  327.4  logP   1.3  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton| 154 proteins,  23 with potency,  14 at <=1uM; best pChEMBL 9.66 Kd Mu-type opioid receptor
       The skeleton has measured activity, this isomer is unverified — measured across 8 ChEMBL forms sharing the CNP0135844 connectivity block: 154 single-protein targets, 23 with potency values, 14 at 1 uM or better; strongest pChEMBL 9.66 from a Kd assay.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 8 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: NOT a new lead: skeleton family CNP0135844 already contains an approved drug (naloxone (CHEMBL80)), so this is a relative of a developed compound, not an untouched one
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 naloxone                 CNP0135844.2   | QED 0.80  MW  327.4  logP   1.3  Ro5 viol 0  PAINS no  | phase 4.0 | compound| 141 proteins,  15 with potency,  13 at <=1uM; best pChEMBL 9.66 Kd Mu-type opioid receptor
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1971.
 (+)-Pentazocine          CNP0261583.1   | QED 0.83  MW  285.4  logP  3.88  Ro5 viol 0  PAINS no  | phase -   | compound|  24 proteins,  12 with potency,  11 at <=1uM; best pChEMBL 8.79 Ki Sigma non-opioid intracellular receptor 1
       Already investigated, not developed into a drug — 24 single-protein targets, 12 with potency values, 11 at 1 uM or better; strongest pChEMBL 8.79 from a Ki assay.
+      caveat: NOT a new lead: skeleton family CNP0261583 already contains an approved drug (Talwin (CHEMBL100116)), so this is a relative of a developed compound, not an untouched one
+      caveat: worth investigating. Not a claim that it works.
 papaverine               CNP0102713.0   | QED 0.68  MW  339.4  logP  3.86  Ro5 viol 0  PAINS no  | phase 3.0 | compound| 165 proteins,  39 with potency,  10 at <=1uM; best pChEMBL 8.55 Potency Nuclear receptor ROR-gamma
       Already investigated, not developed into a drug — 165 single-protein targets, 39 with potency values, 10 at 1 uM or better; strongest pChEMBL 8.55 from a screening readout, not an assay built for that target.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat: worth investigating. Not a claim that it works.
 l-Glaucine               CNP0233604.2   | QED 0.84  MW  355.4  logP  3.47  Ro5 viol 0  PAINS no  | phase -   | skeleton|  36 proteins,  26 with potency,   9 at <=1uM; best pChEMBL 7.37 Ki 5-hydroxytryptamine receptor 7
       The skeleton has measured activity, this isomer is unverified — measured across 2 ChEMBL forms sharing the CNP0233604 connectivity block: 36 single-protein targets, 26 with potency values, 9 at 1 uM or better; strongest pChEMBL 7.37 from a Ki assay.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 buprenorphine            CNP0079857.4   | QED 0.69  MW  467.7  logP  4.41  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  22 proteins,  10 with potency,   9 at <=1uM; best pChEMBL 10.4 Ki Kappa-type opioid receptor
       The skeleton has measured activity, this isomer is unverified — measured across 5 ChEMBL forms sharing the CNP0079857 connectivity block: 22 single-protein targets, 10 with potency values, 9 at 1 uM or better; strongest pChEMBL 10.4 from a Ki assay.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 5 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: NOT a new lead: skeleton family CNP0079857 already contains an approved drug (BUPRENORPHINE (CHEMBL511142)), so this is a relative of a developed compound, not an untouched one
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 pentazocine              CNP0261583.2   | QED 0.83  MW  285.4  logP  3.88  Ro5 viol 0  PAINS no  | phase -   | compound|  14 proteins,  10 with potency,   9 at <=1uM; best pChEMBL 8.66 Ki Kappa-type opioid receptor
       Already investigated, not developed into a drug — 14 single-protein targets, 10 with potency values, 9 at 1 uM or better; strongest pChEMBL 8.66 from a Ki assay.
+      caveat: NOT a new lead: skeleton family CNP0261583 already contains an approved drug (Talwin (CHEMBL100116)), so this is a relative of a developed compound, not an untouched one
+      caveat: worth investigating. Not a claim that it works.
 (no name)                CNP0186784.1   | QED 0.47  MW  180.2  logP   1.2  Ro5 viol 0  PAINS YES | phase 3.0 | compound| 106 proteins,  53 with potency,   8 at <=1uM; best pChEMBL 8.0 IC50 Matrix metalloproteinase-9
       Probable assay artifact — 106 single-protein targets, 53 with potency values, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.
 Nalorphine               CNP0079953.2   | QED 0.82  MW  311.4  logP  1.75  Ro5 viol 0  PAINS no  | phase 2.0 | compound|  15 proteins,   6 with potency,   6 at <=1uM; best pChEMBL 9.72 Ki Mu-type opioid receptor
       Already investigated, not developed into a drug — 15 single-protein targets, 6 with potency values, 6 at 1 uM or better; strongest pChEMBL 9.72 from a Ki assay.
+      caveat: worth investigating. Not a claim that it works.
 (no name)                CNP0254958.1   | QED 0.66  MW  286.5  logP  5.51  Ro5 viol 1  PAINS no  | phase 4.0 | compound|  95 proteins,  15 with potency,   5 at <=1uM; best pChEMBL 8.08 Ki Retinol-binding protein 4
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1982.
 Glaucine                 CNP0233604.1   | QED 0.84  MW  355.4  logP  3.47  Ro5 viol 0  PAINS no  | phase -   | compound|  12 proteins,  10 with potency,   5 at <=1uM; best pChEMBL 7.37 Ki 5-hydroxytryptamine receptor 7
       Already investigated, not developed into a drug — 12 single-protein targets, 10 with potency values, 5 at 1 uM or better; strongest pChEMBL 7.37 from a Ki assay.
+      caveat: worth investigating. Not a claim that it works.
 oxycodone                CNP0374793.3   | QED 0.84  MW  315.4  logP  1.05  Ro5 viol 0  PAINS no  | phase 4.0 | compound|  72 proteins,  10 with potency,   5 at <=1uM; best pChEMBL 8.05 Ki Mu-type opioid receptor
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1950.
 Talwin                   CNP0261583.0   | QED 0.83  MW  285.4  logP  3.88  Ro5 viol 0  PAINS no  | phase 4.0 | compound|   8 proteins,   7 with potency,   5 at <=1uM; best pChEMBL 8.66 Ki Kappa-type opioid receptor
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1967.
 5096-57-1                CNP0410168.2   | QED 0.84  MW  339.4  logP  3.09  Ro5 viol 0  PAINS no  | phase -   | compound|   8 proteins,   6 with potency,   5 at <=1uM; best pChEMBL 7.31 Ki D(1A) dopamine receptor
       Already investigated, not developed into a drug — 8 single-protein targets, 6 with potency values, 5 at 1 uM or better; strongest pChEMBL 7.31 from a Ki assay.
+      caveat: worth investigating. Not a claim that it works.
 (+)-Phenazocine          CNP0080158.2   | QED 0.92  MW  321.5  logP  4.16  Ro5 viol 0  PAINS no  | phase -   | compound|   5 proteins,   5 with potency,   5 at <=1uM; best pChEMBL 8.42 Ki Sigma non-opioid intracellular receptor 1
       Already investigated, not developed into a drug — 5 single-protein targets, 5 with potency values, 5 at 1 uM or better; strongest pChEMBL 8.42 from a Ki assay.
+      caveat: worth investigating. Not a claim that it works.
 483-34-1                 CNP0405699.1   | QED 0.93  MW  341.4  logP  3.07  Ro5 viol 0  PAINS no  | phase -   | compound|   7 proteins,   5 with potency,   5 at <=1uM; best pChEMBL 8.35 Ki D(1A) dopamine receptor
       Already investigated, not developed into a drug — 7 single-protein targets, 5 with potency values, 5 at 1 uM or better; strongest pChEMBL 8.35 from a Ki assay.
+      caveat: worth investigating. Not a claim that it works.
 6,7-dimethoxy-3-[(5R)-4- CNP0236036.5   | QED 0.71  MW  413.4  logP  2.88  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton| 154 proteins,  19 with potency,   4 at <=1uM; best pChEMBL 6.9 Potency Cytochrome P450 2C9
       The skeleton has measured activity, this isomer is unverified — measured across 5 ChEMBL forms sharing the CNP0236036 connectivity block: 154 single-protein targets, 19 with potency values, 4 at 1 uM or better; strongest pChEMBL 6.9 from a screening readout, not an assay built for that target.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 5 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: NOT a new lead: skeleton family CNP0236036 already contains an approved drug (noscapine (CHEMBL364713)), so this is a relative of a developed compound, not an untouched one
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 beta-Narcotine           CNP0236036.4   | QED 0.71  MW  413.4  logP  2.88  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton| 154 proteins,  19 with potency,   4 at <=1uM; best pChEMBL 6.9 Potency Cytochrome P450 2C9
       The skeleton has measured activity, this isomer is unverified — measured across 5 ChEMBL forms sharing the CNP0236036 connectivity block: 154 single-protein targets, 19 with potency values, 4 at 1 uM or better; strongest pChEMBL 6.9 from a screening readout, not an assay built for that target.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 5 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: NOT a new lead: skeleton family CNP0236036 already contains an approved drug (noscapine (CHEMBL364713)), so this is a relative of a developed compound, not an untouched one
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 noscapine                CNP0236036.1   | QED 0.71  MW  413.4  logP  2.88  Ro5 viol 0  PAINS no  | phase 4.0 | compound| 150 proteins,  18 with potency,   4 at <=1uM; best pChEMBL 6.9 Potency Cytochrome P450 2C9
       Approved drug — an exact structure match to ChEMBL at max phase 4.0.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 1,2,9,10-Tetramethoxy-6- CNP0233604.0   | QED 0.84  MW  355.4  logP  3.47  Ro5 viol 0  PAINS no  | phase -   | compound|  24 proteins,  16 with potency,   4 at <=1uM; best pChEMBL 6.75 Potency Fructose-bisphosphate aldolase
       Already investigated, not developed into a drug — 24 single-protein targets, 16 with potency values, 4 at 1 uM or better; strongest pChEMBL 6.75 from a screening readout, not an assay built for that target.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat: worth investigating. Not a claim that it works.
 AKOS026749937            CNP0580278.0   | QED 0.64  MW  375.9  logP  0.98  Ro5 viol 0  PAINS no  | phase 2.0 | compound|  48 proteins,  24 with potency,   3 at <=1uM; best pChEMBL 7.12 IC50 cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A
       Already investigated, not developed into a drug — 48 single-protein targets, 24 with potency values, 3 at 1 uM or better; strongest pChEMBL 7.12 from an IC50 assay.
+      caveat: worth investigating. Not a claim that it works.
 PAPAVERINE HYDROCHLORIDE CNP0530508.0   | QED 0.64  MW  375.9  logP  4.28  Ro5 viol 0  PAINS no  | phase 2.0 | compound|  48 proteins,  24 with potency,   3 at <=1uM; best pChEMBL 7.12 IC50 cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A
       Already investigated, not developed into a drug — 48 single-protein targets, 24 with potency values, 3 at 1 uM or better; strongest pChEMBL 7.12 from an IC50 assay.
+      caveat: worth investigating. Not a claim that it works.
 BUPRENORPHINE HYDROCHLOR CNP0079857.3   | QED 0.62  MW  504.1  logP  4.84  Ro5 viol 1  PAINS no  | phase 4.0*| skeleton|  10 proteins,   3 with potency,   3 at <=1uM; best pChEMBL 9.05 IC50 Delta-type opioid receptor
       The skeleton has measured activity, this isomer is unverified — measured across 3 ChEMBL forms sharing the CNP0079857 connectivity block: 10 single-protein targets, 3 with potency values, 3 at 1 uM or better; strongest pChEMBL 9.05 from an IC50 assay.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: NOT a new lead: skeleton family CNP0079857 already contains an approved drug (BUPRENORPHINE HYDROCHLORIDE (CHEMBL2368861)), so this is a relative of a developed compound, not an untouched one
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 Dihydromorphine          CNP0348443.1   | QED 0.76  MW  287.4  logP  1.42  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   3 with potency,   3 at <=1uM; best pChEMBL 9.7 Kd Mu-type opioid receptor
       Already investigated, not developed into a drug — 3 single-protein targets, 3 with potency values, 3 at 1 uM or better; strongest pChEMBL 9.7 from a Kd assay.
+      caveat: worth investigating. Not a claim that it works.
 PHENAZOCINE              CNP0080158.0   | QED 0.92  MW  321.5  logP  4.16  Ro5 viol 0  PAINS no  | phase 2.0 | compound|   3 proteins,   3 with potency,   3 at <=1uM; best pChEMBL 8.1 IC50 Mu-type opioid receptor
       Already investigated, not developed into a drug — 3 single-protein targets, 3 with potency values, 3 at 1 uM or better; strongest pChEMBL 8.1 from an IC50 assay.
+      caveat: worth investigating. Not a claim that it works.
 Phenazocine, (-)-        CNP0080158.1   | QED 0.92  MW  321.5  logP  4.16  Ro5 viol 0  PAINS no  | phase -   | compound|   4 proteins,   3 with potency,   3 at <=1uM; best pChEMBL 9.7 Ki Mu-type opioid receptor
       Already investigated, not developed into a drug — 4 single-protein targets, 3 with potency values, 3 at 1 uM or better; strongest pChEMBL 9.7 from a Ki assay.
+      caveat: worth investigating. Not a claim that it works.
 (no name)                CNP0255341.1   | QED 0.65  MW  164.2  logP  1.49  Ro5 viol 0  PAINS no  | phase -   | compound|  40 proteins,  21 with potency,   2 at <=1uM; best pChEMBL 6.85 IC50 Aldo-keto reductase family 1 member B1
       Already investigated, not developed into a drug — 40 single-protein targets, 21 with potency values, 2 at 1 uM or better; strongest pChEMBL 6.85 from an IC50 assay.
+      caveat: worth investigating. Not a claim that it works.
 levallorphan             CNP0276709.1   | QED 0.84  MW  283.4  logP  3.64  Ro5 viol 0  PAINS no  | phase 4.0 | compound|  32 proteins,   9 with potency,   2 at <=1uM; best pChEMBL 9.32 Ki Mu-type opioid receptor
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1982.
 Scoulerine               CNP0177868.2   | QED 0.89  MW  327.4  logP  2.77  Ro5 viol 0  PAINS YES | phase -   | compound|  15 proteins,   9 with potency,   2 at <=1uM; best pChEMBL 7.5 Potency Cytochrome P450 2D6
       Probable assay artifact — 15 single-protein targets, 9 with potency values, and a PAINS substructure (mannich_A(296)) that produces apparent activity in unrelated assays.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 (no name)                CNP0235910.2   | QED 0.77  MW  208.2  logP   1.8  Ro5 viol 0  PAINS no  | phase -   | skeleton|  17 proteins,   8 with potency,   2 at <=1uM; best pChEMBL 6.35 Potency Survival motor neuron protein
       Probable assay artifact — 17 single-protein targets, 8 with potency values, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Salsolinol               CNP0367734.1   | QED 0.53  MW  179.2  logP   1.3  Ro5 viol 0  PAINS YES | phase -   | compound|  18 proteins,   8 with potency,   2 at <=1uM; best pChEMBL 6.6 Potency 3-hydroxyacyl-CoA dehydrogenase type-2
       Probable assay artifact — 18 single-protein targets, 8 with potency values, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 (4~{R},4~{a}~{R},7~{R},7 CNP0247089.8   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  94 proteins,   7 with potency,   2 at <=1uM; best pChEMBL 6.98 IC50 Mu-type opioid receptor
       The skeleton has measured activity, this isomer is unverified — measured across 4 ChEMBL forms sharing the CNP0247089 connectivity block: 94 single-protein targets, 7 with potency values, 2 at 1 uM or better; strongest pChEMBL 6.98 from an IC50 assay.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 4 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 (no name)                CNP0186784.2   | QED 0.47  MW  180.2  logP   1.2  Ro5 viol 0  PAINS YES | phase -   | compound|  12 proteins,   7 with potency,   2 at <=1uM; best pChEMBL 7.3 Potency 3-hydroxyacyl-CoA dehydrogenase type-2
       Probable assay artifact — 12 single-protein targets, 7 with potency values, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 codeine                  CNP0247089.3   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase 4.0 | compound|  94 proteins,   7 with potency,   2 at <=1uM; best pChEMBL 6.98 IC50 Mu-type opioid receptor
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1952.
 HYDROCODONE              CNP0164574.1   | QED 0.79  MW  299.4  logP  1.93  Ro5 viol 0  PAINS no  | phase 4.0 | compound|  83 proteins,   7 with potency,   2 at <=1uM; best pChEMBL 8.02 Ki Mu-type opioid receptor
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1943.
 Isocodeine               CNP0247089.7   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase 4.0*| skeleton|  94 proteins,   7 with potency,   2 at <=1uM; best pChEMBL 6.98 IC50 Mu-type opioid receptor
       The skeleton has measured activity, this isomer is unverified — measured across 4 ChEMBL forms sharing the CNP0247089 connectivity block: 94 single-protein targets, 7 with potency values, 2 at 1 uM or better; strongest pChEMBL 6.98 from an IC50 assay.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 4 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 (S)-Scoulerine           CNP0177868.1   | QED 0.89  MW  327.4  logP  2.77  Ro5 viol 0  PAINS YES | phase -   | compound|  26 proteins,   5 with potency,   2 at <=1uM; best pChEMBL 7.66 Ki D(1A) dopamine receptor
       Probable assay artifact — 26 single-protein targets, 5 with potency values, and a PAINS substructure (mannich_A(296)) that produces apparent activity in unrelated assays.
 methyl[?]diol            CNP0144618.6   | QED 0.70  MW  285.3  logP   1.2  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   3 with potency,   2 at <=1uM; best pChEMBL 9.49 Ki Mu-type opioid receptor
       Already investigated, not developed into a drug — 3 single-protein targets, 3 with potency values, 2 at 1 uM or better; strongest pChEMBL 9.49 from a Ki assay.
+      caveat: NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
+      caveat: worth investigating. Not a claim that it works.
 (+)-Isocorypalmine       CNP0405699.2   | QED 0.93  MW  341.4  logP  3.07  Ro5 viol 0  PAINS no  | phase -   | compound|   6 proteins,   2 with potency,   2 at <=1uM; best pChEMBL 8.18 Ki D(1A) dopamine receptor
       Already investigated, not developed into a drug — 6 single-protein targets, 2 with potency values, 2 at 1 uM or better; strongest pChEMBL 8.18 from a Ki assay.
+      caveat: worth investigating. Not a claim that it works.
 Papaveraldine            CNP0235222.0   | QED 0.63  MW  353.4  logP   3.5  Ro5 viol 0  PAINS no  | phase -   | compound|  20 proteins,   9 with potency,   1 at <=1uM; best pChEMBL 6.09 IC50 Sentrin-specific protease 6
       Already investigated, not developed into a drug — 20 single-protein targets, 9 with potency values, 1 at 1 uM or better; strongest pChEMBL 6.09 from an IC50 assay.
+      caveat: worth investigating. Not a claim that it works.
 Laudanosine              CNP0236332.0   | QED 0.79  MW  357.5  logP  3.49  Ro5 viol 0  PAINS no  | phase -   | compound|  16 proteins,   6 with potency,   1 at <=1uM; best pChEMBL 7.75 Potency Prelamin-A/C
       Probable assay artifact — 16 single-protein targets, 6 with potency values, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 Cryptopine               CNP0370354.0   | QED 0.81  MW  369.4  logP  2.85  Ro5 viol 0  PAINS no  | phase -   | compound|   5 proteins,   3 with potency,   1 at <=1uM; best pChEMBL 7.6 Potency Cytochrome P450 2D6
       Probable assay artifact — 5 single-protein targets, 3 with potency values, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 Lopac-N-7758             CNP0135844.4   | QED 0.80  MW  327.4  logP   1.3  Ro5 viol 0  PAINS no  | phase -   | compound|   7 proteins,   3 with potency,   1 at <=1uM; best pChEMBL 8.0 Potency Nuclear factor NF-kappa-B p105 subunit
       Probable assay artifact — 7 single-protein targets, 3 with potency values, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat: NOT a new lead: skeleton family CNP0135844 already contains an approved drug (naloxone (CHEMBL80)), so this is a relative of a developed compound, not an untouched one
 Reticulin                CNP0262911.0   | QED 0.90  MW  329.4  logP  2.89  Ro5 viol 0  PAINS no  | phase -   | skeleton|   5 proteins,   3 with potency,   1 at <=1uM; best pChEMBL 6.33 IC50 D(2) dopamine receptor
       The skeleton has measured activity, this isomer is unverified — measured across 2 ChEMBL forms sharing the CNP0262911 connectivity block: 5 single-protein targets, 3 with potency values, 1 at 1 uM or better; strongest pChEMBL 6.33 from an IC50 assay.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 (S)-Laudanosine          CNP0236332.1   | QED 0.79  MW  357.5  logP  3.49  Ro5 viol 0  PAINS no  | phase -   | compound|   8 proteins,   2 with potency,   1 at <=1uM; best pChEMBL 6.5 Potency Prelamin-A/C
       Probable assay artifact — 8 single-protein targets, 2 with potency values, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 Isothebaine              CNP0167006.2   | QED 0.92  MW  311.4  logP  3.16  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   2 with potency,   1 at <=1uM; best pChEMBL 6.22 Ki Cholinesterase
       Already investigated, not developed into a drug — 3 single-protein targets, 2 with potency values, 1 at 1 uM or better; strongest pChEMBL 6.22 from a Ki assay.
+      caveat: worth investigating. Not a claim that it works.
 Meconin                  CNP0295959.0   | QED 0.67  MW  194.2  logP  1.37  Ro5 viol 0  PAINS no  | phase -   | compound|   6 proteins,   2 with potency,   1 at <=1uM; best pChEMBL 7.15 Potency Prelamin-A/C
       Probable assay artifact — 6 single-protein targets, 2 with potency values, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 N-Norcodeine             CNP0215213.0   | QED 0.76  MW  285.3  logP  1.16  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   5 proteins,   2 with potency,   1 at <=1uM; best pChEMBL 7.1 Potency Microtubule-associated protein tau
       The skeleton has measured activity, this isomer is unverified — measured across 2 ChEMBL forms sharing the CNP0215213 connectivity block: 5 single-protein targets, 2 with potency values, 1 at 1 uM or better; strongest pChEMBL 7.1 from a screening readout, not an assay built for that target.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
+      caveat: cannot reach the top tier: which isomer this record refers to is unknown
 (S)-Norcoclaurine        CNP0190886.1   | QED 0.63  MW  271.3  logP  2.23  Ro5 viol 0  PAINS YES | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 6.22 EC50 Beta-2 adrenergic receptor
       Probable assay artifact — 1 single-protein target, 1 with a potency value, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.
 Codeinone                CNP0292176.1   | QED 0.79  MW  297.4  logP  1.71  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 6.53 EC50 Mu-type opioid receptor
       Already investigated, not developed into a drug — 1 single-protein target, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 6.53 from an EC50 assay.
+      caveat: worth investigating. Not a claim that it works.
 delta-Tocopherol, dl-    CNP0376118.0   | QED 0.38  MW  402.7  logP  8.22  Ro5 viol 1  PAINS no  | phase -   | skeleton|   8 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 6.05 Potency Prelamin-A/C
       Probable assay artifact — 8 single-protein targets, 1 with a potency value, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Morphinan-3-ol           CNP0080128.0   | QED 0.73  MW  243.3  logP  2.74  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 7.66 Ki Sigma non-opioid intracellular receptor 1
       Already investigated, not developed into a drug — 1 single-protein target, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 7.66 from a Ki assay.
+      caveat: worth investigating. Not a claim that it works.
 Morphinone               CNP0139069.1   | QED 0.78  MW  283.3  logP  1.41  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 7.55 EC50 Mu-type opioid receptor
       Already investigated, not developed into a drug — 1 single-protein target, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 7.55 from an EC50 assay.
+      caveat: worth investigating. Not a claim that it works.
 Oripavine                CNP0276872.1   | QED 0.86  MW  297.4  logP  2.12  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 6.56 EC50 Mu-type opioid receptor
       Already investigated, not developed into a drug — 1 single-protein target, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 6.56 from an EC50 assay.
+      caveat: worth investigating. Not a claim that it works.
 Pseudoprotopine          CNP0221755.0   | QED 0.73  MW  353.4  logP  2.56  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 7.11 Ki Cytochrome P450 2D6
       Already investigated, not developed into a drug — 3 single-protein targets, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 7.11 from a Ki assay.
+      caveat: worth investigating. Not a claim that it works.
 Rel-Pentazocine          CNP0261583.4   | QED 0.83  MW  285.4  logP  3.88  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   1 at <=1uM; best pChEMBL 8.05 IC50 Sigma non-opioid intracellular receptor 1
       Already investigated, not developed into a drug — 1 single-protein target, 1 with a potency value, 1 at 1 uM or better; strongest pChEMBL 8.05 from an IC50 assay.
+      caveat: NOT a new lead: skeleton family CNP0261583 already contains an approved drug (Talwin (CHEMBL100116)), so this is a relative of a developed compound, not an untouched one
+      caveat: worth investigating. Not a claim that it works.
 Paradol                  CNP0299705.0   | QED 0.65  MW  278.4  logP  4.26  Ro5 viol 0  PAINS no  | phase -   | compound|   8 proteins,   6 with potency,   0 at <=1uM; best pChEMBL 5.44 IC50 Cytochrome P450 2C19
       Measured and not active — 8 single-protein targets, 6 with potency values, none reaching 1 uM: a negative result, not missing data.
 3,6-dimethoxy-17-methyl- CNP0182162.0   | QED 0.84  MW  311.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | skeleton|   6 proteins,   3 with potency,   0 at <=1uM; best pChEMBL 5.25 EC50 Mu-type opioid receptor
       Measured and not active — 6 single-protein targets, 3 with potency values, none reaching 1 uM: a negative result, not missing data.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 4 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Bractavine               CNP0105683.1   | QED 0.77  MW  397.4  logP  2.95  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   3 with potency,   0 at <=1uM; best pChEMBL 5.7 Ki Acetylcholinesterase
       Measured and not active — 3 single-protein targets, 3 with potency values, none reaching 1 uM: a negative result, not missing data.
 HEXANOIC ACID            CNP0210437.0   | QED 0.57  MW  116.2  logP  1.65  Ro5 viol 0  PAINS no  | phase -   | compound|  10 proteins,   3 with potency,   0 at <=1uM; best pChEMBL 5.05 Ki Solute carrier family 22 member 20
@@ -169,42 +254,57 @@ Methylcodeine            CNP0104876.1   | QED 0.78  MW  313.4  logP  2.16  Ro5 v
       Measured and not active — 3 single-protein targets, 3 with potency values, none reaching 1 uM: a negative result, not missing data.
 (S)-cis-N-methylcanadine CNP0524491.3   | QED 0.78  MW  354.4  logP  3.23  Ro5 viol 0  PAINS no  | phase -   | skeleton|   2 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.7 Ki Muscarinic acetylcholine receptor M4
       Measured and not active — 2 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (S)-N-Methylcanadine     CNP0524491.2   | QED 0.78  MW  354.4  logP  3.23  Ro5 viol 0  PAINS no  | phase -   | skeleton|   2 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.7 Ki Muscarinic acetylcholine receptor M4
       Measured and not active — 2 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 17-(5-ethyl-6-methylhept CNP0389131.0   | QED 0.46  MW  412.7  logP   7.8  Ro5 viol 1  PAINS no  | phase -   | skeleton|  11 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 4.5 Potency 4'-phosphopantetheinyl transferase ffp
       Measured and not active — 11 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Hydrocotarnine           CNP0228987.0   | QED 0.72  MW  221.3  logP  1.41  Ro5 viol 0  PAINS no  | phase -1.0| compound|   7 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.7 AC50 Cytochrome P450 1A2
       Measured and not active — 7 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.
 Norswertianin            CNP0232729.0   | QED 0.36  MW  260.2  logP  1.77  Ro5 viol 0  PAINS YES | phase -   | compound|   2 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.15 IC50 Maltase-glucoamylase
       Probable assay artifact — 2 single-protein targets, 2 with potency values, and a PAINS substructure (catechol_A(92)) that produces apparent activity in unrelated assays.
 phthalic acid            CNP0324589.0   | QED 0.69  MW  166.1  logP  1.08  Ro5 viol 0  PAINS no  | phase -   | compound|  11 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 4.55 Potency Aldehyde dehydrogenase 1A1
       Probable assay artifact — 11 single-protein targets, 2 with potency values, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 (+)-codeine              CNP0247089.5   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 5.26 EC50 Mas-related G-protein coupled receptor member X2
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
+      caveat: skeleton family CNP0247089 does contain an approved drug (codeine (CHEMBL485)), so this may be a less active relative of it
 (3R)-6,7-dimethoxy-3-(4- CNP0236036.3   | QED 0.71  MW  413.4  logP  2.88  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 5.6 Potency Cytochrome P450 3A4
       Probable assay artifact — 1 single-protein target, 1 with a potency value, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat: NOT a new lead: skeleton family CNP0236036 already contains an approved drug (noscapine (CHEMBL364713)), so this is a relative of a developed compound, not an untouched one
 (3R,6S,11S,12S,15R,16R)- CNP0224096.11  | QED 0.45  MW  426.7  logP  8.17  Ro5 viol 1  PAINS no  | phase -   | skeleton|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.38 Ki S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 5 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 1-[(1S,5R,13R,14S,17R)-1 CNP0501156.1   | QED 0.76  MW  327.4  logP  1.16  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.92 EC50 Mas-related G-protein coupled receptor member X2
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 8-epi-Xanthatin          CNP0186265.3   | QED 0.56  MW  246.3  logP  2.59  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.3 IC50 Transcriptional activator Myb
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 9,19-Cyclo-9.beta.-lanos CNP0224096.0   | QED 0.45  MW  426.7  logP  8.17  Ro5 viol 1  PAINS no  | phase -   | skeleton|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.38 Ki S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 5 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Atractylenolide III      CNP0135232.3   | QED 0.53  MW  248.3  logP   2.7  Ro5 viol 0  PAINS no  | phase -   | compound|   7 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.26 IC50 Sterol O-acyltransferase 1
       Measured and not active — 7 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 Coclaurine               CNP0183208.2   | QED 0.81  MW  285.3  logP  2.54  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.85 IC50 Sodium-dependent dopamine transporter
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 d-Naloxone               CNP0135844.3   | QED 0.80  MW  327.4  logP   1.3  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 5.6 IC50 NADPH oxidase 2
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
+      caveat: skeleton family CNP0135844 does contain an approved drug (naloxone (CHEMBL80)), so this may be a less active relative of it
 Gnoscopine               CNP0236036.0   | QED 0.71  MW  413.4  logP  2.88  Ro5 viol 0  PAINS no  | phase -   | compound|   7 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.62 IC50 Bile salt export pump
       Measured and not active — 7 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
+      caveat: skeleton family CNP0236036 does contain an approved drug (noscapine (CHEMBL364713)), so this may be a less active relative of it
 Hydrocotarnine hydrobrom CNP0491607.0   | QED 0.79  MW  302.2  logP  1.99  Ro5 viol 0  PAINS no  | phase -   | compound|  11 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.15 Potency Beta-lactamase
       Probable assay artifact — 11 single-protein targets, 1 with a potency value, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 Meconic acid             CNP0262708.0   | QED 0.60  MW  200.1  logP -0.26  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.75 IC50 RNA-directed RNA polymerase
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 Neoprotoveratrin         CNP0210333.1   | QED 0.15  MW  809.9  logP  0.58  Ro5 viol 3  PAINS no  | phase -   | skeleton|   5 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.4 Potency Ferritin light chain
       Probable assay artifact — 5 single-protein targets, 1 with a potency value, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Norcodeine               CNP0215213.1   | QED 0.76  MW  285.3  logP  1.16  Ro5 viol 0  PAINS no  | phase 2.0 | compound|   3 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.79 EC50 Mas-related G-protein coupled receptor member X2
       Measured and not active — 3 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 NORLEVORPHANOL           CNP0080128.2   | QED 0.73  MW  243.3  logP  2.74  Ro5 viol 0  PAINS no  | phase 2.0 | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.6 IC50 Solute carrier family 22 member 1
@@ -213,42 +313,54 @@ Oprea1_490903            CNP0182162.3   | QED 0.84  MW  311.4  logP  2.42  Ro5 v
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 pseudo-Pelletierine      CNP0115646.1   | QED 0.52  MW  153.2  logP   1.2  Ro5 viol 0  PAINS no  | phase -   | compound|   8 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.8 Potency Mitogen-activated protein kinase 1
       Probable assay artifact — 8 single-protein targets, 1 with a potency value, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 Salutaridine             CNP0305859.1   | QED 0.90  MW  327.4  logP  1.94  Ro5 viol 0  PAINS no  | phase -   | compound|   5 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.49 EC50 Mu-type opioid receptor
       Measured and not active — 5 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 Sinoacutine              CNP0305859.0   | QED 0.90  MW  327.4  logP  1.94  Ro5 viol 0  PAINS no  | phase -   | skeleton|   6 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.49 EC50 Mu-type opioid receptor
       Measured and not active — 6 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 THEBAINE                 CNP0182162.1   | QED 0.84  MW  311.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 5.25 EC50 Mu-type opioid receptor
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 Thebaine Alkaloid        CNP0182162.2   | QED 0.84  MW  311.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | compound|   3 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.5 Potency Lethal(3)malignant brain tumor-like protein 1
       Probable assay artifact — 3 single-protein targets, 1 with a potency value, best value from a screening assay.
+      caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
 (+)-naloxone             CNP0135844.5   | QED 0.80  MW  327.4  logP   1.3  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
       In the skeleton family of an approved drug — 1 single-protein target tested and not one record carries a potency value; family CNP0135844 contains naloxone (CHEMBL80).
+      caveat: shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
 (13~{a}~{R})-3,10-dimeth CNP0116055.1   | QED 0.89  MW  327.4  logP  2.77  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 6 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (1R,5S,13S)-10,14-dimeth CNP0182162.4   | QED 0.84  MW  311.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
 (1S,13R,14S)-12-oxa-4-az CNP0080160.2   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   2 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (1S,2S,6R,14R,15S,16R)-5 CNP0079857.5   | QED 0.69  MW  467.7  logP  4.41  Ro5 viol 0  PAINS no  | phase -   | compound|   2 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.
 (1~{R},2~{R},9~{R},17~{S CNP0086367.2   | QED 0.49  MW  262.4  logP  1.66  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 30 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (24R)-24-methylcycloart- CNP0333329.3   | QED 0.43  MW  440.8  logP  8.41  Ro5 viol 1  PAINS no  | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 7 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (2R,3S,4S,5R,6S)-2-(hydr CNP0262538.2   | QED 0.52  MW  356.4  logP -0.47  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
 (4~{S},4~{a}~{R},7~{S},7 CNP0244879.3   | QED 0.85  MW  313.4  logP  1.89  Ro5 viol 0  PAINS no  | phase -1.0*| skeleton|   3 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (6~{a}~{R})-2,10-dimetho CNP0573149.1   | QED 0.82  MW  342.4  logP  3.01  Ro5 viol 0  PAINS no  | phase -   | skeleton|   1 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (no name)                CNP0591585.2   | QED 0.73  MW  426.5  logP  2.79  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 53 activity records exist and none of them is against a single protein.
 (no name)                CNP0268409.1   | QED 0.73  MW  426.5  logP  3.36  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 53 activity records exist and none of them is against a single protein.
 (no name)                CNP0231232.2   | QED 0.49  MW  336.5  logP  2.63  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 49 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (no name)                CNP0193531.13  | QED 0.27  MW  330.5  logP  3.02  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (no name)                CNP0335428.1   | QED 0.65  MW  164.2  logP  1.49  Ro5 viol 0  PAINS no  | phase -   | compound|  10 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 10 single-protein targets tested and not one record carries a potency value.
 (R)-laudanosine          CNP0236332.2   | QED 0.79  MW  357.5  logP  3.49  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
@@ -257,6 +369,7 @@ Thebaine Alkaloid        CNP0182162.2   | QED 0.84  MW  311.4  logP  2.42  Ro5 v
       Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.
 (S)-Cheilanthifoline     CNP0213823.1   | QED 0.87  MW  325.4  logP  2.79  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 8 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 (S)-Laudanine            CNP0353044.1   | QED 0.90  MW  343.4  logP  3.19  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 12 activity records exist and none of them is against a single protein.
 (S)-N-Methylcoclaurine   CNP0181011.1   | QED 0.91  MW  299.4  logP  2.88  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
@@ -265,6 +378,7 @@ Thebaine Alkaloid        CNP0182162.2   | QED 0.84  MW  311.4  logP  2.42  Ro5 v
       Tested, but only against targets this tool does not count — 3 activity records exist and none of them is against a single protein.
 2-(3,4-dihydroxyphenyl)- CNP0212937.6   | QED 0.12  MW  626.5  logP -2.71  Ro5 viol 3  PAINS YES | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 10 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 2-[(3~{S},4~{E},6~{S},7~ CNP0544627.1   | QED 0.05  MW 1084.4  logP  7.72  Ro5 viol 3  PAINS no  | phase -   | compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.
 2-Hydroxyquinoline-4-car CNP0484710.0   | QED 0.71  MW  189.2  logP  1.23  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
@@ -275,24 +389,30 @@ Thebaine Alkaloid        CNP0182162.2   | QED 0.84  MW  311.4  logP  2.42  Ro5 v
       No data, which is not the same as no activity — this structure is in ChEMBL and carries no activity records at all.
 3,26-Dihydroxycholest-5- CNP0208297.0   | QED 0.60  MW  430.6  logP  4.72  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 3-methoxy-17-methyl-7,8- CNP0247089.0   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
       In the skeleton family of an approved drug — the one activity record ChEMBL holds is not against a single protein; family CNP0247089 contains codeine (CHEMBL485).
+      caveat: shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
 4-Vinylphenol            CNP0119518.0   | QED 0.60  MW  120.2  logP  2.04  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
 4747-98-2                CNP0204436.2   | QED 0.87  MW  343.4  logP  3.15  Ro5 viol 0  PAINS no  | phase -   | skeleton|   4 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 4 single-protein targets tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 6-Acetylmorphine         CNP0217408.2   | QED 0.63  MW  327.4  logP  1.77  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
 6-ACETYLMORPHINE-D3      CNP0217408.1   | QED 0.63  MW  330.4  logP  1.77  Ro5 viol 0  PAINS no  | phase -   | skeleton|   5 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 5 single-protein targets tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 6-Monoacetylmorphine     CNP0217408.0   | QED 0.63  MW  327.4  logP  1.77  Ro5 viol 0  PAINS no  | phase -   | skeleton|   5 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 5 single-protein targets tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 68353-55-9               CNP0503962.1   | QED 0.79  MW  399.4  logP  2.58  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 23 activity records exist and none of them is against a single protein.
 Codamine                 CNP0301298.1   | QED 0.90  MW  343.4  logP  3.19  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.
 CODEINE N-OXIDE          CNP0606713.2   | QED 0.48  MW  315.4  logP  1.51  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Coreximine               CNP0116055.2   | QED 0.89  MW  327.4  logP  2.77  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 6 activity records exist and none of them is against a single protein.
 Corytuberine             CNP0187393.1   | QED 0.89  MW  327.4  logP  2.87  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
@@ -307,10 +427,12 @@ DIHYDROCODEINE           CNP0262838.1   | QED 0.86  MW  301.4  logP  1.73  Ro5 v
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1983.
 Dihydroneopine           CNP0262838.0   | QED 0.86  MW  301.4  logP  1.73  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
       In the skeleton family of an approved drug — 2 activity records exist and none of them is against a single protein; family CNP0262838 contains DIHYDROCODEINE (CHEMBL1595).
+      caveat: shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
 Dihydrosanguinarine      CNP0330371.0   | QED 0.62  MW  333.3  logP  3.91  Ro5 viol 0  PAINS no  | phase -   | compound|   2 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.
 dl-Codamine              CNP0301298.0   | QED 0.90  MW  343.4  logP  3.19  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Ethylmorphine            CNP0244879.2   | QED 0.85  MW  313.4  logP  1.89  Ro5 viol 0  PAINS no  | phase -1.0| compound|   3 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.
 HEROIN                   CNP0124033.2   | QED 0.45  MW  369.4  logP  1.99  Ro5 viol 0  PAINS no  | phase 3.0 | compound|   1 proteins,   0 with potency,   0 at <=1uM
@@ -319,6 +441,7 @@ Hydroxysanguinarine      CNP0184340.0   | QED 0.46  MW  347.3  logP   3.3  Ro5 v
       Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.
 Laudanidine              CNP0353044.2   | QED 0.90  MW  343.4  logP  3.19  Ro5 viol 0  PAINS no  | phase -   | skeleton|   2 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Laudanine                CNP0353044.0   | QED 0.90  MW  343.4  logP  3.19  Ro5 viol 0  PAINS no  | phase -   | compound|   2 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.
 Morphine-3-glucuronide   CNP0363543.1   | QED 0.35  MW  461.5  logP -1.24  Ro5 viol 0  PAINS no  | phase -   | compound|   7 proteins,   0 with potency,   0 at <=1uM
@@ -329,26 +452,33 @@ NARCEINE                 CNP0287909.0   | QED 0.55  MW  445.5  logP  2.67  Ro5 v
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
 NCGC00168260-01          CNP0080160.4   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   2 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 NCGC00247707-01          CNP0144618.4   | QED 0.70  MW  285.3  logP   1.2  Ro5 viol 0  PAINS no  | phase -   | compound|   1 proteins,   0 with potency,   0 at <=1uM
       In the skeleton family of an approved drug — 1 single-protein target tested and not one record carries a potency value; family CNP0144618 contains morphine (CHEMBL70).
+      caveat: shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
 Norbulbocapnine          CNP0301177.0   | QED 0.85  MW  311.3  logP  2.54  Ro5 viol 0  PAINS no  | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 4 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Nordextrorphan           CNP0080128.1   | QED 0.73  MW  243.3  logP  2.74  Ro5 viol 0  PAINS no  | phase -   | compound| in ChEMBL, nothing measured
       No data, which is not the same as no activity — this structure is in ChEMBL and carries no activity records at all.
 Normorphine              CNP0080160.3   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   2 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Normorphine              CNP0080160.1   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0 | compound|   1 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
 Normorphine              CNP0080160.0   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   2 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Normorphine              CNP0080160.5   | QED 0.61  MW  271.3  logP  0.86  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton|   2 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Norsanguinarine          CNP0177070.0   | QED 0.46  MW  317.3  logP   4.0  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.
 NP740                    CNP0564339.0   | QED 0.57  MW  220.2  logP   1.1  Ro5 viol 0  PAINS no  | phase -1.0| compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.
 NSC406033                CNP0187393.0   | QED 0.89  MW  327.4  logP  2.87  Ro5 viol 0  PAINS no  | phase -   | skeleton|   1 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 NSC645287                CNP0080168.0   | QED 0.89  MW  355.4  logP   2.5  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 51 activity records exist and none of them is against a single protein.
 OXYNITIDINE              CNP0156858.0   | QED 0.51  MW  363.4  logP  3.59  Ro5 viol 0  PAINS no  | phase -   | compound|   2 proteins,   0 with potency,   0 at <=1uM
@@ -363,6 +493,7 @@ Sitoindoside I           CNP0244079.3   | QED 0.05  MW  815.3  logP 11.88  Ro5 v
       Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.
 Suavedol                 CNP0222955.2   | QED 0.86  MW  297.4  logP  2.27  Ro5 viol 0  PAINS no  | phase 2.0*| skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 64 activity records exist and none of them is against a single protein.
+      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 Thebacon                 CNP0239680.1   | QED 0.77  MW  341.4  logP  2.42  Ro5 viol 0  PAINS no  | phase 2.0 | compound| in ChEMBL, nothing measured
       No data, which is not the same as no activity — this structure is in ChEMBL and carries no activity records at all.
 Thebacon                 CNP0239680.0   | QED 0.77  MW  341.4  logP  2.42  Ro5 viol 0  PAINS no  | phase -   | compound| records exist, none on a single protein
@@ -419,6 +550,7 @@ Thebacon                 CNP0239680.0   | QED 0.77  MW  341.4  logP  2.42  Ro5 v
       No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.
 (7~{S},12~{b}~{S})-9-met CNP0247089.4   | QED 0.80  MW  299.4  logP   1.5  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record
       In the skeleton family of an approved drug — this structure is not in ChEMBL, so nothing has been measured on it; family CNP0247089 contains codeine (CHEMBL485).
+      caveat: shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
 (8~{R},9~{S},13~{R},17~{ CNP0239027.2   | QED 0.37  MW  454.8  logP  9.26  Ro5 viol 1  PAINS no  | phase -   | -       | no ChEMBL record
       No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.
 (9R,10R)-9,10-dihydroxy- CNP0605368.2   | QED 0.32  MW  328.4  logP  3.23  Ro5 viol 0  PAINS no  | phase -   | -       | no ChEMBL record

@@ -9,7 +9,7 @@ star, a name is never shortened, and the four kinds of nothing never read alike.
 import json
 
 from conftest import c_with_state, compound_with_nones, find
-from server import chain
+from server import chain, present
 from server.present import compound_view, plant_view
 
 
@@ -117,12 +117,18 @@ def test_a_screening_readout_is_still_named_potency(poppy):
     assert a["records"][0]["assay_class"] == "screening"
 
 
-def test_the_screening_type_literal_matches_the_chain_that_classified_it():
-    """present.py imports nothing from chain.py, so that `python server/chain.py`
-    keeps working with only server/ on sys.path. This pins the one domain literal
-    the two therefore both hold."""
+def test_the_shared_vocabulary_is_one_definition_not_two_copies():
+    """The dependency runs one way -- chain.py imports present.py, never the
+    reverse, so that `python server/chain.py` still works with only server/ on
+    sys.path -- which lets everything both files need be defined once here and
+    re-exported there. `is` rather than `==`: a copy could drift, the same object
+    cannot."""
     from server import present
-    assert present.SCREENING_TYPE == chain.SCREENING_TYPE
+    assert chain.SCREENING_TYPE is present.SCREENING_TYPE
+    assert chain.NO_DATA_SENTENCES is present.NO_DATA_SENTENCES
+    assert chain.VERDICTS is present.VERDICTS
+    assert chain.DASH is present.DASH
+    assert chain.label is present.label
 
 
 # ------------------------------------------------------- the four kinds of nothing
@@ -135,6 +141,58 @@ def test_the_four_kinds_of_nothing_all_read_differently():
               "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')"]
     seen = [compound_view(c_with_state(s), {})["activity"]["state"] for s in states]
     assert len(set(seen)) == len(states)
+
+
+def test_a_caveat_is_dropped_only_where_the_headline_states_it_itself():
+    """The paired caveat of a NOTHING MEASURED lead says what the lead says, so
+    printing both is redundant; every other caveat is a qualifier the headline
+    does NOT carry, and dropping one would leave a verdict unqualified."""
+    lead, paired = present.NO_DATA_SENTENCES["no ChEMBL record"]
+    family = ("NOT a new lead: skeleton family CNP0144618 already contains an approved drug "
+              "(morphine (CHEMBL70)), so this is a relative of a developed compound, not an "
+              "untouched one")
+    isomer = "cannot reach the top tier: which isomer this record refers to is unknown"
+    v = {"verdict": "NOTHING MEASURED",
+         "headline": f"{lead} {present.DASH} this structure is not in ChEMBL, so nothing has "
+                     f"been measured on it.",
+         "because": [], "caveats": [family, paired, isomer]}
+    assert present.caveats_beside(v) == [family, isomer]
+
+
+def test_a_paired_caveat_beside_a_different_lead_is_kept():
+    """Suppression is keyed to the caveat's OWN partner lead. Beside any other
+    headline the pair is not a pair, and the caveat is the only thing saying it.
+    """
+    _measured_lead, paired = present.NO_DATA_SENTENCES["no ChEMBL record"]
+    other_lead, _ = present.NO_DATA_SENTENCES["measured"]
+    v = {"verdict": "NOTHING MEASURED",
+         "headline": f"{other_lead} {present.DASH} 3 single-protein targets tested and not one "
+                     f"record carries a potency value.",
+         "because": [], "caveats": [paired]}
+    assert present.caveats_beside(v) == [paired]
+
+
+def test_no_caveat_outside_the_four_pairs_is_ever_suppressed(poppy):
+    """Over all 259 survivors: the only caveats that may go unprinted are the
+    four declared partners, and only beside their own lead. Every family mark,
+    artifact warning and isomer caveat survives."""
+    survivors = [c for c in poppy["compounds"] if "dropped" not in c]
+    dropped, kept = [], 0
+    for c in survivors:
+        v = c["verdict"]
+        beside = present.caveats_beside(v)
+        kept += len(beside)
+        dropped += [x for x in v["caveats"] if x not in beside]
+    assert all(x in present.PAIRED_CAVEAT_LEADS for x in dropped)
+    assert len(dropped) == poppy["verdict_tally"]["NOTHING MEASURED"] == 161
+    assert kept == 132
+
+
+def test_every_row_keeps_the_caveats_that_qualify_its_verdict(poppy):
+    for r in plant_view(poppy)["rows"]:
+        for caveat in r["verdict"]["caveats"]:
+            if caveat not in present.PAIRED_CAVEAT_LEADS:
+                assert caveat in r["verdict"]["caveats_beside"]
 
 
 def test_an_outage_is_never_counted_as_tested_or_measured():

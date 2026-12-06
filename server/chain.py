@@ -291,7 +291,11 @@ POTENT = 6.0  # pChEMBL 6 == 1 uM
 # A "Potency" readout comes from a screening campaign, not from an assay built
 # for one target. It is evidence of a different, weaker kind, so it is counted
 # and reported separately everywhere and never averaged in with the rest.
-SCREENING_TYPE = "Potency"
+# Defined in present.py, because the same literal is also the word printed beside
+# a record, and one definition cannot drift from itself. The dependency only runs
+# this way: present.py imports nothing back, so `python server/chain.py` still
+# reaches it with only server/ on sys.path.
+SCREENING_TYPE = present.SCREENING_TYPE
 # The three species whose counts a reader needs in order to judge whether the
 # evidence transfers to a human. Everything else, and an unrecorded organism,
 # is "other" -- a bucket, not a judgement about the species in it.
@@ -655,13 +659,14 @@ def step4_uniprot(targets: dict[str, dict]) -> dict:
 VERDICTS = present.VERDICTS
 
 # Every headline is one sentence: the verdict in words, an em dash, then the
-# numbers that triggered it. It is the primary verdict line the page shows, so it
-# is copy, not a log line, and it keeps three rules. No headline claims a
+# numbers that triggered it. It is the primary verdict line both readers show, so
+# it is copy, not a log line, and it keeps three rules. No headline claims a
 # compound will work as a drug. Drug-likeness and measured activity never share a
 # sentence, because they are different claims and must never read as one score.
 # "No data", "no activity" and "a database was down" are three different
-# sentences, never one.
-DASH = "\u2014"  # em dash, written as an escape so this source stays ASCII
+# sentences, never one. The dash itself is present.py's, with the rest of the
+# copy, and is re-exported here because the headlines are built in this file.
+DASH = present.DASH
 
 
 def _headline_counts(m: dict) -> tuple[int, int, int]:
@@ -709,40 +714,13 @@ def _strongest_phrase(m: dict) -> str:
     return f"strongest pChEMBL {b['pchembl']} {how}"
 
 
-# The four kinds of nothing, classified ONCE, as matched pairs.
-#
-# Three rounds of review found the same defect three times -- a lead clause
-# claiming "no data" printed beside a caveat saying somebody had looked -- because
-# the lead and the caveat each branched over `state` on their own, so nothing made
-# them agree and every fix only narrowed the window for the next disagreement.
-# They are one lookup now: one state in, a matched (lead, caveat) out, declared on
-# adjacent lines so a reader checks them against each other by eye and an editor
-# cannot change one without seeing the other.
-#
-# The distinctions the pairs keep, none of which is "no activity":
-#   measured            somebody looked, and no record reports a number
-#   no ChEMBL record    nobody has looked: the structure is not in the database
-#   nothing measured    it is registered in the database and nobody has assayed it
-#   records exist...    somebody looked, but only at targets THIS TOOL excludes,
-#                       which is a fact about our filter, not about the world --
-#                       so it is disclosed rather than reported as an absence
-NO_DATA_SENTENCES: dict[str, tuple[str, str]] = {
-    "measured": (
-        "Tested, with no number reported",
-        "a missing number is not absence of effect: somebody looked, and no record "
-        "reports a potency value"),
-    "no ChEMBL record": (
-        "No data, which is not the same as no activity",
-        "absence of data, not absence of effect: nobody has looked"),
-    "in ChEMBL, nothing measured": (
-        "No data, which is not the same as no activity",
-        "absence of data, not absence of effect: the structure is registered in ChEMBL "
-        "and nobody has assayed it"),
-    "records exist, none on a single protein": (
-        "Tested, but only against targets this tool does not count",
-        "not absence of effect: the records ChEMBL holds are against targets that are "
-        "not single proteins, which this tool does not count"),
-}
+# The four kinds of nothing, classified ONCE, as matched pairs: one state in, a
+# matched (lead, caveat) out. The table is present.py's, with the rest of the
+# copy, and is re-exported here because this file's _no_data_sentences is what
+# reads it to build a headline. present.caveats_beside reads the same table from
+# the other end, so that a caveat and the lead it was written as the partner of
+# are never printed one under the other, saying the same thing twice.
+NO_DATA_SENTENCES = present.NO_DATA_SENTENCES
 
 
 def _no_data_sentences(m: dict) -> tuple[str, str]:
@@ -1269,6 +1247,12 @@ def render(result: dict, show: str = "", top: int = 20, live: bool = False) -> N
         # a phase came from the connectivity class, that a count is an absence of
         # data rather than of activity, or that a database did not answer.
         print(f"      {v['verdict']['headline']}")
+        # And its caveats, here rather than only in the top-20 block below: a
+        # caveat qualifies the verdict, so it goes wherever the verdict goes. The
+        # one a NOTHING MEASURED headline already states is left out by
+        # present.caveats_beside, which drops it per caveat and never per row.
+        for b in v["verdict"]["caveats_beside"]:
+            print(f"      caveat: {b}")
     print(f"  ({view['sort_note']})")
     print(f"  ({view['phase_note']})")
 
