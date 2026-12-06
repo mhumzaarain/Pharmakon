@@ -1009,8 +1009,12 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     # So the artifact signal is demoted to a caveat on MEASURED, NOT ACTIVE
     # rather than discarded -- the same move 1e7264a made for approval. The
     # caveat says the signal is recorded and NOT applied, and says why, so it
-    # cannot be read as "this compound looked active". The family mark is still
-    # carried, by that branch's own wording, from the same _family_drug source.
+    # cannot be read as "this compound looked active". The family mark travels
+    # with the row unchanged: MEASURED, NOT ACTIVE emits the same
+    # `not_a_new_lead` string this branch does, so a row crossing between them
+    # keeps the identical sentence. (It did not when this comment was first
+    # written -- that branch worded the mark for itself, which review ruled a
+    # regression; see the note on the branch below.)
     if artifact and strong:
         return {"verdict": "PROBABLY AN ASSAY ARTIFACT",
                 "headline": f"Probable assay artifact {DASH} {counts}, {tails[0]}.",
@@ -1052,8 +1056,17 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                 # click. It is gated on `artifact`, which only the rows that used
                 # to carry the artifact verdict can satisfy here, so no existing
                 # MEASURED, NOT ACTIVE row gains an artifact sentence.
-                + [f"recorded, not applied; nothing here reached 1 uM, so there is no apparent "
-                   f"activity for it to explain away: {reason}" for reason in artifact]}
+                #
+                # "no positive result for it to account for", not "no apparent
+                # activity for it to explain away", which is what this said until
+                # review read the whole sentence: the PAINS reason ends "known to
+                # produce apparent activity in many unrelated assays", so the two
+                # clauses used the same phrase to mean the compound and to mean
+                # the substructure class, and looked like a contradiction. The
+                # claim is unchanged -- the signal describes what the class does
+                # in general, and here there is no positive for it to be about.
+                + [f"recorded, not applied; nothing here reached 1 uM, so there is no positive "
+                   f"result for it to account for: {reason}" for reason in artifact]}
 
     if strong and exact:
         # The headline reports what was measured and nothing else: the QED below

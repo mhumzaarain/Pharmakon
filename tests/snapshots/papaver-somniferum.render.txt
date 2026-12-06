@@ -266,11 +266,11 @@ Hydrocotarnine           CNP0228987.0   | QED 0.72  MW  221.3  logP  1.41  Ro5 v
       Measured and not active — 7 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.
 Norswertianin            CNP0232729.0   | QED 0.36  MW  260.2  logP  1.77  Ro5 violations 0  PAINS catechol_A(92)     | phase -   | compound|   2 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 5.15 IC50 Maltase-glucoamylase
       Measured and not active — 2 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.
-      caveat: recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays
+      caveat: recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays
 phthalic acid            CNP0324589.0   | QED 0.69  MW  166.1  logP  1.08  Ro5 violations 0  PAINS none               | phase -   | compound|  11 proteins,   2 with potency,   0 at <=1uM; best pChEMBL 4.55 Potency Aldehyde dehydrogenase 1A1
       Measured and not active — 11 single-protein targets, 2 with potency values, none reaching 1 uM: a negative result, not missing data.
       caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
-      caveat: recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
+      caveat: recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
 (+)-codeine              CNP0247089.5   | QED 0.80  MW  299.4  logP   1.5  Ro5 violations 0  PAINS none               | phase -   | compound|   1 protein,   1 with potency,   0 at <=1uM; best pChEMBL 5.26 EC50 Mas-related G-protein coupled receptor member X2
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
       caveat: NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one
@@ -280,7 +280,7 @@ phthalic acid            CNP0324589.0   | QED 0.69  MW  166.1  logP  1.08  Ro5 v
       caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
       caveat: NOT a new lead: skeleton family CNP0236036 already contains an approved drug (noscapine (CHEMBL364713)), so this is a relative of a developed compound, not an untouched one
       caveat: nothing measured here reached 1 uM, so it may be a less active relative of noscapine (CHEMBL364713)
-      caveat: recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
+      caveat: recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
 (3R,6S,11S,12S,15R,16R)- CNP0224096.11  | QED 0.45  MW  426.7  logP  8.17  Ro5 violations 1  PAINS none               | phase -   | skeleton|   1 protein,   1 with potency,   0 at <=1uM; best pChEMBL 4.38 Ki S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
       caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 5 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
@@ -306,14 +306,14 @@ Gnoscopine               CNP0236036.0   | QED 0.71  MW  413.4  logP  2.88  Ro5 v
 Hydrocotarnine hydrobrom CNP0491607.0   | QED 0.79  MW  302.2  logP  1.99  Ro5 violations 0  PAINS none               | phase -   | compound|  11 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.15 Potency Beta-lactamase
       Measured and not active — 11 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
       caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
-      caveat: recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
+      caveat: recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
 Meconic acid             CNP0262708.0   | QED 0.60  MW  200.1  logP -0.26  Ro5 violations 0  PAINS none               | phase -   | compound|   1 protein,   1 with potency,   0 at <=1uM; best pChEMBL 4.75 IC50 RNA-directed RNA polymerase
       Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 Neoprotoveratrin         CNP0210333.1   | QED 0.15  MW  809.9  logP  0.58  Ro5 violations 3  PAINS none               | phase -   | skeleton|   5 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.4 Potency Ferritin light chain
       Measured and not active — 5 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
       caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
       caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
-      caveat: recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
+      caveat: recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
 Norcodeine               CNP0215213.1   | QED 0.76  MW  285.3  logP  1.16  Ro5 violations 0  PAINS none               | phase 2.0 | compound|   3 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.79 EC50 Mas-related G-protein coupled receptor member X2
       Measured and not active — 3 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 NORLEVORPHANOL           CNP0080128.2   | QED 0.73  MW  243.3  logP  2.74  Ro5 violations 0  PAINS none               | phase 2.0 | compound|   1 protein,   1 with potency,   0 at <=1uM; best pChEMBL 4.6 IC50 Solute carrier family 22 member 1
@@ -323,7 +323,7 @@ Oprea1_490903            CNP0182162.3   | QED 0.84  MW  311.4  logP  2.42  Ro5 v
 pseudo-Pelletierine      CNP0115646.1   | QED 0.52  MW  153.2  logP   1.2  Ro5 violations 0  PAINS none               | phase -   | compound|   8 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.8 Potency Mitogen-activated protein kinase 1
       Measured and not active — 8 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
       caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
-      caveat: recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
+      caveat: recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
 Salutaridine             CNP0305859.1   | QED 0.90  MW  327.4  logP  1.94  Ro5 violations 0  PAINS none               | phase -   | compound|   5 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.49 EC50 Mu-type opioid receptor
       Measured and not active — 5 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
 Sinoacutine              CNP0305859.0   | QED 0.90  MW  327.4  logP  1.94  Ro5 violations 0  PAINS none               | phase -   | skeleton|   6 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.49 EC50 Mu-type opioid receptor
@@ -334,7 +334,7 @@ THEBAINE                 CNP0182162.1   | QED 0.84  MW  311.4  logP  2.42  Ro5 v
 Thebaine Alkaloid        CNP0182162.2   | QED 0.84  MW  311.4  logP  2.42  Ro5 violations 0  PAINS none               | phase -   | compound|   3 proteins,   1 with potency,   0 at <=1uM; best pChEMBL 4.5 Potency Lethal(3)malignant brain tumor-like protein 1
       Measured and not active — 3 single-protein targets, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
       caveat: the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight
-      caveat: recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
+      caveat: recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
 (+)-naloxone             CNP0135844.5   | QED 0.80  MW  327.4  logP   1.3  Ro5 violations 0  PAINS none               | phase -   | compound|   1 protein,   0 with potency,   0 at <=1uM
       In the skeleton family of an approved drug — 1 single-protein target tested and not one record carries a potency value; family CNP0135844 contains naloxone (CHEMBL80).
       caveat: shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family

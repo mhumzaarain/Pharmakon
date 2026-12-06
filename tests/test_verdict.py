@@ -183,9 +183,9 @@ def test_the_demoted_artifact_signal_is_kept_and_says_it_is_not_applied(compound
     """Demoted, not discarded -- and it must not imply the compound looked active.
 
     The caveat states in its own words that the signal is recorded and NOT
-    applied, and why: nothing reached 1 uM, so there is no apparent activity for
-    it to explain away. It renders beside the verdict, in `caveats`, which the
-    page and the CLI both print next to the headline.
+    applied, and why: nothing reached 1 uM, so there is no positive result for it
+    to account for. It renders beside the verdict, in `caveats`, which the page
+    and the CLI both print next to the headline.
     """
     c = compound(screening_only=True, proteins_with_potency=1, proteins_at_1uM_or_better=0)
     v = verdict(c, {})
@@ -193,10 +193,31 @@ def test_the_demoted_artifact_signal_is_kept_and_says_it_is_not_applied(compound
     demoted = [x for x in v["caveats"] if "screening readout" in x]
     assert len(demoted) == 1
     assert demoted[0].startswith("recorded, not applied; nothing here reached 1 uM, so there "
-                                 "is no apparent activity for it to explain away: ")
+                                 "is no positive result for it to account for: ")
     # Not one word of it asserts activity, apparent or otherwise.
     assert "looked active" not in demoted[0]
-    assert "apparent activity for it to explain away" in demoted[0]
+    assert "no positive result for it to account for" in demoted[0]
+
+
+def test_the_demoted_pains_caveat_does_not_read_as_a_contradiction(compound):
+    """The whole sentence, not the lead clause alone.
+
+    The lead used to end "there is no apparent activity for it to explain away"
+    and the PAINS reason ends "known to produce apparent activity in many
+    unrelated assays", so one sentence used "apparent activity" to mean this
+    compound and to mean the substructure class, and read as a contradiction.
+    The two claims are compatible -- the class does that in general, and here
+    there is no positive for it to be about -- so the lead says that instead.
+    """
+    c = compound(pains=["catechol_A(92)"], proteins_with_potency=1,
+                 proteins_at_1uM_or_better=0)
+    sentence = next(x for x in verdict(c, {})["caveats"] if x.startswith("recorded, not applied;"))
+    assert "known to produce apparent activity in many unrelated assays" in sentence
+    # The phrase appears once, in the reason, describing the class -- never in the
+    # lead clause describing this compound.
+    assert sentence.count("apparent activity") == 1
+    lead = sentence.split(": ", 1)[0]
+    assert "apparent activity" not in lead and "explain away" not in lead
 
 
 def test_every_artifact_reason_survives_the_demotion(compound):
@@ -1093,10 +1114,16 @@ def test_every_poppy_compound_in_a_drug_family_carries_the_mark(poppy):
     assert by_source == {"drug_skeletons": 32, "own class": 20, "union": 34}
 
 
-def test_the_poppy_verdict_tally_is_unmoved(poppy):
-    """I1 and I2 change caveats and copy only. If a verdict string moved, the
-    committed tally would disagree with the recomputed one and Task 6 would commit
-    a different distribution than the one reviewed."""
+def test_the_poppy_verdict_tally_matches_the_recomputed_one(poppy):
+    """The stored `verdict_tally` must equal the one recomputed from the rows.
+
+    Named `..._is_unmoved` until Task 12, when it moved: the artifact gate sent
+    seven rows to MEASURED, NOT ACTIVE (20 -> 13 and 25 -> 32). The name was then
+    the opposite of what the test asserts, which is that the committed summary
+    agrees with the committed rows -- not that either is frozen. A header that
+    disagrees with the table under it is the defect; whether the numbers changed
+    between tasks is not this test's business.
+    """
     from collections import Counter
     got = Counter(verdict(c, poppy["drug_skeletons"])["verdict"]
                   for c in poppy["compounds"] if isinstance(c.get("verdict"), dict))

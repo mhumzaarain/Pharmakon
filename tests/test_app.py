@@ -705,9 +705,17 @@ def test_a_family_mark_shows_even_where_the_compound_s_own_evidence_is_strong(
     # One of the four is also a row the new gate moved out of the artifact verdict,
     # so it carries the mark, the weaker reading and the demoted signal, in that
     # order and all three beside the verdict.
+    #
+    # Indices via next(), not two index LISTS compared with `<`. That is what this
+    # was, and `[] < [3]` is True, so it passed when the mark was absent
+    # altogether -- the one failure it exists to catch. next() with no default
+    # raises StopIteration instead, so each sentence must be present to be
+    # ordered. Proved by deleting the mark from chain.py and watching this fail.
     moved = by_id[MOVED_BY_THE_GATE]["verdict"]["caveats_beside"]
-    assert [i for i, c in enumerate(moved) if c.startswith("NOT a new lead: ")] < \
-           [i for i, c in enumerate(moved) if c.startswith("recorded, not applied; ")]
+    at_mark = next(i for i, c in enumerate(moved) if c.startswith("NOT a new lead: "))
+    at_weaker = next(i for i, c in enumerate(moved) if "may be a less active relative of" in c)
+    at_signal = next(i for i, c in enumerate(moved) if c.startswith("recorded, not applied; "))
+    assert at_mark < at_weaker < at_signal, moved
 
 
 def test_the_two_columns_sit_under_separate_heading_groups(page):

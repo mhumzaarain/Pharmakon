@@ -1616,7 +1616,7 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
     ]
    },
    "chembl": {
@@ -1763,7 +1763,7 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
     ]
    },
    "chembl": {
@@ -2084,7 +2084,7 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
     ]
    },
    "chembl": {
@@ -3088,7 +3088,7 @@
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -3371,7 +3371,7 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
     ]
    },
    "chembl": {
@@ -5053,7 +5053,7 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
     ]
    },
    "chembl": {
@@ -8214,7 +8214,7 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (quinone_A(370)): known to produce apparent activity in many unrelated assays"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: PAINS substructure (quinone_A(370)): known to produce apparent activity in many unrelated assays"
     ]
    },
    "chembl": {
@@ -15117,7 +15117,7 @@
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
     ]
    },
    "chembl": {
@@ -16959,7 +16959,7 @@
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
     ]
    },
    "chembl": {

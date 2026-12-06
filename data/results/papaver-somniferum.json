@@ -3573,7 +3573,7 @@
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -8763,7 +8763,7 @@
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -14025,7 +14025,7 @@
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -16228,7 +16228,7 @@
      "potency values exist but none reaches 1 uM"
     ],
     "caveats": [
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: PAINS substructure (catechol_A(92)): known to produce apparent activity in many unrelated assays"
     ]
    },
    "chembl": {
@@ -21513,7 +21513,7 @@
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
      "NOT a new lead: skeleton family CNP0236036 already contains an approved drug (noscapine (CHEMBL364713)), so this is a relative of a developed compound, not an untouched one",
      "nothing measured here reached 1 uM, so it may be a less active relative of noscapine (CHEMBL364713)",
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -21632,7 +21632,7 @@
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
@@ -29220,7 +29220,7 @@
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
-     "recorded, not applied; nothing here reached 1 uM, so there is no apparent activity for it to explain away: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
+     "recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target"
     ]
    },
    "chembl": {
