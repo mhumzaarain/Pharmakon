@@ -137,6 +137,20 @@ false negative on every compound in the run. There is now a circuit breaker
 the run and later calls are recorded as skipped, not retried for hours) and a
 distinct state: `ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')`.
 
+The rule has been tested against a real failure once, and the evidence is
+history rather than a property of the data today. Commit `a193f6a` holds
+`data/results/digitalis-purpurea.json` as captured while UniChem was returning
+HTTP 500 — 9 of 146 calls failed — and nine foxglove rows shipped in it as `NO
+VERDICT`, headlined "an outage, not a finding", with no claim about the compound
+either way; four of the nine later resolved to "not in ChEMBL" and five to a
+connectivity class, so reporting them as "nothing measured" would have been a
+false negative on each. Those rows also named the wrong database (they said
+ChEMBL, which had answered every call it was given), which is the defect
+`650e3a6` fixed. The re-run in `5a8d80b` found UniChem up and repaired all nine,
+so no committed row demonstrates the path any more; it is pinned by tests
+instead, which is the right place for it, since whether a public database is up
+is not ours to fix.
+
 ---
 
 ## Run it
@@ -224,7 +238,10 @@ These are the reason the tool exists, not a disclaimer bolted on.
   study, not more effect.
 - **Likely artifacts are flagged, not counted as positives.** A PAINS
   substructure, potency only from screening readouts, or potency against 20+
-  unrelated proteins earns `PROBABLY AN ASSAY ARTIFACT`.
+  unrelated proteins earns `PROBABLY AN ASSAY ARTIFACT` — but only where
+  something reached 1 µM in the first place. The verdict explains away an
+  apparent positive; where there is none, the signal is printed as a caveat and
+  the row keeps the claim it earned, `MEASURED, NOT ACTIVE`.
 - **Only single-protein targets are counted,** and everything excluded is shown.
 - **Every step names the database that answered it,** with a link to the record.
 - **Connectivity-only evidence cannot reach the top tier.**
@@ -239,7 +256,7 @@ These are the reason the tool exists, not a disclaimer bolted on.
 | `APPROVED DRUG` | exact InChIKey match, ChEMBL `max_phase` 4 |
 | `MEASURED ACTIVITY, NOT A DRUG` | exact match, potency ≤ 1 µM on a single protein |
 | `SKELETON HAS MEASURED ACTIVITY` | connectivity-class match only — isomer unverified |
-| `PROBABLY AN ASSAY ARTIFACT` | PAINS, screening-only potency, or 20+ potent unrelated proteins |
+| `PROBABLY AN ASSAY ARTIFACT` | something reached 1 µM, **and** PAINS, screening-only potency, or 20+ potent unrelated proteins |
 | `MEASURED, NOT ACTIVE` | potency values exist, none reaches 1 µM |
 | `PRECURSOR TO A KNOWN DRUG` | nothing quantified on it, skeleton family has a `max_phase` 4 entry |
 | `NOTHING MEASURED` | no ChEMBL record, or no single-protein potency value |
