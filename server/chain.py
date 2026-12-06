@@ -1165,33 +1165,39 @@ def detail(c: dict, proteins: dict[str, dict] | None = None) -> None:
         print(f"    {v['dropped']}")
     if vd:
         print(f"    VERDICT   {vd['verdict']}  -- {vd['gloss']}")
+        # --show is what somebody runs who cares about one compound, which makes
+        # it the worst place of all to leave the verdict unexplained.
+        print(f"      {vd['headline']}")
         for b in vd["because"]:
             print(f"      because   {b}")
         # Beside the verdict, in the same block, before any evidence: a caveat
-        # qualifies the verdict and is not something to find further down.
-        for b in vd["caveats"]:
+        # qualifies the verdict and is not something to find further down. The
+        # same exception as the table: not the one the headline above states.
+        for b in vd["caveats_beside"]:
             print(f"      caveat    {b}")
     print(f"    {present.DRUG_LIKENESS_HEADING}")
-    # Raw numbers, terminal only: a dump of what RDKit computed, in RDKit's own
-    # precision. The page reads v["drug_likeness"] instead.
+    # RDKit's numbers in RDKit's own precision, which is a terminal dump; the
+    # page reads v["drug_likeness"]. The PAINS names come from the view, because
+    # a reader must never be shown ['catechol_A(92)'] where a name belongs.
     print(f"      QED {d['qed']}  MW {d['mw']}  logP {d['logp']}  HBD {d['hbd']}  HBA {d['hba']}  "
           f"TPSA {d['tpsa']}  rotatable {d['rot_bonds']}  Lipinski violations "
-          f"{d['lipinski_violations']}  PAINS {d['pains'] or 'none'}")
+          f"{d['lipinski_violations']}  PAINS {v['drug_likeness']['pains_text']}")
     print(f"    {present.ACTIVITY_HEADING}")
     if not a["match_line"]:
         print(f"      {a['state']}")
         return
     print(f"      {a['match_line']}")
-    # The second raw dump, terminal only, and the one place "None" still reaches
-    # this screen: ChEMBL's per-form fields verbatim, including the ones it left
-    # unset. The snapshot froze it in this shape. The page renders a["forms"],
-    # where a missing name or phase is "-".
-    for f in (c.get("activity") or {}).get("forms", []):
-        print(f"        form {f['chembl_id']:<16} {str(f.get('pref_name'))[:28]:<28} "
-              f"max_phase={str(f.get('max_phase')):<5} "
+    # One line per ChEMBL form, from the view: the widths and the 28-character
+    # name column are this terminal's, every value in them is present.form_view's.
+    # It used to print ChEMBL's unset fields as str(None) -- "max_phase=None",
+    # which reads as a value where it means "ChEMBL records no phase for this
+    # form". They read "-" now, as they already did in the view.
+    for f in a["forms"]:
+        print(f"        form {f['chembl_id']:<16} {f['pref_name'][:28]:<28} "
+              f"max_phase={f['max_phase']:<5} "
               + (f"top pChEMBL {f['top_pchembl']}  {f['proteins_tested']} proteins, "
-                 f"{f['proteins_at_1uM_or_better']} at <=1uM" if "top_pchembl" in f else "")
-              + f"  {present.chembl_url(f['chembl_id'])}")
+                 f"{f['proteins_at_1uM_or_better']} at <=1uM" if f["answered"] else "")
+              + f"  {f['url']}")
     if not a["measured"]:
         print(f"      {a['state']}")
     if a["records_line"]:

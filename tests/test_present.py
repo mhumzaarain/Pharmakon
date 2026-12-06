@@ -131,6 +131,67 @@ def test_the_shared_vocabulary_is_one_definition_not_two_copies():
     assert chain.label is present.label
 
 
+# --------------------------------------- no Python object reaches a reader
+def test_counts_prose_is_deterministic_and_never_a_dict_repr():
+    assert present.counts_prose({"B": 1, "C": 3, "A": 1}) == "3 C, 1 A, 1 B"
+    assert present.counts_prose({}) == "nothing"
+    # "; " where a name holds a comma of its own, so the separators stay legible.
+    assert present.counts_prose({"MEASURED, NOT ACTIVE": 2, "NOTHING MEASURED": 9},
+                                separator="; ") == "9 NOTHING MEASURED; 2 MEASURED, NOT ACTIVE"
+
+
+def test_the_three_count_mappings_read_as_prose(poppy):
+    """These three fields reach a reader directly, and the page will render them
+    into markup: a dict repr there is literal Python syntax on the screen."""
+    view = plant_view(poppy)
+    by_type = next(line for s in view["steps"] if s["key"] == "chembl"
+                   for line in s["lines"] if line.startswith("distinct targets seen"))
+    tally = view["verdicts"]["tally_line"]
+    excluded = compound_view(find(poppy, "CNP0102713.0"),
+                             poppy["proteins"])["activity"]["excluded_line"]
+    for line in (by_type, tally, excluded):
+        assert "{" not in line and "'" not in line   # a dict repr shows both
+    assert "439 SINGLE PROTEIN, 160 CELL-LINE" in by_type
+    assert tally.startswith("across all 259 survivors: 161 NOTHING MEASURED; ")
+    assert "1607 ORGANISM" in excluded
+    # The numbers stay available as numbers, so nothing has to parse the prose.
+    assert view["verdicts"]["tally"]["NOTHING MEASURED"] == 161
+
+
+def test_a_pains_hit_renders_as_names_not_a_python_list(capsys):
+    """Every poppy compound reached by --show is PAINS-free, so the only proof
+    that a hit prints as names is a built one. `pains_text` existing but unused
+    was worse than not having it: it looked like this was covered."""
+    c = c_with_state("measured")
+    c["drug_likeness"]["pains"] = ["catechol_A(92)", "quinone_A(370)"]
+    v = compound_view(c, {})
+    assert v["drug_likeness"]["pains_text"] == "catechol_A(92), quinone_A(370)"
+    assert v["attrs"]["pains"] == "yes"
+    chain.detail(c, {})
+    out = capsys.readouterr().out
+    assert "PAINS catechol_A(92), quinone_A(370)" in out
+    assert "['" not in out
+
+
+def test_a_field_chembl_left_unset_never_reaches_the_screen_as_None(capsys):
+    """`max_phase=None` reads as a measurement whose value is None; it means
+    ChEMBL records no phase for that form."""
+    chain.detail(compound_with_nones(), {})
+    out = capsys.readouterr().out
+    assert "None" not in out
+    assert "max_phase=-" in out
+    assert "[-]" in out                              # the record's organism
+    assert "form CHEMBL70         -  " in out        # and its name
+
+
+def test_the_show_block_prints_the_headline_too(poppy, capsys):
+    """--show is the path for someone who cares about one compound, so it is the
+    worst place to omit the self-explaining sentence."""
+    c = find(poppy, "CNP0102713.0")
+    chain.detail(c, poppy["proteins"])
+    assert c["verdict"]["headline"] in capsys.readouterr().out
+
+
 # ------------------------------------------------------- the four kinds of nothing
 def test_the_four_kinds_of_nothing_all_read_differently():
     """"no data", "no activity", "tested with no number" and "an outage" are four

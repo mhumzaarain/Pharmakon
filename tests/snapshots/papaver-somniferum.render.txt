@@ -27,7 +27,7 @@ STEP 3  ChEMBL   what has each survivor been tested against?
         match to ChEMBL: {'not in ChEMBL': 94, 'exact': 118, 'connectivity class': 47}
         245 ChEMBL forms in all; a connectivity class keeps every form, so no isomer is guessed
         activity state:  {'no ChEMBL record': 94, 'measured': 128, 'records exist, none on a single protein': 34, 'in ChEMBL, nothing measured': 3}
-        distinct targets seen: 785, by type: {'SINGLE PROTEIN': 439, 'CELL-LINE': 160, 'ORGANISM': 113, 'PROTEIN FAMILY': 24, 'TISSUE': 15, 'PROTEIN COMPLEX': 8, 'SELECTIVITY GROUP': 8, 'PROTEIN COMPLEX GROUP': 3, 'PROTEIN-PROTEIN INTERACTION': 3, 'UNKNOWN': 3, 'PHENOTYPE': 2, 'NUCLEIC-ACID': 2, 'NO TARGET': 1, 'NON-MOLECULAR': 1, 'ADMET': 1, 'UNCHECKED': 1, 'SUBCELLULAR': 1}
+        distinct targets seen: 785, by type: 439 SINGLE PROTEIN, 160 CELL-LINE, 113 ORGANISM, 24 PROTEIN FAMILY, 15 TISSUE, 8 PROTEIN COMPLEX, 8 SELECTIVITY GROUP, 3 PROTEIN COMPLEX GROUP, 3 PROTEIN-PROTEIN INTERACTION, 3 UNKNOWN, 2 NUCLEIC-ACID, 2 PHENOTYPE, 1 ADMET, 1 NO TARGET, 1 NON-MOLECULAR, 1 SUBCELLULAR, 1 UNCHECKED
 
 STEP 4  UniProt  what are those proteins, exactly?
         439 accessions on SINGLE PROTEIN targets asked about; 439 returned
@@ -811,7 +811,7 @@ VERDICTS  top 20 rows
           drug-like shape: QED 0.93, 0 Lipinski violations
      caveat: worth investigating. Not a claim that it works.
 
-  across all 259 survivors: {'NOTHING MEASURED': 161, 'MEASURED ACTIVITY, NOT A DRUG': 25, 'MEASURED, NOT ACTIVE': 25, 'PROBABLY AN ASSAY ARTIFACT': 20, 'SKELETON HAS MEASURED ACTIVITY': 13, 'APPROVED DRUG': 10, 'PRECURSOR TO A KNOWN DRUG': 5}
+  across all 259 survivors: 161 NOTHING MEASURED; 25 MEASURED ACTIVITY, NOT A DRUG; 25 MEASURED, NOT ACTIVE; 20 PROBABLY AN ASSAY ARTIFACT; 13 SKELETON HAS MEASURED ACTIVITY; 10 APPROVED DRUG; 5 PRECURSOR TO A KNOWN DRUG
 
 WHERE THE NAMED COMPOUNDS LANDED
 
@@ -821,6 +821,7 @@ WHERE THE NAMED COMPOUNDS LANDED
   NCGC00247707-01   CNP0144618.4   reported in 8 organisms
     COCONUT   BQJCRHHNABKAKU-WCDDQEBASA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.4
     VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing measured on it; its skeleton family contains a drug
+      In the skeleton family of an approved drug — 1 single-protein target tested and not one record carries a potency value; family CNP0144618 contains morphine (CHEMBL70).
       because   tested against 1 single protein(s), but not one record carries a potency value
       because   another COCONUT entry in skeleton family CNP0144618 is an approved drug: morphine (CHEMBL70)
       caveat    shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
@@ -828,7 +829,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.7  MW 285.3  logP 1.2  HBD 2  HBA 4  TPSA 52.9  rotatable 0  Lipinski violations 0  PAINS none
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: exact  evidence level: compound
-        form CHEMBL2133708    None                         max_phase=None  top pChEMBL None  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
+        form CHEMBL2133708    -                            max_phase=-     top pChEMBL -  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
       1 activity records across 1 form(s); 1 on single proteins
       1 proteins tested; 0 with a potency value; 0 at 1 uM or better
       excluded from all counts: nothing
@@ -837,6 +838,7 @@ WHERE THE NAMED COMPOUNDS LANDED
   Morphinan-3,6.alpha.-diol, 7,8-didehydro-4,5.alpha.-epoxy-17-methyl-   CNP0144618.0   reported in 4 organisms
     COCONUT   BQJCRHHNABKAKU-UHFFFAOYSA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.0
     VERDICT   SKELETON HAS MEASURED ACTIVITY  -- the skeleton is active; this isomer is unverified
+      The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from an IC50 assay.
       because   the CNP0144618 connectivity class has measured activity
       because   54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
       because   strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
@@ -848,11 +850,11 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.7  MW 285.3  logP 1.2  HBD 2  HBA 4  TPSA 52.9  rotatable 0  Lipinski violations 0  PAINS none
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: connectivity class  evidence level: skeleton   (6 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
-        form CHEMBL1888905    None                         max_phase=None  top pChEMBL None  5 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1888905
-        form CHEMBL2133708    None                         max_phase=None  top pChEMBL None  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
-        form CHEMBL2139208    None                         max_phase=None  top pChEMBL None  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2139208
-        form CHEMBL409938     None                         max_phase=None  top pChEMBL 9.49  3 proteins, 3 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL409938
-        form CHEMBL5665374    None                         max_phase=None  top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
+        form CHEMBL1888905    -                            max_phase=-     top pChEMBL -  5 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1888905
+        form CHEMBL2133708    -                            max_phase=-     top pChEMBL -  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
+        form CHEMBL2139208    -                            max_phase=-     top pChEMBL -  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2139208
+        form CHEMBL409938     -                            max_phase=-     top pChEMBL 9.49  3 proteins, 3 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL409938
+        form CHEMBL5665374    -                            max_phase=-     top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
         form CHEMBL70         MORPHINE                     max_phase=4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
       1742 activity records across 6 form(s); 639 on single proteins
       top pChEMBL across the class ranges 9.49 to 9.85 -- read as a range, not as one compound's potency
@@ -887,12 +889,13 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 7.86  Ki      Nociceptin receptor [Cavia porcellus] CHEMBL5492  via form CHEMBL70
           UniProt P47748 OPRX_CAVPO  Nociceptin receptor  gene OPRL1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P47748
             function: G protein-coupled opioid receptor that functions as a receptor for the endogenous neuropeptide nociceptin. Ligand binding causes a conformation change
-      excluded from all counts: {'UNCHECKED': 120, 'PROTEIN FAMILY': 40, 'NON-MOLECULAR': 2, 'ORGANISM': 734, 'ADMET': 85, 'NO TARGET': 46, 'SELECTIVITY GROUP': 30, 'TISSUE': 14, 'PROTEIN COMPLEX': 10, 'PHENOTYPE': 17, 'CELL-LINE': 2, 'SUBCELLULAR': 2, 'NUCLEIC-ACID': 1}
+      excluded from all counts: 734 ORGANISM, 120 UNCHECKED, 85 ADMET, 46 NO TARGET, 40 PROTEIN FAMILY, 30 SELECTIVITY GROUP, 17 PHENOTYPE, 14 TISSUE, 10 PROTEIN COMPLEX, 2 CELL-LINE, 2 NON-MOLECULAR, 2 SUBCELLULAR, 1 NUCLEIC-ACID
     listed at row 2 of 259
 
   143-70-4   CNP0144618.5   reported in 4 organisms
     COCONUT   BQJCRHHNABKAKU-NOSXKOESSA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.5
     VERDICT   SKELETON HAS MEASURED ACTIVITY  -- the skeleton is active; this isomer is unverified
+      The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from an IC50 assay.
       because   the CNP0144618 connectivity class has measured activity
       because   54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
       because   strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
@@ -904,11 +907,11 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.7  MW 285.3  logP 1.2  HBD 2  HBA 4  TPSA 52.9  rotatable 0  Lipinski violations 0  PAINS none
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: connectivity class  evidence level: skeleton   (6 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
-        form CHEMBL1888905    None                         max_phase=None  top pChEMBL None  5 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1888905
-        form CHEMBL2133708    None                         max_phase=None  top pChEMBL None  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
-        form CHEMBL2139208    None                         max_phase=None  top pChEMBL None  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2139208
-        form CHEMBL409938     None                         max_phase=None  top pChEMBL 9.49  3 proteins, 3 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL409938
-        form CHEMBL5665374    None                         max_phase=None  top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
+        form CHEMBL1888905    -                            max_phase=-     top pChEMBL -  5 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1888905
+        form CHEMBL2133708    -                            max_phase=-     top pChEMBL -  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
+        form CHEMBL2139208    -                            max_phase=-     top pChEMBL -  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2139208
+        form CHEMBL409938     -                            max_phase=-     top pChEMBL 9.49  3 proteins, 3 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL409938
+        form CHEMBL5665374    -                            max_phase=-     top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
         form CHEMBL70         MORPHINE                     max_phase=4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
       1742 activity records across 6 form(s); 639 on single proteins
       top pChEMBL across the class ranges 9.49 to 9.85 -- read as a range, not as one compound's potency
@@ -943,12 +946,13 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 7.86  Ki      Nociceptin receptor [Cavia porcellus] CHEMBL5492  via form CHEMBL70
           UniProt P47748 OPRX_CAVPO  Nociceptin receptor  gene OPRL1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P47748
             function: G protein-coupled opioid receptor that functions as a receptor for the endogenous neuropeptide nociceptin. Ligand binding causes a conformation change
-      excluded from all counts: {'UNCHECKED': 120, 'PROTEIN FAMILY': 40, 'NON-MOLECULAR': 2, 'ORGANISM': 734, 'ADMET': 85, 'NO TARGET': 46, 'SELECTIVITY GROUP': 30, 'TISSUE': 14, 'PROTEIN COMPLEX': 10, 'PHENOTYPE': 17, 'CELL-LINE': 2, 'SUBCELLULAR': 2, 'NUCLEIC-ACID': 1}
+      excluded from all counts: 734 ORGANISM, 120 UNCHECKED, 85 ADMET, 46 NO TARGET, 40 PROTEIN FAMILY, 30 SELECTIVITY GROUP, 17 PHENOTYPE, 14 TISSUE, 10 PROTEIN COMPLEX, 2 CELL-LINE, 2 NON-MOLECULAR, 2 SUBCELLULAR, 1 NUCLEIC-ACID
     listed at row 1 of 259
 
   methyl[?]diol   CNP0144618.6   reported in 4 organisms
     COCONUT   BQJCRHHNABKAKU-QHQPWPDESA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.6
     VERDICT   MEASURED ACTIVITY, NOT A DRUG  -- drug-like, with real measured activity, not developed
+      Already investigated, not developed into a drug — 3 single-protein targets, 3 with potency values, 2 at 1 uM or better; strongest pChEMBL 9.49 from a Ki assay.
       because   3 single proteins tested, 3 with a potency value, 2 at 1 uM or better
       because   strongest: pChEMBL 9.49 Ki against Mu-type opioid receptor [Homo sapiens]
       because   drug-like shape: QED 0.7, 0 Lipinski violations
@@ -958,7 +962,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.7  MW 285.3  logP 1.2  HBD 2  HBA 4  TPSA 52.9  rotatable 0  Lipinski violations 0  PAINS none
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: exact  evidence level: compound
-        form CHEMBL5665374    None                         max_phase=None  top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
+        form CHEMBL5665374    -                            max_phase=-     top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
       32 activity records across 1 form(s); 30 on single proteins
       3 proteins tested; 3 with a potency value; 2 at 1 uM or better
         pChEMBL 9.49  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL5665374
@@ -970,12 +974,13 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 5.47  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via form CHEMBL5665374
           UniProt Q96LB1 MRGX2_HUMAN  Mas-related G protein-coupled receptor member X2  gene MRGPRX2  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q96LB1
             function: Mast cell-specific G protein-coupled receptor for basic secretagogues, which regulates mast cell degranulation and itch-related hypersensitivity react
-      excluded from all counts: {'UNCHECKED': 2}
+      excluded from all counts: 2 UNCHECKED
     listed at row 42 of 259
 
   morphine   CNP0144618.2   reported in 40 organisms
     COCONUT   BQJCRHHNABKAKU-KBQPJGBKSA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.2
     VERDICT   APPROVED DRUG  -- this exact structure is an approved drug
+      Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1984.
       because   ChEMBL max_phase 4.0, first approved 1984
       because   48 single proteins tested, 19 with a potency value, 16 at 1 uM or better
       because   strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
@@ -1016,7 +1021,7 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 7.81  EC50    Delta-type opioid receptor [Homo sapiens] CHEMBL236  via form CHEMBL70
           UniProt P41143 OPRD_HUMAN  Delta-type opioid receptor  gene OPRD1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41143
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
-      excluded from all counts: {'PROTEIN FAMILY': 40, 'NON-MOLECULAR': 2, 'ORGANISM': 734, 'UNCHECKED': 118, 'ADMET': 85, 'NO TARGET': 46, 'SELECTIVITY GROUP': 30, 'TISSUE': 14, 'PROTEIN COMPLEX': 10, 'PHENOTYPE': 17, 'CELL-LINE': 2, 'SUBCELLULAR': 2, 'NUCLEIC-ACID': 1}
+      excluded from all counts: 734 ORGANISM, 118 UNCHECKED, 85 ADMET, 46 NO TARGET, 40 PROTEIN FAMILY, 30 SELECTIVITY GROUP, 17 PHENOTYPE, 14 TISSUE, 10 PROTEIN COMPLEX, 2 CELL-LINE, 2 NON-MOLECULAR, 2 SUBCELLULAR, 1 NUCLEIC-ACID
     listed at row 3 of 259
 
 == CODEINE  (PubChem: OROGSEYTTFOCAN-DNJOTXNNSA-N)
@@ -1025,6 +1030,7 @@ WHERE THE NAMED COMPOUNDS LANDED
   codeine   CNP0247089.3   reported in 7 organisms
     COCONUT   OROGSEYTTFOCAN-DNJOTXNNSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.3
     VERDICT   APPROVED DRUG  -- this exact structure is an approved drug
+      Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1952.
       because   ChEMBL max_phase 4.0, first approved 1952
       because   94 single proteins tested, 7 with a potency value, 2 at 1 uM or better
       because   strongest: pChEMBL 6.98 IC50 against Mu-type opioid receptor [Homo sapiens]
@@ -1056,12 +1062,13 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 4.28  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via form CHEMBL485
           UniProt P41143 OPRD_HUMAN  Delta-type opioid receptor  gene OPRD1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41143
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
-      excluded from all counts: {'ORGANISM': 79, 'NO TARGET': 15, 'PROTEIN FAMILY': 2, 'ADMET': 13, 'SELECTIVITY GROUP': 1, 'UNCHECKED': 34, 'TISSUE': 16, 'PHENOTYPE': 3, 'NON-MOLECULAR': 8}
+      excluded from all counts: 79 ORGANISM, 34 UNCHECKED, 16 TISSUE, 15 NO TARGET, 13 ADMET, 8 NON-MOLECULAR, 3 PHENOTYPE, 2 PROTEIN FAMILY, 1 SELECTIVITY GROUP
     listed at row 38 of 259
 
   3-methoxy-17-methyl-7,8-didehydro-4,5-epoxymorphinan-6-ol   CNP0247089.0   reported in 4 organisms
     COCONUT   OROGSEYTTFOCAN-UHFFFAOYSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.0
     VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing measured on it; its skeleton family contains a drug
+      In the skeleton family of an approved drug — the one activity record ChEMBL holds is not against a single protein; family CNP0247089 contains codeine (CHEMBL485).
       because   records exist, none on a single protein
       because   another COCONUT entry in skeleton family CNP0247089 is an approved drug: codeine (CHEMBL485)
       caveat    shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
@@ -1069,16 +1076,17 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.8  MW 299.4  logP 1.5  HBD 1  HBA 4  TPSA 41.9  rotatable 1  Lipinski violations 0  PAINS none
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: exact  evidence level: compound
-        form CHEMBL612012     None                         max_phase=None  top pChEMBL None  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL612012
+        form CHEMBL612012     -                            max_phase=-     top pChEMBL -  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL612012
       records exist, none on a single protein
       1 activity records across 1 form(s); 0 on single proteins
       0 proteins tested; 0 with a potency value; 0 at 1 uM or better
-      excluded from all counts: {'NO TARGET': 1}
+      excluded from all counts: 1 NO TARGET
     listed at row 120 of 259
 
   Isocodeine   CNP0247089.7   reported in 4 organisms
     COCONUT   OROGSEYTTFOCAN-KEMUOJQUSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.7
     VERDICT   SKELETON HAS MEASURED ACTIVITY  -- the skeleton is active; this isomer is unverified
+      The skeleton has measured activity, this isomer is unverified — measured across 4 ChEMBL forms sharing the CNP0247089 connectivity block: 94 single-protein targets, 7 with potency values, 2 at 1 uM or better; strongest pChEMBL 6.98 from an IC50 assay.
       because   the CNP0247089 connectivity class has measured activity
       because   94 single proteins tested, 7 with a potency value, 2 at 1 uM or better
       because   strongest: pChEMBL 6.98 IC50 against Mu-type opioid receptor [Homo sapiens]
@@ -1090,10 +1098,10 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.8  MW 299.4  logP 1.5  HBD 1  HBA 4  TPSA 41.9  rotatable 1  Lipinski violations 0  PAINS none
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: connectivity class  evidence level: skeleton   (4 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
-        form CHEMBL2448883    None                         max_phase=None  top pChEMBL 5.71  2 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2448883
-        form CHEMBL4747028    None                         max_phase=None  top pChEMBL None  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL4747028
+        form CHEMBL2448883    -                            max_phase=-     top pChEMBL 5.71  2 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2448883
+        form CHEMBL4747028    -                            max_phase=-     top pChEMBL -  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL4747028
         form CHEMBL485        CODEINE                      max_phase=4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
-        form CHEMBL5665410    None                         max_phase=None  top pChEMBL 5.26  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
+        form CHEMBL5665410    -                            max_phase=-     top pChEMBL 5.26  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
       319 activity records across 4 form(s); 145 on single proteins
       top pChEMBL across the class ranges 5.26 to 6.98 -- read as a range, not as one compound's potency
       94 proteins tested; 7 with a potency value; 2 at 1 uM or better
@@ -1118,12 +1126,13 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 4.28  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via form CHEMBL485
           UniProt P41143 OPRD_HUMAN  Delta-type opioid receptor  gene OPRD1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41143
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
-      excluded from all counts: {'NO TARGET': 16, 'ORGANISM': 81, 'PROTEIN FAMILY': 2, 'ADMET': 13, 'SELECTIVITY GROUP': 1, 'UNCHECKED': 34, 'TISSUE': 16, 'PHENOTYPE': 3, 'NON-MOLECULAR': 8}
+      excluded from all counts: 81 ORGANISM, 34 UNCHECKED, 16 NO TARGET, 16 TISSUE, 13 ADMET, 8 NON-MOLECULAR, 3 PHENOTYPE, 2 PROTEIN FAMILY, 1 SELECTIVITY GROUP
     listed at row 40 of 259
 
   (+)-codeine   CNP0247089.5   reported in 4 organisms
     COCONUT   OROGSEYTTFOCAN-KIHUKQFUSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.5
     VERDICT   MEASURED, NOT ACTIVE  -- it was measured and it was weak -- a result, not an absence
+      Measured and not active — 1 single-protein target, 1 with a potency value, none reaching 1 uM: a negative result, not missing data.
       because   1 single proteins tested, 1 with a potency value, 0 at 1 uM or better
       because   strongest: pChEMBL 5.26 EC50 against Mas-related G-protein coupled receptor member X2 [Homo sapiens]
       because   potency values exist but none reaches 1 uM
@@ -1132,7 +1141,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.8  MW 299.4  logP 1.5  HBD 1  HBA 4  TPSA 41.9  rotatable 1  Lipinski violations 0  PAINS none
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: exact  evidence level: compound
-        form CHEMBL5665410    None                         max_phase=None  top pChEMBL 5.26  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
+        form CHEMBL5665410    -                            max_phase=-     top pChEMBL 5.26  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
       4 activity records across 1 form(s); 4 on single proteins
       1 proteins tested; 1 with a potency value; 0 at 1 uM or better
         pChEMBL 5.26  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via form CHEMBL5665410
@@ -1144,6 +1153,7 @@ WHERE THE NAMED COMPOUNDS LANDED
   (7~{S},12~{b}~{S})-9-methoxy-3-methyl-2,4,4~{a},7,7~{a},13-hexahydro-1~{H}-4,12-methanobenzofuro[3,2-e]isoquinolin-7-ol   CNP0247089.4   reported in 4 organisms
     COCONUT   OROGSEYTTFOCAN-GLAODNLDSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.4
     VERDICT   PRECURSOR TO A KNOWN DRUG  -- nothing measured on it; its skeleton family contains a drug
+      In the skeleton family of an approved drug — this structure is not in ChEMBL, so nothing has been measured on it; family CNP0247089 contains codeine (CHEMBL485).
       because   no ChEMBL record
       because   another COCONUT entry in skeleton family CNP0247089 is an approved drug: codeine (CHEMBL485)
       caveat    shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
@@ -1157,6 +1167,7 @@ WHERE THE NAMED COMPOUNDS LANDED
   (4~{R},4~{a}~{R},7~{R},7~{a}~{S},12~{b}~{S})-9-methoxy-3-methyl-2,4,4~{a},7,7~{a},13-hexahydro-1~{H}-4,12-methanobenzofuro[3,2-e]isoquinolin-7-ol   CNP0247089.8   reported in 1 organisms
     COCONUT   OROGSEYTTFOCAN-QDQNSEEQSA-N  https://coconut.naturalproducts.net/compounds/CNP0247089.8
     VERDICT   SKELETON HAS MEASURED ACTIVITY  -- the skeleton is active; this isomer is unverified
+      The skeleton has measured activity, this isomer is unverified — measured across 4 ChEMBL forms sharing the CNP0247089 connectivity block: 94 single-protein targets, 7 with potency values, 2 at 1 uM or better; strongest pChEMBL 6.98 from an IC50 assay.
       because   the CNP0247089 connectivity class has measured activity
       because   94 single proteins tested, 7 with a potency value, 2 at 1 uM or better
       because   strongest: pChEMBL 6.98 IC50 against Mu-type opioid receptor [Homo sapiens]
@@ -1168,10 +1179,10 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.8  MW 299.4  logP 1.5  HBD 1  HBA 4  TPSA 41.9  rotatable 1  Lipinski violations 0  PAINS none
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: connectivity class  evidence level: skeleton   (4 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
-        form CHEMBL2448883    None                         max_phase=None  top pChEMBL 5.71  2 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2448883
-        form CHEMBL4747028    None                         max_phase=None  top pChEMBL None  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL4747028
+        form CHEMBL2448883    -                            max_phase=-     top pChEMBL 5.71  2 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2448883
+        form CHEMBL4747028    -                            max_phase=-     top pChEMBL -  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL4747028
         form CHEMBL485        CODEINE                      max_phase=4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
-        form CHEMBL5665410    None                         max_phase=None  top pChEMBL 5.26  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
+        form CHEMBL5665410    -                            max_phase=-     top pChEMBL 5.26  1 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
       319 activity records across 4 form(s); 145 on single proteins
       top pChEMBL across the class ranges 5.26 to 6.98 -- read as a range, not as one compound's potency
       94 proteins tested; 7 with a potency value; 2 at 1 uM or better
@@ -1196,7 +1207,7 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 4.28  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via form CHEMBL485
           UniProt P41143 OPRD_HUMAN  Delta-type opioid receptor  gene OPRD1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41143
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
-      excluded from all counts: {'NO TARGET': 16, 'ORGANISM': 81, 'PROTEIN FAMILY': 2, 'ADMET': 13, 'SELECTIVITY GROUP': 1, 'UNCHECKED': 34, 'TISSUE': 16, 'PHENOTYPE': 3, 'NON-MOLECULAR': 8}
+      excluded from all counts: 81 ORGANISM, 34 UNCHECKED, 16 NO TARGET, 16 TISSUE, 13 ADMET, 8 NON-MOLECULAR, 3 PHENOTYPE, 2 PROTEIN FAMILY, 1 SELECTIVITY GROUP
     listed at row 36 of 259
 
 == PAPAVERINE  (PubChem: XQYZDYMELSJDRZ-UHFFFAOYSA-N)
@@ -1205,6 +1216,7 @@ WHERE THE NAMED COMPOUNDS LANDED
   papaverine   CNP0102713.0   reported in 21 organisms
     COCONUT   XQYZDYMELSJDRZ-UHFFFAOYSA-N  https://coconut.naturalproducts.net/compounds/CNP0102713.0
     VERDICT   MEASURED ACTIVITY, NOT A DRUG  -- drug-like, with real measured activity, not developed
+      Already investigated, not developed into a drug — 165 single-protein targets, 39 with potency values, 10 at 1 uM or better; strongest pChEMBL 8.55 from a screening readout, not an assay built for that target.
       because   165 single proteins tested, 39 with a potency value, 10 at 1 uM or better
       because   strongest: pChEMBL 8.55 Potency against Nuclear receptor ROR-gamma [Mus musculus]
       because   drug-like shape: QED 0.68, 0 Lipinski violations
@@ -1246,7 +1258,7 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 6.0   AC50    3',5'-cyclic-AMP phosphodiesterase 4D [Homo sapiens] CHEMBL288  via form CHEMBL19224
           UniProt Q08499 PDE4D_HUMAN  3',5'-cyclic-AMP phosphodiesterase 4D  gene PDE4D  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q08499
             function: Hydrolyzes the second messenger cAMP, which is a key regulator of many important physiological processes
-      excluded from all counts: {'PROTEIN FAMILY': 8, 'ORGANISM': 1607, 'UNCHECKED': 79, 'SELECTIVITY GROUP': 1, 'NO TARGET': 11, 'TISSUE': 15, 'NON-MOLECULAR': 11, 'ADMET': 149, 'CELL-LINE': 10, 'PROTEIN COMPLEX GROUP': 2}
+      excluded from all counts: 1607 ORGANISM, 149 ADMET, 79 UNCHECKED, 15 TISSUE, 11 NO TARGET, 11 NON-MOLECULAR, 10 CELL-LINE, 8 PROTEIN FAMILY, 2 PROTEIN COMPLEX GROUP, 1 SELECTIVITY GROUP
     listed at row 8 of 259
 
 CALL LEDGER

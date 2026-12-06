@@ -202,6 +202,21 @@ def assay_type_text(record_type: str | None) -> str:
     return UNDECLARED if record_type is None else record_type
 
 
+def counts_prose(counts: dict, separator: str = ", ", empty: str = "nothing") -> str:
+    """A count-by-name tally as prose: "734 ORGANISM, 120 UNCHECKED, 85 ADMET".
+
+    Never `str(dict)`. A Python dict repr printed at a reader is the same defect
+    as a bare None: it is the shape of our storage leaking out where a sentence
+    belongs, and on the page it would be literal Python syntax inside the markup.
+
+    Largest first, then by name, so the line is deterministic whatever order the
+    Counter that built it happened to have. `separator` is "; " where a name may
+    itself contain a comma, as the verdict strings do.
+    """
+    items = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    return separator.join(f"{n} {name}" for name, n in items) or empty
+
+
 def phase_text(m: dict) -> str:
     """The ChEMBL development phase, starred when it is the connectivity class's
     and not this compound's.
@@ -326,11 +341,22 @@ def record_view(b: dict, proteins: dict[str, dict] | None = None) -> dict:
 
 
 def form_view(f: dict) -> dict:
-    """One ChEMBL entry sharing this structure's connectivity block."""
+    """One ChEMBL entry sharing this structure's connectivity block.
+
+    A field ChEMBL left unset reads "-", never "None". `max_phase` especially:
+    printed as "None" it looks like a measurement whose value is None, when what
+    it means is that ChEMBL records no development phase for this form -- and no
+    data, no activity and an outage being three separate claims is the rule this
+    whole tool is built around.
+
+    `answered` is False for a form stored on an outage path, which carries an id
+    and a name and no counts at all; a zero there would be a count we never made.
+    """
     out = {
         "chembl_id": f["chembl_id"],
         "pref_name": f.get("pref_name") or MISSING,
         "max_phase": MISSING if f.get("max_phase") is None else f"{f['max_phase']}",
+        "answered": "top_pchembl" in f,
         "top_pchembl": MISSING if f.get("top_pchembl") is None else f"{f['top_pchembl']}",
         "url": chembl_url(f["chembl_id"]),
     }
@@ -388,8 +414,11 @@ def activity_view(m: dict, chembl: dict | None = None,
         a["tested_line"] = (f"{m['proteins_tested']} proteins tested; "
                             f"{m['proteins_with_potency']} with a potency value; "
                             f"{m['proteins_at_1uM_or_better']} at 1 uM or better")
+        # The counts stay available as data beside the sentence, so that neither
+        # reader has to parse prose back into numbers.
+        a["excluded_target_types"] = dict(m.get("excluded_target_types") or {})
         a["excluded_line"] = (f"excluded from all counts: "
-                              f"{m.get('excluded_target_types') or 'nothing'}")
+                              f"{counts_prose(a['excluded_target_types'])}")
     return a
 
 
@@ -606,7 +635,8 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
             f"{s3['forms']} ChEMBL forms in all; a connectivity class keeps every form, so no "
             f"isomer is guessed",
             f"activity state:  {s3['activity_state']}",
-            f"distinct targets seen: {s3['targets_seen']}, by type: {s3['targets_by_type']}",
+            f"distinct targets seen: {s3['targets_seen']}, by type: "
+            f"{counts_prose(s3['targets_by_type'])}",
         ],
     }
     uniprot = {
@@ -669,8 +699,12 @@ def plant_view(result: dict, live: bool = False) -> dict:
         "verdicts": {
             "preamble": list(VERDICT_PREAMBLE_LINES),
             "paragraph": VERDICT_PREAMBLE,
+            # "; " and not ", ": two verdict strings contain a comma of their own
+            # ("MEASURED ACTIVITY, NOT A DRUG"), and a reader counting items in
+            # the line must not have to guess which commas are separators.
+            "tally": dict(result["verdict_tally"]),
             "tally_line": (f"across all {len(survivors)} survivors: "
-                           f"{result['verdict_tally']}"),
+                           f"{counts_prose(result['verdict_tally'], separator='; ')}"),
         },
         "ledger": _ledger(result, live),
     }
