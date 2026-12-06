@@ -6,7 +6,11 @@ present.py. These tests pin the claims that would be easiest to break while
 reformatting -- the two columns stay separate, a skeleton-level phase keeps its
 star, a name is never shortened, and the four kinds of nothing never read alike.
 """
+import copy
 import json
+import re
+
+import pytest
 
 from conftest import c_with_state, compound_with_nones, find
 from server import chain, present
@@ -225,19 +229,150 @@ def test_a_form_with_no_potency_value_is_not_described_as_None():
                       "CHEMBL1888905 top pChEMBL -")
 
 
-def test_no_stored_sentence_in_the_result_file_says_None_or_shows_a_repr(poppy):
+# Every shape a Python object takes when it is interpolated into a sentence.
+# The first version of this guard swept `None` and the two dict signatures only,
+# and a reviewer showed it stayed green while `per_form_clause` emitted
+# "top pChEMBL [9.49]" -- blind to three quarters of the class it was written
+# for, which is worse than no guard, because it reports the class closed.
+#
+# The bracketed-number patterns require the space after a comma, or the closing
+# bracket immediately after the number, and a space or line start before the
+# opening bracket. A Python list repr always has both; chemistry has neither --
+# "[1,3-benzodioxol" has no space after its comma and "hexacyclo[13.2.2..." has
+# a letter before its bracket. 645 strings in this file hold a brace or a
+# bracket legitimately and not one of them may fire.
+REPR_PATTERNS = (
+    (r"\bNone\b", "bare None"),
+    (r"\{'", "dict repr"),
+    (r"': ", "dict repr"),
+    (r"\['", "list of strings"),
+    (r"'\]", "list of strings"),
+    (r"\('", "tuple repr"),
+    (r"(?:^|\s)\[[-+]?\d+(?:\.\d+)?(?:\s*,\s+[-+]?\d+(?:\.\d+)?)*\]", "bracketed number list"),
+    (r"(?:^|\s)\[[-+]?\d+(?:\.\d+)?\s*,\s", "bracketed number list"),
+    (r"\b(?:True|False)\b", "bare True/False"),
+    (r"object at 0x", "object repr"),
+    (r"\b(?:Counter|defaultdict)\(|dict_(?:keys|values|items)\(", "container repr"),
+)
+
+REPR_SHAPES = (
+    ("bare None", "per form: CHEMBL1888905 top pChEMBL None"),
+    ("dict repr", "match to ChEMBL: {'exact': 118, 'not in ChEMBL': 94}"),
+    ("list of numbers", "union of sweeps at page sizes [100, 99, 90, 80, 75, 60]"),
+    ("single-item list", "per form: CHEMBL409938 top pChEMBL [9.49]"),
+    ("list of strings", "PAINS substructure ['catechol_A(92)']"),
+    ("tuple repr", "the matched pair ('lead', 'caveat')"),
+    ("bare bool", "every potency value is a screening readout: False"),
+    ("object repr", "<server.chain.Form object at 0x000001D4E9C0>"),
+    ("container repr", "by type: Counter({'SINGLE PROTEIN': 439})"),
+)
+
+
+def _stored_sentences(result: dict) -> list:
+    """Every string in a result file that Pharmakon composed and a reader is
+    shown, each with the path it came from.
+
+    Composed, not passed through. A compound name, an IUPAC name, a SMILES, a
+    protein name, a UniProt function or a URL is whatever the database answered,
+    carried verbatim on purpose -- PubChem's "~{R}" markup included, which
+    test_snapshot_is_lf_utf8_and_keeps_literal_markup requires -- so a bracket in
+    one of those is chemistry. Every string below is a sentence this codebase
+    builds, which is the only place a repr could be ours.
+    """
+    out = [("step2_coconut.note", result["step2_coconut"]["note"])]
+    for reason in result["filter"]["dropped_by_reason"]:
+        out.append((f"filter.dropped_by_reason[{reason[:20]}]", reason))
+    for skeleton, named in (result.get("drug_skeletons") or {}).items():
+        out.append((f"drug_skeletons.{skeleton}", named))
+    for c in result["compounds"]:
+        i = c["identifier"]
+        if c.get("dropped"):
+            out.append((f"{i}.dropped", c["dropped"]))
+        v = c.get("verdict") or {}
+        if v.get("headline"):
+            out.append((f"{i}.verdict.headline", v["headline"]))
+        for n, s in enumerate(v.get("because") or []):
+            out.append((f"{i}.verdict.because[{n}]", s))
+        for n, s in enumerate(v.get("caveats") or []):
+            out.append((f"{i}.verdict.caveats[{n}]", s))
+    return out
+
+
+def _repr_hits(sentences) -> list:
+    """Every (path, shape, string) where a Python object reached a sentence."""
+    return [(path, label, s) for path, s in sentences
+            for pattern, label in REPR_PATTERNS if re.search(pattern, s)]
+
+
+def _every_string(value) -> list:
+    """Every string anywhere in a result file, keys included."""
+    if isinstance(value, dict):
+        return [k for k in value if isinstance(k, str)] + [
+            s for v in value.values() for s in _every_string(v)]
+    if isinstance(value, list):
+        return [s for v in value for s in _every_string(v)]
+    return [value] if isinstance(value, str) else []
+
+
+def test_no_stored_sentence_in_the_result_file_shows_a_python_object(poppy):
     """The committed file holds sentences, and Task 9 renders `because` to a
     reader. A repr frozen into data is a repr presentation cannot reach."""
-    stored = [poppy["step2_coconut"]["note"]]
-    for c in poppy["compounds"]:
-        v = c.get("verdict") or {}
-        stored += list(v.get("because") or []) + list(v.get("caveats") or [])
-        if v.get("headline"):
-            stored.append(v["headline"])
-    assert len(stored) > 1000
-    for s in stored:
-        assert "None" not in s
-        assert "{'" not in s and "': " not in s
+    sentences = _stored_sentences(poppy)
+    # 1 note, 6 drop reasons, 10 named drug families, 107 `dropped` reasons,
+    # 259 headlines, 624 `because` lines, 293 caveats. An exact total, because
+    # the data is frozen: a change here means the result file moved.
+    assert len(sentences) == 1300
+    assert _repr_hits(sentences) == []
+
+
+@pytest.mark.parametrize("sentence", [s for _, s in REPR_SHAPES],
+                         ids=[label for label, _ in REPR_SHAPES])
+def test_the_guard_fails_on_every_shape_it_claims_to_cover(poppy, sentence):
+    """Proof by injection rather than by reading the patterns. This is how the
+    blindness was found: the old guard stayed green with "top pChEMBL [9.49]"
+    composed into the data and the snapshot regenerated around it."""
+    spoiled = copy.deepcopy(poppy)          # the poppy fixture is session-scoped
+    survivor = next(c for c in spoiled["compounds"] if c.get("verdict"))
+    survivor["verdict"]["because"][0] = sentence
+    hits = _repr_hits(_stored_sentences(spoiled))
+    assert hits, f"the guard is blind to {sentence!r}"
+    assert all(path.endswith("because[0]") for path, _label, _s in hits)
+
+
+@pytest.mark.parametrize("location", ["note", "reason", "drug_skeleton", "dropped",
+                                      "headline", "because", "caveat"])
+def test_every_composed_field_is_inside_the_guard(poppy, location):
+    """The other axis: a shape the patterns catch is no use in a field nothing
+    reads. The first version of this guard missed the 107 `dropped` strings."""
+    spoiled = copy.deepcopy(poppy)
+    bad = "top pChEMBL None"
+    survivor = next(c for c in spoiled["compounds"] if (c.get("verdict") or {}).get("caveats"))
+    if location == "note":
+        spoiled["step2_coconut"]["note"] = bad
+    elif location == "reason":
+        reasons = spoiled["filter"]["dropped_by_reason"]
+        reasons[bad] = reasons.pop(next(iter(reasons)))
+    elif location == "drug_skeleton":
+        spoiled["drug_skeletons"][next(iter(spoiled["drug_skeletons"]))] = bad
+    elif location == "dropped":
+        next(c for c in spoiled["compounds"] if c.get("dropped"))["dropped"] = bad
+    elif location == "headline":
+        survivor["verdict"]["headline"] = bad
+    elif location == "because":
+        survivor["verdict"]["because"][0] = bad
+    else:
+        survivor["verdict"]["caveats"][0] = bad
+    assert _repr_hits(_stored_sentences(spoiled)), f"{location} is outside the guard"
+
+
+def test_the_guard_does_not_fire_on_the_chemistry_it_has_to_carry(poppy):
+    """COCONUT and PubChem answer with braces and brackets -- "(^{15}N)", "~{R}",
+    "[13CH]#[15N]", "hexacyclo[13.2.2.12,8...]", "[1,3]dioxolo" -- and this tool
+    carries them verbatim rather than "fixing" them. A guard that flagged those
+    would be turned off within a week."""
+    braced = [s for s in _every_string(poppy) if any(ch in s for ch in "{}[]")]
+    assert len(braced) == 645
+    assert _repr_hits([("chemistry", s) for s in braced]) == []
 
 
 def test_the_organism_tally_discloses_what_it_leaves_out(poppy):
