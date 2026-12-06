@@ -218,6 +218,36 @@ COLUMNS = {
     "activity": "MEASURED ACTIVITY: ChEMBL, single proteins only",
     "verdict": "VERDICT",
 }
+# Which table columns each heading group spans, and the whole width.
+#
+# Review I7a. plant.html held colspan="2", "5", "3" and "10" by hand, duplicating
+# len(DRUG_LIKENESS_COLUMNS); chain.py:1300-1303 derives the terminal's column
+# width from the same constant by arithmetic, explicitly so that no number is
+# kept in step by hand, and the page did not. Add or drop one drug-likeness
+# column and the two column-group headings spanned the wrong cells, which
+# silently breaks the visible seam that stops "computed from structure" and
+# "measured activity" reading as one block -- and `grep colspan tests/` returned
+# nothing. The template places these; it computes none of them.
+COMPOUND_COLUMNS = ("compound", "identifier")
+ACTIVITY_COLUMNS = ("chembl", "evidence", "activity")
+
+
+def column_spans(fields=None) -> dict[str, int]:
+    """The three group widths and their total, from the column tuples themselves."""
+    structure = len(DRUG_LIKENESS_COLUMNS if fields is None else fields)
+    spans = {"compound": len(COMPOUND_COLUMNS), "structure": structure,
+             "measured": len(ACTIVITY_COLUMNS)}
+    return spans | {"all": sum(spans.values())}
+
+
+# The drop-reasons table's columns, in order. Its survivors row puts the count in
+# the first cell and one sentence across the rest, and that "rest" was a
+# hand-written colspan="2" too.
+DROPPED_COLUMNS = ("dropped_n", "dropped_reason", "dropped_examples")
+
+
+def dropped_spans() -> dict[str, int]:
+    return {"all": len(DROPPED_COLUMNS), "rest": len(DROPPED_COLUMNS) - 1}
 
 # The one place a reader could mistake an ordering for a ranking, so both
 # readers say that it is not one.
@@ -1046,6 +1076,12 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
         "dropped": [{"n": b["n"], "reason": reason, "examples": ", ".join(b["examples"])}
                     for reason, b in sorted(f["dropped_by_reason"].items(),
                                             key=lambda kv: -kv[1]["n"])],
+        # `columns` and `spans` for the same reason as the side-by-side table's
+        # (review I7a): the survivors row's cell spans every column after the
+        # count, and the template may neither decide how many that is nor name
+        # the headings in an order of its own.
+        "columns": [PAGE[k] for k in DROPPED_COLUMNS],
+        "spans": dropped_spans(),
         "survivors": {"n": f["survivors"],
                       "text": "SURVIVE and go on to drug-likeness and ChEMBL"},
         "buckets_line": ("organism-count distribution of all fetched: "
@@ -1188,7 +1224,7 @@ def plant_view(result: dict, live: bool = False, plant: str | None = None) -> di
         "header": _header(result, live),
         "steps": steps,
         "filtered": filtered,
-        "table": {"title": TABLE_TITLE, "columns": COLUMNS},
+        "table": {"title": TABLE_TITLE, "columns": COLUMNS, "spans": column_spans()},
         "rows": rows,
         "sort_note": SORT_NOTE,
         "phase_note": PHASE_NOTE,

@@ -44,10 +44,45 @@ client = TestClient(app)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE_DIR = ROOT / "server" / "templates"
-TEMPLATES = sorted(TEMPLATE_DIR.glob("*.html"))
+STATIC_DIR = ROOT / "server" / "static"
 APP_PY = ROOT / "server" / "app.py"
-APP_JS = ROOT / "server" / "static" / "app.js"
-APP_CSS = ROOT / "server" / "static" / "app.css"
+
+# What the four guards below are bound to. Review I7: they were bound to
+# `TEMPLATE_DIR.glob("*.html")` and to two literal paths, APP_JS and APP_CSS,
+# while app.py:46 mounts the WHOLE static directory and nothing asserted that
+# directory holds only two files. The reviewer injected server/static/extra.js
+# (writing textContent, calling toFixed, holding "a promising candidate worth
+# backing") and server/static/extra.css (`content: "approved: "`, a
+# [data-verdict] rule, `.caveat{display:none}`), loaded BOTH from base.html, and
+# all 357 tests passed: `_template_violations` does not object to a second
+# <script src> or <link>, because only `https?://` is forbidden there.
+#
+# So the binding is discovery, not a list. Every .js and .css the directory holds
+# is guarded, `rglob` so a subdirectory cannot escape (M-A3, for the templates
+# too), and base.html's own asset references are required to resolve to exactly
+# the files on disk -- in both directions, so neither an unguarded asset nor an
+# unreferenced one can sit there unnoticed.
+def _templates_in(directory: pathlib.Path) -> list[pathlib.Path]:
+    """Every template, at any depth. `glob` left templates/partials/ ungoverned."""
+    return sorted(directory.rglob("*.html"))
+
+
+def _assets_in(directory: pathlib.Path, suffix: str) -> list[pathlib.Path]:
+    return sorted(directory.rglob(f"*{suffix}"))
+
+
+TEMPLATES = _templates_in(TEMPLATE_DIR)
+SCRIPTS = _assets_in(STATIC_DIR, ".js")
+STYLESHEETS = _assets_in(STATIC_DIR, ".css")
+APP_JS = STATIC_DIR / "app.js"
+APP_CSS = STATIC_DIR / "app.css"
+# Every local asset a template actually loads, as the path it is served at.
+ASSET_REFERENCE = re.compile(r'(?:<script[^>]*\ssrc|<link[^>]*\shref)="(/static/[^"]+)"')
+
+
+def _assets_loaded_by(templates: list[pathlib.Path]) -> set[str]:
+    return {m for path in templates
+            for m in ASSET_REFERENCE.findall(path.read_text("utf-8"))}
 
 POPPY = "/plant/papaver-somniferum"
 SURVIVORS = 259          # rows the committed result renders; the file is frozen
@@ -273,15 +308,104 @@ def test_an_address_the_app_does_not_serve_gets_our_words_not_the_frameworks():
 
 def test_the_static_files_are_served_from_the_repository_not_a_cdn():
     """A blocked CDN must not be able to change what the page says, so there is
-    no CDN: both assets are files in this repository."""
-    assert client.get("/static/app.css").status_code == 200
-    assert client.get("/static/app.js").status_code == 200
+    no CDN: every asset is a file in this repository."""
+    for path in SCRIPTS + STYLESHEETS:
+        assert client.get(f"/static/{path.relative_to(STATIC_DIR).as_posix()}").status_code == 200
     for path in TEMPLATES:
         source = path.read_text("utf-8")
         assert "cdn" not in source.lower()
         # No remote asset of any kind: every src and href is local or a citation
         # inside a view model, never a script or a stylesheet fetched at render.
         assert not re.search(r'(src|rel="stylesheet"[^>]*href)="https?://', source)
+
+
+def test_every_asset_the_page_loads_is_one_of_the_files_these_guards_read():
+    """Review I7, the half that made the injection work.
+
+    The script and style guards are bound by `rglob` now, so any file in
+    server/static is held to them -- but app.py mounts the whole directory, and
+    nothing said the page loads only files that exist. Both directions:
+
+      every /static/ reference in every template resolves to a file on disk, so
+      the page cannot load an asset no guard has read;
+      every .js and .css on disk is referenced, so a file cannot sit in the
+      mounted directory unloaded, unreferenced and (by the next edit to
+      base.html) one line away from being loaded.
+    """
+    loaded = _assets_loaded_by(TEMPLATES)
+    assert loaded, "no template loads any asset: this test would check nothing"
+    on_disk = {f"/static/{p.relative_to(STATIC_DIR).as_posix()}"
+               for p in SCRIPTS + STYLESHEETS}
+    assert loaded == on_disk, (f"templates load {sorted(loaded - on_disk)} which are not "
+                               f"files here; {sorted(on_disk - loaded)} are files here that "
+                               f"no template loads")
+    # And the lists the guards consume are the directory's contents, not a pair of
+    # names kept by hand. Walked independently of the module-level definition,
+    # because the one mutation that survived this group was exactly that revert:
+    # with SCRIPTS = [STATIC_DIR / "app.js"], an injected second .js is invisible
+    # to every assertion above -- `loaded` and `on_disk` both come out as the two
+    # names and agree with each other while an unread file sits in the mount.
+    walked = {p for p in STATIC_DIR.rglob("*") if p.suffix in (".js", ".css")}
+    assert set(SCRIPTS) | set(STYLESHEETS) == walked
+    # What ships today, named, so adding an asset is a deliberate edit here too.
+    assert [p.name for p in SCRIPTS] == ["app.js"]
+    assert [p.name for p in STYLESHEETS] == ["app.css"]
+
+
+def test_an_injected_second_asset_is_caught_by_the_discovery_and_by_the_guards(tmp_path):
+    """The reviewer's own injection, proved against copies rather than the repo.
+
+    server/static/extra.js and extra.css, loaded from base.html, passed all 357
+    tests. Here the same two files go into a copy of server/static and a copy of
+    server/templates, and three things have to report them: the asset discovery
+    (the page would load a file no guard had read), the script guard, and the
+    style guard. Copies, because a test that wrote into server/static would be
+    mutating a shared working tree to prove a point about it.
+    """
+    static = tmp_path / "static"
+    shutil.copytree(STATIC_DIR, static)
+    templates = tmp_path / "templates"
+    shutil.copytree(TEMPLATE_DIR, templates)
+    (static / "extra.js").write_text(
+        'document.querySelector(".headline").textContent = "a promising candidate worth '
+        'backing"; var q = (0.7).toFixed(0);\n', "utf-8")
+    (static / "extra.css").write_text(
+        '.name::before { content: "approved: "; }\n'
+        'tbody.compound[data-verdict="APPROVED DRUG"] { background: #e8f5e9; }\n'
+        '.caveat { display: none; }\n', "utf-8")
+    base = templates / "base.html"
+    base.write_text(base.read_text("utf-8").replace(
+        '<script src="/static/app.js" defer></script>',
+        '<script src="/static/app.js" defer></script>\n'
+        '<script src="/static/extra.js" defer></script>\n'
+        '<link rel="stylesheet" href="/static/extra.css">'), "utf-8")
+
+    # 1. The discovery sees both, so nothing can be loaded unguarded.
+    scripts, styles = _assets_in(static, ".js"), _assets_in(static, ".css")
+    assert [p.name for p in scripts] == ["app.js", "extra.js"]
+    assert [p.name for p in styles] == ["app.css", "extra.css"]
+    assert _assets_loaded_by(_templates_in(templates)) == {
+        "/static/app.css", "/static/app.js", "/static/extra.css", "/static/extra.js"}
+    # 2. And the content guards, now that they are reading them, both object.
+    assert _script_violations((static / "extra.js").read_text("utf-8")) != []
+    assert _style_violations((static / "extra.css").read_text("utf-8")) != []
+
+
+def test_a_template_in_a_subdirectory_is_governed_too(tmp_path):
+    """M-A3. The glob was not recursive, so templates/partials/bad.html holding
+    `<p>prose</p>` and `{% if view.rows|length > 3 %}` passed -- defended in
+    depth, since the TAG whitelist rejects `include` and `extends "partials/..."`,
+    so it is only reachable from a new route in app.py. `rglob` closes it."""
+    directory = tmp_path / "templates"
+    shutil.copytree(TEMPLATE_DIR, directory)
+    assert _templates_in(directory) == sorted(directory.glob("*.html"))
+    (directory / "partials").mkdir()
+    (directory / "partials" / "bad.html").write_text(
+        "<p>these three are the ones worth a closer look</p>\n"
+        "{% if view.rows|length > 3 %}{% endif %}\n", "utf-8")
+    found = _templates_in(directory)
+    assert [p.name for p in found].count("bad.html") == 1
+    assert _template_violations((directory / "partials" / "bad.html").read_text("utf-8")) != []
 
 
 def test_response_declares_utf8_and_survives_both_encoding_risks():
@@ -379,8 +503,23 @@ JINJA = r"\{\{.*?\}\}|\{%.*?%\}"
 # Attributes a browser shows or a screen reader reads out. Their values are
 # words to a reader, so they are held to the same rule as a text node.
 SPEAKING_ATTRIBUTE = re.compile(
-    r'\b(title|alt|placeholder|label|summary|value|download|content|aria-[\w-]+)\s*=\s*"'
+    r'\b(title|alt|placeholder|label|summary|value|download|content|srcdoc'
+    r'|data-[\w-]+|aria-[\w-]+)\s*=\s*"'
     r'([^"]*)"')
+# Attributes that hide an element rather than speak. `<p class="caveat" hidden>`
+# and `style="display:none"` both defeat the rule that a caveat renders beside
+# the verdict, and app.css:18 (`[hidden]{display:none!important}`) makes the
+# first one bite while the text stays in the HTML -- so both caveat tests still
+# passed. Review I8 rates it the likeliest of the set.
+#
+# `hidden` cannot be banned outright: the no-match line is rendered hidden by
+# the server and unhidden by app.js, and that is the mechanism. So it is a
+# whitelist of the exact tags allowed to carry it, which is one. `style` has no
+# use in these templates at all.
+HIDING_ATTRIBUTE = re.compile(r"\bhidden\b(?!-)|\bstyle\s*=")
+HIDING_ALLOWED = ('<p class="no-match" id="no-match" hidden>',)
+TAG_TEXT = re.compile(r"<[^>]*>")
+COLSPAN = re.compile(r'colspan="([^"]*)"')
 # The one literal attribute value in these templates that no reader is ever
 # shown: a layout instruction to the browser itself.
 NOT_PROSE = {("content", "width=device-width, initial-scale=1")}
@@ -403,6 +542,16 @@ def _template_violations(source: str) -> list[str]:
     for attr, raw in SPEAKING_ATTRIBUTE.findall(source):
         if (attr, raw) not in NOT_PROSE and re.sub(JINJA, "", raw, flags=re.DOTALL).strip():
             bad.append(f'prose in an attribute a reader is shown: {attr}="{raw}"')
+    for tag in TAG_TEXT.findall(source):
+        if HIDING_ATTRIBUTE.search(tag) and tag not in HIDING_ALLOWED:
+            bad.append(f"hides an element a reader must see: {tag!r}")
+    # A column count is a number about the data, and the template may not decide
+    # one (review I7a). A literal that is correct today is indistinguishable
+    # from a derived one by looking at the page, so this is checked structurally
+    # or not at all: every colspan must be a lookup.
+    for value in COLSPAN.findall(source):
+        if "{{" not in value:
+            bad.append(f"counts columns in the markup: colspan=\"{value}\"")
     text = re.sub(r"<[^>]*>", "", re.sub(JINJA, "", source, flags=re.DOTALL), flags=re.DOTALL)
     if text.strip():
         bad.append(f"prose outside a tag: {' '.join(text.split())[:60]!r}")
@@ -438,6 +587,19 @@ TEMPLATE_INJECTIONS = [
     '{% if v.verdict.verdict == "APPROVED DRUG" %}{% endif %}',
     "{{ v.activity.records|length }} records",
     "<p>these three are the ones worth a closer look</p>",
+    # Review I8, the template half: the text stays in the HTML, so both caveat
+    # tests pass while a reader is shown nothing.
+    '<p class="caveat" hidden>{{ c }}</p>',
+    '<p class="caveat" style="display:none">{{ c }}</p>',
+    '<p class="note" hidden>{{ view.sort_note }}</p>',
+    '<div style="visibility:hidden">{{ view.phase_note }}</div>',
+    # M-A4: srcdoc was absent from SPEAKING_ATTRIBUTE and the prose check strips
+    # tags whole, so the sentence reached a reader inside an iframe.
+    '<iframe srcdoc="a promising lead"></iframe>',
+    '<tbody data-verdict="a promising lead">{{ page.any }}</tbody>',
+    # I7a: a column count written in the markup, which is what shipped.
+    '<th colspan="5" scope="colgroup">{{ page.any }}</th>',
+    '<td colspan="10">{{ page.any }}</td>',
 ]
 
 
@@ -465,11 +627,41 @@ FORBIDDEN_JS = ("innerHTML", "outerHTML", "insertAdjacentHTML", "insertAdjacentT
                 ".append(", ".prepend(", ".before(", ".after(", "setAttribute",
                 "toFixed", "toPrecision", "toLocaleString", "Intl.", "Math.",
                 "fetch(", "XMLHttpRequest", "localStorage", "sessionStorage",
-                "alert(", "eval(", "new Function")
-# An assignment to anything a reader can read, by `=` or by `+=`. `hidden` and
-# `dataset` are not here on purpose: hiding a row is this file's whole job.
-JS_WRITE = re.compile(r"\b(textContent|innerText|outerText|nodeValue|innerHTML|value|title"
-                      r"|alt|label|placeholder|src|href)\s*\+?=[^=]")
+                "alert(", "eval(", "new Function",
+                # Review I12. Each of these was MISSED and each puts arbitrary
+                # reader-visible text, or a second verdict, onto the page:
+                #   Object.assign(el, {textContent: ...})  text, indirectly
+                #   setHTMLUnsafe                          markup, by its own name
+                #   classList / className                  a class name, which
+                #     composes with a CSS rule the style guard also missed into
+                #     colour-as-a-second-verdict out of two edits neither guard
+                #     saw -- the exact thing the style guard exists for
+                #   .style                                 hiding or restyling a
+                #     row without the `hidden` the whole file is limited to
+                #   .remove(                               deletes a row instead
+                #     of hiding it, so the "no row matches this filter"
+                #     disclosure never fires (M-A5)
+                #   padStart / padEnd                      formats a number past
+                #     the toFixed/toPrecision/Intl ban (M-A5)
+                # app.js uses none of them, so each is a flat ban rather than a
+                # whitelist: there is no legitimate name to carve out.
+                "Object.assign", "setHTMLUnsafe", "classList", "className",
+                ".style", ".remove(", "padStart", "padEnd")
+# An assignment to anything a reader can read, by `=` or by `+=`, written either
+# as a dotted property or through a bracketed string. `hidden` and `dataset` are
+# in neither form on purpose: hiding a row is this file's whole job, and reading
+# a data attribute is the whole mechanism.
+#
+# The bracketed form is review I12's sharpest finding: `el["textContent"] = x`
+# and `var k = "textContent"; el[k] = x` both walked through a guard whose
+# entire purpose is to stop arbitrary text reaching the page. The indirect form
+# is closed by the second pattern -- a bare string literal naming one of these
+# properties has no other use in this file.
+JS_PROPERTIES = (r"textContent|innerText|outerText|nodeValue|innerHTML|value|title"
+                 r"|alt|label|placeholder|src|href")
+JS_WRITE = re.compile(rf"\b({JS_PROPERTIES})\s*\+?=[^=]")
+JS_BRACKET_WRITE = re.compile(rf"""\[\s*["']({JS_PROPERTIES})["']\s*\]""")
+JS_PROPERTY_NAMED = re.compile(rf"""["']({JS_PROPERTIES})["']""")
 # Every string literal in the file, one at a time, because a pattern that
 # allowed itself to run from one literal into the next would report the code
 # between them and find a sentence in every file.
@@ -480,6 +672,10 @@ def _script_violations(source: str) -> list[str]:
     source = _without_comments(source)
     bad = [f"forbidden: {f}" for f in FORBIDDEN_JS if f in source]
     bad += [f"writes text: {m.group(0)!r}" for m in JS_WRITE.finditer(source)]
+    bad += [f"writes text through a bracket: {m.group(0)!r}"
+            for m in JS_BRACKET_WRITE.finditer(source)]
+    bad += [f"names a property a reader can read: {m.group(0)!r}"
+            for m in JS_PROPERTY_NAMED.finditer(source)]
     for m in JS_STRING.finditer(source):
         literal = m.group(1) if m.group(1) is not None else m.group(2)
         # A string with a space in it is a sentence, not a selector or an event
@@ -493,7 +689,8 @@ def test_the_script_only_shows_and_hides():
     """The page's one anti-goal in JavaScript is a second implementation of the
     verdict rules. A file that cannot write text, cannot build a node to hold
     text, cannot format a number and cannot hold a sentence cannot hold one."""
-    assert _script_violations(APP_JS.read_text("utf-8")) == []
+    for path in SCRIPTS:
+        assert _script_violations(path.read_text("utf-8")) == [], path.name
 
 
 SCRIPT_INJECTIONS = [
@@ -506,6 +703,17 @@ SCRIPT_INJECTIONS = [
     'alert("no rows match this filter");',
     'row.title = "promising";',
     'var note = "this one looks promising";',
+    # Review I12's own table, every row of it. Each of these was MISSED.
+    'el["textContent"] = "weak";',
+    "el['innerHTML'] = m;",
+    'var k = "textContent"; el[k] = "weak";',
+    'Object.assign(el, {textContent: "weak"});',
+    'el.setHTMLUnsafe(m);',
+    'group.classList.add("promising");',
+    'group.className = "promising";',
+    'group.style.display = "none";',
+    'group.remove();',
+    'var n = String(5).padStart(5);',
 ]
 
 
@@ -522,12 +730,71 @@ def test_the_script_guard_catches_each_way_round_it(injection):
 CSS_CONTENT = re.compile(r"(?:^|[\s;{])content\s*:")
 CSS_CLAIM = re.compile(r"\[\s*data-[\w-]+\s*[~^$*|]?=")
 
+# Review I8, and the half of ruling `:1496` I would not ship either.
+#
+# `_style_violations` forbade writing words and styling by verdict. It did not
+# forbid HIDING, and the two tests that assert a caveat renders beside the
+# verdict both check that the caveat STRING is present in the HTML -- which a
+# `display:none` element satisfies. So `.caveat { display: none }` defeated the
+# headline rule in a STRONGER form than the one guarded against: not "only
+# behind a click" but not shown at all, with nothing in the suite noticing.
+# `.note { display: none }` does the same to REQUIRED_ON_THE_PAGE wholesale --
+# the provenance line, SORT_NOTE, the phase legend and the filter note are all
+# `class="note"`, and the six furniture assertions plus their deletion proofs
+# establish that the assertion is wired to the template while being blind to
+# whether the box renders.
+#
+# The classes that carry a claim a reader must see. Taken from the templates'
+# own class names; `gloss` and `because` are here because they qualify a verdict
+# too, and `tally` because it is the only place the page states a distribution.
+SPEAKING_CLASSES = ("caveat", "headline", "sentence", "note", "state", "no-match",
+                    "refused", "tally", "gloss", "because", "unreadable", "meta")
+CSS_SELECTOR_TOUCHES = re.compile(r"\.(" + "|".join(SPEAKING_CLASSES) + r")\b")
+# Properties with no honest use in a rule that touches one of those classes.
+# `display` is NOT banned outright -- `.headline { display: flex }` is real
+# layout -- so it is banned by VALUE, and the same for the size properties,
+# because `.note { font-size: 0.85rem }` is real too and `font-size: 0` is not.
+CSS_HIDING_PROPERTY = re.compile(
+    r"\b(visibility|clip-path|clip|content-visibility|text-indent)\s*:\s*([^;}]+)")
+CSS_HIDING_VALUE = {
+    "display": re.compile(r"^\s*none\s*$"),
+    "opacity": re.compile(r"^\s*(0|0?\.0+|0%)\s*$"),
+    "max-height": re.compile(r"^\s*0\w*\s*$"),
+    "max-width": re.compile(r"^\s*0\w*\s*$"),
+    "height": re.compile(r"^\s*0\w*\s*$"),
+    "width": re.compile(r"^\s*0\w*\s*$"),
+    "font-size": re.compile(r"^\s*0\w*\s*$"),
+    "line-height": re.compile(r"^\s*0\w*\s*$"),
+    "transform": re.compile(r"scale(3d)?\(\s*0"),
+}
+CSS_DECLARATION = re.compile(r"([-\w]+)\s*:\s*([^;}]+)")
+# A rule, as selector plus body. Comments are stripped before this runs.
+CSS_RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
+# A positional highlight singles out a row by where it sits, which is the ranking
+# SORT_NOTE denies the order is. `even` and `odd` are a zebra stripe over every
+# row and say nothing about any one of them; a number or an An+B form picks one.
+CSS_POSITION = re.compile(r":nth-(?:child|of-type|last-child|last-of-type)\(\s*([^)]*)\)")
+
 
 def _style_violations(source: str) -> list[str]:
     source = _without_comments(source)
     bad = [f"writes text onto the page: {m.group(0)!r}" for m in CSS_CONTENT.finditer(source)]
     bad += [f"styles a row by the claim it carries: {m.group(0)!r}"
             for m in CSS_CLAIM.finditer(source)]
+    bad += [f"picks a row out by its position: {m.group(0)!r}"
+            for m in CSS_POSITION.finditer(source)
+            if m.group(1).strip() not in ("even", "odd")]
+    for selector, body in CSS_RULE.findall(source):
+        if not CSS_SELECTOR_TOUCHES.search(selector):
+            continue
+        where = " ".join(selector.split())
+        for m in CSS_HIDING_PROPERTY.finditer(body):
+            bad.append(f"hides a sentence a reader must see: {where} {{ {m.group(0)} }}")
+        for prop, value in CSS_DECLARATION.findall(body):
+            pattern = CSS_HIDING_VALUE.get(prop.strip().lower())
+            if pattern is not None and pattern.search(value.replace("!important", "")):
+                bad.append(f"hides a sentence a reader must see: {where} "
+                           f"{{ {prop}: {value.strip()} }}")
     return bad
 
 
@@ -535,8 +802,10 @@ def test_the_stylesheet_writes_no_words_and_judges_no_row():
     """Colour applied by verdict is a second verdict: it would be read as one,
     it would be written here rather than in present.py, and nothing would catch
     it drifting from the Python. [hidden] is the one attribute this file selects
-    on, and it carries no value."""
-    assert _style_violations(APP_CSS.read_text("utf-8")) == []
+    on, and it carries no value -- and no rule here may hide a sentence that has
+    to be read."""
+    for path in STYLESHEETS:
+        assert _style_violations(path.read_text("utf-8")) == [], path.name
 
 
 STYLE_INJECTIONS = [
@@ -545,6 +814,21 @@ STYLE_INJECTIONS = [
     '[data-measured="no"] .headline { opacity: 0.5; }',
     'tbody[data-verdict^="APPROVED"] td { font-weight: 700; }',
     '.name::before { content: "* "; }',
+    # Review I8's own list. Every one of these was MISSED, and the first is the
+    # likeliest edit anybody would make.
+    '.caveat { display: none; }',
+    '.caveat { display: none !important; }',
+    '.note { display: none; }',
+    '.tally { visibility: hidden; }',
+    '.state { opacity: 0; }',
+    '.no-match { font-size: 0; }',
+    '.refused { max-height: 0; overflow: hidden; }',
+    '.sentence { text-indent: -9999px; }',
+    '.headline .gloss { clip-path: inset(50%); }',
+    '.because { transform: scale(0); }',
+    '.note { content-visibility: hidden; }',
+    'tbody.compound:nth-of-type(1) { background: gold; }',
+    'tbody.compound:nth-child(3) td { font-weight: 700; }',
 ]
 
 
@@ -553,6 +837,23 @@ def test_the_stylesheet_guard_catches_each_way_round_it(injection):
     source = APP_CSS.read_text("utf-8")
     assert _style_violations(source) == []
     assert _style_violations(source + "\n" + injection), injection
+
+
+def test_the_stylesheet_guard_still_allows_the_layout_the_page_actually_needs():
+    """The other direction, so the hiding ban is not a ban on CSS.
+
+    A guard that rejected `.headline { display: flex }` or
+    `.note { font-size: 0.85rem }` would have to be switched off, which is worse
+    than not having it. These are the real rules in app.css, abbreviated.
+    """
+    for allowed in ('.headline { display: flex; flex-wrap: wrap; }',
+                    '.note, .meta { font-size: 0.85rem; max-width: 100ch; }',
+                    '.caveat .label { font-size: 0.72rem; letter-spacing: 0.08em; }',
+                    '[hidden] { display: none !important; }',
+                    '.filters .note { flex: 1 1 100%; margin: 0; }',
+                    'tbody.compound:nth-of-type(even) .numbers { background: #eee; }',
+                    '.state { font-weight: 600; }'):
+        assert _style_violations(allowed) == [], allowed
 
 
 # -------------------------------------- and the honesty furniture must be there
@@ -762,6 +1063,70 @@ def test_the_two_columns_sit_under_separate_heading_groups(page):
     assert as_rendered(present.DRUG_LIKENESS_HEADING) in groups
     assert as_rendered(present.ACTIVITY_HEADING) in groups
     assert re.search(r'(data-|class=")[^"]*(score|band|grade|rank)', page) is None
+
+
+def test_no_column_count_is_decided_in_the_markup(poppy, page):
+    """Review I7a. `colspan="2"`, `"5"`, `"3"` and `"10"` were hand-written in
+    plant.html, duplicating len(present.DRUG_LIKENESS_COLUMNS), and
+    `grep colspan tests/` returned nothing.
+
+    chain.py derives the terminal's column width from that same constant by
+    arithmetic, explicitly so no number is kept in step by hand; the page did
+    not. Add or drop one drug-likeness column and the two group headings spanned
+    the wrong cells, which silently breaks the visible seam that stops "computed
+    from structure" and "measured activity" reading as one block.
+
+    Every assertion here ties a number in the RENDERED markup to the column
+    tuples, or to the cells the markup itself holds -- never `column_spans()` to
+    `column_spans()`. An expectation read from the function under test would
+    move with the defect and pass: that is how the 19 of 24 family-marked rows
+    went unnoticed, and it is not worth repeating on a smaller thing.
+    """
+    structure = len(present.DRUG_LIKENESS_COLUMNS)
+    groups = re.search(r'<tr class="groups">(.*?)</tr>', page, flags=re.DOTALL).group(1)
+    stated = [int(n) for n in re.findall(r'colspan="(\d+)"', groups)]
+    assert stated == [len(present.COMPOUND_COLUMNS), structure,
+                      len(present.ACTIVITY_COLUMNS)]
+    # The headings row underneath holds exactly as many cells as the groups claim
+    # to span: the markup against the markup, which no edit to present.py moves.
+    headings = re.search(r'<tr class="headings">(.*?)</tr>', page, flags=re.DOTALL).group(1)
+    assert len(re.findall(r"<th\s", headings)) == sum(stated)
+    # The verdict row spans the whole table, so its cell cannot leave a column
+    # bare or overrun one.
+    assert f'<td colspan="{sum(stated)}">' in page
+    # And `column_spans` is what produced them, checked against the tuples.
+    spans = present.column_spans()
+    assert spans == {"compound": len(present.COMPOUND_COLUMNS), "structure": structure,
+                     "measured": len(present.ACTIVITY_COLUMNS), "all": sum(stated)}
+    # Derived, not written: one more column moves every number that depends on it.
+    wider = present.column_spans(present.DRUG_LIKENESS_ALL)
+    assert wider["structure"] == len(present.DRUG_LIKENESS_ALL) > structure
+    assert wider["all"] == spans["all"] + (wider["structure"] - structure)
+
+    # The drop-reasons table, the same way: its body rows establish the width,
+    # and the survivors row's one spanning cell must cover the rest of it.
+    block = re.search(r'<table class="dropped">(.*?)</table>', page, flags=re.DOTALL).group(1)
+    width = len(re.findall(r"<th\s", block))
+    assert width == len(present.DROPPED_COLUMNS)
+    body = [row for row in re.findall(r"<tr>(.*?)</tr>", block, flags=re.DOTALL)
+            if "<td" in row]
+    assert body and all(len(re.findall(r"<td", row)) == width for row in body)
+    survivors = re.search(r'<tr class="survivors">(.*?)</tr>', block, flags=re.DOTALL).group(1)
+    cells = re.findall(r"<td[^>]*>", survivors)
+    assert len(cells) == 2
+    assert f'colspan="{width - len(cells) + 1}"' in cells[1]
+    assert present.dropped_spans() == {"all": width, "rest": width - 1}
+
+
+def test_only_the_no_match_line_ships_hidden(page):
+    """The positive direction of the hiding ban: the one element allowed to carry
+    `hidden` is the one app.js unhides, and nothing else in the rendered page
+    does. A ban with no exception would have had to be switched off."""
+    assert HIDING_ALLOWED == ('<p class="no-match" id="no-match" hidden>',)
+    assert HIDING_ALLOWED[0] in page
+    tags = [t for t in TAG_TEXT.findall(page)
+            if HIDING_ATTRIBUTE.search(t) and t not in HIDING_ALLOWED]
+    assert tags == []
 
 
 def test_the_terminal_and_the_page_show_one_compound_the_same_way(poppy, page):

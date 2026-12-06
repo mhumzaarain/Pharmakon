@@ -43,11 +43,11 @@
   <table class="rows" id="rows">
     <thead>
       <tr class="groups">
-        <th colspan="2" scope="colgroup"
+        <th colspan="{{ view.table.spans.compound }}" scope="colgroup"
             class="group-compound">{{ view.table.columns.compound }}</th>
-        <th colspan="5" scope="colgroup"
+        <th colspan="{{ view.table.spans.structure }}" scope="colgroup"
             class="group-structure">{{ page.drug_likeness_heading }}</th>
-        <th colspan="3" scope="colgroup"
+        <th colspan="{{ view.table.spans.measured }}" scope="colgroup"
             class="group-measured">{{ page.activity_heading }}</th>
       </tr>
       <tr class="headings">
@@ -75,7 +75,7 @@
         <td class="group-measured activity">{{ v.activity.summary }}</td>
       </tr>
       <tr class="verdict">
-        <td colspan="10">
+        <td colspan="{{ view.table.spans.all }}">
           {% if v.verdict %}
           <p class="headline">
             <span class="label">{{ v.verdict.verdict }}</span>
@@ -200,9 +200,9 @@
     <table class="dropped">
       <thead>
         <tr>
-          <th scope="col">{{ page.dropped_n }}</th>
-          <th scope="col">{{ page.dropped_reason }}</th>
-          <th scope="col">{{ page.dropped_examples }}</th>
+          {% for h in step.columns %}
+          <th scope="col">{{ h }}</th>
+          {% endfor %}
         </tr>
       </thead>
       <tbody>
@@ -215,7 +215,7 @@
         {% endfor %}
         <tr class="survivors">
           <td class="number">{{ step.survivors.n }}</td>
-          <td colspan="2">{{ step.survivors.text }}</td>
+          <td colspan="{{ step.spans.rest }}">{{ step.survivors.text }}</td>
         </tr>
       </tbody>
     </table>
