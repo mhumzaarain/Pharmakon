@@ -903,6 +903,112 @@ def test_the_template_guard_catches_each_way_round_it(injection):
     assert _template_violations(source + injection), injection
 
 
+# ----------------------------------- the route table, against the spec's own
+# The assertion whose absence let a page with no search box ship.
+#
+# The spec's route table has defined `GET /` as "search box; lists the plants
+# that ship ready" and `POST /search` since approval. The second half of that
+# line was built, the first half was not, no task in the plan deferred it, and
+# 437 tests and twenty reviews passed over it -- because nothing in the suite
+# ever read the route table. A guard on how a route behaves cannot notice a
+# route that does not exist.
+#
+# So: every route the spec names is either registered on `app` or listed below
+# as deliberately deferred, with the spec line that defers it. A route that is
+# neither fails this test, which is what a missing search box should have done.
+SPEC = ROOT / "docs" / "superpowers" / "specs" / "2026-12-05-pharmakon-ui-design.md"
+SPEC_ROUTE = re.compile(r"^(GET|POST)\s+(\S+)", re.MULTILINE)
+
+# Phase 3, each with the spec's own line for it. Build order (spec:532-535) puts
+# "tiers 2 and 3 plus the alias table", "compound search" and the live run in
+# phase 3; `/` must not touch the network, and every one of these needs it.
+DEFERRED = {
+    ("GET", "/disambiguate"):
+        "spec:401 tier 3 candidate list; tiers 2-3 are phase 3 (spec:532-534), and the "
+        "disambiguation they feed needs GBIF",
+    ("POST", "/run"):
+        "spec:402 starts a chain run; a live run is phase 3 (spec:528-535) and is the one "
+        "thing on this page that would touch the network",
+    ("GET", "/events/{}"):
+        "spec:403 the SSE progress stream of that run, so it is deferred with it",
+    ("GET", "/compound"):
+        "spec:404 compound search across committed results; phase 3 (spec:535), and Task 15",
+}
+
+
+def _shape(method: str, path: str) -> tuple[str, str]:
+    """One route as the pair this test compares.
+
+    The spec writes `{slug}` and `{cid}` where app.py writes `{name}` and
+    `{identifier}`, and it writes the query string a route reads (`?q=`) where a
+    framework sees only a path. Neither difference is a missing route, so both
+    are normalised away; the method and the shape of the path are what is left,
+    and they are what "this route exists" means.
+    """
+    path = path.split("?")[0].rstrip("*")
+    path = re.sub(r"\{[^}]*\}", "{}", path)
+    return method.upper(), ("/" + path.strip("/")) if path.strip("/") else "/"
+
+
+def _registered() -> set[tuple[str, str]]:
+    """Every route this app serves, including the mounted static directory."""
+    out = set()
+    for route in app.routes:
+        methods = getattr(route, "methods", None)
+        # A Mount has no methods and answers GET, which is what /static/* is.
+        for method in sorted(methods or ["GET"]):
+            out.add(_shape(method, route.path))
+    return out
+
+
+def _spec_routes() -> list[tuple[str, str]]:
+    block = re.search(r"### Routes\s*\n+```\n(.*?)\n```", SPEC.read_text("utf-8"), re.DOTALL)
+    assert block, "the spec's route table could not be found, so this test reads nothing"
+    return [_shape(m.group(1), m.group(2)) for m in SPEC_ROUTE.finditer(block.group(1))]
+
+
+def _unaccounted_for(routes: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    registered = _registered()
+    return [r for r in routes if r not in registered and r not in DEFERRED]
+
+
+def test_every_route_the_spec_names_is_built_or_declared_deferred():
+    routes = _spec_routes()
+    assert len(routes) >= 9, f"read only {len(routes)} routes out of the spec's table"
+    assert ("GET", "/") in routes and ("POST", "/search") in routes
+    assert _unaccounted_for(routes) == []
+
+
+def test_the_routes_this_build_serves_are_the_ones_the_spec_names():
+    """Both directions. The table is the agreement, so a route served here that
+    the spec does not name is as much a drift as one it names and nobody built --
+    and `GET /search`, which the table does not list, is the one exception: it
+    exists so a reloaded POST URL is a redirect rather than a 405."""
+    extra = _registered() - set(_spec_routes()) - {("GET", "/search")}
+    assert extra == set(), f"{sorted(extra)} are served and the spec names none of them"
+
+
+def test_the_deferred_set_holds_nothing_that_is_already_built():
+    """A deferral that outlived the work it deferred would make this test read as
+    a check while accounting for a route that exists."""
+    built = _registered() & set(DEFERRED)
+    assert built == set(), f"{sorted(built)} are registered and still declared deferred"
+    for route, why in DEFERRED.items():
+        assert "spec:" in why and why.strip(), f"{route} is deferred with no spec line"
+
+
+def test_a_route_neither_built_nor_deferred_fails_this_test():
+    """The proof it can fail, without editing the spec: the checker is handed a
+    route table with one more line in it, which is exactly the shape the real
+    defect had -- `POST /search` named in the table and registered nowhere."""
+    assert _unaccounted_for([("POST", "/search")]) == []
+    assert _unaccounted_for([("POST", "/undo")]) == [("POST", "/undo")]
+    assert _unaccounted_for(_spec_routes() + [("GET", "/plants")]) == [("GET", "/plants")]
+    # And the one that actually shipped: with POST /search unregistered, the
+    # table's own line is unaccounted for.
+    assert ("POST", "/search") in _spec_routes()
+
+
 # --------------------------------------------- the lint that was never selected
 PYPROJECT = (ROOT / "pyproject.toml").read_text("utf-8")
 LINE_LIMIT = int(re.search(r"^line-length = (\d+)$", PYPROJECT, flags=re.MULTILINE).group(1))
