@@ -11905,6 +11905,7 @@
      "another COCONUT entry in skeleton family CNP0262838 is an approved drug: DIHYDROCODEINE (CHEMBL1595)"
     ],
     "caveats": [
+     "NOT a new lead: skeleton family CNP0262838 already contains an approved drug (DIHYDROCODEINE (CHEMBL1595)), so this is a relative of a developed compound, not an untouched one",
      "shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family"
     ]
    },
@@ -11989,6 +11990,7 @@
      "another COCONUT entry in skeleton family CNP0247089 is an approved drug: codeine (CHEMBL485)"
     ],
     "caveats": [
+     "NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one",
      "shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family"
     ]
    },
@@ -12073,6 +12075,7 @@
      "another COCONUT entry in skeleton family CNP0144618 is an approved drug: morphine (CHEMBL70)"
     ],
     "caveats": [
+     "NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one",
      "shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family"
     ]
    },
@@ -21342,6 +21345,7 @@
      "another COCONUT entry in skeleton family CNP0135844 is an approved drug: naloxone (CHEMBL80)"
     ],
     "caveats": [
+     "NOT a new lead: skeleton family CNP0135844 already contains an approved drug (naloxone (CHEMBL80)), so this is a relative of a developed compound, not an untouched one",
      "shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family"
     ]
    },
@@ -24622,6 +24626,7 @@
      "another COCONUT entry in skeleton family CNP0247089 is an approved drug: codeine (CHEMBL485)"
     ],
     "caveats": [
+     "NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one",
      "shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family"
     ]
    },

@@ -863,28 +863,48 @@ def _family_drug(c: dict, drug_skeletons: dict[str, str]) -> str | None:
     return _approved_drug_in_own_class(c["activity"])
 
 
+# The verdicts that do NOT carry the family mark, and the reason each is exempt.
+#
+#   APPROVED DRUG   the compound IS an approved drug -- in the usual case the one
+#                   its own family is named for -- so "NOT a new lead" would be a
+#                   tautology about itself, and the verdict says the stronger
+#                   thing already.
+#   NO VERDICT      an outage. It makes no claim about the compound at all, and
+#                   the family mark is a claim.
+#
+# Every other verdict carries the mark whenever _family_drug names a drug. The
+# set is read at verdict()'s SINGLE exit, which is what makes that unconditional
+# rather than aspirational: see the docstring there.
+MARK_EXEMPT_VERDICTS = frozenset({"APPROVED DRUG", "NO VERDICT"})
+
+
 def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     """Assign one verdict and list, in plain terms, what it rests on.
 
     Confidence rule: connectivity-only evidence cannot reach the top tier. It
     can say the skeleton has measured activity. It cannot say this compound does.
+
+    ONE EXIT, and that is structural rather than stylistic. The branch table is
+    `chosen()` below, and every return in it carries ONLY the caveats that branch
+    itself adds. The caveats shared by every verdict and the family mark are put
+    in front of them here, once, after the table has picked a branch.
+
+    The shape this replaced built the mark once and then wrote
+    `caveats + not_a_new_lead` inside each branch that remembered to. Four
+    branches in turn did not, and each omission shipped: buprenorphine's
+    SKELETON row (a3c69da), deslanoside as a probable artifact (1e7264a), the 16
+    artifact rows (8858880), and MEASURED, NOT ACTIVE wording the mark for itself
+    (1b29f09). The final review then found two more -- PRECURSOR TO A KNOWN DRUG,
+    live on all 8 committed rows in both plants, and NOTHING MEASURED, latent --
+    and named the cause: a `verdict()` return reached above the unconditional
+    mark. A branch added to `chosen()` now inherits the mark; it cannot be added
+    above it, because there is nothing above it to be added above.
     """
     d, m, ch = c["drug_likeness"], c["activity"], c["chembl"]
     skeleton = c["identifier"].split(".")[0]
     exact = ch["match"] == "exact"
     because: list[str] = []
     caveats: list[str] = []
-
-    if present.is_outage(m["state"]):
-        # No aggregates exist on this path and none are read: zeros here would
-        # assert knowledge we do not have. See _zero_aggregates for the invariant.
-        # The database named is the one that refused -- see present.outage_state.
-        down = present.outage_database(m["state"])
-        return {"verdict": "NO VERDICT",
-                "headline": f"No verdict {DASH} {down} did not answer for this compound, so "
-                            f"there is nothing to report either way: an outage, not a finding.",
-                "because": [f"{down} did not answer for this compound"],
-                "caveats": ["this is an outage, not a finding"]}
 
     n, k, p = _headline_counts(m)
     counts, strongest = _counts_phrase(n, k), _strongest_phrase(m)
@@ -894,9 +914,8 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     # the strongest in the run, because this tool exists to find compounds that
     # are not drugs yet. Every verdict reachable with a drug-family skeleton
     # therefore carries it, in the same words and the same field, so it cannot be
-    # stated on one verdict and quietly dropped on another. The exceptions are
-    # APPROVED DRUG, which is the drug the family is named for, and NO VERDICT,
-    # which claims nothing about the compound at all.
+    # stated on one verdict and quietly dropped on another. The two exceptions
+    # are named in MARK_EXEMPT_VERDICTS, with the reason for each.
     #
     # Which drug, and whether there is one, comes from _family_drug -- never from
     # `drug_skeletons` alone, which review C1 showed misses a family whose only
@@ -951,186 +970,233 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
             because.append(f"strongest: pChEMBL {b['pchembl']} {b['type']} against "
                            f"{b['target']} [{b['organism']}]")
     measured = quantified
-
-    # APPROVED DRUG comes FIRST, ahead of the artifact heuristic.
-    #
-    # Review of the foxglove run: deslanoside (CNP0116456.1) is an exact ChEMBL
-    # match at max_phase 4.0 -- a cardiac glycoside in clinical use -- and it
-    # shipped as "Probable assay artifact", because its only two potency values
-    # are screening readouts and the artifact branch used to be tested first. A
-    # medicine was described to a reader as probably an artifact.
-    #
-    # The heuristic exists to catch compounds that LOOK active and are not. An
-    # exact structure match at phase 4 is not such a compound: it is a drug, and
-    # a promiscuous or screening-only measured profile does not make it otherwise.
-    # So approval decides the verdict, and the artifact signal is demoted to a
-    # caveat rather than discarded -- the same move this file makes everywhere
-    # else, and it keeps the information without the false headline.
-    #
-    # Gated on `artifact and measured`, which is exactly the predicate that used
-    # to produce the artifact verdict, so no row gains a caveat that would not
-    # have had the verdict. All ten of poppy's approved compounds have an empty
-    # `artifact`, so poppy does not move: verified, not assumed.
-    phase = m.get("max_phase")
-    if exact and phase is not None and float(phase) >= 4:
-        year = m["forms"][0]["first_approval"] if m["forms"] else None
-        return {"verdict": "APPROVED DRUG",
-                "headline": f"Approved drug {DASH} an exact structure match to ChEMBL at max "
-                            f"phase {phase}"
-                            + (f", first approved {year}." if year else "."),
-                "because": [f"ChEMBL max_phase {phase}"
-                            + (f", first approved {year}" if year else "")]
-                + because,
-                "caveats": caveats + ([f"this qualifies the measured evidence below and not the "
-                                       f"approval: {reason}" for reason in artifact]
-                                      if measured else [])}
-
-    # `strong` is computed HERE, above the artifact branch, because the artifact
-    # branch needs it. It used to be computed below, and the branch therefore
-    # tested `measured` -- which is a weaker claim than the heuristic needs.
+    # `strong` is computed HERE, above the whole branch table, because the
+    # APPROVED DRUG branch and the artifact branch both need it. It used to be
+    # computed between the two, and the approval branch therefore tested
+    # `measured` -- a weaker claim than either branch means. See R-W3 below.
     strong = measured and m["proteins_at_1uM_or_better"] > 0
 
-    # PROBABLY AN ASSAY ARTIFACT requires `strong`, not merely `measured`.
-    #
-    # The Task 11 collision analysis of the foxglove run: 16 committed rows -- 9
-    # foxglove, 7 poppy -- read "Probable assay artifact" while nothing about
-    # them reached 1 uM. Leucosceptoside A's entire measured record is one 4.72
-    # IC50 against Protein kinase C alpha, about 19 uM; Gitoxigenin and phthalic
-    # acid have no quantified value at all, only screening readouts.
-    #
-    # The heuristic exists to explain away an APPARENT POSITIVE -- a compound
-    # that looks active and probably is not. Where nothing reached 1 uM there is
-    # no apparent positive to explain away, so the label asserts an event that
-    # never happened. Worse, it takes from these rows the claim they did earn:
-    # they were tested and they were not active. "no data", "no activity" and
-    # "an outage" are three distinct claims in this tool, and these 16 rows were
-    # being denied the middle one.
-    #
-    # So the artifact signal is demoted to a caveat on MEASURED, NOT ACTIVE
-    # rather than discarded -- the same move 1e7264a made for approval. The
-    # caveat says the signal is recorded and NOT applied, and says why, so it
-    # cannot be read as "this compound looked active". The family mark travels
-    # with the row unchanged: MEASURED, NOT ACTIVE emits the same
-    # `not_a_new_lead` string this branch does, so a row crossing between them
-    # keeps the identical sentence. (It did not when this comment was first
-    # written -- that branch worded the mark for itself, which review ruled a
-    # regression; see the note on the branch below.)
-    if artifact and strong:
-        return {"verdict": "PROBABLY AN ASSAY ARTIFACT",
-                "headline": f"Probable assay artifact {DASH} {counts}, {tails[0]}.",
-                "because": artifact + because, "caveats": caveats + not_a_new_lead}
+    def chosen() -> dict:
+        """Which verdict this compound earns, and the caveats THAT verdict adds.
 
-    if measured and not strong:
-        # Something WAS measured, and it was weak. Calling this "nothing
-        # measured" would be false; it is a negative result, which is a result.
-        return {"verdict": "MEASURED, NOT ACTIVE",
-                "headline": f"Measured and not active {DASH} {counts}, none reaching 1 uM: "
-                            f"a negative result, not missing data.",
-                "because": because + ["potency values exist but none reaches 1 uM"],
-                # The family mark is the SAME STRING here as on every other verdict
-                # that can carry one -- `not_a_new_lead`, built once above from
-                # _family_drug.
-                #
-                # This branch used to word it for itself: "skeleton family X does
-                # contain an approved drug (Y), so this may be a less active
-                # relative of it". Review of Task 12 ruled that a regression, and
-                # it is right. "NOT a new lead" is load-bearing wording, not a
-                # label: it is the one categorical conclusion a reader needs, that
-                # this is not a fresh discovery. The replacement hedged twice --
-                # "may be", "less active" -- and dropped it, and the mark exists
-                # precisely to survive a row whose own evidence reads encouragingly.
-                # The comment at the top of this function says every verdict
-                # reachable with a drug-family skeleton carries the mark "in the
-                # same words and the same field"; until now this branch was the one
-                # place that was not true.
-                #
-                # The weaker reading is kept, because it IS true of a row that was
-                # measured and not active and it is not true of the others -- but
-                # as a second caveat after the mark, never instead of it. It names
-                # the negative result it rests on, so it cannot be read as the
-                # compound having looked active.
-                "caveats": caveats + not_a_new_lead
-                + ([f"nothing measured here reached 1 uM, so it may be a less active relative "
-                    f"of {family_drug}"] if family_drug else [])
-                # The demoted artifact signal, beside the verdict and not behind a
-                # click. It is gated on `artifact`, which only the rows that used
-                # to carry the artifact verdict can satisfy here, so no existing
-                # MEASURED, NOT ACTIVE row gains an artifact sentence.
-                #
-                # "no positive result for it to account for", not "no apparent
-                # activity for it to explain away", which is what this said until
-                # review read the whole sentence: the PAINS reason ends "known to
-                # produce apparent activity in many unrelated assays", so the two
-                # clauses used the same phrase to mean the compound and to mean
-                # the substructure class, and looked like a contradiction. The
-                # claim is unchanged -- the signal describes what the class does
-                # in general, and here there is no positive for it to be about.
-                + [f"recorded, not applied; nothing here reached 1 uM, so there is no positive "
-                   f"result for it to account for: {reason}" for reason in artifact]}
+        The branch table, and the only place a verdict string is decided. Every
+        return carries its own caveats ALONE: the caveats shared by every verdict
+        and the family mark are prefixed by the caller, once, so that a branch
+        added here cannot be added above the mark. See verdict()'s docstring.
+        """
+        # An outage first, and before anything reads `aggregates`: none exist on
+        # this path and none are read, because zeros here would assert knowledge
+        # we do not have (see _zero_aggregates for the invariant). The database
+        # named is the one that refused -- see present.outage_state. NO VERDICT is
+        # mark-exempt, and the shared caveats are empty on an outage record
+        # (nothing is screening, and `match` is "lookup failed" rather than a
+        # connectivity class), so this verdict ships with the one caveat below.
+        if present.is_outage(m["state"]):
+            down = present.outage_database(m["state"])
+            return {"verdict": "NO VERDICT",
+                    "headline": f"No verdict {DASH} {down} did not answer for this compound, "
+                                f"so there is nothing to report either way: an outage, not a "
+                                f"finding.",
+                    "because": [f"{down} did not answer for this compound"],
+                    "caveats": ["this is an outage, not a finding"]}
 
-    if strong and exact:
-        # The headline reports what was measured and nothing else: the QED below
-        # is a separate claim about shape and the two never share a sentence.
-        return {"verdict": "MEASURED ACTIVITY, NOT A DRUG",
-                "headline": f"Already investigated, not developed into a drug {DASH} {counts}, "
-                            f"{p} at 1 uM or better"
-                            + (f"; {strongest}." if strongest else "."),
-                "because": because + [
+        # APPROVED DRUG comes FIRST, ahead of the artifact heuristic.
+        #
+        # Review of the foxglove run: deslanoside (CNP0116456.1) is an exact ChEMBL
+        # match at max_phase 4.0 -- a cardiac glycoside in clinical use -- and it
+        # shipped as "Probable assay artifact", because its only two potency values
+        # are screening readouts and the artifact branch used to be tested first. A
+        # medicine was described to a reader as probably an artifact.
+        #
+        # The heuristic exists to catch compounds that LOOK active and are not. An
+        # exact structure match at phase 4 is not such a compound: it is a drug, and
+        # a promiscuous or screening-only measured profile does not make it otherwise.
+        # So approval decides the verdict, and the artifact signal is demoted to a
+        # caveat rather than discarded -- the same move this file makes everywhere
+        # else, and it keeps the information without the false headline.
+        #
+        # Gated on `artifact and strong`, which is exactly the predicate that
+        # produces the artifact verdict, so no row gains a caveat that would not
+        # have had the verdict.
+        #
+        # It read `artifact and measured` until the final review (R-W3). That was
+        # the artifact predicate when 1e7264a wrote this comment, and 8858880 then
+        # narrowed the artifact verdict to `artifact and strong` without narrowing
+        # the gate -- so the comment's verification claim stopped holding, and an
+        # approved drug that was `measured and not strong` would gain a caveat
+        # reading "this qualifies the measured evidence below" on a row where
+        # nothing reached 1 uM, i.e. implying a positive for the signal to account
+        # for where branch 4 is careful to say there is none.
+        #
+        # Measured over both committed plants: poppy's ten approved compounds all
+        # have an empty `artifact`, and foxglove's one approved row with an
+        # artifact signal (deslanoside, CNP0116456.1) is `strong`, so it keeps the
+        # caveat and no row moves. Verified, not assumed -- and this time the
+        # predicate under test is the one the comment names.
+        phase = m.get("max_phase")
+        if exact and phase is not None and float(phase) >= 4:
+            year = m["forms"][0]["first_approval"] if m["forms"] else None
+            return {"verdict": "APPROVED DRUG",
+                    "headline": f"Approved drug {DASH} an exact structure match to ChEMBL at max "
+                                f"phase {phase}"
+                                + (f", first approved {year}." if year else "."),
+                    "because": [f"ChEMBL max_phase {phase}"
+                                + (f", first approved {year}" if year else "")]
+                    + because,
+                    "caveats": ([f"this qualifies the measured evidence below and not the "
+                                 f"approval: {reason}" for reason in artifact]
+                                if strong else [])}
+
+        # PROBABLY AN ASSAY ARTIFACT requires `strong`, not merely `measured`.
+        #
+        # The Task 11 collision analysis of the foxglove run: 16 committed rows -- 9
+        # foxglove, 7 poppy -- read "Probable assay artifact" while nothing about
+        # them reached 1 uM. Leucosceptoside A's entire measured record is one 4.72
+        # IC50 against Protein kinase C alpha, about 19 uM; Gitoxigenin and phthalic
+        # acid have no quantified value at all, only screening readouts.
+        #
+        # The heuristic exists to explain away an APPARENT POSITIVE -- a compound
+        # that looks active and probably is not. Where nothing reached 1 uM there is
+        # no apparent positive to explain away, so the label asserts an event that
+        # never happened. Worse, it takes from these rows the claim they did earn:
+        # they were tested and they were not active. "no data", "no activity" and
+        # "an outage" are three distinct claims in this tool, and these 16 rows were
+        # being denied the middle one.
+        #
+        # So the artifact signal is demoted to a caveat on MEASURED, NOT ACTIVE
+        # rather than discarded -- the same move 1e7264a made for approval. The
+        # caveat says the signal is recorded and NOT applied, and says why, so it
+        # cannot be read as "this compound looked active". The family mark travels
+        # with the row unchanged: MEASURED, NOT ACTIVE emits the same
+        # `not_a_new_lead` string this branch does, so a row crossing between them
+        # keeps the identical sentence. (It did not when this comment was first
+        # written -- that branch worded the mark for itself, which review ruled a
+        # regression; see the note on the branch below.)
+        if artifact and strong:
+            return {"verdict": "PROBABLY AN ASSAY ARTIFACT",
+                    "headline": f"Probable assay artifact {DASH} {counts}, {tails[0]}.",
+                    "because": artifact + because, "caveats": []}
+
+        if measured and not strong:
+            # Something WAS measured, and it was weak. Calling this "nothing
+            # measured" would be false; it is a negative result, which is a result.
+            return {"verdict": "MEASURED, NOT ACTIVE",
+                    "headline": f"Measured and not active {DASH} {counts}, none reaching 1 uM: "
+                                f"a negative result, not missing data.",
+                    "because": because + ["potency values exist but none reaches 1 uM"],
+                    # The family mark is the SAME STRING here as on every other verdict
+                    # that can carry one -- `not_a_new_lead`, built once above from
+                    # _family_drug.
+                    #
+                    # This branch used to word it for itself: "skeleton family X does
+                    # contain an approved drug (Y), so this may be a less active
+                    # relative of it". Review of Task 12 ruled that a regression, and
+                    # it is right. "NOT a new lead" is load-bearing wording, not a
+                    # label: it is the one categorical conclusion a reader needs, that
+                    # this is not a fresh discovery. The replacement hedged twice --
+                    # "may be", "less active" -- and dropped it, and the mark exists
+                    # precisely to survive a row whose own evidence reads encouragingly.
+                    # The comment at the top of this function says every verdict
+                    # reachable with a drug-family skeleton carries the mark "in the
+                    # same words and the same field"; until now this branch was the one
+                    # place that was not true.
+                    #
+                    # The weaker reading is kept, because it IS true of a row that was
+                    # measured and not active and it is not true of the others -- but
+                    # as a second caveat after the mark, never instead of it. It names
+                    # the negative result it rests on, so it cannot be read as the
+                    # compound having looked active.
+                    "caveats": ([f"nothing measured here reached 1 uM, so it may be a less "
+                                 f"active relative of {family_drug}"] if family_drug else [])
+                    # The demoted artifact signal, beside the verdict and not behind a
+                    # click. It is gated on `artifact`, which only the rows that used
+                    # to carry the artifact verdict can satisfy here, so no existing
+                    # MEASURED, NOT ACTIVE row gains an artifact sentence.
+                    #
+                    # "no positive result for it to account for", not "no apparent
+                    # activity for it to explain away", which is what this said until
+                    # review read the whole sentence: the PAINS reason ends "known to
+                    # produce apparent activity in many unrelated assays", so the two
+                    # clauses used the same phrase to mean the compound and to mean
+                    # the substructure class, and looked like a contradiction. The
+                    # claim is unchanged -- the signal describes what the class does
+                    # in general, and here there is no positive for it to be about.
+                    + [f"recorded, not applied; nothing here reached 1 uM, so there is no "
+                       f"positive result for it to account for: {reason}"
+                       for reason in artifact]}
+
+        if strong and exact:
+            # The headline reports what was measured and nothing else: the QED below
+            # is a separate claim about shape and the two never share a sentence.
+            return {"verdict": "MEASURED ACTIVITY, NOT A DRUG",
+                    "headline": f"Already investigated, not developed into a drug {DASH} "
+                                f"{counts}, {p} at 1 uM or better"
+                                + (f"; {strongest}." if strongest else "."),
+                    "because": because + [
+                        f"drug-like shape: QED {d['qed']}, "
+                        f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"],
+                    "caveats": ["worth investigating. Not a claim that it works."]}
+
+        if strong:  # connectivity class only: skeleton level, never compound level
+            return {"verdict": "SKELETON HAS MEASURED ACTIVITY",
+                    "headline": f"The skeleton has measured activity, this isomer is "
+                                f"unverified {DASH} measured across "
+                                f"{present.agree(len(m['forms']), 'ChEMBL form')} sharing "
+                                f"the {skeleton} connectivity block: {counts}, {p} at 1 uM "
+                                f"or better"
+                                + (f"; {strongest}." if strongest else "."),
+                    # The clause is built in present.py, with the rest of the copy:
+                    # it is stored here but printed to a reader, and it used to
+                    # interpolate a form with no potency value as "top pChEMBL None".
+                    "because": [f"the {skeleton} connectivity class has measured activity"]
+                    + because + [present.per_form_clause(m["forms"])],
+                    "caveats": ["cannot reach the top tier: which isomer this record refers "
+                                "to is unknown"]}
+
+        # Nothing quantitative was observed. Say exactly which kind of nothing it is:
+        # tested-without-a-number is not the same as never looked at.
+        nothing = (f"tested against {present.agree(m['proteins_tested'], 'single protein')}, but "
+                   f"not one record carries a potency value" if tested else m["state"])
+        # The pair first: an unclassified state raises here, before any sentence about
+        # it has been built. Both verdicts below quote `phrase` for the numbers.
+        lead, no_data_caveat = _no_data_sentences(m)
+        phrase = _no_data_phrase(m)
+
+        if skeleton in drug_skeletons:
+            # This lead makes no claim about what was or was not measured -- the
+            # family is what distinguishes the verdict, and `phrase` right after the
+            # dash says what happened. A lead that cannot contradict the evidence
+            # beside it is better than one kept in step with it by hand.
+            return {"verdict": "PRECURSOR TO A KNOWN DRUG",
+                    "headline": f"In the skeleton family of an approved drug {DASH} {phrase}; "
+                                f"family {skeleton} contains {drug_skeletons[skeleton]}.",
+                    "because": [nothing,
+                                f"another COCONUT entry in skeleton family {skeleton} is an "
+                                f"approved drug: {drug_skeletons[skeleton]}"],
+                    "caveats": ["shared skeleton is not a synthetic or biosynthetic route; "
+                                "it only says the two are the same structure family"]}
+
+        return {"verdict": "NOTHING MEASURED",
+                # The verdict string stays NOTHING MEASURED -- the tested/quantified/
+                # potent split above is deliberate and nothing was quantified -- but
+                # the sentence a reader sees first has to say which kind of nothing it
+                # is, and its caveat comes from the same lookup so the two agree.
+                "headline": f"{lead} {DASH} {phrase}.",
+                "because": [nothing] + ([
                     f"drug-like shape: QED {d['qed']}, "
-                    f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"],
-                "caveats": caveats + not_a_new_lead
-                + ["worth investigating. Not a claim that it works."]}
+                    f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"]
+                    if d["qed"] >= 0.5 else
+                    [f"QED {d['qed']} is low; shape is not promising either"]),
+                "caveats": [no_data_caveat]}
 
-    if strong:  # connectivity class only: skeleton level, never compound level
-        return {"verdict": "SKELETON HAS MEASURED ACTIVITY",
-                "headline": f"The skeleton has measured activity, this isomer is unverified "
-                            f"{DASH} measured across "
-                            f"{present.agree(len(m['forms']), 'ChEMBL form')} sharing the "
-                            f"{skeleton} connectivity block: {counts}, {p} at 1 uM or better"
-                            + (f"; {strongest}." if strongest else "."),
-                # The clause is built in present.py, with the rest of the copy:
-                # it is stored here but printed to a reader, and it used to
-                # interpolate a form with no potency value as "top pChEMBL None".
-                "because": [f"the {skeleton} connectivity class has measured activity"] + because
-                + [present.per_form_clause(m["forms"])],
-                "caveats": caveats + not_a_new_lead
-                + ["cannot reach the top tier: which isomer this record refers to is unknown"]}
-
-    # Nothing quantitative was observed. Say exactly which kind of nothing it is:
-    # tested-without-a-number is not the same as never looked at.
-    nothing = (f"tested against {present.agree(m['proteins_tested'], 'single protein')}, but "
-               f"not one record carries a potency value" if tested else m["state"])
-    # The pair first: an unclassified state raises here, before any sentence about
-    # it has been built. Both verdicts below quote `phrase` for the numbers.
-    lead, no_data_caveat = _no_data_sentences(m)
-    phrase = _no_data_phrase(m)
-
-    if skeleton in drug_skeletons:
-        # This lead makes no claim about what was or was not measured -- the
-        # family is what distinguishes the verdict, and `phrase` right after the
-        # dash says what happened. A lead that cannot contradict the evidence
-        # beside it is better than one kept in step with it by hand.
-        return {"verdict": "PRECURSOR TO A KNOWN DRUG",
-                "headline": f"In the skeleton family of an approved drug {DASH} {phrase}; "
-                            f"family {skeleton} contains {drug_skeletons[skeleton]}.",
-                "because": [nothing,
-                            f"another COCONUT entry in skeleton family {skeleton} is an "
-                            f"approved drug: {drug_skeletons[skeleton]}"],
-                "caveats": caveats + ["shared skeleton is not a synthetic or biosynthetic route; "
-                                      "it only says the two are the same structure family"]}
-
-    return {"verdict": "NOTHING MEASURED",
-            # The verdict string stays NOTHING MEASURED -- the tested/quantified/
-            # potent split above is deliberate and nothing was quantified -- but
-            # the sentence a reader sees first has to say which kind of nothing it
-            # is, and its caveat comes from the same lookup so the two agree.
-            "headline": f"{lead} {DASH} {phrase}.",
-            "because": [nothing] + ([
-                f"drug-like shape: QED {d['qed']}, "
-                f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"]
-                                    if d["qed"] >= 0.5 else
-                                    [f"QED {d['qed']} is low; shape is not promising either"]),
-            "caveats": caveats + [no_data_caveat]}
+    # The single exit. The shared caveats, then the family mark unless this
+    # verdict is exempt, then the caveats this verdict added for itself. The
+    # mark's position is the one it has always had on the four branches that
+    # remembered it, so the two it was missing from gain a caveat and no row's
+    # existing caveats are reordered.
+    out = chosen()
+    mark = [] if out["verdict"] in MARK_EXEMPT_VERDICTS else not_a_new_lead
+    return {**out, "caveats": caveats + mark + out["caveats"]}
 
 
 # ----------------------------------------------------------------- the result

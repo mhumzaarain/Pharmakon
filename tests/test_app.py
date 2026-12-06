@@ -57,8 +57,18 @@ WITH_CAVEATS = 95        # of those rows, the ones carrying a caveat beside the 
 # then 19: MEASURED, NOT ACTIVE used to word the mark for itself ("may be a
 # less active relative"), which the Task 12 review ruled a regression, so its
 # four family rows now carry the literal mark like every other verdict. One of
-# them, CNP0236036.3, is also one of the 16 rows the gate moved.
-FAMILY_MARKED = 19
+# them, CNP0236036.3, is also one of the 16 rows the gate moved. Then 24: the
+# final review found PRECURSOR TO A KNOWN DRUG returning above the
+# unconditional mark, so poppy's five precursor rows had never carried it.
+FAMILY_MARKED = 24
+# Of those, the PRECURSOR rows the C1 fix added. Named rather than counted,
+# because three of foxglove's own precursor rows store
+# `class_contains_approved_drug: true` beside an approved ACETYLDIGITOXIN form:
+# the compound's own record named an approved drug in its own ChEMBL class and
+# the row shipped unmarked, which is the sentence a3c69da exists to make
+# impossible.
+PRECURSOR_FAMILY = ["CNP0135844.5", "CNP0144618.4", "CNP0247089.0", "CNP0247089.4",
+                    "CNP0262838.0"]
 # The four that gained the literal mark, and the one of them that moved verdict.
 MEASURED_NOT_ACTIVE_FAMILY = ["CNP0135844.3", "CNP0236036.0", "CNP0236036.3", "CNP0247089.5"]
 MOVED_BY_THE_GATE = "CNP0236036.3"
@@ -711,6 +721,21 @@ def test_a_family_mark_shows_even_where_the_compound_s_own_evidence_is_strong(
     # altogether -- the one failure it exists to catch. next() with no default
     # raises StopIteration instead, so each sentence must be present to be
     # ordered. Proved by deleting the mark from chain.py and watching this fail.
+    # PRECURSOR TO A KNOWN DRUG's five, likewise named. This branch returned
+    # above the unconditional mark, so not one precursor row in either plant
+    # carried it -- 8 rows, invisible to all 357 tests, because every family test
+    # either named the rows it expected or enumerated a population that excluded
+    # this branch. The mark comes FIRST here, before the shared-skeleton caveat,
+    # as it does on every other verdict that carries one.
+    for identifier in PRECURSOR_FAMILY:
+        v = by_id[identifier]["verdict"]
+        assert v["verdict"] == "PRECURSOR TO A KNOWN DRUG", identifier
+        beside = v["caveats_beside"]
+        at_mark = next(i for i, c in enumerate(beside) if c.startswith("NOT a new lead: "))
+        at_shared = next(i for i, c in enumerate(beside) if c.startswith("shared skeleton is "))
+        assert at_mark < at_shared, (identifier, beside)
+        assert as_rendered(beside[at_mark]) in outside_details, identifier
+
     moved = by_id[MOVED_BY_THE_GATE]["verdict"]["caveats_beside"]
     at_mark = next(i for i, c in enumerate(moved) if c.startswith("NOT a new lead: "))
     at_weaker = next(i for i, c in enumerate(moved) if "may be a less active relative of" in c)

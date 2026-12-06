@@ -337,6 +337,7 @@ Thebaine Alkaloid        CNP0182162.2   | QED 0.84  MW  311.4  logP  2.42  Ro5 v
       caveat: recorded, not applied; nothing here reached 1 uM, so there is no positive result for it to account for: every potency value is a 'Potency' screening readout, not a concentration-response assay built for this target
 (+)-naloxone             CNP0135844.5   | QED 0.80  MW  327.4  logP   1.3  Ro5 violations 0  PAINS none               | phase -   | compound|   1 protein,   0 with potency,   0 at <=1uM
       In the skeleton family of an approved drug — 1 single-protein target tested and not one record carries a potency value; family CNP0135844 contains naloxone (CHEMBL80).
+      caveat: NOT a new lead: skeleton family CNP0135844 already contains an approved drug (naloxone (CHEMBL80)), so this is a relative of a developed compound, not an untouched one
       caveat: shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
 (13~{a}~{R})-3,10-dimeth CNP0116055.1   | QED 0.89  MW  327.4  logP  2.77  Ro5 violations 0  PAINS none               | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 6 activity records exist and none of them is against a single protein.
@@ -403,6 +404,7 @@ Thebaine Alkaloid        CNP0182162.2   | QED 0.84  MW  311.4  logP  2.42  Ro5 v
       caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's
 3-methoxy-17-methyl-7,8- CNP0247089.0   | QED 0.80  MW  299.4  logP   1.5  Ro5 violations 0  PAINS none               | phase -   | compound| records exist, none on a single protein
       In the skeleton family of an approved drug — the one activity record ChEMBL holds is not against a single protein; family CNP0247089 contains codeine (CHEMBL485).
+      caveat: NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one
       caveat: shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
 4-Vinylphenol            CNP0119518.0   | QED 0.60  MW  120.2  logP  2.04  Ro5 violations 0  PAINS none               | phase -   | compound|   1 protein,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.
@@ -438,6 +440,7 @@ DIHYDROCODEINE           CNP0262838.1   | QED 0.86  MW  301.4  logP  1.73  Ro5 v
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1983.
 Dihydroneopine           CNP0262838.0   | QED 0.86  MW  301.4  logP  1.73  Ro5 violations 0  PAINS none               | phase -   | compound| records exist, none on a single protein
       In the skeleton family of an approved drug — 2 activity records exist and none of them is against a single protein; family CNP0262838 contains DIHYDROCODEINE (CHEMBL1595).
+      caveat: NOT a new lead: skeleton family CNP0262838 already contains an approved drug (DIHYDROCODEINE (CHEMBL1595)), so this is a relative of a developed compound, not an untouched one
       caveat: shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
 Dihydrosanguinarine      CNP0330371.0   | QED 0.62  MW  333.3  logP  3.91  Ro5 violations 0  PAINS none               | phase -   | compound|   2 proteins,   0 with potency,   0 at <=1uM
       Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.
@@ -466,6 +469,7 @@ NCGC00168260-01          CNP0080160.4   | QED 0.61  MW  271.3  logP  0.86  Ro5 v
       caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
 NCGC00247707-01          CNP0144618.4   | QED 0.70  MW  285.3  logP   1.2  Ro5 violations 0  PAINS none               | phase -   | compound|   1 protein,   0 with potency,   0 at <=1uM
       In the skeleton family of an approved drug — 1 single-protein target tested and not one record carries a potency value; family CNP0144618 contains morphine (CHEMBL70).
+      caveat: NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
       caveat: shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
 Norbulbocapnine          CNP0301177.0   | QED 0.85  MW  311.3  logP  2.54  Ro5 violations 0  PAINS none               | phase -   | skeleton| records exist, none on a single protein
       Tested, but only against targets this tool does not count — 4 activity records exist and none of them is against a single protein.
@@ -561,6 +565,7 @@ Thebacon                 CNP0239680.0   | QED 0.77  MW  341.4  logP  2.42  Ro5 v
       No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.
 (7~{S},12~{b}~{S})-9-met CNP0247089.4   | QED 0.80  MW  299.4  logP   1.5  Ro5 violations 0  PAINS none               | phase -   | -       | no ChEMBL record
       In the skeleton family of an approved drug — this structure is not in ChEMBL, so nothing has been measured on it; family CNP0247089 contains codeine (CHEMBL485).
+      caveat: NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one
       caveat: shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
 (8~{R},9~{S},13~{R},17~{ CNP0239027.2   | QED 0.37  MW  454.8  logP  9.26  Ro5 violations 1  PAINS none               | phase -   | -       | no ChEMBL record
       No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.
@@ -835,6 +840,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       In the skeleton family of an approved drug — 1 single-protein target tested and not one record carries a potency value; family CNP0144618 contains morphine (CHEMBL70).
       because   tested against 1 single protein, but not one record carries a potency value
       because   another COCONUT entry in skeleton family CNP0144618 is an approved drug: morphine (CHEMBL70)
+      caveat    NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
       caveat    shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
     DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
       QED 0.70  MW 285.3  logP 1.2  Ro5 violations 0  PAINS none  HBD 2  HBA 4  TPSA 52.9  rotatable bonds 0
@@ -1087,6 +1093,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       In the skeleton family of an approved drug — the one activity record ChEMBL holds is not against a single protein; family CNP0247089 contains codeine (CHEMBL485).
       because   records exist, none on a single protein
       because   another COCONUT entry in skeleton family CNP0247089 is an approved drug: codeine (CHEMBL485)
+      caveat    NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one
       caveat    shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
     DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
       QED 0.80  MW 299.4  logP 1.5  Ro5 violations 0  PAINS none  HBD 1  HBA 4  TPSA 41.9  rotatable bonds 1
@@ -1175,6 +1182,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       In the skeleton family of an approved drug — this structure is not in ChEMBL, so nothing has been measured on it; family CNP0247089 contains codeine (CHEMBL485).
       because   no ChEMBL record
       because   another COCONUT entry in skeleton family CNP0247089 is an approved drug: codeine (CHEMBL485)
+      caveat    NOT a new lead: skeleton family CNP0247089 already contains an approved drug (codeine (CHEMBL485)), so this is a relative of a developed compound, not an untouched one
       caveat    shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family
     DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
       QED 0.80  MW 299.4  logP 1.5  Ro5 violations 0  PAINS none  HBD 1  HBA 4  TPSA 41.9  rotatable bonds 1

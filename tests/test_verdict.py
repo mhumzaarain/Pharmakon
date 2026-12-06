@@ -6,10 +6,12 @@ from conftest import find
 
 from server import present
 from server.chain import (
+    MARK_EXEMPT_VERDICTS,
     NO_DATA_SENTENCES,
     POTENT,
     PROMISCUOUS_PROTEINS,
     VERDICTS,
+    _family_drug,
     _no_data_phrase,
     _no_data_sentences,
     verdict,
@@ -1103,12 +1105,17 @@ def test_every_poppy_compound_in_a_drug_family_carries_the_mark(poppy):
         # And in the SAME WORDS, not a softened version. This clause is Task 12's:
         # the check above passes on any sentence naming the drug, which is how the
         # MEASURED, NOT ACTIVE branch's "may be a less active relative of it" went
-        # unnoticed as a replacement for the mark. PRECURSOR TO A KNOWN DRUG is
-        # the one exception, and it is one by design: the family IS its verdict,
-        # stated in the headline, so a caveat repeating it would say it twice.
-        if v["verdict"] != "PRECURSOR TO A KNOWN DRUG":
-            assert any("NOT a new lead" in x for x in v["caveats"]), \
-                (c["identifier"], v["verdict"], v["caveats"])
+        # unnoticed as a replacement for the mark.
+        #
+        # PRECURSOR TO A KNOWN DRUG used to be exempted here, on the ground that
+        # the family IS its verdict and a caveat would say it twice. That is the
+        # ruling the final review reversed (R-W1), and this exemption is why C1
+        # hid: 1b29f09 had already settled that a sentence mentioning the family
+        # is not the mark, and the same reasoning condemns a headline mentioning
+        # it. No verdict is exempt here now; the two that are exempt in the code
+        # are APPROVED DRUG and NO VERDICT, and neither reaches this line.
+        assert any("NOT a new lead" in x for x in v["caveats"]), \
+            (c["identifier"], v["verdict"], v["caveats"])
         marked += 1
     assert (marked, is_the_drug) == (24, 10)
     assert by_source == {"drug_skeletons": 32, "own class": 20, "union": 34}
@@ -1153,3 +1160,207 @@ def test_the_activity_fixture_does_not_promote_a_screening_readout(activity):
     assert m["aggregates"]["best_quantified"] is None
     assert m["aggregates"]["best_screening_pchembl"] == 8.0
     assert m["aggregates"]["assay_types"]["quantified"] == 0
+
+
+# --------------------------------------------- the family mark, unconditionally
+# What no test on this branch did until the final review, and what C1 was
+# invisible to all 357 of them for the want of: assert the honesty rule itself,
+# over every row of both committed plants and over every branch of the table,
+# rather than over a population that happens to exclude a branch.
+#
+# The rule, in the README's own words (README.md "Honesty rules"): a compound
+# whose skeleton family already contains an approved drug is marked "NOT a new
+# lead", even when its own evidence is strong. The exceptions are named in the
+# code, as data, and are asserted here rather than assumed.
+EXEMPT = {"APPROVED DRUG", "NO VERDICT"}
+
+
+def test_the_exempt_verdicts_are_exactly_the_two_the_rule_names():
+    """A third exemption added to the code must come here and be argued for.
+
+    This is the assertion the previous audit lacked: it closed the gap by
+    counting five PRECURSOR headlines as disclosure, which made the exempt set
+    an implicit three with nothing stating the third.
+    """
+    assert MARK_EXEMPT_VERDICTS == EXEMPT
+    assert EXEMPT <= set(VERDICTS)
+    # And six verdicts are left to carry it, which is what makes the sweeps below
+    # cover something.
+    assert len(set(VERDICTS) - EXEMPT) == 6
+
+
+@pytest.mark.parametrize("plant", ["poppy", "foxglove"])
+def test_every_committed_row_in_a_drug_family_carries_the_literal_mark(plant, request):
+    """Both plants, all 438 rows, every branch, no exemption but the two named.
+
+    `_family_drug` is the union of both witnesses -- the COCONUT skeleton
+    prefixes and the compound's own ChEMBL connectivity class -- so a row this
+    skips is a row with no family at all. Under the shape that preceded this, all
+    8 PRECURSOR rows across both plants failed it, three of them
+    (CNP0350835.0/.2/.3) storing `class_contains_approved_drug: true` beside an
+    approved ACETYLDIGITOXIN form in their own `activity.forms`.
+    """
+    result = request.getfixturevalue(plant)
+    ds = result["drug_skeletons"]
+    rows = [c for c in result["compounds"] if isinstance(c.get("verdict"), dict)]
+    assert len(rows) >= 179
+    in_a_family, marked, exempt = 0, 0, collections.Counter()
+    unmarked = []
+    for c in rows:
+        if _family_drug(c, ds) is None:
+            continue
+        in_a_family += 1
+        v = verdict(c, ds)
+        assert v == c["verdict"], c["identifier"]      # the stored row, not just the code
+        if v["verdict"] in EXEMPT:
+            exempt[v["verdict"]] += 1
+            continue
+        if any(x.startswith("NOT a new lead: ") for x in v["caveats"]):
+            marked += 1
+        else:
+            unmarked.append((c["identifier"], v["verdict"]))
+    assert unmarked == []
+    # Non-vacuity: the population is real, and the exemptions did not swallow it.
+    assert in_a_family >= 7 and marked >= 3, (in_a_family, marked, dict(exempt))
+    assert in_a_family == marked + sum(exempt.values())
+    assert set(exempt) <= EXEMPT
+
+
+def _in_a_family(compound, **over):
+    """One compound whose own ChEMBL class contains an approved drug.
+
+    Buprenorphine's shape exactly (a3c69da): the compound carries no phase of
+    its own -- so it cannot reach APPROVED DRUG -- while its connectivity class
+    holds a form at phase 4 and its own `aggregates` say so. The own-class
+    witness rather than `drug_skeletons`, so the mark cannot come from the
+    caller's dict: `_approved_drug_in_own_class` reads the record.
+    """
+    c = compound(
+        max_phase=None,
+        forms=[{"chembl_id": "CHEMBL999", "pref_name": "FAKEDRUG", "max_phase": 4.0,
+                "first_approval": 1999, "top_pchembl": None}],
+        **over)
+    c["activity"]["aggregates"]["class_contains_approved_drug"] = True
+    return c
+
+
+# One record per verdict the mark applies to, reaching that branch and carrying a
+# family. Written as inputs and not as expectations: the verdict each produces is
+# asserted, so a record that stopped reaching its branch fails loudly instead of
+# quietly testing a different one.
+MARK_BRANCHES = {
+    "PROBABLY AN ASSAY ARTIFACT": {"pains": ["catechol_A(92)"]},
+    "MEASURED, NOT ACTIVE": {"proteins_at_1uM_or_better": 0, "best": []},
+    "MEASURED ACTIVITY, NOT A DRUG": {},
+    "SKELETON HAS MEASURED ACTIVITY": {"match": "connectivity class"},
+    "PRECURSOR TO A KNOWN DRUG": {"state": "in ChEMBL, nothing measured"},
+    "NOTHING MEASURED": {"state": "in ChEMBL, nothing measured"},
+}
+
+
+@pytest.mark.parametrize("expected", sorted(MARK_BRANCHES))
+def test_every_branch_that_can_carry_the_mark_does_carry_it(compound, expected):
+    """The audit as a test: one synthetic row per non-exempt verdict.
+
+    C2 was latent -- zero instances in either committed plant -- so the committed
+    sweep above cannot see it, and the next plant run would have shipped it. The
+    two branches that had never applied the mark are the last two entries here,
+    and both failed this before the fix: NOTHING MEASURED with an own-class
+    witness returned a headline saying nothing whatever about the family.
+    """
+    over = dict(MARK_BRANCHES[expected])
+    pains = over.pop("pains", ())
+    skeletons = ({"CNP0000001": "FAKEDRUG (CHEMBL999)"}
+                 if expected == "PRECURSOR TO A KNOWN DRUG" else {})
+    c = _in_a_family(compound, pains=pains, **over)
+    v = verdict(c, skeletons)
+    assert v["verdict"] == expected, (v["verdict"], v["headline"])
+    mark = [x for x in v["caveats"] if x.startswith("NOT a new lead: ")]
+    assert len(mark) == 1, v["caveats"]
+    assert "FAKEDRUG (CHEMBL999)" in mark[0]
+    # The same string on every branch, so a row crossing between two verdicts
+    # keeps the identical sentence.
+    assert mark[0] == ("NOT a new lead: skeleton family CNP0000001 already contains an "
+                       "approved drug (FAKEDRUG (CHEMBL999)), so this is a relative of a "
+                       "developed compound, not an untouched one")
+
+
+@pytest.mark.parametrize("expected", sorted(MARK_BRANCHES))
+def test_no_branch_invents_a_mark_where_there_is_no_family(compound, expected):
+    """The other direction, so the test above cannot pass by marking everything."""
+    over = dict(MARK_BRANCHES[expected])
+    pains = over.pop("pains", ())
+    c = compound(pains=pains, **over)
+    v = verdict(c, {})
+    assert not [x for x in v["caveats"] if x.startswith("NOT a new lead: ")], v["caveats"]
+
+
+def test_the_mark_is_applied_after_the_branch_table_and_not_inside_it():
+    """Mechanism, not intent: `chosen()` may not assemble its own caveat list.
+
+    C1 was the fourth instance of one root cause -- a `verdict()` return reached
+    above the unconditional mark -- and the fix was to leave nothing above it.
+    Every return in the branch table carries its own caveats alone, and the
+    shared caveats and the mark are prefixed once at the single exit. A branch
+    that wrote `caveats + ...` for itself would be back inside the old shape, so
+    the source is read: the only `caveats +` in the function is that one exit.
+    """
+    import ast
+    import inspect
+
+    import server.chain as chain_module
+    source = inspect.getsource(chain_module.verdict)
+    tree = ast.parse(source.lstrip())
+    outer = tree.body[0]
+    inner = [n for n in outer.body if isinstance(n, ast.FunctionDef)]
+    assert [n.name for n in inner] == ["chosen"], "the branch table moved or was renamed"
+    # Every `return` in `chosen` is a dict literal, and none of its "caveats"
+    # values reads the shared list or the mark.
+    forbidden = {"caveats", "not_a_new_lead", "mark"}
+    returns = [n for n in ast.walk(inner[0]) if isinstance(n, ast.Return)]
+    assert len(returns) == len(VERDICTS), len(returns)   # one per verdict, NO VERDICT included
+    for node in returns:
+        assert isinstance(node.value, ast.Dict), ast.dump(node)
+        keys = [k.value for k in node.value.keys]
+        assert keys == ["verdict", "headline", "because", "caveats"], keys
+        value = node.value.values[keys.index("caveats")]
+        names = {n.id for n in ast.walk(value) if isinstance(n, ast.Name)}
+        assert not names & forbidden, (keys, sorted(names))
+    # And the exit does read all three, exactly once.
+    exits = [n for n in outer.body if isinstance(n, ast.Return)]
+    assert len(exits) == 1
+    assembled = {n.id for n in ast.walk(exits[0]) if isinstance(n, ast.Name)}
+    assert {"caveats", "mark", "out"} <= assembled, sorted(assembled)
+
+
+def test_an_approved_drug_with_nothing_at_1um_gains_no_qualifying_caveat(compound):
+    """R-W3, as a test rather than as a comment claiming a verification.
+
+    The demoted artifact caveat is gated on `artifact and strong`. It read
+    `artifact and measured` from 1e7264a until the final review -- true of the
+    artifact verdict when the comment was written, and false from 8858880, which
+    narrowed the verdict to `strong` and left the gate alone. On a row that was
+    measured and not active the caveat reads "this qualifies the measured
+    evidence below", implying a positive for the signal to account for where
+    branch 4 is careful to say there is none.
+
+    Neither committed plant holds such a row -- poppy's ten approved compounds
+    have an empty `artifact` and foxglove's deslanoside is `strong` -- so
+    widening the gate back passes all 373 tests without this. Proved: the
+    mutation `if strong else` -> `if measured else` fails exactly here.
+    """
+    c = compound(max_phase=4.0, proteins_at_1uM_or_better=0, best=[],
+                 screening_only=True, pains=["catechol_A(92)"],
+                 forms=[{"chembl_id": "CHEMBL70", "pref_name": "X", "max_phase": 4.0,
+                         "first_approval": 1984, "top_pchembl": None}])
+    v = verdict(c, {})
+    assert v["verdict"] == "APPROVED DRUG"
+    assert not [x for x in v["caveats"] if x.startswith("this qualifies the measured ")], \
+        v["caveats"]
+    # The same row with something at 1 uM does get it: the gate is narrower, not gone.
+    strong = compound(max_phase=4.0, screening_only=True, pains=["catechol_A(92)"],
+                      forms=[{"chembl_id": "CHEMBL70", "pref_name": "X", "max_phase": 4.0,
+                              "first_approval": 1984, "top_pchembl": 8.0}])
+    got = verdict(strong, {})
+    assert got["verdict"] == "APPROVED DRUG"
+    assert len([x for x in got["caveats"] if x.startswith("this qualifies the measured ")]) == 2

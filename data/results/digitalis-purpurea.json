@@ -8326,6 +8326,7 @@
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "NOT a new lead: skeleton family CNP0350835 already contains an approved drug (acetyldigitoxin (CHEMBL3545057)), so this is a relative of a developed compound, not an untouched one",
      "shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family"
     ]
    },
@@ -9984,6 +9985,7 @@
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "NOT a new lead: skeleton family CNP0350835 already contains an approved drug (acetyldigitoxin (CHEMBL3545057)), so this is a relative of a developed compound, not an untouched one",
      "shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family"
     ]
    },
@@ -13138,6 +13140,7 @@
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
+     "NOT a new lead: skeleton family CNP0350835 already contains an approved drug (acetyldigitoxin (CHEMBL3545057)), so this is a relative of a developed compound, not an untouched one",
      "shared skeleton is not a synthetic or biosynthetic route; it only says the two are the same structure family"
     ]
    },

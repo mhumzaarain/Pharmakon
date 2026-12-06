@@ -319,13 +319,16 @@ def test_no_stored_sentence_in_the_result_file_shows_a_python_object(poppy):
     reader. A repr frozen into data is a repr presentation cannot reach."""
     sentences = _stored_sentences(poppy)
     # 1 note, 6 drop reasons, 10 named drug families, 107 `dropped` reasons,
-    # 259 headlines, 624 `because` lines, 304 caveats. An exact total, because
+    # 259 headlines, 624 `because` lines, 309 caveats. An exact total, because
     # the data is frozen: a change here means the result file moved. It moved in
     # Task 12: 7 rows gained the demoted artifact caveat and 4 MEASURED, NOT
     # ACTIVE rows in a drug family gained the second, weaker family reading
     # beside the restored mark (293 -> 304), while `because` held at 624 -- the
-    # 7 each lost an artifact reason and gained the negative-result line.
-    assert len(sentences) == 1311
+    # 7 each lost an artifact reason and gained the negative-result line. It
+    # moved again for the final review's C1: PRECURSOR TO A KNOWN DRUG returned
+    # above the unconditional family mark, so all five of poppy's precursor rows
+    # shipped without it (304 -> 309).
+    assert len(sentences) == 1316
     assert _repr_hits(sentences) == []
 
 
@@ -758,9 +761,11 @@ def test_no_caveat_outside_the_four_pairs_is_ever_suppressed(poppy):
     assert len(dropped) == poppy["verdict_tally"]["NOTHING MEASURED"] == 161
     # 132 until Task 12 demoted the artifact signal onto 7 MEASURED, NOT ACTIVE
     # rows (+7) and gave the 4 in a drug family the weaker family reading beside
-    # the restored "NOT a new lead" mark (+4). All 11 are printed beside their
-    # verdict, not suppressed: `dropped` is still only the 161 paired leads.
-    assert kept == 143
+    # the restored "NOT a new lead" mark (+4), then 148 when the final review's
+    # C1 fix gave poppy's 5 PRECURSOR rows the family mark they had never
+    # carried (+5). All 16 are printed beside their verdict, not suppressed:
+    # `dropped` is still only the 161 paired leads.
+    assert kept == 148
 
 
 def test_every_row_keeps_the_caveats_that_qualify_its_verdict(poppy):
