@@ -98,11 +98,26 @@ def _context(request: Request, **extra) -> dict:
     return {"request": request, "page": present.PAGE, **extra}
 
 
-@app.get("/", response_class=HTMLResponse)
-def index(request: Request) -> HTMLResponse:
+def _index(request: Request, *, search: dict | None = None, error: str | None = None,
+           status_code: int = 200) -> HTMLResponse:
+    """The index: the search box, the plants, and whatever else has to be said.
+
+    Every render of this page goes through here -- the box itself, a search that
+    did not land on one plant, and a refused request -- so none of them can come
+    to show a different page. `search` and `error` are always passed, never
+    defaulted in the template: StrictUndefined would raise on a missing one, and
+    a template that asked whether a key exists is a template deciding something.
+    """
     return templates.TemplateResponse(
         request, "index.html",
-        _context(request, title=present.page_title(), plants=_available(), error=None))
+        _context(request, title=present.page_title(), plants=_available(),
+                 error=error, search=search),
+        status_code=status_code)
+
+
+@app.get("/", response_class=HTMLResponse)
+def index(request: Request) -> HTMLResponse:
+    return _index(request)
 
 
 def _result(name: str) -> dict:
@@ -167,9 +182,10 @@ def http_error(request: Request, exc: StarletteHTTPException) -> HTMLResponse:
     The list of plants is the answer to most of them, so it is shown rather than
     described, and the reason is the message the route raised -- never a
     traceback, and never an empty page.
+
+    A search that matched nothing does NOT come through here: it is a 200 with a
+    sentence about this checkout, because "this build has not run that plant" and
+    "this request was refused" are different claims.
     """
-    return templates.TemplateResponse(
-        request, "index.html",
-        _context(request, title=present.page_title(), plants=_available(),
-                 error=present.refusal(exc.status_code, exc.detail)),
-        status_code=exc.status_code)
+    return _index(request, error=present.refusal(exc.status_code, exc.detail),
+                  status_code=exc.status_code)

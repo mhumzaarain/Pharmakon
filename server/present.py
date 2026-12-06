@@ -1288,6 +1288,29 @@ def compound_page_view(result: dict, c: dict, plant: str, live: bool = False) ->
 # Nothing here grades, ranks or combines anything. "filter_note" and "no_match"
 # exist because hiding rows is the one thing the page can do that the terminal
 # cannot, and a hidden row must not read as an absent compound.
+
+# What the search box reaches, in three claims, because leaving any one of them
+# out makes this build look like it knows more than it does.
+#
+# A box that takes a plant name reads as a box that can answer about plants. This
+# one resolves against the result files committed to this checkout and nothing
+# else: the curated alias table and the GBIF tiers that would answer a common
+# name or an ambiguous one are not built, and they need the network, which no
+# request here touches. So the first claim bounds the reach, and the third names
+# what is missing rather than letting the box imply it is there.
+#
+# The second is the one this whole tool exists for. "no committed result file"
+# and "nothing is known about this plant" are different claims, exactly as "no
+# data" and "no activity" are, and a search that answered the first in words
+# that read like the second would be the same failure in the front door that the
+# verdict rules refuse in the results. It is not a hedge: it is the fact.
+SEARCH_ONLY_COMMITTED = ("This build searches only the plants that already have a committed "
+                         "result file in this checkout.")
+SEARCH_NOT_EVIDENCE = ("A name that matches none of them says what this checkout holds and is "
+                       "not evidence about the plant: this build has not run it.")
+SEARCH_NEEDS_THE_TIERS = ("Common names and ambiguous names need the curated alias table and "
+                          "the GBIF tiers, which are not built yet.")
+
 PAGE = {
     "title": "Pharmakon",
     "tagline": "which of a plant's compounds look like drug candidates, which are already "
@@ -1301,6 +1324,16 @@ PAGE = {
                   "opening one makes no API calls",
     "index_empty": "no committed result file was found, so there is nothing to show yet -- "
                    "which is a fact about this checkout, not about any plant",
+
+    # The box itself, and the two of its three claims that are true before
+    # anybody types anything. They render beside it and not behind a click,
+    # because what a reader needs is to know the reach of the box before
+    # trusting its answer, not after. The third claim is about a name that
+    # matched nothing, so it belongs in `no_search_match`, which is the only
+    # place it is true.
+    "search_label": "plant name, or the slug of a committed result",
+    "search_button": "search",
+    "search_scope": f"{SEARCH_ONLY_COMMITTED} {SEARCH_NEEDS_THE_TIERS}",
 
     "steps_title": "HOW THE ANSWER WAS ASSEMBLED",
     "dropped_n": "how many",
@@ -1398,6 +1431,61 @@ def unknown_plant(wanted: str, available: list[str]) -> str:
 
 def unreadable_result(message: str) -> str:
     return f"{UNREADABLE_RESULT} {message}"
+
+
+# What a search says when it did not land on one plant. The opening of each is a
+# constant so that the suite can empty it and watch an assertion fail; the three
+# claims above are the body, composed here rather than reworded, so the box and
+# its answer cannot come to say different things about the same reach.
+NO_SEARCH_MATCH = "No committed result matches"
+NOTHING_TYPED = "No plant name was typed, so nothing was searched for."
+MATCHED_SEVERAL = ("matches more than one committed plant, so this build offers the choice "
+                   "rather than guessing which was meant:")
+
+
+def no_search_match(typed: str, available: list[str]) -> str:
+    """A typed name that reached no committed result, and what did exist.
+
+    Three claims and a list, in one sentence a reader sees without clicking:
+    what this build searched, that the miss is about this checkout and not about
+    the plant, what is missing that would answer a common name -- and then the
+    plants that are here, the way `unknown_plant` names them, so a typo is a
+    typo and never a dead end.
+
+    A blank box gets `NOTHING_TYPED` instead of a quoted empty string: a search
+    that never ran cannot have found nothing, and "No committed result matches
+    ''" would be this build reporting a result for a question nobody asked.
+    """
+    have = ", ".join(available) or "none"
+    opening = f"{NO_SEARCH_MATCH} {typed.strip()!r}." if typed.strip() else NOTHING_TYPED
+    return (f"{opening} {SEARCH_ONLY_COMMITTED} {SEARCH_NOT_EVIDENCE} "
+            f"{SEARCH_NEEDS_THE_TIERS} {PLANTS_THAT_DO} {have}")
+
+
+def several_search_matches(typed: str, matched: list[str]) -> str:
+    """A typed name that reached more than one committed plant.
+
+    Named, not counted, and not resolved: the spec's seventh goal is that an
+    ambiguous name produces a choice and never a guess, and the shortest way to
+    break that would be to redirect to the first match.
+    """
+    return f"{typed.strip()!r} {MATCHED_SEVERAL} {', '.join(matched)}"
+
+
+def search_view(found: dict, available: list[str]) -> dict:
+    """What the index shows about a search that did not resolve to one plant.
+
+    `found` is `names.resolve_committed`'s answer. The route redirects on a
+    single exact match and never reaches here with one, so the two sentences this
+    chooses between are the two a reader can be shown -- a choice, or a miss that
+    says what this checkout holds.
+    """
+    if found["kind"] == "several":
+        note = several_search_matches(found["typed"],
+                                      [e.get("query") or e["slug"] for e in found["matches"]])
+    else:
+        note = no_search_match(found["typed"], available)
+    return {"note": note, "matches": found["matches"]}
 
 
 def one_of_plant(query: str) -> str:

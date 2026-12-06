@@ -297,6 +297,81 @@ def test_index_now_lists_both_plants():
     assert "Papaver somniferum" in body and "Digitalis purpurea" in body
 
 
+# ------------------------------------- the search box, and what it can reach
+# The spec's first sentence about this UI is "by one command, with a search box",
+# its first goal is "a search box accepts a plant name", and its route table
+# defines `/` as "search box; lists the plants that ship ready". Only the second
+# half of that line was built: `/` listed two plants and had no box, and 437
+# tests and twenty reviews passed over it, because every guard in this file
+# forbids and none of them required the element.
+#
+# So these require it, and they require it in the rendered page and not only in
+# the template -- and each is proved by deleting the thing it names.
+INPUT_NAMED_Q = re.compile(r'<input[^>]*\bname="q"')
+INDEX_HTML = TEMPLATE_DIR / "index.html"
+# The line of index.html that carries the box's reach, for the deletion proof,
+# in the shape CARRIED_BY uses for the plant page.
+CARRIES_THE_SCOPE = '<p class="note">{{ page.search_scope }}</p>\n'
+CARRIES_THE_INPUT = '  <input type="text" id="q" name="q">\n'
+
+
+def test_the_index_template_has_a_form_with_a_text_input_named_q():
+    """The absent element, required rather than merely not forbidden."""
+    source = INDEX_HTML.read_text("utf-8")
+    assert INPUT_NAMED_Q.search(source), "index.html has no input named q"
+    assert 'method="post"' in source and 'action="/search"' in source
+    assert re.search(r'<label[^>]*\bfor="q"', source), "the input is not labelled"
+    assert re.search(r'<button[^>]*type="submit"', source), "the form cannot be submitted"
+
+
+def test_the_box_is_in_the_page_a_reader_gets_and_needs_no_javascript():
+    """In the response, not in the template: a form a route never renders is not
+    a search box. `method="post" action="/search"` with a submit button is the
+    whole mechanism -- app.js is the row filter and is not given a second job, so
+    the box works with JavaScript off."""
+    body = client.get("/").text
+    assert INPUT_NAMED_Q.search(body), "the index serves no input named q"
+    assert 'action="/search"' in body and 'method="post"' in body
+    assert _says(present.PAGE["search_label"], body)
+    assert _says(present.PAGE["search_button"], body)
+    assert _script_violations(APP_JS.read_text("utf-8")) == []
+
+
+def test_deleting_the_input_is_caught_by_that_assertion(tmp_path, monkeypatch):
+    """The proof the requirement is wired to the page: with the input deleted the
+    page still renders, and the assertion above fails. That is exactly the state
+    the repository shipped in."""
+    html = _page_with_template_edited(tmp_path, monkeypatch, CARRIES_THE_INPUT, "",
+                                      template="index.html", url="/")
+    assert not INPUT_NAMED_Q.search(html)
+    assert "<html" in html
+
+
+def test_the_page_says_what_the_box_can_reach_before_anybody_types():
+    """A caveat renders beside the thing it qualifies. A box that takes a plant
+    name reads as a box that can answer about plants, so what it actually
+    searches is on the page with it -- not in the answer it gives afterwards,
+    and not behind a click."""
+    body = client.get("/").text
+    assert _says(present.PAGE["search_scope"], body)
+    assert _says(present.SEARCH_ONLY_COMMITTED, body)
+    assert _says(present.SEARCH_NEEDS_THE_TIERS, body)
+
+
+def test_the_scope_note_is_the_claims_themselves_and_not_a_rewording():
+    """One source per claim. Two wordings of "only the committed results" would
+    be two claims free to drift, which is the defect present.py exists against."""
+    assert present.SEARCH_ONLY_COMMITTED in present.PAGE["search_scope"]
+    assert present.SEARCH_NEEDS_THE_TIERS in present.PAGE["search_scope"]
+
+
+def test_deleting_the_scope_note_is_caught(tmp_path, monkeypatch):
+    html = _page_with_template_edited(tmp_path, monkeypatch, CARRIES_THE_SCOPE, "",
+                                      template="index.html", url="/")
+    assert not _says(present.PAGE["search_scope"], html)
+    assert INPUT_NAMED_Q.search(html), "the box went with it, so this proves nothing"
+
+
 def test_unknown_slug_is_a_helpful_404():
     """Review Focus 2."""
     r = client.get("/plant/does-not-exist")

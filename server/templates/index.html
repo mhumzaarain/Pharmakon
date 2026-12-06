@@ -3,6 +3,30 @@
 {% if error %}
 <p class="refused" role="alert">{{ error }}</p>
 {% endif %}
+<form class="search" method="post" action="/search">
+  <label for="q">{{ page.search_label }}</label>
+  <input type="text" id="q" name="q">
+  <button type="submit">{{ page.search_button }}</button>
+</form>
+<p class="note">{{ page.search_scope }}</p>
+{% if search %}
+<p class="note" role="status">{{ search.note }}</p>
+{% if search.matches %}
+<ul class="plants">
+{% for p in search.matches %}
+  <li>
+  {% if p.ok %}
+    <a href="/plant/{{ p.slug }}">{{ p.query }}</a>
+    <span class="meta">{{ p.text }}</span>
+  {% else %}
+    <span class="unreadable">{{ p.slug }}</span>
+    <span class="meta">{{ p.text }}</span>
+  {% endif %}
+  </li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endif %}
 <h2>{{ page.index_title }}</h2>
 <p class="note">{{ page.index_note }}</p>
 {% if plants %}

@@ -50,6 +50,17 @@ p { margin: 0.35rem 0; }
   max-width: 100ch;
 }
 
+/* The search box. Layout only, like everything else here: the box, its label and
+   the note under it are one group, and the note is never moved out of the
+   reader's way -- it says what the box can reach. */
+.search { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline;
+          margin: 1.25rem 0 0.25rem; }
+.search label { font-size: 0.85rem; letter-spacing: 0.04em; }
+.search input { font: inherit; min-width: 28ch; padding: 0.3rem 0.4rem;
+                border: 1px solid var(--rule); background: #fff; }
+.search button { font: inherit; padding: 0.3rem 0.9rem; border: 1px solid var(--ink);
+                 background: #fff; cursor: pointer; }
+
 .plants { list-style: none; padding: 0; }
 .plants li { padding: 0.4rem 0; border-bottom: 1px solid var(--rule); max-width: 90ch; }
 .plants a { font-weight: 600; }
