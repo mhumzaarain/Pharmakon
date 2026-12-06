@@ -829,7 +829,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.70  MW 285.3  logP 1.2  Ro5 violations 0  PAINS none  HBD 2  HBA 4  TPSA 52.9  rotatable bonds 0
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: exact  evidence level: compound
-        form CHEMBL2133708    -                            max_phase=-     top pChEMBL -  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
+        ChEMBL id CHEMBL2133708    name -                            max phase -     top pChEMBL -  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
       1 activity record across 1 form; 1 of them on single-protein targets
       1 protein tested; 0 with a potency value; 0 at 1 uM or better
       excluded from all counts: nothing
@@ -850,43 +850,43 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.70  MW 285.3  logP 1.2  Ro5 violations 0  PAINS none  HBD 2  HBA 4  TPSA 52.9  rotatable bonds 0
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: connectivity class  evidence level: skeleton   (6 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
-        form CHEMBL1888905    -                            max_phase=-     top pChEMBL -  5 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1888905
-        form CHEMBL2133708    -                            max_phase=-     top pChEMBL -  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
-        form CHEMBL2139208    -                            max_phase=-     top pChEMBL -  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2139208
-        form CHEMBL409938     -                            max_phase=-     top pChEMBL 9.49  3 proteins, 3 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL409938
-        form CHEMBL5665374    -                            max_phase=-     top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
-        form CHEMBL70         MORPHINE                     max_phase=4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
+        ChEMBL id CHEMBL1888905    name -                            max phase -     top pChEMBL -  5 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1888905
+        ChEMBL id CHEMBL2133708    name -                            max phase -     top pChEMBL -  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
+        ChEMBL id CHEMBL2139208    name -                            max phase -     top pChEMBL -  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2139208
+        ChEMBL id CHEMBL409938     name -                            max phase -     top pChEMBL 9.49  3 proteins, 3 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL409938
+        ChEMBL id CHEMBL5665374    name -                            max phase -     top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
+        ChEMBL id CHEMBL70         name MORPHINE                     max phase 4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
       1742 activity records across 6 forms; 639 of them on single-protein targets
       top pChEMBL across the class ranges 9.49 to 9.85 -- read as a range, not as one compound's potency
       54 proteins tested; 20 with a potency value; 17 at 1 uM or better
-        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via form CHEMBL70
+        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
           UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
-        pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL70
+        pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL70
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
-        pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via form CHEMBL70
+        pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via ChEMBL form CHEMBL70
           UniProt P79350 OPRM_BOVIN  Mu-type opioid receptor  gene OPRM1  [Bos taurus]  reviewed  https://www.uniprot.org/uniprotkb/P79350
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
-        pChEMBL 9.06  Ki      Mu-type opioid receptor [Cavia porcellus] CHEMBL4354  via form CHEMBL70
+        pChEMBL 9.06  Ki      Mu-type opioid receptor [Cavia porcellus] CHEMBL4354  via ChEMBL form CHEMBL70
           UniProt P97266 OPRM_CAVPO  Mu-type opioid receptor  gene OPRM1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P97266
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
-        pChEMBL 8.9   IC50    Mu-type opioid receptor [Mus musculus] CHEMBL2858  via form CHEMBL70
+        pChEMBL 8.9   IC50    Mu-type opioid receptor [Mus musculus] CHEMBL2858  via ChEMBL form CHEMBL70
           UniProt P42866 OPRM_MOUSE  Mu-type opioid receptor  gene Oprm1  [Mus musculus]  reviewed  https://www.uniprot.org/uniprotkb/P42866
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10842167, PubMed:16682964, PubMed:21422164, PubMed:22437502, PubMed:262
-        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via form CHEMBL70
+        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via ChEMBL form CHEMBL70
           UniProt P41144 OPRK_CAVPO  Kappa-type opioid receptor  gene OPRK1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P41144
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
-        pChEMBL 8.74  Ki      Delta-type opioid receptor [Rattus norvegicus] CHEMBL269  via form CHEMBL70
+        pChEMBL 8.74  Ki      Delta-type opioid receptor [Rattus norvegicus] CHEMBL269  via ChEMBL form CHEMBL70
           UniProt P33533 OPRD_RAT  Delta-type opioid receptor  gene Oprd1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33533
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
-        pChEMBL 8.16  Ki      Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via form CHEMBL70
+        pChEMBL 8.16  Ki      Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via ChEMBL form CHEMBL70
           UniProt P41145 OPRK_HUMAN  Kappa-type opioid receptor  gene OPRK1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41145
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
-        pChEMBL 7.96  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via form CHEMBL409938
+        pChEMBL 7.96  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via ChEMBL form CHEMBL409938
           UniProt P41143 OPRD_HUMAN  Delta-type opioid receptor  gene OPRD1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41143
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
-        pChEMBL 7.86  Ki      Nociceptin receptor [Cavia porcellus] CHEMBL5492  via form CHEMBL70
+        pChEMBL 7.86  Ki      Nociceptin receptor [Cavia porcellus] CHEMBL5492  via ChEMBL form CHEMBL70
           UniProt P47748 OPRX_CAVPO  Nociceptin receptor  gene OPRL1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P47748
             function: G protein-coupled opioid receptor that functions as a receptor for the endogenous neuropeptide nociceptin. Ligand binding causes a conformation change
       excluded from all counts: 734 ORGANISM, 120 UNCHECKED, 85 ADMET, 46 NO TARGET, 40 PROTEIN FAMILY, 30 SELECTIVITY GROUP, 17 PHENOTYPE, 14 TISSUE, 10 PROTEIN COMPLEX, 2 CELL-LINE, 2 NON-MOLECULAR, 2 SUBCELLULAR, 1 NUCLEIC-ACID
@@ -907,43 +907,43 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.70  MW 285.3  logP 1.2  Ro5 violations 0  PAINS none  HBD 2  HBA 4  TPSA 52.9  rotatable bonds 0
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: connectivity class  evidence level: skeleton   (6 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
-        form CHEMBL1888905    -                            max_phase=-     top pChEMBL -  5 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1888905
-        form CHEMBL2133708    -                            max_phase=-     top pChEMBL -  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
-        form CHEMBL2139208    -                            max_phase=-     top pChEMBL -  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2139208
-        form CHEMBL409938     -                            max_phase=-     top pChEMBL 9.49  3 proteins, 3 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL409938
-        form CHEMBL5665374    -                            max_phase=-     top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
-        form CHEMBL70         MORPHINE                     max_phase=4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
+        ChEMBL id CHEMBL1888905    name -                            max phase -     top pChEMBL -  5 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1888905
+        ChEMBL id CHEMBL2133708    name -                            max phase -     top pChEMBL -  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2133708
+        ChEMBL id CHEMBL2139208    name -                            max phase -     top pChEMBL -  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2139208
+        ChEMBL id CHEMBL409938     name -                            max phase -     top pChEMBL 9.49  3 proteins, 3 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL409938
+        ChEMBL id CHEMBL5665374    name -                            max phase -     top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
+        ChEMBL id CHEMBL70         name MORPHINE                     max phase 4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
       1742 activity records across 6 forms; 639 of them on single-protein targets
       top pChEMBL across the class ranges 9.49 to 9.85 -- read as a range, not as one compound's potency
       54 proteins tested; 20 with a potency value; 17 at 1 uM or better
-        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via form CHEMBL70
+        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
           UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
-        pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL70
+        pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL70
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
-        pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via form CHEMBL70
+        pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via ChEMBL form CHEMBL70
           UniProt P79350 OPRM_BOVIN  Mu-type opioid receptor  gene OPRM1  [Bos taurus]  reviewed  https://www.uniprot.org/uniprotkb/P79350
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
-        pChEMBL 9.06  Ki      Mu-type opioid receptor [Cavia porcellus] CHEMBL4354  via form CHEMBL70
+        pChEMBL 9.06  Ki      Mu-type opioid receptor [Cavia porcellus] CHEMBL4354  via ChEMBL form CHEMBL70
           UniProt P97266 OPRM_CAVPO  Mu-type opioid receptor  gene OPRM1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P97266
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
-        pChEMBL 8.9   IC50    Mu-type opioid receptor [Mus musculus] CHEMBL2858  via form CHEMBL70
+        pChEMBL 8.9   IC50    Mu-type opioid receptor [Mus musculus] CHEMBL2858  via ChEMBL form CHEMBL70
           UniProt P42866 OPRM_MOUSE  Mu-type opioid receptor  gene Oprm1  [Mus musculus]  reviewed  https://www.uniprot.org/uniprotkb/P42866
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10842167, PubMed:16682964, PubMed:21422164, PubMed:22437502, PubMed:262
-        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via form CHEMBL70
+        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via ChEMBL form CHEMBL70
           UniProt P41144 OPRK_CAVPO  Kappa-type opioid receptor  gene OPRK1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P41144
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
-        pChEMBL 8.74  Ki      Delta-type opioid receptor [Rattus norvegicus] CHEMBL269  via form CHEMBL70
+        pChEMBL 8.74  Ki      Delta-type opioid receptor [Rattus norvegicus] CHEMBL269  via ChEMBL form CHEMBL70
           UniProt P33533 OPRD_RAT  Delta-type opioid receptor  gene Oprd1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33533
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
-        pChEMBL 8.16  Ki      Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via form CHEMBL70
+        pChEMBL 8.16  Ki      Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via ChEMBL form CHEMBL70
           UniProt P41145 OPRK_HUMAN  Kappa-type opioid receptor  gene OPRK1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41145
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
-        pChEMBL 7.96  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via form CHEMBL409938
+        pChEMBL 7.96  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via ChEMBL form CHEMBL409938
           UniProt P41143 OPRD_HUMAN  Delta-type opioid receptor  gene OPRD1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41143
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
-        pChEMBL 7.86  Ki      Nociceptin receptor [Cavia porcellus] CHEMBL5492  via form CHEMBL70
+        pChEMBL 7.86  Ki      Nociceptin receptor [Cavia porcellus] CHEMBL5492  via ChEMBL form CHEMBL70
           UniProt P47748 OPRX_CAVPO  Nociceptin receptor  gene OPRL1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P47748
             function: G protein-coupled opioid receptor that functions as a receptor for the endogenous neuropeptide nociceptin. Ligand binding causes a conformation change
       excluded from all counts: 734 ORGANISM, 120 UNCHECKED, 85 ADMET, 46 NO TARGET, 40 PROTEIN FAMILY, 30 SELECTIVITY GROUP, 17 PHENOTYPE, 14 TISSUE, 10 PROTEIN COMPLEX, 2 CELL-LINE, 2 NON-MOLECULAR, 2 SUBCELLULAR, 1 NUCLEIC-ACID
@@ -962,16 +962,16 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.70  MW 285.3  logP 1.2  Ro5 violations 0  PAINS none  HBD 2  HBA 4  TPSA 52.9  rotatable bonds 0
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: exact  evidence level: compound
-        form CHEMBL5665374    -                            max_phase=-     top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
+        ChEMBL id CHEMBL5665374    name -                            max phase -     top pChEMBL 9.49  3 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665374
       32 activity records across 1 form; 30 of them on single-protein targets
       3 proteins tested; 3 with a potency value; 2 at 1 uM or better
-        pChEMBL 9.49  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL5665374
+        pChEMBL 9.49  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL5665374
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
-        pChEMBL 6.51  EC50    Beta-arrestin-1 [Homo sapiens] CHEMBL1795088  via form CHEMBL5665374
+        pChEMBL 6.51  EC50    Beta-arrestin-1 [Homo sapiens] CHEMBL1795088  via ChEMBL form CHEMBL5665374
           UniProt P49407 ARRB1_HUMAN  Beta-arrestin-1  gene ARRB1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P49407
             function: Functions in regulating agonist-mediated G protein-coupled receptor (GPCR) signaling by mediating both receptor desensitization and resensitization pr
-        pChEMBL 5.47  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via form CHEMBL5665374
+        pChEMBL 5.47  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via ChEMBL form CHEMBL5665374
           UniProt Q96LB1 MRGX2_HUMAN  Mas-related G protein-coupled receptor member X2  gene MRGPRX2  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q96LB1
             function: Mast cell-specific G protein-coupled receptor for basic secretagogues, which regulates mast cell degranulation and itch-related hypersensitivity react
       excluded from all counts: 2 UNCHECKED
@@ -988,37 +988,37 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.70  MW 285.3  logP 1.2  Ro5 violations 0  PAINS none  HBD 2  HBA 4  TPSA 52.9  rotatable bonds 0
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: exact  evidence level: compound
-        form CHEMBL70         MORPHINE                     max_phase=4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
+        ChEMBL id CHEMBL70         name MORPHINE                     max phase 4.0   top pChEMBL 9.85  48 proteins, 16 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL70
       1685 activity records across 1 form; 584 of them on single-protein targets
       48 proteins tested; 19 with a potency value; 16 at 1 uM or better
-        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via form CHEMBL70
+        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
           UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
-        pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL70
+        pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL70
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
-        pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via form CHEMBL70
+        pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via ChEMBL form CHEMBL70
           UniProt P79350 OPRM_BOVIN  Mu-type opioid receptor  gene OPRM1  [Bos taurus]  reviewed  https://www.uniprot.org/uniprotkb/P79350
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
-        pChEMBL 9.06  Ki      Mu-type opioid receptor [Cavia porcellus] CHEMBL4354  via form CHEMBL70
+        pChEMBL 9.06  Ki      Mu-type opioid receptor [Cavia porcellus] CHEMBL4354  via ChEMBL form CHEMBL70
           UniProt P97266 OPRM_CAVPO  Mu-type opioid receptor  gene OPRM1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P97266
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
-        pChEMBL 8.9   IC50    Mu-type opioid receptor [Mus musculus] CHEMBL2858  via form CHEMBL70
+        pChEMBL 8.9   IC50    Mu-type opioid receptor [Mus musculus] CHEMBL2858  via ChEMBL form CHEMBL70
           UniProt P42866 OPRM_MOUSE  Mu-type opioid receptor  gene Oprm1  [Mus musculus]  reviewed  https://www.uniprot.org/uniprotkb/P42866
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10842167, PubMed:16682964, PubMed:21422164, PubMed:22437502, PubMed:262
-        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via form CHEMBL70
+        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via ChEMBL form CHEMBL70
           UniProt P41144 OPRK_CAVPO  Kappa-type opioid receptor  gene OPRK1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P41144
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
-        pChEMBL 8.74  Ki      Delta-type opioid receptor [Rattus norvegicus] CHEMBL269  via form CHEMBL70
+        pChEMBL 8.74  Ki      Delta-type opioid receptor [Rattus norvegicus] CHEMBL269  via ChEMBL form CHEMBL70
           UniProt P33533 OPRD_RAT  Delta-type opioid receptor  gene Oprd1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33533
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
-        pChEMBL 8.16  Ki      Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via form CHEMBL70
+        pChEMBL 8.16  Ki      Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via ChEMBL form CHEMBL70
           UniProt P41145 OPRK_HUMAN  Kappa-type opioid receptor  gene OPRK1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41145
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
-        pChEMBL 7.86  Ki      Nociceptin receptor [Cavia porcellus] CHEMBL5492  via form CHEMBL70
+        pChEMBL 7.86  Ki      Nociceptin receptor [Cavia porcellus] CHEMBL5492  via ChEMBL form CHEMBL70
           UniProt P47748 OPRX_CAVPO  Nociceptin receptor  gene OPRL1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P47748
             function: G protein-coupled opioid receptor that functions as a receptor for the endogenous neuropeptide nociceptin. Ligand binding causes a conformation change
-        pChEMBL 7.81  EC50    Delta-type opioid receptor [Homo sapiens] CHEMBL236  via form CHEMBL70
+        pChEMBL 7.81  EC50    Delta-type opioid receptor [Homo sapiens] CHEMBL236  via ChEMBL form CHEMBL70
           UniProt P41143 OPRD_HUMAN  Delta-type opioid receptor  gene OPRD1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41143
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
       excluded from all counts: 734 ORGANISM, 118 UNCHECKED, 85 ADMET, 46 NO TARGET, 40 PROTEIN FAMILY, 30 SELECTIVITY GROUP, 17 PHENOTYPE, 14 TISSUE, 10 PROTEIN COMPLEX, 2 CELL-LINE, 2 NON-MOLECULAR, 2 SUBCELLULAR, 1 NUCLEIC-ACID
@@ -1038,28 +1038,28 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.80  MW 299.4  logP 1.5  Ro5 violations 0  PAINS none  HBD 1  HBA 4  TPSA 41.9  rotatable bonds 1
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: exact  evidence level: compound
-        form CHEMBL485        CODEINE                      max_phase=4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
+        ChEMBL id CHEMBL485        name CODEINE                      max phase 4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
       309 activity records across 1 form; 138 of them on single-protein targets
       94 proteins tested; 7 with a potency value; 2 at 1 uM or better
-        pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL485
+        pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL485
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
-        pChEMBL 6.05  AC50    Beta-1 adrenergic receptor [Homo sapiens] CHEMBL213  via form CHEMBL485
+        pChEMBL 6.05  AC50    Beta-1 adrenergic receptor [Homo sapiens] CHEMBL213  via ChEMBL form CHEMBL485
           UniProt P08588 ADRB1_HUMAN  Beta-1 adrenergic receptor  gene ADRB1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P08588
             function: G protein-coupled receptor for catecholamines that couples to G(s) proteins to activate adenylate cyclase and cAMP-dependent pathway (PubMed:10212248,
-        pChEMBL 5.52  AC50    cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via form CHEMBL485
+        pChEMBL 5.52  AC50    cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via ChEMBL form CHEMBL485
           UniProt Q14432 PDE3A_HUMAN  cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A  gene PDE3A  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q14432
             function: Cyclic nucleotide phosphodiesterase with specificity for the second messengers cAMP and cGMP, which are key regulators of many important physiological
-        pChEMBL 5.31  AC50    Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via form CHEMBL485
+        pChEMBL 5.31  AC50    Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via ChEMBL form CHEMBL485
           UniProt P41145 OPRK_HUMAN  Kappa-type opioid receptor  gene OPRK1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41145
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
-        pChEMBL 5.17  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via form CHEMBL485
+        pChEMBL 5.17  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via ChEMBL form CHEMBL485
           UniProt Q96LB1 MRGX2_HUMAN  Mas-related G protein-coupled receptor member X2  gene MRGPRX2  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q96LB1
             function: Mast cell-specific G protein-coupled receptor for basic secretagogues, which regulates mast cell degranulation and itch-related hypersensitivity react
-        pChEMBL 5.14  AC50    3',5'-cyclic-AMP phosphodiesterase 4D [Homo sapiens] CHEMBL288  via form CHEMBL485
+        pChEMBL 5.14  AC50    3',5'-cyclic-AMP phosphodiesterase 4D [Homo sapiens] CHEMBL288  via ChEMBL form CHEMBL485
           UniProt Q08499 PDE4D_HUMAN  3',5'-cyclic-AMP phosphodiesterase 4D  gene PDE4D  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q08499
             function: Hydrolyzes the second messenger cAMP, which is a key regulator of many important physiological processes
-        pChEMBL 4.28  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via form CHEMBL485
+        pChEMBL 4.28  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via ChEMBL form CHEMBL485
           UniProt P41143 OPRD_HUMAN  Delta-type opioid receptor  gene OPRD1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41143
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
       excluded from all counts: 79 ORGANISM, 34 UNCHECKED, 16 TISSUE, 15 NO TARGET, 13 ADMET, 8 NON-MOLECULAR, 3 PHENOTYPE, 2 PROTEIN FAMILY, 1 SELECTIVITY GROUP
@@ -1076,7 +1076,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.80  MW 299.4  logP 1.5  Ro5 violations 0  PAINS none  HBD 1  HBA 4  TPSA 41.9  rotatable bonds 1
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: exact  evidence level: compound
-        form CHEMBL612012     -                            max_phase=-     top pChEMBL -  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL612012
+        ChEMBL id CHEMBL612012     name -                            max phase -     top pChEMBL -  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL612012
       records exist, none on a single protein
       1 activity record across 1 form; 0 of them on single-protein targets
       0 proteins tested; 0 with a potency value; 0 at 1 uM or better
@@ -1098,32 +1098,32 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.80  MW 299.4  logP 1.5  Ro5 violations 0  PAINS none  HBD 1  HBA 4  TPSA 41.9  rotatable bonds 1
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: connectivity class  evidence level: skeleton   (4 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
-        form CHEMBL2448883    -                            max_phase=-     top pChEMBL 5.71  2 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2448883
-        form CHEMBL4747028    -                            max_phase=-     top pChEMBL -  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL4747028
-        form CHEMBL485        CODEINE                      max_phase=4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
-        form CHEMBL5665410    -                            max_phase=-     top pChEMBL 5.26  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
+        ChEMBL id CHEMBL2448883    name -                            max phase -     top pChEMBL 5.71  2 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2448883
+        ChEMBL id CHEMBL4747028    name -                            max phase -     top pChEMBL -  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL4747028
+        ChEMBL id CHEMBL485        name CODEINE                      max phase 4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
+        ChEMBL id CHEMBL5665410    name -                            max phase -     top pChEMBL 5.26  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
       319 activity records across 4 forms; 145 of them on single-protein targets
       top pChEMBL across the class ranges 5.26 to 6.98 -- read as a range, not as one compound's potency
       94 proteins tested; 7 with a potency value; 2 at 1 uM or better
-        pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL485
+        pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL485
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
-        pChEMBL 6.05  AC50    Beta-1 adrenergic receptor [Homo sapiens] CHEMBL213  via form CHEMBL485
+        pChEMBL 6.05  AC50    Beta-1 adrenergic receptor [Homo sapiens] CHEMBL213  via ChEMBL form CHEMBL485
           UniProt P08588 ADRB1_HUMAN  Beta-1 adrenergic receptor  gene ADRB1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P08588
             function: G protein-coupled receptor for catecholamines that couples to G(s) proteins to activate adenylate cyclase and cAMP-dependent pathway (PubMed:10212248,
-        pChEMBL 5.52  AC50    cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via form CHEMBL485
+        pChEMBL 5.52  AC50    cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via ChEMBL form CHEMBL485
           UniProt Q14432 PDE3A_HUMAN  cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A  gene PDE3A  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q14432
             function: Cyclic nucleotide phosphodiesterase with specificity for the second messengers cAMP and cGMP, which are key regulators of many important physiological
-        pChEMBL 5.31  AC50    Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via form CHEMBL485
+        pChEMBL 5.31  AC50    Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via ChEMBL form CHEMBL485
           UniProt P41145 OPRK_HUMAN  Kappa-type opioid receptor  gene OPRK1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41145
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
-        pChEMBL 5.26  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via form CHEMBL5665410
+        pChEMBL 5.26  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via ChEMBL form CHEMBL5665410
           UniProt Q96LB1 MRGX2_HUMAN  Mas-related G protein-coupled receptor member X2  gene MRGPRX2  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q96LB1
             function: Mast cell-specific G protein-coupled receptor for basic secretagogues, which regulates mast cell degranulation and itch-related hypersensitivity react
-        pChEMBL 5.14  AC50    3',5'-cyclic-AMP phosphodiesterase 4D [Homo sapiens] CHEMBL288  via form CHEMBL485
+        pChEMBL 5.14  AC50    3',5'-cyclic-AMP phosphodiesterase 4D [Homo sapiens] CHEMBL288  via ChEMBL form CHEMBL485
           UniProt Q08499 PDE4D_HUMAN  3',5'-cyclic-AMP phosphodiesterase 4D  gene PDE4D  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q08499
             function: Hydrolyzes the second messenger cAMP, which is a key regulator of many important physiological processes
-        pChEMBL 4.28  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via form CHEMBL485
+        pChEMBL 4.28  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via ChEMBL form CHEMBL485
           UniProt P41143 OPRD_HUMAN  Delta-type opioid receptor  gene OPRD1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41143
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
       excluded from all counts: 81 ORGANISM, 34 UNCHECKED, 16 NO TARGET, 16 TISSUE, 13 ADMET, 8 NON-MOLECULAR, 3 PHENOTYPE, 2 PROTEIN FAMILY, 1 SELECTIVITY GROUP
@@ -1141,10 +1141,10 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.80  MW 299.4  logP 1.5  Ro5 violations 0  PAINS none  HBD 1  HBA 4  TPSA 41.9  rotatable bonds 1
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: exact  evidence level: compound
-        form CHEMBL5665410    -                            max_phase=-     top pChEMBL 5.26  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
+        ChEMBL id CHEMBL5665410    name -                            max phase -     top pChEMBL 5.26  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
       4 activity records across 1 form; 4 of them on single-protein targets
       1 protein tested; 1 with a potency value; 0 at 1 uM or better
-        pChEMBL 5.26  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via form CHEMBL5665410
+        pChEMBL 5.26  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via ChEMBL form CHEMBL5665410
           UniProt Q96LB1 MRGX2_HUMAN  Mas-related G protein-coupled receptor member X2  gene MRGPRX2  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q96LB1
             function: Mast cell-specific G protein-coupled receptor for basic secretagogues, which regulates mast cell degranulation and itch-related hypersensitivity react
       excluded from all counts: nothing
@@ -1179,32 +1179,32 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.80  MW 299.4  logP 1.5  Ro5 violations 0  PAINS none  HBD 1  HBA 4  TPSA 41.9  rotatable bonds 1
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: connectivity class  evidence level: skeleton   (4 ChEMBL forms share this connectivity block; stereochemistry NOT matched, so no single form is attributed)
-        form CHEMBL2448883    -                            max_phase=-     top pChEMBL 5.71  2 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2448883
-        form CHEMBL4747028    -                            max_phase=-     top pChEMBL -  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL4747028
-        form CHEMBL485        CODEINE                      max_phase=4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
-        form CHEMBL5665410    -                            max_phase=-     top pChEMBL 5.26  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
+        ChEMBL id CHEMBL2448883    name -                            max phase -     top pChEMBL 5.71  2 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2448883
+        ChEMBL id CHEMBL4747028    name -                            max phase -     top pChEMBL -  0 proteins, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL4747028
+        ChEMBL id CHEMBL485        name CODEINE                      max phase 4.0   top pChEMBL 6.98  94 proteins, 2 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL485
+        ChEMBL id CHEMBL5665410    name -                            max phase -     top pChEMBL 5.26  1 protein, 0 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL5665410
       319 activity records across 4 forms; 145 of them on single-protein targets
       top pChEMBL across the class ranges 5.26 to 6.98 -- read as a range, not as one compound's potency
       94 proteins tested; 7 with a potency value; 2 at 1 uM or better
-        pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via form CHEMBL485
+        pChEMBL 6.98  IC50    Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL485
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
-        pChEMBL 6.05  AC50    Beta-1 adrenergic receptor [Homo sapiens] CHEMBL213  via form CHEMBL485
+        pChEMBL 6.05  AC50    Beta-1 adrenergic receptor [Homo sapiens] CHEMBL213  via ChEMBL form CHEMBL485
           UniProt P08588 ADRB1_HUMAN  Beta-1 adrenergic receptor  gene ADRB1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P08588
             function: G protein-coupled receptor for catecholamines that couples to G(s) proteins to activate adenylate cyclase and cAMP-dependent pathway (PubMed:10212248,
-        pChEMBL 5.52  AC50    cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via form CHEMBL485
+        pChEMBL 5.52  AC50    cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via ChEMBL form CHEMBL485
           UniProt Q14432 PDE3A_HUMAN  cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A  gene PDE3A  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q14432
             function: Cyclic nucleotide phosphodiesterase with specificity for the second messengers cAMP and cGMP, which are key regulators of many important physiological
-        pChEMBL 5.31  AC50    Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via form CHEMBL485
+        pChEMBL 5.31  AC50    Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via ChEMBL form CHEMBL485
           UniProt P41145 OPRK_HUMAN  Kappa-type opioid receptor  gene OPRK1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41145
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
-        pChEMBL 5.26  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via form CHEMBL5665410
+        pChEMBL 5.26  EC50    Mas-related G-protein coupled receptor member X2 [Homo sapiens] CHEMBL5849  via ChEMBL form CHEMBL5665410
           UniProt Q96LB1 MRGX2_HUMAN  Mas-related G protein-coupled receptor member X2  gene MRGPRX2  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q96LB1
             function: Mast cell-specific G protein-coupled receptor for basic secretagogues, which regulates mast cell degranulation and itch-related hypersensitivity react
-        pChEMBL 5.14  AC50    3',5'-cyclic-AMP phosphodiesterase 4D [Homo sapiens] CHEMBL288  via form CHEMBL485
+        pChEMBL 5.14  AC50    3',5'-cyclic-AMP phosphodiesterase 4D [Homo sapiens] CHEMBL288  via ChEMBL form CHEMBL485
           UniProt Q08499 PDE4D_HUMAN  3',5'-cyclic-AMP phosphodiesterase 4D  gene PDE4D  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q08499
             function: Hydrolyzes the second messenger cAMP, which is a key regulator of many important physiological processes
-        pChEMBL 4.28  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via form CHEMBL485
+        pChEMBL 4.28  Ki      Delta-type opioid receptor [Homo sapiens] CHEMBL236  via ChEMBL form CHEMBL485
           UniProt P41143 OPRD_HUMAN  Delta-type opioid receptor  gene OPRD1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41143
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
       excluded from all counts: 81 ORGANISM, 34 UNCHECKED, 16 NO TARGET, 16 TISSUE, 13 ADMET, 8 NON-MOLECULAR, 3 PHENOTYPE, 2 PROTEIN FAMILY, 1 SELECTIVITY GROUP
@@ -1226,36 +1226,36 @@ WHERE THE NAMED COMPOUNDS LANDED
       QED 0.68  MW 339.4  logP 3.86  Ro5 violations 0  PAINS none  HBD 0  HBA 5  TPSA 49.8  rotatable bonds 6
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
       match: exact  evidence level: compound
-        form CHEMBL19224      PAPAVERINE                   max_phase=3.0   top pChEMBL 8.55  165 proteins, 10 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL19224
+        ChEMBL id CHEMBL19224      name PAPAVERINE                   max phase 3.0   top pChEMBL 8.55  165 proteins, 10 at <=1uM  https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL19224
       2297 activity records across 1 form; 404 of them on single-protein targets
       165 proteins tested; 39 with a potency value; 10 at 1 uM or better
-        pChEMBL 8.55  Potency Nuclear receptor ROR-gamma [Mus musculus] CHEMBL1293231  via form CHEMBL19224
+        pChEMBL 8.55  Potency Nuclear receptor ROR-gamma [Mus musculus] CHEMBL1293231  via ChEMBL form CHEMBL19224
           UniProt P51450 RORG_MOUSE  Nuclear receptor ROR-gamma  gene Rorc  [Mus musculus]  reviewed  https://www.uniprot.org/uniprotkb/P51450
             function: Nuclear receptor that binds DNA as a monomer to ROR response elements (RORE) containing a single core motif half-site 5'-AGGTCA-3' preceded by a short
-        pChEMBL 7.77  IC50    cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A [Homo sapiens] CHEMBL4409  via form CHEMBL19224
+        pChEMBL 7.77  IC50    cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A [Homo sapiens] CHEMBL4409  via ChEMBL form CHEMBL19224
           UniProt Q9Y233 PDE10_HUMAN  cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A  gene PDE10A  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q9Y233
             function: Plays a role in signal transduction by regulating the intracellular concentration of cyclic nucleotides (PubMed:10373451, PubMed:10393245, PubMed:1633
-        pChEMBL 7.44  IC50    cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A [Rattus norvegicus] CHEMBL6140  via form CHEMBL19224
+        pChEMBL 7.44  IC50    cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A [Rattus norvegicus] CHEMBL6140  via ChEMBL form CHEMBL19224
           UniProt Q9QYJ6 PDE10_RAT  cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A  gene Pde10a  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/Q9QYJ6
             function: Plays a role in signal transduction by regulating the intracellular concentration of cyclic nucleotides. Can hydrolyze both cAMP and cGMP, but has hig
-        pChEMBL 7.25  Potency Muscarinic acetylcholine receptor M1 [Rattus norvegicus] CHEMBL276  via form CHEMBL19224
+        pChEMBL 7.25  Potency Muscarinic acetylcholine receptor M1 [Rattus norvegicus] CHEMBL276  via ChEMBL form CHEMBL19224
           UniProt P08482 ACM1_RAT  Muscarinic acetylcholine receptor M1  gene Chrm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P08482
             function: The muscarinic acetylcholine receptor mediates various cellular responses, including inhibition of adenylate cyclase, breakdown of phosphoinositides a
-        pChEMBL 6.55  Ki      cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via form CHEMBL19224
+        pChEMBL 6.55  Ki      cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via ChEMBL form CHEMBL19224
           UniProt Q14432 PDE3A_HUMAN  cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A  gene PDE3A  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q14432
             function: Cyclic nucleotide phosphodiesterase with specificity for the second messengers cAMP and cGMP, which are key regulators of many important physiological
-        pChEMBL 6.38  Ki      cGMP-inhibited 3',5'-cyclic phosphodiesterase 3B [Homo sapiens] CHEMBL290  via form CHEMBL19224
+        pChEMBL 6.38  Ki      cGMP-inhibited 3',5'-cyclic phosphodiesterase 3B [Homo sapiens] CHEMBL290  via ChEMBL form CHEMBL19224
           UniProt Q13370 PDE3B_HUMAN  cGMP-inhibited 3',5'-cyclic phosphodiesterase 3B  gene PDE3B  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q13370
             function: Cyclic nucleotide phosphodiesterase with a dual-specificity for the second messengers cAMP and cGMP, which are key regulators of many important physio
-        pChEMBL 6.25  Potency CREB-binding protein [Homo sapiens] CHEMBL5747  via form CHEMBL19224
+        pChEMBL 6.25  Potency CREB-binding protein [Homo sapiens] CHEMBL5747  via ChEMBL form CHEMBL19224
           UniProt Q92793 CBP_HUMAN  Histone lysine acetyltransferase CREBBP  gene CREBBP  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q92793
             function: Acetylates histones, giving a specific tag for transcriptional activation (PubMed:21131905, PubMed:24616510). Mediates acetylation of histone H3 at 'L
-        pChEMBL 6.21  IC50    Phosphodiesterase 3A [Sus scrofa] CHEMBL3061  via form CHEMBL19224
+        pChEMBL 6.21  IC50    Phosphodiesterase 3A [Sus scrofa] CHEMBL3061  via ChEMBL form CHEMBL19224
           UniProt Q9XSW7 Q9XSW7_PIG  3',5'-cyclic-nucleotide phosphodiesterase  gene -  [Sus scrofa]  https://www.uniprot.org/uniprotkb/Q9XSW7
-        pChEMBL 6.12  IC50    Cytochrome P450 2C19 [Homo sapiens] CHEMBL3622  via form CHEMBL19224
+        pChEMBL 6.12  IC50    Cytochrome P450 2C19 [Homo sapiens] CHEMBL3622  via ChEMBL form CHEMBL19224
           UniProt P33261 CP2CJ_HUMAN  Cytochrome P450 2C19  gene CYP2C19  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P33261
             function: A cytochrome P450 monooxygenase involved in the metabolism of polyunsaturated fatty acids (PUFA) (PubMed:18577768, PubMed:19965576, PubMed:20972997). 
-        pChEMBL 6.0   AC50    3',5'-cyclic-AMP phosphodiesterase 4D [Homo sapiens] CHEMBL288  via form CHEMBL19224
+        pChEMBL 6.0   AC50    3',5'-cyclic-AMP phosphodiesterase 4D [Homo sapiens] CHEMBL288  via ChEMBL form CHEMBL19224
           UniProt Q08499 PDE4D_HUMAN  3',5'-cyclic-AMP phosphodiesterase 4D  gene PDE4D  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q08499
             function: Hydrolyzes the second messenger cAMP, which is a key regulator of many important physiological processes
       excluded from all counts: 1607 ORGANISM, 149 ADMET, 79 UNCHECKED, 15 TISSUE, 11 NO TARGET, 11 NON-MOLECULAR, 10 CELL-LINE, 8 PROTEIN FAMILY, 2 PROTEIN COMPLEX GROUP, 1 SELECTIVITY GROUP

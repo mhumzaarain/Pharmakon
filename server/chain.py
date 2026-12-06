@@ -1221,13 +1221,18 @@ def detail(c: dict, proteins: dict[str, dict] | None = None) -> None:
         return
     print(f"      {a['match_line']}")
     # One line per ChEMBL form, from the view: the widths and the 28-character
-    # name column are this terminal's, every value in them is present.form_view's.
-    # It used to print ChEMBL's unset fields as str(None) -- "max_phase=None",
-    # which reads as a value where it means "ChEMBL records no phase for this
-    # form". They read "-" now, as they already did in the view.
+    # name column are this terminal's, every value AND every label in them is
+    # present's. It used to print ChEMBL's unset fields as str(None) --
+    # "max_phase=None", which reads as a value where it means "ChEMBL records no
+    # phase for this form". They read "-" now, as they already did in the view.
+    # "form" and "max_phase=" were this file's own words for what the page calls
+    # "ChEMBL id" and "max phase": the same two surfaces problem as the table.
     for f in a["forms"]:
-        print(f"        form {f['chembl_id']:<16} {f['pref_name'][:28]:<28} "
-              f"max_phase={f['max_phase']:<5} {f['counts_line']}  {f['url']}")
+        cells = {c["key"]: c for c in f["cells"]}
+        name, phase = cells["pref_name"], cells["max_phase"]
+        print(f"        {present.PAGE['form_id']} {f['chembl_id']:<16} "
+              f"{name['heading']} {name['text'][:28]:<28} "
+              f"{phase['heading']} {phase['text']:<5} {f['counts_line']}  {f['url']}")
     if not a["measured"]:
         print(f"      {a['state']}")
     if a["records_line"]:
@@ -1236,8 +1241,12 @@ def detail(c: dict, proteins: dict[str, dict] | None = None) -> None:
             print(f"      {a['class_range']}")
         print(f"      {a['tested_line']}")
         for r in a["records"]:
+            # "via form" was this file's wording of the page's "via ChEMBL
+            # form", which is formatting and not a value: same class as the
+            # drug-likeness cells, so the words come from present.
             print(f"        pChEMBL {r['pchembl']:<5} {r['type']:<7} {r['target']} "
-                  f"[{r['organism']}] {r['target_chembl_id']}  via form {r['form']}")
+                  f"[{r['organism']}] {r['target_chembl_id']}  "
+                  f"{present.PAGE['record_form']} {r['form']}")
             for p in r["proteins"]:
                 print(f"          {p['line']}")
                 if p["function"]:
@@ -1413,10 +1422,14 @@ def main() -> None:
             except SchemaMismatch as e:
                 # Listing a file that cannot be rendered, without saying so, would
                 # be the quiet failure the guard exists to prevent.
-                print(f"  {'(unreadable)':<30}      {e}")
+                print(f"  {present.UNREADABLE_LABEL:<30}      {e}")
                 continue
-            print(f"  {r['query']:<30} {r['filter']['survivors']:>4} survivors   "
-                  f"retrieved {r['retrieved']}   {path.relative_to(ROOT)}")
+            # The sentence the index page lists this same file with. This line
+            # composed its own -- "{n} survivors   retrieved {date}", which read
+            # "1 survivors" for a plant with one survivor -- so --list and the
+            # page said the same thing in two wordings, one of which was wrong.
+            print(f"  {r['query']:<30} {present.result_entry(r)['text']}   "
+                  f"{path.relative_to(ROOT)}")
         return
 
     path = RESULTS_DIR / f"{slug(args.name)}.json"

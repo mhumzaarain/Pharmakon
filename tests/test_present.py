@@ -607,9 +607,11 @@ def test_a_field_chembl_left_unset_never_reaches_the_screen_as_None(capsys):
     chain.detail(compound_with_nones(), {})
     out = capsys.readouterr().out
     assert "None" not in out
-    assert "max_phase=-" in out
-    assert "[-]" in out                              # the record's organism
-    assert "form CHEMBL70         -  " in out        # and its name
+    # The labels are present's now ("max phase", "ChEMBL id"), because
+    # "max_phase=" and "form" were this terminal's own words for them.
+    assert "max phase -" in out
+    assert "[-]" in out                                   # the record's organism
+    assert "ChEMBL id CHEMBL70         name -  " in out   # and its name
 
 
 def test_the_show_block_prints_the_headline_too(poppy, capsys):

@@ -1119,6 +1119,9 @@ PAGE = {
 UNREADABLE_RESULT = "not listed as a plant, because this build cannot render it:"
 NO_SUCH_PLANT = "No committed result for"
 PLANTS_THAT_DO = "The plants that do ship with one:"
+# The same fact in the one-word form a column needs, for `--list`. The word was
+# chain.main()'s own until the terminal and the page were made to agree.
+UNREADABLE_LABEL = "(unreadable)"
 
 
 def page_title(name: str | None = None) -> str:
@@ -1168,7 +1171,12 @@ def refusal(status_code: int, detail: str | None = None) -> str:
 
 def result_entry(result: dict) -> dict:
     """One committed result as the index lists it: what was asked, how many
-    compounds survived the filter, and when the databases answered."""
+    compounds survived the filter, and when the databases answered.
+
+    `--list` prints this same sentence. It used to compose its own,
+    "{n} survivors   retrieved {date}", which said "1 survivors" for a plant
+    with one survivor and was a second wording of a line the page already had.
+    """
     survivors = result["filter"]["survivors"]
     return {
         "query": result["query"],
