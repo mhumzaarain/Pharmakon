@@ -7,7 +7,7 @@ STEP 1  GBIF     is this an accepted plant name?
 
 STEP 2  COCONUT  which compounds are reported in it?
         366 distinct molecules; COCONUT reports 366 rows
-        2562 rows fetched over 7 passes at [100, 99, 90, 80, 75, 60, 1]; 2196 were repeats of a molecule already returned
+        2562 rows fetched over 7 passes at page sizes 100, 99, 90, 80, 75, 60 and 1; 2196 were repeats of a molecule already returned
         union of sweeps at page sizes [100, 99, 90, 80, 75, 60], then one row per query over all 366 rows, which added 6 more; COCONUT's row order is not stable between requests, so no single query shape returns everything
         = 260 skeletons once stereo variants of one structure are counted together
 
@@ -24,15 +24,15 @@ FILTER  drop primary metabolites (local rules; nothing is dropped silently)
 RDKIT   drug-likeness computed for 259 survivors (local, no calls)
 
 STEP 3  ChEMBL   what has each survivor been tested against?
-        match to ChEMBL: {'not in ChEMBL': 94, 'exact': 118, 'connectivity class': 47}
+        match to ChEMBL: 118 exact, 94 not in ChEMBL, 47 connectivity class
         245 ChEMBL forms in all; a connectivity class keeps every form, so no isomer is guessed
-        activity state:  {'no ChEMBL record': 94, 'measured': 128, 'records exist, none on a single protein': 34, 'in ChEMBL, nothing measured': 3}
+        activity state:  128 measured; 94 no ChEMBL record; 34 records exist, none on a single protein; 3 in ChEMBL, nothing measured
         distinct targets seen: 785, by type: 439 SINGLE PROTEIN, 160 CELL-LINE, 113 ORGANISM, 24 PROTEIN FAMILY, 15 TISSUE, 8 PROTEIN COMPLEX, 8 SELECTIVITY GROUP, 3 PROTEIN COMPLEX GROUP, 3 PROTEIN-PROTEIN INTERACTION, 3 UNKNOWN, 2 NUCLEIC-ACID, 2 PHENOTYPE, 1 ADMET, 1 NO TARGET, 1 NON-MOLECULAR, 1 SUBCELLULAR, 1 UNCHECKED
 
 STEP 4  UniProt  what are those proteins, exactly?
         439 accessions on SINGLE PROTEIN targets asked about; 439 returned
         reviewed (SwissProt): 415; with a function annotation: 419; with Reactome pathways: 357
-        organisms the proteins come from: {'Homo sapiens': 310, 'Rattus norvegicus': 45, 'Mus musculus': 18, 'Bos taurus': 9, 'Cavia porcellus': 8, '(organism not stated)': 6, 'Sus scrofa': 3, 'Danio rerio': 3}
+        organisms the proteins come from: 310 Homo sapiens, 45 Rattus norvegicus, 18 Mus musculus, 9 Bos taurus, 8 Cavia porcellus, 6 (organism not stated), 3 Danio rerio, 3 Sus scrofa
         (human and non-human targets are counted separately nowhere yet -- a rat PDE10A measurement is not a human result)
 
 SIDE BY SIDE  (two separate columns; they are never combined into one number)

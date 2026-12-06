@@ -158,6 +158,37 @@ def test_the_three_count_mappings_read_as_prose(poppy):
     assert view["verdicts"]["tally"]["NOTHING MEASURED"] == 161
 
 
+def test_no_count_mapping_anywhere_in_the_plant_view_is_a_dict_repr(poppy):
+    """The class, not the instances: every count-by-name tally either reader
+    shows reads as prose. "match to ChEMBL", "activity state" and the organism
+    counts were the last three, and the organism counts carry weight -- 310
+    human against 45 rat is a different claim from the reverse, which is the
+    kind of evidence that must not sit behind Python syntax."""
+    view = plant_view(poppy)
+    lines = [line for s in view["steps"] for line in s["lines"]]
+    lines += [s["title"] for s in view["steps"]]
+    lines += [view["header"]["provenance"], view["verdicts"]["tally_line"],
+              view["filtered"]["buckets_line"], view["sort_note"], view["phase_note"]]
+    lines += [b["examples"] for b in view["filtered"]["dropped"]]
+    lines += [e["text"] for e in view["ledger"]["entries"]]
+    for line in lines:
+        assert "{'" not in line and "': " not in line     # a dict repr shows both
+    assert "match to ChEMBL: 118 exact, 94 not in ChEMBL, 47 connectivity class" in lines
+    assert ("activity state:  128 measured; 94 no ChEMBL record; 34 records exist, none on a "
+            "single protein; 3 in ChEMBL, nothing measured") in lines
+    assert ("organisms the proteins come from: 310 Homo sapiens, 45 Rattus norvegicus, "
+            "18 Mus musculus") in next(line for line in lines if line.startswith("organisms"))
+
+
+def test_a_sequence_of_numbers_is_prose_and_keeps_its_order():
+    """Page sizes are reported in the order the sweeps were made, because that
+    order is the fact; `counts_prose`'s largest-first rule would report a
+    different run."""
+    assert present.number_list([100, 99, 90, 80, 75, 60, 1]) == "100, 99, 90, 80, 75, 60 and 1"
+    assert present.number_list([60]) == "60"
+    assert present.number_list([]) == ""
+
+
 def test_a_pains_hit_renders_as_names_not_a_python_list(capsys):
     """Every poppy compound reached by --show is PAINS-free, so the only proof
     that a hit prints as names is a built one. `pains_text` existing but unused

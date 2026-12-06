@@ -217,6 +217,20 @@ def counts_prose(counts: dict, separator: str = ", ", empty: str = "nothing") ->
     return separator.join(f"{n} {name}" for name, n in items) or empty
 
 
+def number_list(values, final: str = " and ") -> str:
+    """A sequence of numbers as prose: "100, 99, 90, 80, 75, 60 and 1".
+
+    In the order given, because the order is the fact: those are the page sizes
+    the sweeps were made at, in the order they were made. Sorting them would
+    report a different run. Like counts_prose, it exists so that no `str(list)`
+    reaches a reader.
+    """
+    nums = [f"{v}" for v in values]
+    if len(nums) <= 1:
+        return "".join(nums)
+    return ", ".join(nums[:-1]) + final + nums[-1]
+
+
 def phase_text(m: dict) -> str:
     """The ChEMBL development phase, starred when it is the connectivity class's
     and not this compound's.
@@ -597,9 +611,9 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
         "lines": [
             f"{s2['distinct']} distinct molecules; COCONUT reports {s2['total']} rows"
             f"{'' if s2['ok'] else '   INCOMPLETE'}",
-            f"{s2['rows_fetched']} rows fetched over {s2['passes']} passes at "
-            f"{s2['page_sizes']}; {s2['repeated_rows']} were repeats of a molecule already "
-            f"returned",
+            f"{s2['rows_fetched']} rows fetched over {s2['passes']} passes at page sizes "
+            f"{number_list(s2['page_sizes'])}; {s2['repeated_rows']} were repeats of a "
+            f"molecule already returned",
             f"{s2['note']}",
             f"= {s2['skeletons']} skeletons once stereo variants of one structure are counted "
             f"together",
@@ -631,10 +645,14 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
         "key": "chembl",
         "title": "STEP 3  ChEMBL   what has each survivor been tested against?",
         "lines": [
-            f"match to ChEMBL: {s3['match']}",
+            f"match to ChEMBL: {counts_prose(s3['match'])}",
             f"{s3['forms']} ChEMBL forms in all; a connectivity class keeps every form, so no "
             f"isomer is guessed",
-            f"activity state:  {s3['activity_state']}",
+            # "; ", because two of the four states hold a comma: this line is the
+            # tally of the exact partition NO_DATA_SENTENCES is built on, and a
+            # reader has to be able to see where one state ends and the next
+            # begins.
+            f"activity state:  {counts_prose(s3['activity_state'], separator='; ')}",
             f"distinct targets seen: {s3['targets_seen']}, by type: "
             f"{counts_prose(s3['targets_by_type'])}",
         ],
@@ -649,7 +667,11 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
                if s4["returned"] < s4["asked_about"] else ""),
             f"reviewed (SwissProt): {s4['reviewed']}; with a function annotation: "
             f"{s4['with_function']}; with Reactome pathways: {s4['with_reactome']}",
-            f"organisms the proteins come from: {s4['organisms']}",
+            # Which species a measurement came from is evidence about what the
+            # number means: 310 human and 45 rat is a different claim from the
+            # reverse, which is why the schema counts them apart. It does not
+            # belong behind Python syntax.
+            f"organisms the proteins come from: {counts_prose(s4['organisms'])}",
             "(human and non-human targets are counted separately nowhere yet -- a rat PDE10A "
             "measurement is not a human result)",
         ],
