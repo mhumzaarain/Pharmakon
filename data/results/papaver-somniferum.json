@@ -1,7 +1,7 @@
 {
- "schema": "pharmakon/result/2",
+ "schema": "pharmakon/result/3",
  "query": "Papaver somniferum",
- "retrieved": "2026-12-06",
+ "retrieved": "2026-12-07",
  "step1_gbif": {
   "ok": true,
   "match_type": "EXACT",
@@ -176,7 +176,8 @@
   "sanguinarine": "INVGWHRKADIJHF-UHFFFAOYSA-N"
  },
  "verdict_tally": {
-  "NOTHING MEASURED": 161,
+  "NO POTENCY MEASURED, DRUG-LIKE": 105,
+  "NO POTENCY MEASURED, NOT DRUG-LIKE": 56,
   "MEASURED, NOT ACTIVE": 32,
   "MEASURED ACTIVITY, NOT A DRUG": 25,
   "PROBABLY AN ASSAY ARTIFACT": 13,
@@ -2358,7 +2359,8 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -2418,7 +2420,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
@@ -2792,7 +2795,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 3 single proteins, but not one record carries a potency value",
@@ -3103,7 +3107,8 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 3 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -3229,7 +3234,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -3312,7 +3318,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -3372,7 +3379,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -4739,7 +4747,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 7 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -4947,7 +4956,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -5073,7 +5083,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 8 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -5158,7 +5169,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -5860,7 +5872,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -6198,7 +6211,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 8 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -6284,7 +6298,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -6656,7 +6671,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
@@ -6948,7 +6964,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 6 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -7096,7 +7113,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -7446,7 +7464,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -7635,7 +7654,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -7763,7 +7783,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -7844,7 +7865,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 12 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -8178,7 +8200,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -8259,7 +8282,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -8671,7 +8695,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "in ChEMBL, never tested",
     "headline": "No data, which is not the same as no activity — this structure is in ChEMBL and carries no activity records at all.",
     "because": [
      "in ChEMBL, nothing measured",
@@ -8882,7 +8907,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -8942,7 +8968,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -9151,7 +9178,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -9235,7 +9263,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
@@ -9317,7 +9346,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -9957,7 +9987,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 5 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 5 single proteins, but not one record carries a potency value",
@@ -10054,7 +10085,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -10287,7 +10319,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -10539,7 +10572,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 4 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -10728,7 +10762,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -11063,7 +11098,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -11144,7 +11180,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 7 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 7 single proteins, but not one record carries a potency value",
@@ -11513,7 +11550,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -11709,7 +11747,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 51 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -11793,7 +11832,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -12675,7 +12715,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -13174,7 +13215,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -13236,7 +13278,8 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 10 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -13473,7 +13516,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -13554,7 +13598,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "in ChEMBL, never tested",
     "headline": "No data, which is not the same as no activity — this structure is in ChEMBL and carries no activity records at all.",
     "because": [
      "in ChEMBL, nothing measured",
@@ -13636,7 +13681,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -14284,7 +14330,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -14344,7 +14391,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -14680,7 +14728,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 5 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 5 single proteins, but not one record carries a potency value",
@@ -14777,7 +14826,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
@@ -14876,7 +14926,8 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -14936,7 +14987,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -15705,7 +15757,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -15765,7 +15818,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -15850,7 +15904,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -15910,7 +15965,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
@@ -16007,7 +16063,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 64 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -16337,7 +16394,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -16397,7 +16455,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -16558,7 +16617,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -16722,7 +16782,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -16782,7 +16843,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 7 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -16981,7 +17043,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 3 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -17380,7 +17443,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -17800,7 +17864,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -18388,7 +18453,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -19054,7 +19120,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -19114,7 +19181,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 4 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 4 single proteins, but not one record carries a potency value",
@@ -19222,7 +19290,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -19394,7 +19463,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
@@ -19491,7 +19561,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -19652,7 +19723,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 3 single proteins, but not one record carries a potency value",
@@ -19737,7 +19809,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -19797,7 +19870,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -19881,7 +19955,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -20177,7 +20252,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -20395,7 +20471,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -20455,7 +20532,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -20515,7 +20593,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -20575,7 +20654,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -20658,7 +20738,8 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -20720,7 +20801,8 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -20780,7 +20862,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -21194,7 +21277,8 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -21254,7 +21338,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -21446,7 +21531,8 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -21767,7 +21853,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -21849,7 +21936,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -21909,7 +21997,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -22097,7 +22186,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 4 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -22182,7 +22272,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -22242,7 +22333,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -22302,7 +22394,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -22362,7 +22455,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
@@ -22459,7 +22553,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 6 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -22545,7 +22640,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -22605,7 +22701,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -22690,7 +22787,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -23097,7 +23195,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -23157,7 +23256,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -23499,7 +23599,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -23583,7 +23684,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -23643,7 +23745,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "in ChEMBL, never tested",
     "headline": "No data, which is not the same as no activity — this structure is in ChEMBL and carries no activity records at all.",
     "because": [
      "in ChEMBL, nothing measured",
@@ -23725,7 +23828,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -23909,7 +24013,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -23969,7 +24074,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24029,7 +24135,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24089,7 +24196,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24149,7 +24257,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
@@ -24246,7 +24355,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24306,7 +24416,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -24411,7 +24522,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24559,7 +24671,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24680,7 +24793,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24740,7 +24854,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24821,7 +24936,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24881,7 +24997,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24941,7 +25058,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25214,7 +25332,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25274,7 +25393,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25334,7 +25454,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25394,7 +25515,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 3 single proteins, but not one record carries a potency value",
@@ -25491,7 +25613,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25572,7 +25695,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25634,7 +25758,8 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25715,7 +25840,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25775,7 +25901,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25835,7 +25962,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25916,7 +26044,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25976,7 +26105,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
@@ -26066,7 +26196,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26126,7 +26257,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26186,7 +26318,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 23 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -26275,7 +26408,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26335,7 +26469,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26395,7 +26530,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26455,7 +26591,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26536,7 +26673,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 30 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -26623,7 +26761,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26683,7 +26822,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26743,7 +26883,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26803,7 +26944,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26863,7 +27005,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26923,7 +27066,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26983,7 +27127,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27043,7 +27188,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27103,7 +27249,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27589,7 +27736,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 53 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -27694,7 +27842,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27984,7 +28133,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 53 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -28068,7 +28218,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 49 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -28174,7 +28325,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -28276,7 +28428,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -28538,7 +28691,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -28848,7 +29002,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -28965,7 +29120,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -29046,7 +29202,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 10 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 10 single proteins, but not one record carries a potency value",
@@ -29156,7 +29313,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "never tested",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -29963,7 +30121,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
@@ -30063,7 +30222,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -30515,7 +30675,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -30662,7 +30823,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
