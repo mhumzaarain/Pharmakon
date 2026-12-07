@@ -904,6 +904,29 @@ def no_potency_reason(m: dict) -> str:
     return NO_POTENCY_REASONS[state]
 
 
+def _drug_likeness_because(d: dict, drug_like: bool) -> list[str]:
+    """The `because` line about shape for a no-potency row, selected on the same
+    predicate the verdict uses, and naming whichever criterion disqualified it.
+
+    The verdict keys on all three criteria; a line keyed on QED alone called a
+    PAINS-matching row "drug-like shape" beneath a NOT DRUG-LIKE verdict.
+    """
+    if drug_like:
+        return [f"drug-like shape: QED {d['qed']}, "
+                f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"]
+    low_qed = d["qed"] < 0.5
+    if low_qed and d["lipinski_violations"] == 0 and not d["pains"]:
+        return [f"QED {d['qed']} is low; shape is not promising either"]
+    why = []
+    if d["lipinski_violations"]:
+        why.append(present.agree(d["lipinski_violations"], "Lipinski violation"))
+    if d["pains"]:
+        why.append(f"PAINS match ({', '.join(d['pains'])})")
+    if low_qed:
+        why.append(f"QED {d['qed']} is low")
+    return ["not drug-like: " + "; ".join(why)]
+
+
 def _approved_drug_in_own_class(m: dict) -> str | None:
     """The approved drug in THIS compound's own ChEMBL connectivity class, named
     from its own forms, or None.
@@ -1294,11 +1317,7 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                 # first has to say which kind of nothing it is, and its caveat comes
                 # from the same lookup so the two agree.
                 "headline": f"{lead} {DASH} {phrase}.",
-                "because": [nothing] + ([
-                    f"drug-like shape: QED {d['qed']}, "
-                    f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"]
-                    if d["qed"] >= 0.5 else
-                    [f"QED {d['qed']} is low; shape is not promising either"]),
+                "because": [nothing] + _drug_likeness_because(d, drug_like),
                 "caveats": [no_data_caveat]}
 
     # The single exit. The shared caveats, then the family mark unless this

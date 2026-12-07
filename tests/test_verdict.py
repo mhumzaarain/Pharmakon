@@ -374,7 +374,7 @@ def test_nothing_measured_notes_drug_like_shape_when_qed_high(compound):
     assert v["verdict"] == NOT_DRUG_LIKE  # QED 0.5 but one Lipinski violation
     # "1 Lipinski violations" until the agreement helper; the count and its noun
     # agree now, here as everywhere a number meets a word.
-    assert v["because"][1] == "drug-like shape: QED 0.5, 1 Lipinski violation"
+    assert v["because"][1] == "not drug-like: 1 Lipinski violation"
     # UPDATED in Task 5 fix round 2. This pinned one caveat for every kind of
     # nothing, including a compound that WAS tested and whose record simply
     # carries no number -- "nobody has looked" is false there, and it was being
@@ -1510,3 +1510,32 @@ def test_a_pains_row_with_no_number_is_never_called_an_artifact():
 def test_an_outage_row_is_not_swept_into_either_new_bucket():
     c = c_with_state("ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')")
     assert chain.verdict(c, {})["verdict"] == "NO VERDICT"
+
+
+@pytest.mark.parametrize("dl,expected", [
+    ({"qed": 0.9, "lipinski_violations": 0, "pains": ["quinone_A(370)"]},
+     "not drug-like: PAINS match (quinone_A(370))"),
+    ({"qed": 0.9, "lipinski_violations": 2, "pains": []},
+     "not drug-like: 2 Lipinski violations"),
+    ({"qed": 0.3, "lipinski_violations": 1, "pains": ["catechol_A(92)"]},
+     "not drug-like: 1 Lipinski violation; PAINS match (catechol_A(92)); QED 0.3 is low"),
+    ({"qed": 0.49, "lipinski_violations": 0, "pains": []},
+     "QED 0.49 is low; shape is not promising either"),
+])
+def test_a_not_drug_like_row_names_what_disqualified_it(dl, expected):
+    c = c_with_state("no ChEMBL record")
+    c["drug_likeness"] = dl
+    v = chain.verdict(c, {})
+    assert v["verdict"] == NOT_DRUG_LIKE
+    assert v["because"][1] == expected
+    assert "drug-like shape" not in " ".join(v["because"])
+
+
+@pytest.mark.parametrize("plant", ["poppy", "foxglove"])
+def test_no_committed_not_drug_like_row_calls_its_shape_drug_like(plant, request):
+    result = request.getfixturevalue(plant)
+    rows = [c for c in result["compounds"] if isinstance(c.get("verdict"), dict)
+            and c["verdict"]["verdict"] == NOT_DRUG_LIKE]
+    assert rows, "no NOT DRUG-LIKE rows, so this checks nothing"
+    for c in rows:
+        assert not any("drug-like shape" in b for b in c["verdict"]["because"]), c["identifier"]
