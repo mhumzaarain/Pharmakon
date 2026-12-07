@@ -528,11 +528,16 @@ def _zero_aggregates() -> dict:
             "class_contains_approved_drug": False}
 
 
-def _citation(pchembl: float, standard_type: str | None, target: dict) -> dict:
+def _citation(pchembl: float, standard_type: str | None, target: dict,
+              activity: dict) -> dict:
     """One potency value with everything needed to cite it. A bare number cannot
-    justify a verdict; the target and the organism are part of the claim."""
+    justify a verdict; the target and the organism are part of the claim, and
+    the assay and the paper are what a reader opens to check it. Both ids were
+    already fetched (ACTIVITY_FIELDS); a record without one gives None."""
     return {"pchembl": pchembl, "type": standard_type, "target": target["pref_name"],
-            "organism": target["organism"], "target_chembl_id": target["target_chembl_id"]}
+            "organism": target["organism"], "target_chembl_id": target["target_chembl_id"],
+            "assay_chembl_id": activity.get("assay_chembl_id"),
+            "document_chembl_id": activity.get("document_chembl_id")}
 
 
 def _form_stats(form: dict, targets: dict[str, dict]) -> dict:
@@ -576,30 +581,32 @@ def _form_stats(form: dict, targets: dict[str, dict]) -> dict:
         if a.get("pchembl_value"):
             p = float(a["pchembl_value"])
             if tid not in best or p > best[tid][0]:
-                best[tid] = (p, typ, t)
+                best[tid] = (p, typ, t, a)
             if bucket == "screening":
                 screening_pchembls.append(p)
             elif bucket == "quantified" and (tid not in best_quantified
                                              or p > best_quantified[tid][0]):
-                best_quantified[tid] = (p, typ, t)
+                best_quantified[tid] = (p, typ, t, a)
     ranked = sorted(best.values(), key=lambda v: -v[0])
     out.update({
         "answered": True,
         "records_all": len(acts),
         "records_single_protein": len(protein_acts),
         "proteins_tested": sorted({t["target_chembl_id"] for _a, t in protein_acts}),
-        "best_by_target": {t["target_chembl_id"]: (p, typ) for p, typ, t in ranked},
-        "best_quantified_by_target": {t["target_chembl_id"]: _citation(p, typ, t)
-                                      for p, typ, t in best_quantified.values()},
+        "best_by_target": {t["target_chembl_id"]: (p, typ) for p, typ, t, _a in ranked},
+        "best_quantified_by_target": {t["target_chembl_id"]: _citation(p, typ, t, a)
+                                      for p, typ, t, a in best_quantified.values()},
         "top_screening_pchembl": max(screening_pchembls, default=None),
         "species_by_target": species_by_target,
         "assay_type_counts": dict(assay_type_counts),
         "top_pchembl": ranked[0][0] if ranked else None,
         "ranked": [{"pchembl": p, "type": typ, "target": t["pref_name"],
                     "organism": t["organism"], "target_chembl_id": t["target_chembl_id"],
+                    "assay_chembl_id": a.get("assay_chembl_id"),
+                    "document_chembl_id": a.get("document_chembl_id"),
                     "uniprot": [k["accession"] for k in t.get("target_components", [])
                                 if k.get("accession")]}
-                   for p, typ, t in ranked],
+                   for p, typ, t, a in ranked],
         "excluded_target_types": dict(type_counts),
     })
     return out

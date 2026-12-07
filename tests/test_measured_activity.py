@@ -232,6 +232,7 @@ def test_ranked_entry_carries_target_name_organism_and_uniprot(form, act, target
     b = measured_activity(exact(form("CHEMBL70", [act("CHEMBL233", 8.0, "Ki")])), t)["best"][0]
     assert b == {"pchembl": 8.0, "type": "Ki", "target": "name of CHEMBL233",
                  "organism": "Rattus norvegicus", "target_chembl_id": "CHEMBL233",
+                 "assay_chembl_id": None, "document_chembl_id": None,
                  "uniprot": ["ACC_CHEMBL233"], "form": "CHEMBL70"}
 
 
@@ -453,3 +454,26 @@ def test_a_body_with_neither_sources_nor_not_found_is_still_an_outage(monkeypatc
         chain.step3_molecules(compounds)
         assert compounds[0]["chembl"] == {"match": "lookup failed", "evidence_level": None,
                                           "forms": [], "database": "UniChem"}, body
+
+
+def test_citation_carries_the_assay_and_the_paper(form, act, targets):
+    a = act("CHEMBL233", 7.0, "Ki")
+    a["assay_chembl_id"] = "CHEMBL751234"
+    a["document_chembl_id"] = "CHEMBL1148466"
+    s = _form_stats(form("CHEMBL70", [a]), targets({"CHEMBL233": P}))
+    cite = s["ranked"][0]
+    assert cite["assay_chembl_id"] == "CHEMBL751234"
+    assert cite["document_chembl_id"] == "CHEMBL1148466"
+    quantified = s["best_quantified_by_target"]["CHEMBL233"]
+    assert quantified["assay_chembl_id"] == "CHEMBL751234"
+    assert quantified["document_chembl_id"] == "CHEMBL1148466"
+
+
+def test_a_record_missing_both_ids_yields_none_not_a_keyerror(form, act, targets):
+    s = _form_stats(form("CHEMBL70", [act("CHEMBL233", 7.0, "Ki")]),
+                    targets({"CHEMBL233": P}))
+    cite = s["ranked"][0]
+    assert cite["assay_chembl_id"] is None and cite["document_chembl_id"] is None
+    quantified = s["best_quantified_by_target"]["CHEMBL233"]
+    assert quantified["assay_chembl_id"] is None
+    assert quantified["document_chembl_id"] is None

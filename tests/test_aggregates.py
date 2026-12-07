@@ -98,7 +98,8 @@ def test_best_quantified_carries_the_whole_citation(form, act, targets):
     m = measured_activity(exact(form("CHEMBL70", [act("CHEMBL233", 8.0, "Ki")])), t)
     assert m["aggregates"]["best_quantified"] == {
         "pchembl": 8.0, "type": "Ki", "target": "name of CHEMBL233",
-        "organism": "Rattus norvegicus", "target_chembl_id": "CHEMBL233"}
+        "organism": "Rattus norvegicus", "target_chembl_id": "CHEMBL233",
+        "assay_chembl_id": None, "document_chembl_id": None}
 
 
 def test_best_quantified_and_screening_reduce_across_forms(form, act, targets):
@@ -292,7 +293,8 @@ def test_undeclared_on_the_same_target_does_not_displace_its_declared_best(
     m = measured_activity(exact(form("X", [act("A", 9.9, None), act("A", 6.5, "Ki")])), t)
     assert m["aggregates"]["best_quantified"] == {
         "pchembl": 6.5, "type": "Ki", "target": "name of A",
-        "organism": "Homo sapiens", "target_chembl_id": "A"}
+        "organism": "Homo sapiens", "target_chembl_id": "A",
+        "assay_chembl_id": None, "document_chembl_id": None}
 
 
 def test_assay_type_buckets_sum_to_the_single_protein_record_count(form, act, targets):
