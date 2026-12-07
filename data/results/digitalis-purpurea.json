@@ -1510,7 +1510,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.19 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.19 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -1877,7 +1877,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.17 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.17 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -2001,7 +2001,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -2210,7 +2210,7 @@
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -2510,7 +2510,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -2695,7 +2695,7 @@
     "headline": "Tested, but only against targets this tool does not count — 214 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.09 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.09 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -3008,7 +3008,7 @@
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -3256,7 +3256,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.11 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.11 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -3317,7 +3317,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -3481,7 +3481,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.15 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.15 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -3544,7 +3544,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.64, 0 Lipinski violations"
+     "not drug-like: PAINS match (quinone_A(370))"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -3690,7 +3690,7 @@
     "headline": "Tested, but only against targets this tool does not count — 66 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.37 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.37 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -4057,7 +4057,7 @@
     "headline": "Tested, with no number reported — 11 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 11 single proteins, but not one record carries a potency value",
-     "QED 0.16 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.16 is low"
     ],
     "caveats": [
      "a missing number is not absence of effect: somebody looked, and no record reports a potency value"
@@ -4146,7 +4146,7 @@
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.08 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.08 is low"
     ],
     "caveats": [
      "a missing number is not absence of effect: somebody looked, and no record reports a potency value"
@@ -4638,7 +4638,7 @@
     "headline": "Tested, but only against targets this tool does not count — 9 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -4768,7 +4768,7 @@
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -4854,7 +4854,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -5188,7 +5188,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.18 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.18 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -5251,7 +5251,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; PAINS match (catechol_A(92)); QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -6528,7 +6528,7 @@
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -7109,7 +7109,7 @@
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -7746,7 +7746,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.38 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.38 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -7807,7 +7807,7 @@
     "headline": "Tested, but only against targets this tool does not count — 9 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -8501,7 +8501,7 @@
     "headline": "Tested, but only against targets this tool does not count — 4 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -9142,7 +9142,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -9203,7 +9203,7 @@
     "headline": "Tested, but only against targets this tool does not count — 9 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -9938,7 +9938,7 @@
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.33 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.33 is low"
     ],
     "caveats": [
      "a missing number is not absence of effect: somebody looked, and no record reports a potency value"
@@ -10226,7 +10226,7 @@
     "headline": "Tested, but only against targets this tool does not count — 8 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.08 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.08 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -10325,7 +10325,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.74, 0 Lipinski violations"
+     "not drug-like: PAINS match (quinone_A(370))"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -10596,7 +10596,7 @@
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -10684,7 +10684,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; PAINS match (catechol_A(92)); QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -10745,7 +10745,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.59, 1 Lipinski violation"
+     "not drug-like: 1 Lipinski violation"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -10806,7 +10806,7 @@
     "headline": "Tested, but only against targets this tool does not count — 214 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.09 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.09 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -10904,7 +10904,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.11 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.11 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -10965,7 +10965,7 @@
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.13 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.13 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -11053,7 +11053,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.54, 0 Lipinski violations"
+     "not drug-like: PAINS match (quinone_A(370))"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -11766,7 +11766,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.72, 0 Lipinski violations"
+     "not drug-like: PAINS match (quinone_A(370))"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -11827,7 +11827,7 @@
     "headline": "Tested, but only against targets this tool does not count — 3 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.33 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.33 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -11916,7 +11916,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; PAINS match (catechol_A(92)); QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -11977,7 +11977,7 @@
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.33 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.33 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -12311,7 +12311,7 @@
     "headline": "Tested, but only against targets this tool does not count — 9 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -12539,7 +12539,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.11 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.11 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12602,7 +12602,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.05 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; PAINS match (catechol_A(92)); QED 0.05 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12663,7 +12663,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12724,7 +12724,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.36 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.36 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12785,7 +12785,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12846,7 +12846,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.33 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.33 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12907,7 +12907,7 @@
     "headline": "Tested, but only against targets this tool does not count — 21 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.47 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.47 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -13019,7 +13019,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.05 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; PAINS match (catechol_A(92)); QED 0.05 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13080,7 +13080,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13141,7 +13141,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13288,7 +13288,7 @@
     "headline": "Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.22 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.22 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -13386,7 +13386,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.26 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.26 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13447,7 +13447,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.37 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.37 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13508,7 +13508,7 @@
     "headline": "Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -13606,7 +13606,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.38 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.38 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13667,7 +13667,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.16 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.16 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13728,7 +13728,7 @@
     "headline": "Tested, but only against targets this tool does not count — 14 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.3 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.3 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -13827,7 +13827,7 @@
     "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.38 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.38 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -13913,7 +13913,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13974,7 +13974,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.37 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.37 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14035,7 +14035,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14096,7 +14096,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.4 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.4 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14369,7 +14369,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.28 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.28 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14430,7 +14430,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.16 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.16 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14491,7 +14491,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.38 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.38 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14762,7 +14762,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.4 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.4 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14823,7 +14823,7 @@
     "headline": "Tested, but only against targets this tool does not count — 126 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.33 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.33 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -14936,7 +14936,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.35 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.35 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15301,7 +15301,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15362,7 +15362,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15423,7 +15423,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.39 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.39 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15484,7 +15484,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.38 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.38 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15545,7 +15545,7 @@
     "headline": "Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 3 single proteins, but not one record carries a potency value",
-     "QED 0.28 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.28 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -15643,7 +15643,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.26 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.26 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15704,7 +15704,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.3 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.3 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15765,7 +15765,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.3 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.3 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15826,7 +15826,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.58, 1 Lipinski violation"
+     "not drug-like: 1 Lipinski violation"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16110,7 +16110,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16171,7 +16171,7 @@
     "headline": "Tested, but only against targets this tool does not count — 9 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -16280,7 +16280,7 @@
     "headline": "Tested, but only against targets this tool does not count — 7 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.15 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.15 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -16367,7 +16367,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.3 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.3 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16666,7 +16666,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16727,7 +16727,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.08 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.08 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16788,7 +16788,7 @@
     "headline": "Tested, but only against targets this tool does not count — 7 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.29 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.29 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -16876,7 +16876,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.09 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.09 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16998,7 +16998,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -17301,7 +17301,7 @@
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.46 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.46 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -17387,7 +17387,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.46 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.46 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -17448,7 +17448,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -17509,7 +17509,7 @@
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
-     "QED 0.32 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.32 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 4 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -17690,7 +17690,7 @@
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.43 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.43 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -17789,7 +17789,7 @@
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.3 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.3 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -17873,7 +17873,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.09 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.09 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -17934,7 +17934,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.09 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.09 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -17995,7 +17995,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.26 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.26 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -18056,7 +18056,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.47 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.47 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -18277,7 +18277,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.56, 1 Lipinski violation"
+     "not drug-like: 1 Lipinski violation"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -18338,7 +18338,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.47 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.47 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -18399,7 +18399,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.13 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.13 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -18521,7 +18521,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.56, 1 Lipinski violation"
+     "not drug-like: 1 Lipinski violation"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -19691,7 +19691,7 @@
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.18 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.18 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -19752,7 +19752,7 @@
     "headline": "Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -19850,7 +19850,7 @@
     "headline": "Tested, but only against targets this tool does not count — 4 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.22 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.22 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -19935,7 +19935,7 @@
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.13 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.13 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -20020,7 +20020,7 @@
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
