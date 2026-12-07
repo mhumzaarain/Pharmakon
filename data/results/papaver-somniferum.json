@@ -2361,7 +2361,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -2950,7 +2950,7 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
-      "assay_chembl_id": "CHEMBL1614456",
+      "assay_chembl_id": "CHEMBL1613803",
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
@@ -3262,7 +3262,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -3346,7 +3346,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -4528,7 +4528,7 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
-      "assay_chembl_id": "CHEMBL1614108",
+      "assay_chembl_id": "CHEMBL1613886",
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
@@ -5283,7 +5283,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -6227,12 +6227,12 @@
      },
      {
       "pchembl": 6.55,
-      "type": "Ki",
+      "type": "IC50",
       "target": "cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL241",
-      "assay_chembl_id": "CHEMBL909386",
-      "document_chembl_id": "CHEMBL1139227",
+      "assay_chembl_id": "CHEMBL2187831",
+      "document_chembl_id": "CHEMBL2177053",
       "uniprot": [
        "Q14432"
       ],
@@ -7331,7 +7331,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -8005,7 +8005,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -8436,7 +8436,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -8518,7 +8518,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -9161,7 +9161,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -9222,7 +9222,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -9604,7 +9604,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -10629,7 +10629,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -11448,7 +11448,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -11706,7 +11706,7 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
-      "assay_chembl_id": "CHEMBL1614108",
+      "assay_chembl_id": "CHEMBL1613886",
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
@@ -11922,7 +11922,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -12847,8 +12847,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
-      "assay_chembl_id": "CHEMBL5731814",
-      "document_chembl_id": "CHEMBL5725986",
+      "assay_chembl_id": "CHEMBL5730141",
+      "document_chembl_id": "CHEMBL5725224",
       "uniprot": [
        "P35372"
       ],
@@ -13207,11 +13207,11 @@
    },
    "verdict": {
     "verdict": "SKELETON HAS MEASURED ACTIVITY",
-    "headline": "The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from an IC50 assay.",
+    "headline": "The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from a Ki assay.",
     "because": [
      "the CNP0144618 connectivity class has measured activity",
      "54 single proteins tested, 20 with a potency value, 17 at 1 uM or better",
-     "strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]",
+     "strongest: pChEMBL 9.85 Ki against Mu-type opioid receptor [Homo sapiens]",
      "per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85"
     ],
     "caveats": [
@@ -13238,19 +13238,6 @@
     "best": [
      {
       "pchembl": 9.85,
-      "type": "IC50",
-      "target": "Mu-type opioid receptor",
-      "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL270",
-      "assay_chembl_id": "CHEMBL751061",
-      "document_chembl_id": "CHEMBL1128311",
-      "uniprot": [
-       "P33535"
-      ],
-      "form": "CHEMBL70"
-     },
-     {
-      "pchembl": 9.85,
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
@@ -13259,6 +13246,19 @@
       "document_chembl_id": "CHEMBL2157939",
       "uniprot": [
        "P35372"
+      ],
+      "form": "CHEMBL70"
+     },
+     {
+      "pchembl": 9.85,
+      "type": "IC50",
+      "target": "Mu-type opioid receptor",
+      "organism": "Rattus norvegicus",
+      "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL751061",
+      "document_chembl_id": "CHEMBL1128311",
+      "uniprot": [
+       "P33535"
       ],
       "form": "CHEMBL70"
      },
@@ -13281,8 +13281,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
-      "assay_chembl_id": "CHEMBL751212",
-      "document_chembl_id": "CHEMBL1134717",
+      "assay_chembl_id": "CHEMBL1019881",
+      "document_chembl_id": "CHEMBL1139291",
       "uniprot": [
        "P97266"
       ],
@@ -13294,23 +13294,10 @@
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL2858",
-      "assay_chembl_id": "CHEMBL974076",
-      "document_chembl_id": "CHEMBL1149881",
+      "assay_chembl_id": "CHEMBL1012108",
+      "document_chembl_id": "CHEMBL1152185",
       "uniprot": [
        "P42866"
-      ],
-      "form": "CHEMBL70"
-     },
-     {
-      "pchembl": 8.74,
-      "type": "IC50",
-      "target": "Kappa-type opioid receptor",
-      "organism": "Cavia porcellus",
-      "target_chembl_id": "CHEMBL3952",
-      "assay_chembl_id": "CHEMBL752593",
-      "document_chembl_id": "CHEMBL1128311",
-      "uniprot": [
-       "P41144"
       ],
       "form": "CHEMBL70"
      },
@@ -13324,6 +13311,19 @@
       "document_chembl_id": "CHEMBL1781976",
       "uniprot": [
        "P33533"
+      ],
+      "form": "CHEMBL70"
+     },
+     {
+      "pchembl": 8.74,
+      "type": "IC50",
+      "target": "Kappa-type opioid receptor",
+      "organism": "Cavia porcellus",
+      "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL752593",
+      "document_chembl_id": "CHEMBL1128311",
+      "uniprot": [
+       "P41144"
       ],
       "form": "CHEMBL70"
      },
@@ -13651,7 +13651,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -13956,7 +13956,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -14121,7 +14121,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -14670,8 +14670,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
-      "assay_chembl_id": "CHEMBL5731814",
-      "document_chembl_id": "CHEMBL5725986",
+      "assay_chembl_id": "CHEMBL5730141",
+      "document_chembl_id": "CHEMBL5725224",
       "uniprot": [
        "P35372"
       ],
@@ -14812,7 +14812,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -14873,7 +14873,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -15428,7 +15428,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -15489,7 +15489,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -15795,11 +15795,11 @@
    },
    "verdict": {
     "verdict": "SKELETON HAS MEASURED ACTIVITY",
-    "headline": "The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from an IC50 assay.",
+    "headline": "The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from a Ki assay.",
     "because": [
      "the CNP0144618 connectivity class has measured activity",
      "54 single proteins tested, 20 with a potency value, 17 at 1 uM or better",
-     "strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]",
+     "strongest: pChEMBL 9.85 Ki against Mu-type opioid receptor [Homo sapiens]",
      "per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85"
     ],
     "caveats": [
@@ -15826,19 +15826,6 @@
     "best": [
      {
       "pchembl": 9.85,
-      "type": "IC50",
-      "target": "Mu-type opioid receptor",
-      "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL270",
-      "assay_chembl_id": "CHEMBL751061",
-      "document_chembl_id": "CHEMBL1128311",
-      "uniprot": [
-       "P33535"
-      ],
-      "form": "CHEMBL70"
-     },
-     {
-      "pchembl": 9.85,
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
@@ -15847,6 +15834,19 @@
       "document_chembl_id": "CHEMBL2157939",
       "uniprot": [
        "P35372"
+      ],
+      "form": "CHEMBL70"
+     },
+     {
+      "pchembl": 9.85,
+      "type": "IC50",
+      "target": "Mu-type opioid receptor",
+      "organism": "Rattus norvegicus",
+      "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL751061",
+      "document_chembl_id": "CHEMBL1128311",
+      "uniprot": [
+       "P33535"
       ],
       "form": "CHEMBL70"
      },
@@ -15869,8 +15869,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
-      "assay_chembl_id": "CHEMBL751212",
-      "document_chembl_id": "CHEMBL1134717",
+      "assay_chembl_id": "CHEMBL1019881",
+      "document_chembl_id": "CHEMBL1139291",
       "uniprot": [
        "P97266"
       ],
@@ -15882,23 +15882,10 @@
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL2858",
-      "assay_chembl_id": "CHEMBL974076",
-      "document_chembl_id": "CHEMBL1149881",
+      "assay_chembl_id": "CHEMBL1012108",
+      "document_chembl_id": "CHEMBL1152185",
       "uniprot": [
        "P42866"
-      ],
-      "form": "CHEMBL70"
-     },
-     {
-      "pchembl": 8.74,
-      "type": "IC50",
-      "target": "Kappa-type opioid receptor",
-      "organism": "Cavia porcellus",
-      "target_chembl_id": "CHEMBL3952",
-      "assay_chembl_id": "CHEMBL752593",
-      "document_chembl_id": "CHEMBL1128311",
-      "uniprot": [
-       "P41144"
       ],
       "form": "CHEMBL70"
      },
@@ -15912,6 +15899,19 @@
       "document_chembl_id": "CHEMBL1781976",
       "uniprot": [
        "P33533"
+      ],
+      "form": "CHEMBL70"
+     },
+     {
+      "pchembl": 8.74,
+      "type": "IC50",
+      "target": "Kappa-type opioid receptor",
+      "organism": "Cavia porcellus",
+      "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL752593",
+      "document_chembl_id": "CHEMBL1128311",
+      "uniprot": [
+       "P41144"
       ],
       "form": "CHEMBL70"
      },
@@ -16315,7 +16315,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -16462,7 +16462,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -16743,8 +16743,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
-      "assay_chembl_id": "CHEMBL5733251",
-      "document_chembl_id": "CHEMBL5726743",
+      "assay_chembl_id": "CHEMBL5730141",
+      "document_chembl_id": "CHEMBL5725224",
       "uniprot": [
        "P35372"
       ],
@@ -16788,8 +16788,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
-      "assay_chembl_id": "CHEMBL5733251",
-      "document_chembl_id": "CHEMBL5726743"
+      "assay_chembl_id": "CHEMBL5730141",
+      "document_chembl_id": "CHEMBL5725224"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -16966,7 +16966,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -17027,7 +17027,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -17193,7 +17193,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -17362,7 +17362,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -17936,6 +17936,19 @@
      {
       "pchembl": 4.9,
       "type": "Potency",
+      "target": "Cytochrome P450 3A4",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1613886",
+      "document_chembl_id": "CHEMBL1201862",
+      "uniprot": [
+       "P08684"
+      ],
+      "form": "CHEMBL1395394"
+     },
+     {
+      "pchembl": 4.9,
+      "type": "Potency",
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
@@ -17943,19 +17956,6 @@
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
-      ],
-      "form": "CHEMBL1395394"
-     },
-     {
-      "pchembl": 4.9,
-      "type": "Potency",
-      "target": "Cytochrome P450 3A4",
-      "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL340",
-      "assay_chembl_id": "CHEMBL1614108",
-      "document_chembl_id": "CHEMBL1201862",
-      "uniprot": [
-       "P08684"
       ],
       "form": "CHEMBL1395394"
      },
@@ -19000,7 +19000,7 @@
     "headline": "Already investigated, not developed into a drug — 4 single-protein targets, 3 with potency values, 3 at 1 uM or better; strongest pChEMBL 9.7 from a Ki assay.",
     "because": [
      "4 single proteins tested, 3 with a potency value, 3 at 1 uM or better",
-     "strongest: pChEMBL 9.7 Ki against Mu-type opioid receptor [Rattus norvegicus]",
+     "strongest: pChEMBL 9.7 Ki against Sigma non-opioid intracellular receptor 1 [Cavia porcellus]",
      "drug-like shape: QED 0.92, 0 Lipinski violations"
     ],
     "caveats": [
@@ -19026,19 +19026,6 @@
      {
       "pchembl": 9.7,
       "type": "Ki",
-      "target": "Mu-type opioid receptor",
-      "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL270",
-      "assay_chembl_id": "CHEMBL754959",
-      "document_chembl_id": "CHEMBL1125499",
-      "uniprot": [
-       "P33535"
-      ],
-      "form": "CHEMBL316632"
-     },
-     {
-      "pchembl": 9.7,
-      "type": "Ki",
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4153",
@@ -19046,6 +19033,19 @@
       "document_chembl_id": "CHEMBL4000164",
       "uniprot": [
        "Q60492"
+      ],
+      "form": "CHEMBL316632"
+     },
+     {
+      "pchembl": 9.7,
+      "type": "Ki",
+      "target": "Mu-type opioid receptor",
+      "organism": "Rattus norvegicus",
+      "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL754959",
+      "document_chembl_id": "CHEMBL1125499",
+      "uniprot": [
+       "P33535"
       ],
       "form": "CHEMBL316632"
      },
@@ -19131,7 +19131,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -19846,7 +19846,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -20016,7 +20016,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -20293,7 +20293,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -20545,7 +20545,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -21010,7 +21010,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -21237,7 +21237,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -21298,7 +21298,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -21359,7 +21359,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -21420,7 +21420,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -21504,7 +21504,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -21567,7 +21567,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -22057,7 +22057,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -22311,7 +22311,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -22407,7 +22407,7 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
-      "assay_chembl_id": "CHEMBL1614108",
+      "assay_chembl_id": "CHEMBL1613886",
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
@@ -22720,7 +22720,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -23060,7 +23060,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -23121,7 +23121,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -23182,7 +23182,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -23428,7 +23428,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -23575,7 +23575,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -23999,7 +23999,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24060,7 +24060,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24209,7 +24209,7 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
-      "assay_chembl_id": "CHEMBL1614108",
+      "assay_chembl_id": "CHEMBL1613886",
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
@@ -24510,7 +24510,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24843,7 +24843,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24904,7 +24904,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -24965,7 +24965,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25026,7 +25026,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25185,7 +25185,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25352,7 +25352,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25501,7 +25501,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25623,7 +25623,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25684,7 +25684,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25766,7 +25766,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25827,7 +25827,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -25888,7 +25888,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26178,7 +26178,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26239,7 +26239,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26300,7 +26300,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26459,7 +26459,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26541,7 +26541,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26604,7 +26604,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26686,7 +26686,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26747,7 +26747,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26808,7 +26808,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -26890,7 +26890,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27042,7 +27042,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27103,7 +27103,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27254,7 +27254,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27315,7 +27315,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27376,7 +27376,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27437,7 +27437,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27607,7 +27607,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27668,7 +27668,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27729,7 +27729,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27790,7 +27790,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27851,7 +27851,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27912,7 +27912,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -27973,7 +27973,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -28034,7 +28034,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -28095,7 +28095,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -28480,7 +28480,7 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
-      "assay_chembl_id": "CHEMBL1614361",
+      "assay_chembl_id": "CHEMBL1614281",
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
@@ -28493,7 +28493,7 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
-      "assay_chembl_id": "CHEMBL1614456",
+      "assay_chembl_id": "CHEMBL1613803",
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
@@ -28726,7 +28726,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -28920,19 +28920,6 @@
      {
       "pchembl": 5.17,
       "type": "Ki",
-      "target": "Carbonic anhydrase 14",
-      "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3510",
-      "assay_chembl_id": "CHEMBL1074276",
-      "document_chembl_id": "CHEMBL1157641",
-      "uniprot": [
-       "Q9ULX7"
-      ],
-      "form": "CHEMBL66879"
-     },
-     {
-      "pchembl": 5.17,
-      "type": "Ki",
       "target": "Carbonic anhydrase 6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3025",
@@ -28940,6 +28927,19 @@
       "document_chembl_id": "CHEMBL1157641",
       "uniprot": [
        "P23280"
+      ],
+      "form": "CHEMBL66879"
+     },
+     {
+      "pchembl": 5.17,
+      "type": "Ki",
+      "target": "Carbonic anhydrase 14",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL3510",
+      "assay_chembl_id": "CHEMBL1074276",
+      "document_chembl_id": "CHEMBL1157641",
+      "uniprot": [
+       "Q9ULX7"
       ],
       "form": "CHEMBL66879"
      }
@@ -29231,7 +29231,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -29334,7 +29334,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -29477,19 +29477,6 @@
      {
       "pchembl": 4.6,
       "type": "Potency",
-      "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
-      "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL4159",
-      "assay_chembl_id": "CHEMBL1613910",
-      "document_chembl_id": "CHEMBL1201862",
-      "uniprot": [
-       "Q99714"
-      ],
-      "form": "CHEMBL320295"
-     },
-     {
-      "pchembl": 4.6,
-      "type": "Potency",
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
@@ -29497,6 +29484,19 @@
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
+      ],
+      "form": "CHEMBL320295"
+     },
+     {
+      "pchembl": 4.6,
+      "type": "Potency",
+      "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1613910",
+      "document_chembl_id": "CHEMBL1201862",
+      "uniprot": [
+       "Q99714"
       ],
       "form": "CHEMBL320295"
      },
@@ -29613,7 +29613,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -30064,7 +30064,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -30257,7 +30257,7 @@
    },
    "verdict": {
     "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
-    "no_potency_reason": "never tested",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -30679,7 +30679,7 @@
       "target": "RecQ-like DNA helicase BLM",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293237",
-      "assay_chembl_id": "CHEMBL1614522",
+      "assay_chembl_id": "CHEMBL1614067",
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P54132"
@@ -30692,7 +30692,7 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
-      "assay_chembl_id": "CHEMBL1614108",
+      "assay_chembl_id": "CHEMBL1613886",
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
@@ -30928,7 +30928,7 @@
       "target": "RecQ-like DNA helicase BLM",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293237",
-      "assay_chembl_id": "CHEMBL1614522",
+      "assay_chembl_id": "CHEMBL1614067",
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P54132"
@@ -30941,7 +30941,7 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
-      "assay_chembl_id": "CHEMBL1614108",
+      "assay_chembl_id": "CHEMBL1613886",
       "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
@@ -31471,7 +31471,7 @@
     "because": [
      "ChEMBL max_phase 4.0, first approved 1984",
      "48 single proteins tested, 19 with a potency value, 16 at 1 uM or better",
-     "strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]"
+     "strongest: pChEMBL 9.85 Ki against Mu-type opioid receptor [Homo sapiens]"
     ],
     "caveats": []
    },
@@ -31493,19 +31493,6 @@
     "best": [
      {
       "pchembl": 9.85,
-      "type": "IC50",
-      "target": "Mu-type opioid receptor",
-      "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL270",
-      "assay_chembl_id": "CHEMBL751061",
-      "document_chembl_id": "CHEMBL1128311",
-      "uniprot": [
-       "P33535"
-      ],
-      "form": "CHEMBL70"
-     },
-     {
-      "pchembl": 9.85,
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
@@ -31514,6 +31501,19 @@
       "document_chembl_id": "CHEMBL2157939",
       "uniprot": [
        "P35372"
+      ],
+      "form": "CHEMBL70"
+     },
+     {
+      "pchembl": 9.85,
+      "type": "IC50",
+      "target": "Mu-type opioid receptor",
+      "organism": "Rattus norvegicus",
+      "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL751061",
+      "document_chembl_id": "CHEMBL1128311",
+      "uniprot": [
+       "P33535"
       ],
       "form": "CHEMBL70"
      },
@@ -31536,8 +31536,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
-      "assay_chembl_id": "CHEMBL751212",
-      "document_chembl_id": "CHEMBL1134717",
+      "assay_chembl_id": "CHEMBL1019881",
+      "document_chembl_id": "CHEMBL1139291",
       "uniprot": [
        "P97266"
       ],
@@ -31549,23 +31549,10 @@
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL2858",
-      "assay_chembl_id": "CHEMBL974076",
-      "document_chembl_id": "CHEMBL1149881",
+      "assay_chembl_id": "CHEMBL1012108",
+      "document_chembl_id": "CHEMBL1152185",
       "uniprot": [
        "P42866"
-      ],
-      "form": "CHEMBL70"
-     },
-     {
-      "pchembl": 8.74,
-      "type": "IC50",
-      "target": "Kappa-type opioid receptor",
-      "organism": "Cavia porcellus",
-      "target_chembl_id": "CHEMBL3952",
-      "assay_chembl_id": "CHEMBL752593",
-      "document_chembl_id": "CHEMBL1128311",
-      "uniprot": [
-       "P41144"
       ],
       "form": "CHEMBL70"
      },
@@ -31579,6 +31566,19 @@
       "document_chembl_id": "CHEMBL1781976",
       "uniprot": [
        "P33533"
+      ],
+      "form": "CHEMBL70"
+     },
+     {
+      "pchembl": 8.74,
+      "type": "IC50",
+      "target": "Kappa-type opioid receptor",
+      "organism": "Cavia porcellus",
+      "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL752593",
+      "document_chembl_id": "CHEMBL1128311",
+      "uniprot": [
+       "P41144"
       ],
       "form": "CHEMBL70"
      },
