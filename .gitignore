@@ -10,3 +10,7 @@ __pycache__/
 # how repositories get enormous. The small per-plant result in data/results/
 # is the artifact that gets committed instead.
 .cache/
+
+# Superpowers scratch: brainstorm mockups, plan ledgers, review packages.
+# Working notes, not source.
+.superpowers/
