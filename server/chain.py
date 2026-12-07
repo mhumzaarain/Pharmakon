@@ -1135,6 +1135,14 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     # computed between the two, and the approval branch therefore tested
     # `measured` -- a weaker claim than either branch means. See R-W3 below.
     strong = measured and m["proteins_at_1uM_or_better"] > 0
+    # Drug-like is the three stored criteria and nothing else, and it is computed
+    # HERE, above the branch table, for the same reason `strong` is: two branches
+    # need it. The MEASURED ACTIVITY, NOT A DRUG branch said "drug-like shape"
+    # keyed on nothing at all, so three committed rows -- CNP0280265.1 (QED 0.1,
+    # 3 Lipinski violations), CNP0329233.2 and CNP0150344.1 -- carried that
+    # sentence on a page about a compound this build calls not drug-like. One
+    # predicate, read by both branches, cannot disagree with itself.
+    drug_like = (d["lipinski_violations"] == 0 and not d["pains"] and d["qed"] >= 0.5)
 
     def chosen() -> dict:
         """Which verdict this compound earns, and the caveats THAT verdict adds.
@@ -1298,9 +1306,10 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                     "headline": f"Already investigated, not developed into a drug {DASH} "
                                 f"{counts}, {p} at 1 uM or better"
                                 + (f"; {strongest}." if strongest else "."),
-                    "because": because + [
-                        f"drug-like shape: QED {d['qed']}, "
-                        f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"],
+                    # The same helper, on the same predicate, as the no-potency
+                    # branch below: a row that is not drug-like names its
+                    # disqualifier instead of being told it has drug-like shape.
+                    "because": because + _drug_likeness_because(d, drug_like),
                     "caveats": ["worth investigating. Not a claim that it works."]}
 
         if strong:  # connectivity class only: skeleton level, never compound level
@@ -1342,9 +1351,9 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                     "caveats": ["shared skeleton is not a synthetic or biosynthetic route; "
                                 "it only says the two are the same structure family"]}
 
-        # Drug-like is the three stored criteria and nothing else. A PAINS match here
-        # means NOT DRUG-LIKE, never an artifact: nothing looked active.
-        drug_like = (d["lipinski_violations"] == 0 and not d["pains"] and d["qed"] >= 0.5)
+        # `drug_like` is the three stored criteria and nothing else, computed once
+        # above this table. A PAINS match here means NOT DRUG-LIKE, never an
+        # artifact: nothing looked active.
         return {"verdict": ("NO POTENCY MEASURED, DRUG-LIKE" if drug_like
                             else "NO POTENCY MEASURED, NOT DRUG-LIKE"),
                 "no_potency_reason": no_potency_reason(m),

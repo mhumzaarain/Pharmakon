@@ -82,6 +82,41 @@ def test_exact_strong_activity_is_measured_not_a_drug(compound):
     assert v["caveats"] == ["worth investigating. Not a claim that it works."]
 
 
+def test_a_measured_row_that_is_not_drug_like_names_its_disqualifier(compound):
+    """This branch's shape line was keyed on nothing at all: it said "drug-like
+    shape" of every row that reached it, whatever the row's criteria said.
+
+    Three committed rows shipped that sentence under a verdict this build does
+    not call drug-like -- CNP0280265.1 (QED 0.1, 3 Lipinski violations),
+    CNP0329233.2 (QED 0.14, 3) and CNP0150344.1 (QED 0.11, 3) -- and `because`
+    renders on the plant page and the compound page both. It is the defect
+    `_drug_likeness_because` was written for, fixed on the no-potency branch and
+    left standing here, so both branches now read one predicate through the one
+    helper.
+    """
+    v = verdict(compound(qed=0.1, viol=3), {})
+    assert v["verdict"] == "MEASURED ACTIVITY, NOT A DRUG"
+    assert not any("drug-like shape" in b for b in v["because"])
+    assert v["because"][-1] == "not drug-like: 3 Lipinski violations; QED 0.1 is low"
+
+
+def test_a_measured_row_failing_on_qed_alone_says_so(compound):
+    """The other way a row reaches this branch not drug-like: QED below 0.5 with
+    nothing else against it. The third criterion, PAINS, cannot arrive here --
+    a PAINS row that is `strong` is taken by the artifact branch above -- so these
+    two cases are the whole of what the QED-only line was getting wrong."""
+    v = verdict(compound(qed=0.2, viol=0), {})
+    assert v["verdict"] == "MEASURED ACTIVITY, NOT A DRUG"
+    assert v["because"][-1] == "QED 0.2 is low; shape is not promising either"
+
+
+def test_a_drug_like_measured_row_still_says_drug_like_shape(compound):
+    """The 27 committed rows that pass the predicate keep the sentence they have:
+    this fix narrows the claim, it does not withdraw it."""
+    v = verdict(compound(qed=0.5, viol=0), {})
+    assert v["because"][-1] == "drug-like shape: QED 0.5, 0 Lipinski violations"
+
+
 def test_pains_demotes_measured_activity_to_artifact(compound):
     c = compound(pains=["catechol_A(92)"], proteins_at_1uM_or_better=8)
     v = verdict(c, {})
