@@ -363,3 +363,10 @@ def test_a_failed_target_batch_is_reported_not_swallowed(monkeypatch):
 
 def test_the_result_file_states_how_many_targets_went_unanswered(poppy):
     assert poppy["step3_chembl"]["targets_unanswered"] == 0
+
+
+def test_build_result_records_the_count_of_unanswered_targets():
+    result = chain.build_result(
+        "x", {}, {}, [], [], {}, {"asked_about": 0, "proteins": {}}, {},
+        ["CHEMBL1", "CHEMBL2"])
+    assert result["step3_chembl"]["targets_unanswered"] == 2
