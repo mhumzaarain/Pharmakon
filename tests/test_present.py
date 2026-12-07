@@ -864,3 +864,22 @@ def test_a_uniprot_200_with_no_results_key_is_not_reported_as_obsolete(monkeypat
                 if "SINGLE PROTEIN targets asked about" in line)
     assert "2 NOT ANSWERED by UniProt (an outage, not a dead accession)" in line
     assert "NOT RESOLVED" not in line and "obsolete" not in line
+
+
+def _targets_line(result: dict) -> str:
+    return next(line for s in plant_view(result)["steps"] if s["key"] == "chembl"
+                for line in s["lines"] if line.startswith("distinct targets seen"))
+
+
+def test_unanswered_target_batches_are_disclosed_as_an_outage(poppy):
+    """A batch ChEMBL did not answer for leaves its targets out of the tally; the
+    line must say so, as an outage and not as targets that do not exist."""
+    result = dict(poppy, step3_chembl={**poppy["step3_chembl"], "targets_unanswered": 3})
+    line = _targets_line(result)
+    assert "3 target ids NOT ANSWERED by ChEMBL (an outage, not targets that do not exist)" in line
+
+
+def test_a_complete_target_lookup_says_nothing_about_unanswered(poppy):
+    assert "NOT ANSWERED" not in _targets_line(poppy)       # committed value is 0
+    old = {k: v for k, v in poppy["step3_chembl"].items() if k != "targets_unanswered"}
+    assert "NOT ANSWERED" not in _targets_line(dict(poppy, step3_chembl=old))   # pre-key file

@@ -508,7 +508,8 @@ def step3_targets(compounds: list[dict]) -> tuple[dict[str, dict], list[str]]:
             # which becomes NO VERDICT for that compound. That is the protection;
             # what it does not cover is step4_uniprot asking about fewer
             # accessions. The ids are returned and counted in the result file
-            # (step3_chembl.targets_unanswered), which closes review I2.
+            # (step3_chembl.targets_unanswered), and present.py discloses the
+            # count on the page's step 3 line (review I2: recorded and disclosed).
             unanswered.extend(batch)
             continue
         for t in data["targets"]:

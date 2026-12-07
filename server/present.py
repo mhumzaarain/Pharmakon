@@ -1115,8 +1115,14 @@ def _steps(result: dict) -> tuple[list[dict], dict]:
             # reader has to be able to see where one state ends and the next
             # begins.
             f"activity state:  {counts_prose(s3['activity_state'], separator='; ')}",
+            # A target batch ChEMBL did not answer for is absent from the tally
+            # above, so a count that looked complete would be wrong. Said only
+            # when it happened; absent from a file written before it was kept.
             f"distinct targets seen: {s3['targets_seen']}, by type: "
-            f"{counts_prose(s3['targets_by_type'])}",
+            f"{counts_prose(s3['targets_by_type'])}"
+            + (f"; {s3['targets_unanswered']} target ids NOT ANSWERED by ChEMBL "
+               f"(an outage, not targets that do not exist)"
+               if s3.get("targets_unanswered") else ""),
         ],
     }
     uniprot = {
