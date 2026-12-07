@@ -6,6 +6,7 @@ and the two kinds of evidence -- a developed concentration-response assay and a
 screening readout -- have to stay apart. Drug-likeness and measured activity are
 never merged into one number anywhere here.
 """
+from server import chain
 from server.chain import measured_activity
 
 
@@ -349,3 +350,16 @@ def test_negative_max_phase_is_not_an_approved_drug(form, act, targets):
     m = measured_activity(exact(form("X", [act("A", 9.0, "Ki")], max_phase="-1.0")), t)
     assert m["max_phase"] == -1.0
     assert m["aggregates"]["class_contains_approved_drug"] is False
+
+
+def test_a_failed_target_batch_is_reported_not_swallowed(monkeypatch):
+    monkeypatch.setattr(chain, "fetch", lambda *a, **k: None)
+    compounds = [{"chembl": {"forms": [{"activities":
+                 [{"target_chembl_id": "CHEMBL3397"}]}]}}]
+    targets, unanswered = chain.step3_targets(compounds)
+    assert targets == {}
+    assert unanswered == ["CHEMBL3397"]
+
+
+def test_the_result_file_states_how_many_targets_went_unanswered(poppy):
+    assert poppy["step3_chembl"]["targets_unanswered"] == 0

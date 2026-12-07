@@ -488,12 +488,16 @@ def step3_activities(compounds: list[dict]) -> None:
             form.update(done[mid])
 
 
-def step3_targets(compounds: list[dict]) -> dict[str, dict]:
-    """Look up the type of every target seen, so non-proteins can be excluded."""
+def step3_targets(compounds: list[dict]) -> tuple[dict[str, dict], list[str]]:
+    """Look up the type of every target seen, so non-proteins can be excluded.
+
+    Returns the targets, and the ids of every batch that did not answer, so a
+    half-failed run can be told from a good one."""
     ids = sorted({a["target_chembl_id"] for c in compounds
                   for form in c["chembl"]["forms"] for a in form.get("activities", [])
                   if a.get("target_chembl_id")})
     targets: dict[str, dict] = {}
+    unanswered: list[str] = []
     for i in range(0, len(ids), 40):
         batch = ids[i:i + 40]
         data = fetch("3d", "ChEMBL", f"{CHEMBL}/target.json?limit=100"
@@ -503,12 +507,13 @@ def step3_targets(compounds: list[dict]) -> dict[str, dict]:
             # and _form_stats then marks every form referencing one unanswered,
             # which becomes NO VERDICT for that compound. That is the protection;
             # what it does not cover is step4_uniprot asking about fewer
-            # accessions, so the page's protein tally reads complete (review I2,
-            # left open and recorded in the fix report).
+            # accessions. The ids are returned and counted in the result file
+            # (step3_chembl.targets_unanswered), which closes review I2.
+            unanswered.extend(batch)
             continue
         for t in data["targets"]:
             targets[t["target_chembl_id"]] = t
-    return targets
+    return targets, unanswered
 
 
 def _zero_aggregates() -> dict:
@@ -1418,6 +1423,7 @@ def _compound_record(c: dict) -> dict:
 
 def build_result(query: str, s1: dict, s2: dict, compounds: list[dict], survivors: list[dict],
                  targets: dict, s4: dict, drug_skeletons: dict,
+                 targets_unanswered: list[str],
                  resolved_names: dict[str, str] | None = None) -> dict:
     """Everything the renderer needs, and nothing that would bloat the repo."""
     referenced = {acc for c in survivors for b in c["activity"].get("best", [])
@@ -1463,6 +1469,7 @@ def build_result(query: str, s1: dict, s2: dict, compounds: list[dict], survivor
             "forms": sum(len(c["chembl"]["forms"]) for c in survivors),
             "activity_state": dict(Counter(c["activity"]["state"] for c in survivors)),
             "targets_seen": len(targets),
+            "targets_unanswered": len(targets_unanswered),
             "targets_by_type": dict(Counter(t["target_type"]
                                             for t in targets.values()).most_common()),
         },
@@ -1735,7 +1742,7 @@ def run_chain(name: str, show_names: list[str] | None = None) -> dict:
 
     step3_molecules(survivors)
     step3_activities(survivors)
-    targets = step3_targets(survivors)
+    targets, targets_unanswered = step3_targets(survivors)
     for c in survivors:
         c["activity"] = measured_activity(c["chembl"], targets)
     s4 = step4_uniprot(targets)
@@ -1754,7 +1761,8 @@ def run_chain(name: str, show_names: list[str] | None = None) -> dict:
         key = resolve_name(w)
         if key:
             resolved[w] = key
-    return build_result(name, s1, s2, compounds, survivors, targets, s4, drug_skeletons, resolved)
+    return build_result(name, s1, s2, compounds, survivors, targets, s4, drug_skeletons,
+                        targets_unanswered, resolved)
 
 
 def main() -> None:
