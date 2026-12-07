@@ -139,6 +139,16 @@ def answered(data: dict | None, key: str) -> bool:
     return isinstance(data, dict) and key in data
 
 
+# UniChem's documented not-found answer: HTTP 200 and this exact body, with no
+# `sources` key. It says UniChem has no entry for the key, which is the same
+# finding as `sources: []`.
+UNICHEM_NOT_FOUND = {"response": "Not found"}
+
+
+def unichem_found_nothing(data: dict | None) -> bool:
+    """UniChem's documented not-found body: an answer, not an outage."""
+    return data == UNICHEM_NOT_FOUND
+
 
 # --------------------------------------------------------------------- step 1
 def step1_gbif(name: str) -> dict:
@@ -383,6 +393,14 @@ def step3_molecules(compounds: list[dict]) -> None:
             continue
         data = fetch("3b", "UniChem", UNICHEM_CONNECTIVITY,
                      {"type": "inchikey", "compound": key, "searchComponents": False})
+        if unichem_found_nothing(data):
+            # UniChem answered: it has no entry for this key. Same finding as
+            # `sources: []`, so the key contributes no forms and ends at
+            # "not in ChEMBL". C4 below was right that an unrecognisable body is
+            # an outage and wrong to sweep this one documented answer in with it;
+            # every OTHER body lacking `sources` still takes the outage path.
+            loose[key] = []
+            continue
         if data is None or not answered(data, "sources"):
             # Review C4. `data is None` was handled; a 200 whose body does not
             # contain the key was not, and it collapsed two different claims --

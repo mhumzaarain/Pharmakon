@@ -424,3 +424,32 @@ def test_a_coconut_200_with_no_data_block_is_a_page_that_did_not_arrive(monkeypa
                  "data": [{"identifier": "CNP0000001.0"}]}})
     s2 = chain.step2_coconut("Papaver somniferum")
     assert s2["ok"] is True and [c["identifier"] for c in s2["compounds"]] == ["CNP0000001.0"]
+
+
+def test_unichem_not_found_is_a_negative_finding_not_an_outage(monkeypatch):
+    """{"response": "Not found"} means UniChem has no entry for this key.
+    It must reach "not in ChEMBL", never an outage state."""
+    from server import chain
+    monkeypatch.setattr(chain, "fetch", _fake_fetch({
+        ("3a", "ChEMBL"): {"molecules": []},
+        ("3b", "UniChem"): {"response": "Not found"},
+    }))
+    compounds = _molecules(KEY)
+    chain.step3_molecules(compounds)
+    assert compounds[0]["chembl"]["match"] == "not in ChEMBL"
+    assert measured_activity(compounds[0]["chembl"], {})["state"] == "no ChEMBL record"
+
+
+def test_a_body_with_neither_sources_nor_not_found_is_still_an_outage(monkeypatch):
+    """Only the one documented not-found body is an answer; anything else that
+    lacks `sources` stays an outage, so the two cases cannot be collapsed again."""
+    from server import chain
+    for body in ({"unexpected": 1}, {"response": "Not found", "extra": 1}, {}):
+        monkeypatch.setattr(chain, "fetch", _fake_fetch({
+            ("3a", "ChEMBL"): {"molecules": []},
+            ("3b", "UniChem"): body,
+        }))
+        compounds = _molecules(KEY)
+        chain.step3_molecules(compounds)
+        assert compounds[0]["chembl"] == {"match": "lookup failed", "evidence_level": None,
+                                          "forms": [], "database": "UniChem"}, body
