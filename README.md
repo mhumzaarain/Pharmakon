@@ -59,8 +59,8 @@ this page to the committed data, this split included.
 
 | Verdict | Count |
 |---|---|
-| `NO POTENCY MEASURED, DRUG-LIKE` — drug-shaped, and no potency number exists anywhere for it | **105** |
-| `NO POTENCY MEASURED, NOT DRUG-LIKE` — no potency number, and the shape is not promising either | **56** |
+| `NO POTENCY MEASURED, DRUG-LIKE` — drug-shaped, with no single-protein potency value on record — not absence of effect | **105** |
+| `NO POTENCY MEASURED, NOT DRUG-LIKE` — no single-protein potency value on record — not absence of effect, but the shape is not promising | **56** |
 | `MEASURED, NOT ACTIVE` — tested, and it was weak | 32 |
 | `MEASURED ACTIVITY, NOT A DRUG` — worth investigating | 25 |
 | `PROBABLY AN ASSAY ARTIFACT` — looks active, evidence is the misleading kind | 13 |
