@@ -1395,8 +1395,18 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
 # identifiers behind them -- never the raw API responses, which live in
 # .cache/ and are deliberately NOT committed.
 RESULTS_DIR = ROOT / "data" / "results"
+# What each version added, so a file's version says what a reader can expect of
+# it and `load_result` has something to refuse against:
 # 2: every verdict carries a `headline`, and every activity dict ChEMBL answered
 # for carries the `aggregates` the verdict was computed from.
+# 3: `NOTHING MEASURED` is gone, split into `NO POTENCY MEASURED, DRUG-LIKE` and
+# `NO POTENCY MEASURED, NOT DRUG-LIKE`; every row carrying one of those two also
+# carries `no_potency_reason`, which says which of the four kinds of nothing it
+# is. Every activity citation -- in `best`, in `ranked` and in
+# `aggregates.best_quantified` -- carries `assay_chembl_id` and
+# `document_chembl_id`, so a number reaches the experiment and the paper behind
+# it. The run record carries `targets_unanswered`: a ChEMBL target batch that
+# did not answer is disclosed, not swallowed.
 SCHEMA = "pharmakon/result/3"
 DEFAULT_PLANT = "Papaver somniferum"
 
@@ -1404,10 +1414,15 @@ DEFAULT_PLANT = "Papaver somniferum"
 class SchemaMismatch(Exception):
     """A result file this build cannot read.
 
-    Raised instead of rendering it. A schema-1 file has no `headline` and no
-    `aggregates`, so rendering it against schema-2 expectations would print
-    blanks where numbers belong -- and a page that shows a blank where a count
-    belongs is worse than one that refuses to load.
+    Raised instead of rendering it. Every earlier version is missing something
+    this build reads: a schema-1 file has no `headline` and no `aggregates`, and
+    a schema-2 file has no `no_potency_reason` on its no-potency rows and no
+    assay or document id on its citations. Rendering either against schema-3
+    expectations would print blanks where a number, a reason or a link to the
+    paper belongs -- and a page that shows a blank where a count belongs is worse
+    than one that refuses to load. The verdict strings moved too, so a schema-2
+    file would also show `NOTHING MEASURED`, a label this build no longer has a
+    gloss for.
     """
 
 

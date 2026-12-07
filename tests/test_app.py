@@ -213,7 +213,7 @@ def _without_comments(source: str) -> str:
     return re.sub(r"/\*.*?\*/|//[^\n]*", "", source, flags=re.DOTALL)
 
 
-def test_the_schema_constant_is_version_two():
+def test_the_schema_constant_is_version_three():
     assert SCHEMA == "pharmakon/result/3"
 
 

@@ -396,14 +396,14 @@ def test_tested_without_a_potency_value_is_not_called_measured(compound):
     assert "not one record carries a potency value" in " ".join(v["because"])
 
 
-def test_no_chembl_record_is_nothing_measured(compound):
+def test_no_chembl_record_is_a_no_potency_row_split_by_drug_likeness(compound):
     c = compound(match="not in ChEMBL", state="no ChEMBL record", best=[])
     v = verdict(c, {})
     assert v["verdict"] == DRUG_LIKE  # default fixture: QED 0.7, no violations, no PAINS
     assert v["because"][0] == "no ChEMBL record"
 
 
-def test_nothing_measured_notes_drug_like_shape_when_qed_high(compound):
+def test_a_no_potency_row_with_a_lipinski_violation_is_not_drug_like(compound):
     c = compound(state="no ChEMBL record", qed=0.5, viol=1, best=[])
     v = verdict(c, {})
     assert v["verdict"] == NOT_DRUG_LIKE  # QED 0.5 but one Lipinski violation
@@ -428,7 +428,7 @@ def test_nothing_measured_notes_drug_like_shape_when_qed_high(compound):
     assert "nobody has looked" not in tested["caveats"][0]
 
 
-def test_nothing_measured_notes_low_qed(compound):
+def test_a_no_potency_row_notes_low_qed_as_its_disqualifier(compound):
     c = compound(state="no ChEMBL record", qed=0.49, best=[])
     assert verdict(c, {})["because"][1] == "QED 0.49 is low; shape is not promising either"
 
@@ -1516,6 +1516,36 @@ def test_no_potency_reason_covers_the_four_states(state, expected):
 def test_no_potency_reason_refuses_an_unclassified_state():
     with pytest.raises(KeyError, match="no potency"):
         chain.no_potency_reason({"state": "something nobody declared"})
+
+
+def test_every_committed_no_potency_row_states_the_reason_its_own_state_implies(
+        poppy, foxglove):
+    """The mapping, over the published files rather than over synthetic input.
+
+    Both no-potency verdicts and the reason beside them were pinned only on
+    inputs a test built, so all 287 committed reasons could have drifted from the
+    state they are derived from -- in a regeneration, or by an edit to the table
+    -- with nothing in the suite noticing.
+
+    Against the live table, so an edit to the copy that is not followed by a
+    regeneration fails here rather than shipping a file that disagrees with the
+    code behind it. REASONS above pins what the table itself may say, written
+    out, and the two assertions together are what the equality means.
+    """
+    rows = [c for v in (poppy, foxglove) for c in v["compounds"]
+            if "dropped" not in c and c["verdict"]["verdict"].startswith("NO POTENCY MEASURED")]
+    for c in rows:
+        state = c["activity"]["state"]
+        assert c["verdict"]["no_potency_reason"] == chain.NO_POTENCY_REASONS[state], (
+            c["identifier"])
+        assert chain.NO_POTENCY_REASONS[state] == REASONS[state]
+    # The population, stated: an empty sweep would pass the loop above saying
+    # nothing at all, and 287 of the 438 surviving rows across both plants are
+    # no-potency rows -- 161 poppy, 126 foxglove.
+    assert len(rows) == 287, f"{len(rows)} no-potency rows ship, not 287"
+    # And every one of the four states really is represented, so the loop is not
+    # checking one row-kind 287 times.
+    assert {c["activity"]["state"] for c in rows} == set(REASONS)
 
 
 def test_drug_like_split_and_reason_on_the_row():
