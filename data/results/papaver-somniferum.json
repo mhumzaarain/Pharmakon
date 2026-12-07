@@ -115,6 +115,7 @@
    "in ChEMBL, nothing measured": 3
   },
   "targets_seen": 785,
+  "targets_unanswered": 0,
   "targets_by_type": {
    "SINGLE PROTEIN": 439,
    "CELL-LINE": 160,

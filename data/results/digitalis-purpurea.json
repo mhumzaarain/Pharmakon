@@ -90,6 +90,7 @@
    "records exist, none on a single protein": 35
   },
   "targets_seen": 620,
+  "targets_unanswered": 0,
   "targets_by_type": {
    "SINGLE PROTEIN": 333,
    "CELL-LINE": 155,
