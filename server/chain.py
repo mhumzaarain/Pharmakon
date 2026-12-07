@@ -565,7 +565,11 @@ def _rank_key(won: tuple) -> tuple:
     same cache rather than taken from the order a response happened to arrive in.
     """
     p, _typ, t, a = won
-    return (-p, a.get("assay_chembl_id") or "", t["target_chembl_id"])
+    assay = a.get("assay_chembl_id")
+    # A record with no assay id sorts LAST among equals, not first: an empty
+    # string would sort below every real id and so would hand every tie to the
+    # one citation a reader cannot open.
+    return (-p, assay is None, assay or "", t["target_chembl_id"])
 
 
 def _form_stats(form: dict, targets: dict[str, dict]) -> dict:

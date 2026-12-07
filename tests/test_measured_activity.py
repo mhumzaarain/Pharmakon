@@ -536,19 +536,21 @@ def test_a_tied_maximum_cites_the_same_record_whatever_the_response_order(form, 
     response order decided which paper the file named as the source, and a
     regeneration could move it with no data change at all.
     """
-    # Real ids from that case's two papers, and two assay ids whose order is
-    # plain by eye: CHEMBL750866 sorts below CHEMBL935121, so it is the winner.
-    a = _cited("CHEMBL233", 6.3, "IC50", "CHEMBL935121", "CHEMBL1133742")
-    b = _cited("CHEMBL233", 6.3, "IC50", "CHEMBL750866", "CHEMBL1130193")
+    # The real pairs from that case, each assay with its own paper:
+    # CHEMBL857543 reported in CHEMBL1130193, CHEMBL750866 in CHEMBL1133742.
+    # CHEMBL750866 sorts below CHEMBL857543, so it is the winner, and the paper
+    # asserted below is its own -- which is what the shipped file names.
+    a = _cited("CHEMBL233", 6.3, "IC50", "CHEMBL857543", "CHEMBL1130193")
+    b = _cited("CHEMBL233", 6.3, "IC50", "CHEMBL750866", "CHEMBL1133742")
     for order in ([a, b], [b, a]):
         s = _form_stats(form("CHEMBL70", order), targets({"CHEMBL233": P}))
         # Lowest assay id among equals, so the choice is reproducible -- and the
         # paper comes from that record, not from whichever arrived first.
         assert s["ranked"][0]["assay_chembl_id"] == "CHEMBL750866"
-        assert s["ranked"][0]["document_chembl_id"] == "CHEMBL1130193"
+        assert s["ranked"][0]["document_chembl_id"] == "CHEMBL1133742"
         quantified = s["best_quantified_by_target"]["CHEMBL233"]
         assert quantified["assay_chembl_id"] == "CHEMBL750866"
-        assert quantified["document_chembl_id"] == "CHEMBL1130193"
+        assert quantified["document_chembl_id"] == "CHEMBL1133742"
 
 
 def test_ranked_orders_tied_targets_the_same_way_whatever_the_response_order(form, targets):
