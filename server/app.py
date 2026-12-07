@@ -12,7 +12,9 @@ above is a sixth that the table does not name: it exists so that reloading a
 POST URL redirects rather than 405s. The other eleven routes are deferred; they
 need the network, and they belong to three later plans: plan 3 `compound-live`
 (the compound routes and keep/discard), plan 4 `plant-names` (`/disambiguate`,
-with tiers 2-3) and plan 5 `plant-jobs` (the job machinery). tests/test_app.py holds all eleven in a named
+with tiers 2-3) and plan 5 `plant-jobs` (the job machinery).
+
+tests/test_app.py holds all eleven in a named
 DEFERRED set with the spec line that defers each, so a route that is neither
 registered here nor declared there fails the suite -- the assertion whose
 absence let `/` ship with no search box at all. "Five more" was right against
