@@ -1,8 +1,16 @@
 """The page: a local FastAPI app that renders one committed result.
 
-    GET /                       the plants a committed result file exists for
-    GET /plant/{slug}           that plant's verdicts, with the evidence underneath
-    GET /plant/{slug}/{id}      one compound of it, and what its verdict rests on
+    GET  /                      the search box, and the plants a result file exists for
+    POST /search                a typed name, resolved against those result files
+    GET  /search                a bookmarked search URL, sent back to the box (303)
+    GET  /plant/{slug}          that plant's verdicts, with the evidence underneath
+    GET  /plant/{slug}/{id}     one compound of it, and what its verdict rests on
+
+The spec's route table names five more. They are phase 3, they need the
+network, and tests/test_app.py holds them in a named DEFERRED set with the spec
+line that defers each: a route that is neither registered here nor declared
+there fails the suite, which is the assertion whose absence let `/` ship with no
+search box at all.
 
 Start it with `uv run uvicorn server.app:app --port 8000`.
 
@@ -23,15 +31,23 @@ and `RESULTS_DIR` from chain.py and nothing else from it: not `fetch`, not
 to look like absence of data. The compound route reads the same file the plant
 route does and asks nobody anything: clicking through to the evidence is a
 different view of a result already on disk, not a second lookup.
+
+The search route keeps the same rule. `names.resolve_committed` compares the
+typed name against the entries `_available()` built from those files, and
+`urllib.parse.parse_qsl` reads the submitted form out of the request body --
+string handling, which is the only part of `urllib` reachable here. A name this
+build cannot resolve is answered with a sentence about this checkout, never a
+lookup: the tiers that would ask GBIF are phase 3 and are not here.
 """
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
+from urllib.parse import parse_qsl
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from jinja2 import StrictUndefined
@@ -39,6 +55,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from server import present
 from server.chain import RESULTS_DIR, SchemaMismatch, load_result, slug
+from server.names import resolve_committed
 
 HERE = Path(__file__).resolve().parent
 
@@ -98,11 +115,102 @@ def _context(request: Request, **extra) -> dict:
     return {"request": request, "page": present.PAGE, **extra}
 
 
-@app.get("/", response_class=HTMLResponse)
-def index(request: Request) -> HTMLResponse:
+def _index(request: Request, *, search: dict | None = None, error: str | None = None,
+           status_code: int = 200) -> HTMLResponse:
+    """The index: the search box, the plants, and whatever else has to be said.
+
+    Every render of this page goes through here -- the box itself, a search that
+    did not land on one plant, and a refused request -- so none of them can come
+    to show a different page. `search` and `error` are always passed, never
+    defaulted in the template: StrictUndefined would raise on a missing one, and
+    a template that asked whether a key exists is a template deciding something.
+    """
     return templates.TemplateResponse(
         request, "index.html",
-        _context(request, title=present.page_title(), plants=_available(), error=None))
+        _context(request, title=present.page_title(), plants=_available(),
+                 error=error, search=search),
+        status_code=status_code)
+
+
+@app.get("/", response_class=HTMLResponse)
+def index(request: Request) -> HTMLResponse:
+    return _index(request)
+
+
+URLENCODED = "application/x-www-form-urlencoded"
+
+
+def _typed_name(body: bytes, content_type: str) -> str | None:
+    """The `q` field of a submitted form, or None when the body cannot be read.
+
+    `request.form()` would be the obvious call and is not used: Starlette asserts
+    `python-multipart` is installed before it looks at the content type, so a
+    one-field form would cost this project a dependency it needs for nothing.
+    `parse_qsl` is the standard library's own reader for the encoding an HTML
+    form posts by default -- `urllib.parse` splits strings and cannot open
+    anything, which is the only property of it this module cares about.
+
+    None is a THIRD answer and not a blank one. A body this route cannot read
+    means something arrived and was not understood, which is a fact about the
+    submission; returning "" would have the page say "no plant name was typed",
+    which is a claim about the reader, and may be false. The same rule that
+    keeps "no data", "no activity" and "an outage" apart (review finding 3).
+    """
+    if not body:
+        return ""
+    if content_type.split(";")[0].strip().lower() != URLENCODED:
+        return None
+    fields = parse_qsl(body.decode("utf-8", "replace"), keep_blank_values=True)
+    if not fields:
+        return None
+    return next((value for name, value in fields if name == "q"), "")
+
+
+@app.post("/search")
+async def search(request: Request) -> Response:
+    """A typed plant name, resolved against the committed results and nothing else.
+
+    The spec's `POST /search` is "a typed name -> tier 1/2/3 resolution". Tiers 2
+    and 3 and the curated alias table are phase 3 and need the network; what is
+    here is the tier that does not, and `names.resolve_committed` is the whole of
+    it. The `await` is for this request's own form body and nothing else: no
+    socket is opened, no chain step is imported, and the result files on disk are
+    the only thing consulted.
+
+    One exact match REDIRECTS, 303, rather than rendering the plant here. The
+    bookmarked URL stays the one the page is served from, and the box does not
+    become a second renderer free to disagree with `/plant/{slug}` about the same
+    committed file.
+
+    Everything else renders this same index, status 200. A name that matched
+    nothing is NOT a 404 and does not go through the refusal handler: the plant
+    may well exist, this build has not run it, and those are different claims --
+    the sentence `present.no_search_match` builds says which one this is.
+
+    A body this route cannot read IS a refusal, and a different one again: it is
+    the only path here that raises, because nothing was searched and nothing was
+    typed as far as this build can tell. Saying either of those instead would be
+    a third claim collapsed into one of the first two.
+    """
+    typed = _typed_name(await request.body(), request.headers.get("content-type", ""))
+    if typed is None:
+        raise HTTPException(400, present.UNREADABLE_SUBMISSION)
+    entries = _available()
+    found = resolve_committed(typed, entries)
+    if found["kind"] == "exact" and len(found["matches"]) == 1:
+        return RedirectResponse(present.plant_url(found["matches"][0]["slug"]), status_code=303)
+    return _index(request, search=present.search_view(found, [e["slug"] for e in entries]))
+
+
+@app.get("/search")
+def search_url_reloaded() -> Response:
+    """A bookmarked or reloaded /search, sent back to the box.
+
+    A 405 here would be the framework telling a reader their bookmark is "not
+    something this page does", when what they want -- the search box -- is one
+    redirect away.
+    """
+    return RedirectResponse("/", status_code=303)
 
 
 def _result(name: str) -> dict:
@@ -167,9 +275,10 @@ def http_error(request: Request, exc: StarletteHTTPException) -> HTMLResponse:
     The list of plants is the answer to most of them, so it is shown rather than
     described, and the reason is the message the route raised -- never a
     traceback, and never an empty page.
+
+    A search that matched nothing does NOT come through here: it is a 200 with a
+    sentence about this checkout, because "this build has not run that plant" and
+    "this request was refused" are different claims.
     """
-    return templates.TemplateResponse(
-        request, "index.html",
-        _context(request, title=present.page_title(), plants=_available(),
-                 error=present.refusal(exc.status_code, exc.detail)),
-        status_code=exc.status_code)
+    return _index(request, error=present.refusal(exc.status_code, exc.detail),
+                  status_code=exc.status_code)
