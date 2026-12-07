@@ -83,8 +83,11 @@ def _by_id(result: dict, identifier: str) -> dict:
     return found[0]
 
 
+NO_POTENCY = ("NO POTENCY MEASURED, DRUG-LIKE", "NO POTENCY MEASURED, NOT DRUG-LIKE")
+
+
 def _nothing_measured_states(poppy) -> dict:
-    """The four kinds of nothing behind poppy's 161 NOTHING MEASURED rows.
+    """The four kinds of nothing behind poppy's 161 NO POTENCY MEASURED rows.
 
     This is C5's whole substance: the verdict string is one word and the states
     under it are four different claims, only two of which mean nobody looked.
@@ -92,7 +95,7 @@ def _nothing_measured_states(poppy) -> dict:
     out: dict[str, int] = {}
     for c in poppy["compounds"]:
         v = c.get("verdict")
-        if isinstance(v, dict) and v["verdict"] == "NOTHING MEASURED":
+        if isinstance(v, dict) and v["verdict"] in NO_POTENCY:
             out[c["activity"]["state"]] = out.get(c["activity"]["state"], 0) + 1
     return out
 
@@ -106,7 +109,7 @@ def _claims(poppy, foxglove) -> list[tuple[str, str, tuple]]:
     """
     s2, s4 = poppy["step2_coconut"], poppy["step4_uniprot"]
     states = _nothing_measured_states(poppy)
-    nothing_measured = poppy["verdict_tally"]["NOTHING MEASURED"]
+    nothing_measured = sum(poppy["verdict_tally"][v] for v in NO_POTENCY)
     survivors = poppy["filter"]["survivors"]
     never_looked = states["no ChEMBL record"] + states["in ChEMBL, nothing measured"]
     morphine, codeine = _by_name(poppy, "morphine"), _by_name(poppy, "codeine")
@@ -241,7 +244,7 @@ def test_the_readme_does_not_say_the_never_tested_thing_about_all_161(poppy):
     """
     text = README.read_text("utf-8")
     states = _nothing_measured_states(poppy)
-    total = poppy["verdict_tally"]["NOTHING MEASURED"]
+    total = sum(poppy["verdict_tally"][v] for v in NO_POTENCY)
     never_looked = states["no ChEMBL record"] + states["in ChEMBL, nothing measured"]
     looked_at = total - never_looked
     assert looked_at > 0, "no row contradicts the claim, so this test checks nothing"
@@ -263,7 +266,8 @@ def test_the_readme_does_not_say_the_never_tested_thing_about_all_161(poppy):
     # And the gloss the README prints beside the verdict is the one present.py prints,
     # so the two cannot be reworded apart.
     from server import present
-    assert f"`NOTHING MEASURED` — {present.VERDICTS['NOTHING MEASURED']}" in text
+    for name in NO_POTENCY:
+        assert f"`{name}` — {present.VERDICTS[name]}" in text
 
 
 # ------------------------------------- the README's claims about the repository

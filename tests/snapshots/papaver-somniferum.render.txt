@@ -1,5 +1,5 @@
 QUERY  'Papaver somniferum'
-       read from a committed result file; no API calls were made   (result built on 2026-12-06; that is when this file was written, not when each database answered)
+       read from a committed result file; no API calls were made   (result built on 2026-12-07; that is when this file was written, not when each database answered)
 
 STEP 1  GBIF     is this an accepted plant name?
         Papaver somniferum L.  status=ACCEPTED  rank=SPECIES  match=EXACT (confidence 99)  family=Papaveraceae
@@ -827,7 +827,7 @@ VERDICTS  top 20 rows
           drug-like shape: QED 0.93, 0 Lipinski violations
      caveat: worth investigating. Not a claim that it works.
 
-  across all 259 survivors: 161 NOTHING MEASURED; 32 MEASURED, NOT ACTIVE; 25 MEASURED ACTIVITY, NOT A DRUG; 13 PROBABLY AN ASSAY ARTIFACT; 13 SKELETON HAS MEASURED ACTIVITY; 10 APPROVED DRUG; 5 PRECURSOR TO A KNOWN DRUG
+  across all 259 survivors: 105 NO POTENCY MEASURED, DRUG-LIKE; 56 NO POTENCY MEASURED, NOT DRUG-LIKE; 32 MEASURED, NOT ACTIVE; 25 MEASURED ACTIVITY, NOT A DRUG; 13 PROBABLY AN ASSAY ARTIFACT; 13 SKELETON HAS MEASURED ACTIVITY; 10 APPROVED DRUG; 5 PRECURSOR TO A KNOWN DRUG
 
 WHERE THE NAMED COMPOUNDS LANDED
 
