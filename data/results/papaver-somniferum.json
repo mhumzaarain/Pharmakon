@@ -2539,6 +2539,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037",
       "uniprot": [
        "P35372"
       ],
@@ -2555,7 +2557,9 @@
       "type": "EC50",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -2680,6 +2684,8 @@
       "target": "Sterol O-acyltransferase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2782",
+      "assay_chembl_id": "CHEMBL4627928",
+      "document_chembl_id": "CHEMBL4627275",
       "uniprot": [
        "P35610"
       ],
@@ -2696,7 +2702,9 @@
       "type": "IC50",
       "target": "Sterol O-acyltransferase 1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2782"
+      "target_chembl_id": "CHEMBL2782",
+      "assay_chembl_id": "CHEMBL4627928",
+      "document_chembl_id": "CHEMBL4627275"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -2915,6 +2923,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -2926,6 +2936,8 @@
       "target": "D(3) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL234",
+      "assay_chembl_id": "CHEMBL3131490",
+      "document_chembl_id": "CHEMBL3124851",
       "uniprot": [
        "P35462"
       ],
@@ -2937,6 +2949,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614456",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -2948,6 +2962,8 @@
       "target": "D(2) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL217",
+      "assay_chembl_id": "CHEMBL3131489",
+      "document_chembl_id": "CHEMBL3124851",
       "uniprot": [
        "P14416"
       ],
@@ -2959,6 +2975,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -2970,6 +2988,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614361",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -2981,6 +3001,8 @@
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1614027",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P11712"
       ],
@@ -2992,6 +3014,8 @@
       "target": "4'-phosphopantetheinyl transferase ffp",
       "organism": "Bacillus subtilis",
       "target_chembl_id": "CHEMBL1293248",
+      "assay_chembl_id": "CHEMBL1614174",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9F4F7"
       ],
@@ -3008,7 +3032,9 @@
       "type": "Ki",
       "target": "D(3) dopamine receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL234"
+      "target_chembl_id": "CHEMBL234",
+      "assay_chembl_id": "CHEMBL3131490",
+      "document_chembl_id": "CHEMBL3124851"
      },
      "best_screening_pchembl": 6.6,
      "species": {
@@ -3606,6 +3632,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -3617,6 +3645,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -3718,6 +3748,8 @@
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL3635480",
+      "document_chembl_id": "CHEMBL3632590",
       "uniprot": [
        "P10635"
       ],
@@ -3734,7 +3766,9 @@
       "type": "Ki",
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL289"
+      "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL3635480",
+      "document_chembl_id": "CHEMBL3632590"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -3821,6 +3855,8 @@
       "target": "Cytochrome P450 2C19",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3622",
+      "assay_chembl_id": "CHEMBL4010589",
+      "document_chembl_id": "CHEMBL4007467",
       "uniprot": [
        "P33261"
       ],
@@ -3832,6 +3868,8 @@
       "target": "Cytochrome P450 2C8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3721",
+      "assay_chembl_id": "CHEMBL4010613",
+      "document_chembl_id": "CHEMBL4007467",
       "uniprot": [
        "P10632"
       ],
@@ -3843,6 +3881,8 @@
       "target": "Cytochrome P450 2B6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4729",
+      "assay_chembl_id": "CHEMBL4010612",
+      "document_chembl_id": "CHEMBL4007467",
       "uniprot": [
        "P20813"
       ],
@@ -3854,6 +3894,8 @@
       "target": "Cytochrome P450 1A2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3356",
+      "assay_chembl_id": "CHEMBL4010492",
+      "document_chembl_id": "CHEMBL4007467",
       "uniprot": [
        "P05177"
       ],
@@ -3865,6 +3907,8 @@
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL4010582",
+      "document_chembl_id": "CHEMBL4007467",
       "uniprot": [
        "P11712"
       ],
@@ -3876,6 +3920,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL4010547",
+      "document_chembl_id": "CHEMBL4007467",
       "uniprot": [
        "P08684"
       ],
@@ -3892,7 +3938,9 @@
       "type": "IC50",
       "target": "Cytochrome P450 2C19",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3622"
+      "target_chembl_id": "CHEMBL3622",
+      "assay_chembl_id": "CHEMBL4010589",
+      "document_chembl_id": "CHEMBL4007467"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -3984,6 +4032,8 @@
       "target": "Nuclear factor NF-kappa-B p105 subunit",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3251",
+      "assay_chembl_id": "CHEMBL1613823",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P19838"
       ],
@@ -3995,6 +4045,8 @@
       "target": "Muscarinic acetylcholine receptor M1",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL276",
+      "assay_chembl_id": "CHEMBL1613991",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08482"
       ],
@@ -4006,6 +4058,8 @@
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1614110",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10635"
       ],
@@ -4022,7 +4076,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL289"
+      "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1741321",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 8.0,
      "species": {
@@ -4107,6 +4163,8 @@
       "target": "Beta-2 adrenergic receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL3754",
+      "assay_chembl_id": "CHEMBL4180551",
+      "document_chembl_id": "CHEMBL4177625",
       "uniprot": [
        "P10608"
       ],
@@ -4123,7 +4181,9 @@
       "type": "EC50",
       "target": "Beta-2 adrenergic receptor",
       "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL3754"
+      "target_chembl_id": "CHEMBL3754",
+      "assay_chembl_id": "CHEMBL4180551",
+      "document_chembl_id": "CHEMBL4177625"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -4253,6 +4313,8 @@
       "target": "D(1A) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2056",
+      "assay_chembl_id": "CHEMBL2343280",
+      "document_chembl_id": "CHEMBL2331343",
       "uniprot": [
        "P21728"
       ],
@@ -4264,6 +4326,8 @@
       "target": "D(2) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL217",
+      "assay_chembl_id": "CHEMBL2343279",
+      "document_chembl_id": "CHEMBL2331343",
       "uniprot": [
        "P14416"
       ],
@@ -4275,6 +4339,8 @@
       "target": "Lethal(3)malignant brain tumor-like protein 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1287622",
+      "assay_chembl_id": "CHEMBL1614280",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9Y468"
       ],
@@ -4286,6 +4352,8 @@
       "target": "Apoptotic protease-activating factor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1795093",
+      "assay_chembl_id": "CHEMBL1794383",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O14727"
       ],
@@ -4297,6 +4365,8 @@
       "target": "Cholinesterase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1914",
+      "assay_chembl_id": "CHEMBL5390768",
+      "document_chembl_id": "CHEMBL5390208",
       "uniprot": [
        "P06276"
       ],
@@ -4313,7 +4383,9 @@
       "type": "Ki",
       "target": "D(1A) dopamine receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2056"
+      "target_chembl_id": "CHEMBL2056",
+      "assay_chembl_id": "CHEMBL2343280",
+      "document_chembl_id": "CHEMBL2331343"
      },
      "best_screening_pchembl": 4.8,
      "species": {
@@ -4403,6 +4475,8 @@
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1614027",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P11712"
       ],
@@ -4414,6 +4488,8 @@
       "target": "Cytochrome P450 2C19",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3622",
+      "assay_chembl_id": "CHEMBL1613777",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P33261"
       ],
@@ -4425,6 +4501,8 @@
       "target": "Growth hormone secretagogue receptor type 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4616",
+      "assay_chembl_id": "CHEMBL5291803",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q92847"
       ],
@@ -4436,6 +4514,8 @@
       "target": "Type-1 angiotensin II receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL227",
+      "assay_chembl_id": "CHEMBL5291744",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P30556"
       ],
@@ -4447,6 +4527,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1614108",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -4458,6 +4540,8 @@
       "target": "Solute carrier family 22 member 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1743122",
+      "assay_chembl_id": "CHEMBL2320303",
+      "document_chembl_id": "CHEMBL2311273",
       "uniprot": [
        "O15244"
       ],
@@ -4469,6 +4553,8 @@
       "target": "Prostaglandin G/H synthase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL230",
+      "assay_chembl_id": "CHEMBL5291870",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P35354"
       ],
@@ -4480,6 +4566,8 @@
       "target": "Beta-1 adrenergic receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL213",
+      "assay_chembl_id": "CHEMBL5291740",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P08588"
       ],
@@ -4491,6 +4579,8 @@
       "target": "5-hydroxytryptamine receptor 2A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL224",
+      "assay_chembl_id": "CHEMBL5291818",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P28223"
       ],
@@ -4502,6 +4592,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -4518,7 +4610,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3397"
+      "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1741325",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 6.9,
      "species": {
@@ -4616,6 +4710,8 @@
       "target": "D(1A) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2056",
+      "assay_chembl_id": "CHEMBL3999638",
+      "document_chembl_id": "CHEMBL3997822",
       "uniprot": [
        "P21728"
       ],
@@ -4627,6 +4723,8 @@
       "target": "D(1B) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1850",
+      "assay_chembl_id": "CHEMBL3999642",
+      "document_chembl_id": "CHEMBL3997822",
       "uniprot": [
        "P21918"
       ],
@@ -4638,6 +4736,8 @@
       "target": "D(2) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL217",
+      "assay_chembl_id": "CHEMBL3999639",
+      "document_chembl_id": "CHEMBL3997822",
       "uniprot": [
        "P14416"
       ],
@@ -4649,6 +4749,8 @@
       "target": "D(3) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL234",
+      "assay_chembl_id": "CHEMBL3999640",
+      "document_chembl_id": "CHEMBL3997822",
       "uniprot": [
        "P35462"
       ],
@@ -4660,6 +4762,8 @@
       "target": "D(4) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL219",
+      "assay_chembl_id": "CHEMBL3999641",
+      "document_chembl_id": "CHEMBL3997822",
       "uniprot": [
        "P21917"
       ],
@@ -4671,6 +4775,8 @@
       "target": "Alpha-1A adrenergic receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL229",
+      "assay_chembl_id": "CHEMBL3859687",
+      "document_chembl_id": "CHEMBL3856276",
       "uniprot": [
        "P35348"
       ],
@@ -4687,7 +4793,9 @@
       "type": "Ki",
       "target": "D(1A) dopamine receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2056"
+      "target_chembl_id": "CHEMBL2056",
+      "assay_chembl_id": "CHEMBL3999638",
+      "document_chembl_id": "CHEMBL3997822"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -4886,6 +4994,8 @@
       "target": "Sodium-dependent dopamine transporter",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL338",
+      "assay_chembl_id": "CHEMBL952559",
+      "document_chembl_id": "CHEMBL1150076",
       "uniprot": [
        "P23977"
       ],
@@ -4902,7 +5012,9 @@
       "type": "IC50",
       "target": "Sodium-dependent dopamine transporter",
       "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL338"
+      "target_chembl_id": "CHEMBL338",
+      "assay_chembl_id": "CHEMBL952559",
+      "document_chembl_id": "CHEMBL1150076"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -5324,6 +5436,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL2050632",
+      "document_chembl_id": "CHEMBL2046406",
       "uniprot": [
        "P35372"
       ],
@@ -5335,6 +5449,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL2050633",
+      "document_chembl_id": "CHEMBL2046406",
       "uniprot": [
        "P41145"
       ],
@@ -5346,6 +5462,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -5357,6 +5475,8 @@
       "target": "3',5'-cyclic-AMP phosphodiesterase 4D",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL288",
+      "assay_chembl_id": "CHEMBL5291858",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q08499"
       ],
@@ -5368,6 +5488,8 @@
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665199",
+      "document_chembl_id": "CHEMBL5661985",
       "uniprot": [
        "Q96LB1"
       ],
@@ -5379,6 +5501,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL5291852",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P41143"
       ],
@@ -5390,6 +5514,8 @@
       "target": "4'-phosphopantetheinyl transferase ffp",
       "organism": "Bacillus subtilis",
       "target_chembl_id": "CHEMBL1293248",
+      "assay_chembl_id": "CHEMBL1614174",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9F4F7"
       ],
@@ -5406,7 +5532,9 @@
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL2050632",
+      "document_chembl_id": "CHEMBL2046406"
      },
      "best_screening_pchembl": 5.05,
      "species": {
@@ -5495,6 +5623,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL753178",
+      "document_chembl_id": "CHEMBL1145019",
       "uniprot": [
        "P35372"
       ],
@@ -5506,6 +5636,8 @@
       "target": "Beta-1 adrenergic receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL213",
+      "assay_chembl_id": "CHEMBL5291740",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P08588"
       ],
@@ -5517,6 +5649,8 @@
       "target": "cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL241",
+      "assay_chembl_id": "CHEMBL5291898",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q14432"
       ],
@@ -5528,6 +5662,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL5291853",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P41145"
       ],
@@ -5539,6 +5675,8 @@
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985",
       "uniprot": [
        "Q96LB1"
       ],
@@ -5550,6 +5688,8 @@
       "target": "3',5'-cyclic-AMP phosphodiesterase 4D",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL288",
+      "assay_chembl_id": "CHEMBL5291858",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q08499"
       ],
@@ -5561,6 +5701,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL922697",
+      "document_chembl_id": "CHEMBL1144851",
       "uniprot": [
        "P41143"
       ],
@@ -5577,7 +5719,9 @@
       "type": "IC50",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL753178",
+      "document_chembl_id": "CHEMBL1145019"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -5670,6 +5814,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL913687",
+      "document_chembl_id": "CHEMBL1141402",
       "uniprot": [
        "P35372"
       ],
@@ -5681,6 +5827,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL1776828",
+      "document_chembl_id": "CHEMBL1772956",
       "uniprot": [
        "P41145"
       ],
@@ -5692,6 +5840,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL755829",
+      "document_chembl_id": "CHEMBL1123470",
       "uniprot": [
        "P33535"
       ],
@@ -5703,6 +5853,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
+      "assay_chembl_id": "CHEMBL758225",
+      "document_chembl_id": "CHEMBL1134568",
       "uniprot": [
        "P97266"
       ],
@@ -5714,6 +5866,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL3614",
+      "assay_chembl_id": "CHEMBL753910",
+      "document_chembl_id": "CHEMBL1123470",
       "uniprot": [
        "P34975"
       ],
@@ -5725,6 +5879,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL269",
+      "assay_chembl_id": "CHEMBL4190751",
+      "document_chembl_id": "CHEMBL4190182",
       "uniprot": [
        "P33533"
       ],
@@ -5736,6 +5892,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL3790687",
+      "document_chembl_id": "CHEMBL3785048",
       "uniprot": [
        "P41144"
       ],
@@ -5747,6 +5905,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Bos taurus",
       "target_chembl_id": "CHEMBL3041",
+      "assay_chembl_id": "CHEMBL753769",
+      "document_chembl_id": "CHEMBL1124886",
       "uniprot": [
        "P79350"
       ],
@@ -5758,6 +5918,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL2858",
+      "assay_chembl_id": "CHEMBL929826",
+      "document_chembl_id": "CHEMBL1143143",
       "uniprot": [
        "P42866"
       ],
@@ -5769,6 +5931,8 @@
       "target": "C-C chemokine receptor type 5",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL3676",
+      "assay_chembl_id": "CHEMBL946649",
+      "document_chembl_id": "CHEMBL1156450",
       "uniprot": [
        "P51682"
       ],
@@ -5785,7 +5949,9 @@
       "type": "Kd",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL913687",
+      "document_chembl_id": "CHEMBL1141402"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -6012,6 +6178,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -6023,6 +6191,8 @@
       "target": "cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4409",
+      "assay_chembl_id": "CHEMBL1646316",
+      "document_chembl_id": "CHEMBL1641409",
       "uniprot": [
        "Q9Y233"
       ],
@@ -6034,6 +6204,8 @@
       "target": "cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL6140",
+      "assay_chembl_id": "CHEMBL1827314",
+      "document_chembl_id": "CHEMBL1821671",
       "uniprot": [
        "Q9QYJ6"
       ],
@@ -6045,6 +6217,8 @@
       "target": "Muscarinic acetylcholine receptor M1",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL276",
+      "assay_chembl_id": "CHEMBL1613997",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08482"
       ],
@@ -6056,6 +6230,8 @@
       "target": "cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL241",
+      "assay_chembl_id": "CHEMBL909386",
+      "document_chembl_id": "CHEMBL1139227",
       "uniprot": [
        "Q14432"
       ],
@@ -6067,6 +6243,8 @@
       "target": "cGMP-inhibited 3',5'-cyclic phosphodiesterase 3B",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL290",
+      "assay_chembl_id": "CHEMBL909388",
+      "document_chembl_id": "CHEMBL1139227",
       "uniprot": [
        "Q13370"
       ],
@@ -6078,6 +6256,8 @@
       "target": "CREB-binding protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5747",
+      "assay_chembl_id": "CHEMBL1614040",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q92793"
       ],
@@ -6089,6 +6269,8 @@
       "target": "Phosphodiesterase 3A",
       "organism": "Sus scrofa",
       "target_chembl_id": "CHEMBL3061",
+      "assay_chembl_id": "CHEMBL768898",
+      "document_chembl_id": "CHEMBL1126916",
       "uniprot": [
        "Q9XSW7"
       ],
@@ -6100,6 +6282,8 @@
       "target": "Cytochrome P450 2C19",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3622",
+      "assay_chembl_id": "CHEMBL1909134",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P33261"
       ],
@@ -6111,6 +6295,8 @@
       "target": "3',5'-cyclic-AMP phosphodiesterase 4D",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL288",
+      "assay_chembl_id": "CHEMBL5291858",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q08499"
       ],
@@ -6127,7 +6313,9 @@
       "type": "IC50",
       "target": "cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL4409"
+      "target_chembl_id": "CHEMBL4409",
+      "assay_chembl_id": "CHEMBL1646316",
+      "document_chembl_id": "CHEMBL1641409"
      },
      "best_screening_pchembl": 8.55,
      "species": {
@@ -6415,6 +6603,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037",
       "uniprot": [
        "P35372"
       ],
@@ -6431,7 +6621,9 @@
       "type": "EC50",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -6561,6 +6753,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -6790,6 +6984,8 @@
       "target": "5-hydroxytryptamine receptor 7",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3155",
+      "assay_chembl_id": "CHEMBL3584688",
+      "document_chembl_id": "CHEMBL3580564",
       "uniprot": [
        "P34969"
       ],
@@ -6801,6 +6997,8 @@
       "target": "5-hydroxytryptamine receptor 2B",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1833",
+      "assay_chembl_id": "CHEMBL5142992",
+      "document_chembl_id": "CHEMBL5137112",
       "uniprot": [
        "P41595"
       ],
@@ -6812,6 +7010,8 @@
       "target": "5-hydroxytryptamine receptor 1A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL214",
+      "assay_chembl_id": "CHEMBL3584692",
+      "document_chembl_id": "CHEMBL3580564",
       "uniprot": [
        "P08908"
       ],
@@ -6823,6 +7023,8 @@
       "target": "5-hydroxytryptamine receptor 2C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL225",
+      "assay_chembl_id": "CHEMBL5142993",
+      "document_chembl_id": "CHEMBL5137112",
       "uniprot": [
        "P28335"
       ],
@@ -6834,6 +7036,8 @@
       "target": "5-hydroxytryptamine receptor 2A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL224",
+      "assay_chembl_id": "CHEMBL3584693",
+      "document_chembl_id": "CHEMBL3580564",
       "uniprot": [
        "P28223"
       ],
@@ -6845,6 +7049,8 @@
       "target": "D(2) dopamine receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL339",
+      "assay_chembl_id": "CHEMBL944161",
+      "document_chembl_id": "CHEMBL1141452",
       "uniprot": [
        "P61169"
       ],
@@ -6856,6 +7062,8 @@
       "target": "D(1A) dopamine receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL265",
+      "assay_chembl_id": "CHEMBL944160",
+      "document_chembl_id": "CHEMBL1141452",
       "uniprot": [
        "P18901"
       ],
@@ -6867,6 +7075,8 @@
       "target": "D(2) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL217",
+      "assay_chembl_id": "CHEMBL5527136",
+      "document_chembl_id": "CHEMBL5523761",
       "uniprot": [
        "P14416"
       ],
@@ -6878,6 +7088,8 @@
       "target": "D(1A) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2056",
+      "assay_chembl_id": "CHEMBL5527135",
+      "document_chembl_id": "CHEMBL5523761",
       "uniprot": [
        "P21728"
       ],
@@ -6889,6 +7101,8 @@
       "target": "Protein tyrosine phosphatase receptor type C-associated protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4806",
+      "assay_chembl_id": "CHEMBL812682",
+      "document_chembl_id": "CHEMBL1128767",
       "uniprot": [
        "Q14761"
       ],
@@ -6905,7 +7119,9 @@
       "type": "Ki",
       "target": "5-hydroxytryptamine receptor 7",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3155"
+      "target_chembl_id": "CHEMBL3155",
+      "assay_chembl_id": "CHEMBL3584688",
+      "document_chembl_id": "CHEMBL3580564"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -7310,6 +7526,8 @@
       "target": "Transcriptional activator Myb",
       "organism": "Gallus gallus",
       "target_chembl_id": "CHEMBL2380186",
+      "assay_chembl_id": "CHEMBL2383288",
+      "document_chembl_id": "CHEMBL2380234",
       "uniprot": [
        "P01103"
       ],
@@ -7326,7 +7544,9 @@
       "type": "IC50",
       "target": "Transcriptional activator Myb",
       "organism": "Gallus gallus",
-      "target_chembl_id": "CHEMBL2380186"
+      "target_chembl_id": "CHEMBL2380186",
+      "assay_chembl_id": "CHEMBL2383288",
+      "document_chembl_id": "CHEMBL2380234"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -7986,6 +8206,8 @@
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1614110",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10635"
       ],
@@ -7997,6 +8219,8 @@
       "target": "Cytochrome P450 2C19",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3622",
+      "assay_chembl_id": "CHEMBL1613777",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P33261"
       ],
@@ -8008,6 +8232,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -8105,6 +8331,8 @@
       "target": "Solute carrier family 22 member 20",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL5269",
+      "assay_chembl_id": "CHEMBL1008236",
+      "document_chembl_id": "CHEMBL1156472",
       "uniprot": [
        "Q80UJ1"
       ],
@@ -8116,6 +8344,8 @@
       "target": "Solute carrier family 22 member 6",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL5653",
+      "assay_chembl_id": "CHEMBL1008237",
+      "document_chembl_id": "CHEMBL1156472",
       "uniprot": [
        "Q8VC69"
       ],
@@ -8127,6 +8357,8 @@
       "target": "Aldo-keto reductase family 1 member B1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1900",
+      "assay_chembl_id": "CHEMBL924228",
+      "document_chembl_id": "CHEMBL1140501",
       "uniprot": [
        "P15121"
       ],
@@ -8143,7 +8375,9 @@
       "type": "Ki",
       "target": "Solute carrier family 22 member 20",
       "organism": "Mus musculus",
-      "target_chembl_id": "CHEMBL5269"
+      "target_chembl_id": "CHEMBL5269",
+      "assay_chembl_id": "CHEMBL1008236",
+      "document_chembl_id": "CHEMBL1156472"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -8395,6 +8629,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037",
       "uniprot": [
        "P35372"
       ],
@@ -8411,7 +8647,9 @@
       "type": "EC50",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -8499,6 +8737,8 @@
       "target": "D(1A) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2056",
+      "assay_chembl_id": "CHEMBL2343280",
+      "document_chembl_id": "CHEMBL2331343",
       "uniprot": [
        "P21728"
       ],
@@ -8510,6 +8750,8 @@
       "target": "D(1B) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1850",
+      "assay_chembl_id": "CHEMBL3999647",
+      "document_chembl_id": "CHEMBL3997822",
       "uniprot": [
        "P21918"
       ],
@@ -8521,6 +8763,8 @@
       "target": "D(3) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL234",
+      "assay_chembl_id": "CHEMBL3999645",
+      "document_chembl_id": "CHEMBL3997822",
       "uniprot": [
        "P35462"
       ],
@@ -8532,6 +8776,8 @@
       "target": "D(2) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL217",
+      "assay_chembl_id": "CHEMBL3999644",
+      "document_chembl_id": "CHEMBL3997822",
       "uniprot": [
        "P14416"
       ],
@@ -8543,6 +8789,8 @@
       "target": "D(4) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL219",
+      "assay_chembl_id": "CHEMBL3999646",
+      "document_chembl_id": "CHEMBL3997822",
       "uniprot": [
        "P21917"
       ],
@@ -8559,7 +8807,9 @@
       "type": "Ki",
       "target": "D(1A) dopamine receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2056"
+      "target_chembl_id": "CHEMBL2056",
+      "assay_chembl_id": "CHEMBL2343280",
+      "document_chembl_id": "CHEMBL2331343"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -8813,6 +9063,8 @@
       "target": "Ferritin light chain",
       "organism": "Equus caballus",
       "target_chembl_id": "CHEMBL1293254",
+      "assay_chembl_id": "CHEMBL1614249",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02791"
       ],
@@ -9062,6 +9314,8 @@
       "target": "S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase",
       "organism": "Glycine max",
       "target_chembl_id": "CHEMBL1075087",
+      "assay_chembl_id": "CHEMBL898844",
+      "document_chembl_id": "CHEMBL1137496",
       "uniprot": [
        "Q43445"
       ],
@@ -9078,7 +9332,9 @@
       "type": "Ki",
       "target": "S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase",
       "organism": "Glycine max",
-      "target_chembl_id": "CHEMBL1075087"
+      "target_chembl_id": "CHEMBL1075087",
+      "assay_chembl_id": "CHEMBL898844",
+      "document_chembl_id": "CHEMBL1137496"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -9438,6 +9694,8 @@
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985",
       "uniprot": [
        "Q96LB1"
       ],
@@ -9454,7 +9712,9 @@
       "type": "EC50",
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL5849"
+      "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -9546,6 +9806,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL3888319",
+      "document_chembl_id": "CHEMBL3886656",
       "uniprot": [
        "P41145"
       ],
@@ -9557,6 +9819,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL3293115",
+      "document_chembl_id": "CHEMBL3286325",
       "uniprot": [
        "P35372"
       ],
@@ -9568,6 +9832,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL3269119",
+      "document_chembl_id": "CHEMBL3259633",
       "uniprot": [
        "P33535"
       ],
@@ -9579,6 +9845,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL4685300",
+      "document_chembl_id": "CHEMBL4680200",
       "uniprot": [
        "P41144"
       ],
@@ -9590,6 +9858,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
+      "assay_chembl_id": "CHEMBL2340178",
+      "document_chembl_id": "CHEMBL2331145",
       "uniprot": [
        "P97266"
       ],
@@ -9601,6 +9871,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL269",
+      "assay_chembl_id": "CHEMBL3269121",
+      "document_chembl_id": "CHEMBL3259633",
       "uniprot": [
        "P33533"
       ],
@@ -9612,6 +9884,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL5511977",
+      "document_chembl_id": "CHEMBL5506067",
       "uniprot": [
        "P41143"
       ],
@@ -9623,6 +9897,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL2858",
+      "assay_chembl_id": "CHEMBL3405076",
+      "document_chembl_id": "CHEMBL3400112",
       "uniprot": [
        "P42866"
       ],
@@ -9634,6 +9910,8 @@
       "target": "Nociceptin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2014",
+      "assay_chembl_id": "CHEMBL5511981",
+      "document_chembl_id": "CHEMBL5506067",
       "uniprot": [
        "P41146"
       ],
@@ -9645,6 +9923,8 @@
       "target": "Voltage-gated inwardly rectifying potassium channel KCNH2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL240",
+      "assay_chembl_id": "CHEMBL829152",
+      "document_chembl_id": "CHEMBL1139598",
       "uniprot": [
        "Q12809"
       ],
@@ -9661,7 +9941,9 @@
       "type": "Ki",
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL237"
+      "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL3888319",
+      "document_chembl_id": "CHEMBL3886656"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -9802,6 +10084,8 @@
       "target": "5-hydroxytryptamine receptor 7",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3155",
+      "assay_chembl_id": "CHEMBL3584688",
+      "document_chembl_id": "CHEMBL3580564",
       "uniprot": [
        "P34969"
       ],
@@ -9813,6 +10097,8 @@
       "target": "5-hydroxytryptamine receptor 2B",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1833",
+      "assay_chembl_id": "CHEMBL5142992",
+      "document_chembl_id": "CHEMBL5137112",
       "uniprot": [
        "P41595"
       ],
@@ -9824,6 +10110,8 @@
       "target": "5-hydroxytryptamine receptor 1A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL214",
+      "assay_chembl_id": "CHEMBL3584692",
+      "document_chembl_id": "CHEMBL3580564",
       "uniprot": [
        "P08908"
       ],
@@ -9835,6 +10123,8 @@
       "target": "Fructose-bisphosphate aldolase",
       "organism": "Giardia intestinalis",
       "target_chembl_id": "CHEMBL1293234",
+      "assay_chembl_id": "CHEMBL1614275",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "A8B2U2"
       ],
@@ -9846,6 +10136,8 @@
       "target": "5-hydroxytryptamine receptor 2C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL225",
+      "assay_chembl_id": "CHEMBL5142993",
+      "document_chembl_id": "CHEMBL5137112",
       "uniprot": [
        "P28335"
       ],
@@ -9857,6 +10149,8 @@
       "target": "Replicative DNA helicase DnaB",
       "organism": "Mycobacterium tuberculosis",
       "target_chembl_id": "CHEMBL1741192",
+      "assay_chembl_id": "CHEMBL1794324",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P9WMR3"
       ],
@@ -9868,6 +10162,8 @@
       "target": "Protein RecA",
       "organism": "Mycobacterium tuberculosis",
       "target_chembl_id": "CHEMBL1741171",
+      "assay_chembl_id": "CHEMBL1794426",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P9WHJ3"
       ],
@@ -9879,6 +10175,8 @@
       "target": "Caspase-3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2334",
+      "assay_chembl_id": "CHEMBL1738414",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P42574"
       ],
@@ -9890,6 +10188,8 @@
       "target": "5-hydroxytryptamine receptor 2A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL224",
+      "assay_chembl_id": "CHEMBL3584693",
+      "document_chembl_id": "CHEMBL3580564",
       "uniprot": [
        "P28223"
       ],
@@ -9901,6 +10201,8 @@
       "target": "Sentrin-specific protease 6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1741215",
+      "assay_chembl_id": "CHEMBL1738502",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9GZR1"
       ],
@@ -9917,7 +10219,9 @@
       "type": "Ki",
       "target": "5-hydroxytryptamine receptor 7",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3155"
+      "target_chembl_id": "CHEMBL3155",
+      "assay_chembl_id": "CHEMBL3584688",
+      "document_chembl_id": "CHEMBL3580564"
      },
      "best_screening_pchembl": 6.75,
      "species": {
@@ -10247,6 +10551,8 @@
       "target": "Bile salt export pump",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL6020",
+      "assay_chembl_id": "CHEMBL4017550",
+      "document_chembl_id": "CHEMBL4017441",
       "uniprot": [
        "O95342"
       ],
@@ -10263,7 +10569,9 @@
       "type": "IC50",
       "target": "Bile salt export pump",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL6020"
+      "target_chembl_id": "CHEMBL6020",
+      "assay_chembl_id": "CHEMBL4017550",
+      "document_chembl_id": "CHEMBL4017441"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -10411,6 +10719,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL1799274",
+      "document_chembl_id": "CHEMBL1795226",
       "uniprot": [
        "P35372"
       ],
@@ -10422,6 +10732,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL1832554",
+      "document_chembl_id": "CHEMBL1828600",
       "uniprot": [
        "P33535"
       ],
@@ -10433,6 +10745,8 @@
       "target": "Prostaglandin G/H synthase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL221",
+      "assay_chembl_id": "CHEMBL5291869",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P23219"
       ],
@@ -10444,6 +10758,8 @@
       "target": "Muscarinic acetylcholine receptor M2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL211",
+      "assay_chembl_id": "CHEMBL5291766",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P08172"
       ],
@@ -10455,6 +10771,8 @@
       "target": "Acetylcholinesterase",
       "organism": "Electrophorus electricus",
       "target_chembl_id": "CHEMBL4078",
+      "assay_chembl_id": "CHEMBL1251789",
+      "document_chembl_id": "CHEMBL1250431",
       "uniprot": [
        "O42275"
       ],
@@ -10466,6 +10784,8 @@
       "target": "Voltage-gated inwardly rectifying potassium channel KCNH2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL240",
+      "assay_chembl_id": "CHEMBL5291828",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q12809"
       ],
@@ -10477,6 +10797,8 @@
       "target": "Acetylcholinesterase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL220",
+      "assay_chembl_id": "CHEMBL5291723",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P22303"
       ],
@@ -10488,6 +10810,8 @@
       "target": "D(3) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL234",
+      "assay_chembl_id": "CHEMBL5291782",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P35462"
       ],
@@ -10499,6 +10823,8 @@
       "target": "5-hydroxytryptamine receptor 1A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL214",
+      "assay_chembl_id": "CHEMBL5291815",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P08908"
       ],
@@ -10515,7 +10841,9 @@
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL1799274",
+      "document_chembl_id": "CHEMBL1795226"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -10691,6 +11019,8 @@
       "target": "NADPH oxidase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1287627",
+      "assay_chembl_id": "CHEMBL5367005",
+      "document_chembl_id": "CHEMBL5365450",
       "uniprot": [
        "P04839"
       ],
@@ -10707,7 +11037,9 @@
       "type": "IC50",
       "target": "NADPH oxidase 2",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1287627"
+      "target_chembl_id": "CHEMBL1287627",
+      "assay_chembl_id": "CHEMBL5367005",
+      "document_chembl_id": "CHEMBL5365450"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -10881,6 +11213,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL922696",
+      "document_chembl_id": "CHEMBL1144851",
       "uniprot": [
        "P35372"
       ],
@@ -10892,6 +11226,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL922697",
+      "document_chembl_id": "CHEMBL1144851",
       "uniprot": [
        "P41143"
       ],
@@ -10903,6 +11239,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL922698",
+      "document_chembl_id": "CHEMBL1144851",
       "uniprot": [
        "P41145"
       ],
@@ -10919,7 +11257,9 @@
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL922696",
+      "document_chembl_id": "CHEMBL1144851"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -11006,6 +11346,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL2858",
+      "assay_chembl_id": "CHEMBL756586",
+      "document_chembl_id": "CHEMBL1122397",
       "uniprot": [
        "P42866"
       ],
@@ -11017,6 +11359,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
+      "assay_chembl_id": "CHEMBL757512",
+      "document_chembl_id": "CHEMBL1122397",
       "uniprot": [
        "P97266"
       ],
@@ -11028,6 +11372,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL754272",
+      "document_chembl_id": "CHEMBL1122397",
       "uniprot": [
        "P41145"
       ],
@@ -11044,7 +11390,9 @@
       "type": "IC50",
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
-      "target_chembl_id": "CHEMBL2858"
+      "target_chembl_id": "CHEMBL2858",
+      "assay_chembl_id": "CHEMBL756586",
+      "document_chembl_id": "CHEMBL1122397"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -11305,6 +11653,8 @@
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1614027",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P11712"
       ],
@@ -11316,6 +11666,8 @@
       "target": "Cytochrome P450 2C19",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3622",
+      "assay_chembl_id": "CHEMBL1613777",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P33261"
       ],
@@ -11327,6 +11679,8 @@
       "target": "Growth hormone secretagogue receptor type 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4616",
+      "assay_chembl_id": "CHEMBL5291803",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q92847"
       ],
@@ -11338,6 +11692,8 @@
       "target": "Type-1 angiotensin II receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL227",
+      "assay_chembl_id": "CHEMBL5291744",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P30556"
       ],
@@ -11349,6 +11705,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1614108",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -11360,6 +11718,8 @@
       "target": "Solute carrier family 22 member 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1743122",
+      "assay_chembl_id": "CHEMBL2320303",
+      "document_chembl_id": "CHEMBL2311273",
       "uniprot": [
        "O15244"
       ],
@@ -11371,6 +11731,8 @@
       "target": "Prostaglandin G/H synthase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL230",
+      "assay_chembl_id": "CHEMBL5291870",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P35354"
       ],
@@ -11382,6 +11744,8 @@
       "target": "Beta-1 adrenergic receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL213",
+      "assay_chembl_id": "CHEMBL5291740",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P08588"
       ],
@@ -11393,6 +11757,8 @@
       "target": "5-hydroxytryptamine receptor 2A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL224",
+      "assay_chembl_id": "CHEMBL5291818",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P28223"
       ],
@@ -11404,6 +11770,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -11420,7 +11788,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3397"
+      "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1741325",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 6.9,
      "species": {
@@ -11665,6 +12035,8 @@
       "target": "Muscarinic acetylcholine receptor M4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1821",
+      "assay_chembl_id": "CHEMBL886704",
+      "document_chembl_id": "CHEMBL1139165",
       "uniprot": [
        "P08173"
       ],
@@ -11676,6 +12048,8 @@
       "target": "5-hydroxytryptamine receptor 7",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3155",
+      "assay_chembl_id": "CHEMBL886703",
+      "document_chembl_id": "CHEMBL1139165",
       "uniprot": [
        "P34969"
       ],
@@ -11692,7 +12066,9 @@
       "type": "Ki",
       "target": "Muscarinic acetylcholine receptor M4",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1821"
+      "target_chembl_id": "CHEMBL1821",
+      "assay_chembl_id": "CHEMBL886704",
+      "document_chembl_id": "CHEMBL1139165"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -12225,6 +12601,8 @@
       "target": "4'-phosphopantetheinyl transferase ffp",
       "organism": "Bacillus subtilis",
       "target_chembl_id": "CHEMBL1293248",
+      "assay_chembl_id": "CHEMBL1614174",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9F4F7"
       ],
@@ -12236,6 +12614,8 @@
       "target": "DNA polymerase beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2392",
+      "assay_chembl_id": "CHEMBL993810",
+      "document_chembl_id": "CHEMBL1147248",
       "uniprot": [
        "P06746"
       ],
@@ -12252,7 +12632,9 @@
       "type": "IC50",
       "target": "DNA polymerase beta",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2392"
+      "target_chembl_id": "CHEMBL2392",
+      "assay_chembl_id": "CHEMBL993810",
+      "document_chembl_id": "CHEMBL1147248"
      },
      "best_screening_pchembl": 4.5,
      "species": {
@@ -12425,6 +12807,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4153",
+      "assay_chembl_id": "CHEMBL3371720",
+      "document_chembl_id": "CHEMBL3352167",
       "uniprot": [
        "Q60492"
       ],
@@ -12436,6 +12820,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL287",
+      "assay_chembl_id": "CHEMBL839610",
+      "document_chembl_id": "CHEMBL1140325",
       "uniprot": [
        "Q99720"
       ],
@@ -12447,6 +12833,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL4723560",
+      "document_chembl_id": "CHEMBL4715859",
       "uniprot": [
        "P41145"
       ],
@@ -12458,6 +12846,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL5731814",
+      "document_chembl_id": "CHEMBL5725986",
       "uniprot": [
        "P35372"
       ],
@@ -12469,6 +12859,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL3602",
+      "assay_chembl_id": "CHEMBL809515",
+      "document_chembl_id": "CHEMBL1128387",
       "uniprot": [
        "Q9R0C9"
       ],
@@ -12480,6 +12872,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL1799575",
+      "document_chembl_id": "CHEMBL1795257",
       "uniprot": [
        "P41144"
       ],
@@ -12491,6 +12885,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
+      "assay_chembl_id": "CHEMBL1799577",
+      "document_chembl_id": "CHEMBL1795257",
       "uniprot": [
        "P97266"
       ],
@@ -12502,6 +12898,8 @@
       "target": "Zinc finger protein 664",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4105757",
+      "assay_chembl_id": "CHEMBL4009147",
+      "document_chembl_id": "CHEMBL4007424",
       "uniprot": [
        "Q60493"
       ],
@@ -12513,6 +12911,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL754207",
+      "document_chembl_id": "CHEMBL1124288",
       "uniprot": [
        "P33535"
       ],
@@ -12524,6 +12924,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL1038967",
+      "document_chembl_id": "CHEMBL1156815",
       "uniprot": [
        "P41143"
       ],
@@ -12540,7 +12942,9 @@
       "type": "Ki",
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Cavia porcellus",
-      "target_chembl_id": "CHEMBL4153"
+      "target_chembl_id": "CHEMBL4153",
+      "assay_chembl_id": "CHEMBL3371720",
+      "document_chembl_id": "CHEMBL3352167"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -12837,6 +13241,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL751061",
+      "document_chembl_id": "CHEMBL1128311",
       "uniprot": [
        "P33535"
       ],
@@ -12848,6 +13254,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL2161187",
+      "document_chembl_id": "CHEMBL2157939",
       "uniprot": [
        "P35372"
       ],
@@ -12859,6 +13267,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Bos taurus",
       "target_chembl_id": "CHEMBL3041",
+      "assay_chembl_id": "CHEMBL753773",
+      "document_chembl_id": "CHEMBL1125447",
       "uniprot": [
        "P79350"
       ],
@@ -12870,6 +13280,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
+      "assay_chembl_id": "CHEMBL751212",
+      "document_chembl_id": "CHEMBL1134717",
       "uniprot": [
        "P97266"
       ],
@@ -12881,6 +13293,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL2858",
+      "assay_chembl_id": "CHEMBL974076",
+      "document_chembl_id": "CHEMBL1149881",
       "uniprot": [
        "P42866"
       ],
@@ -12892,6 +13306,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL752593",
+      "document_chembl_id": "CHEMBL1128311",
       "uniprot": [
        "P41144"
       ],
@@ -12903,6 +13319,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL269",
+      "assay_chembl_id": "CHEMBL1785790",
+      "document_chembl_id": "CHEMBL1781976",
       "uniprot": [
        "P33533"
       ],
@@ -12914,6 +13332,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL1048559",
+      "document_chembl_id": "CHEMBL1153149",
       "uniprot": [
        "P41145"
       ],
@@ -12925,6 +13345,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL3707984",
+      "document_chembl_id": "CHEMBL3638770",
       "uniprot": [
        "P41143"
       ],
@@ -12936,6 +13358,8 @@
       "target": "Nociceptin receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL5492",
+      "assay_chembl_id": "CHEMBL853453",
+      "document_chembl_id": "CHEMBL1138973",
       "uniprot": [
        "P47748"
       ],
@@ -12952,7 +13376,9 @@
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL2161187",
+      "document_chembl_id": "CHEMBL2157939"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -13108,6 +13534,8 @@
       "target": "D(2) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL217",
+      "assay_chembl_id": "CHEMBL5527121",
+      "document_chembl_id": "CHEMBL5523761",
       "uniprot": [
        "P14416"
       ],
@@ -13119,6 +13547,8 @@
       "target": "D(1A) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2056",
+      "assay_chembl_id": "CHEMBL5527120",
+      "document_chembl_id": "CHEMBL5523761",
       "uniprot": [
        "P21728"
       ],
@@ -13130,6 +13560,8 @@
       "target": "Cholinesterase",
       "organism": "Equus caballus",
       "target_chembl_id": "CHEMBL5763",
+      "assay_chembl_id": "CHEMBL3829309",
+      "document_chembl_id": "CHEMBL3826956",
       "uniprot": [
        "P81908"
       ],
@@ -13146,7 +13578,9 @@
       "type": "IC50",
       "target": "D(2) dopamine receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL217"
+      "target_chembl_id": "CHEMBL217",
+      "assay_chembl_id": "CHEMBL5527121",
+      "document_chembl_id": "CHEMBL5523761"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -13400,6 +13834,8 @@
       "target": "S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase",
       "organism": "Glycine max",
       "target_chembl_id": "CHEMBL1075087",
+      "assay_chembl_id": "CHEMBL898844",
+      "document_chembl_id": "CHEMBL1137496",
       "uniprot": [
        "Q43445"
       ],
@@ -13416,7 +13852,9 @@
       "type": "Ki",
       "target": "S-adenosyl-L-methionine:delta24-sterol-C-methyltransferase",
       "organism": "Glycine max",
-      "target_chembl_id": "CHEMBL1075087"
+      "target_chembl_id": "CHEMBL1075087",
+      "assay_chembl_id": "CHEMBL898844",
+      "document_chembl_id": "CHEMBL1137496"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -13796,6 +14234,8 @@
       "target": "Sentrin-specific protease 6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1741215",
+      "assay_chembl_id": "CHEMBL1738502",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9GZR1"
       ],
@@ -13807,6 +14247,8 @@
       "target": "Sentrin-specific protease 7",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1741213",
+      "assay_chembl_id": "CHEMBL1738495",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9BQF6"
       ],
@@ -13818,6 +14260,8 @@
       "target": "Sentrin-specific protease 8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1741207",
+      "assay_chembl_id": "CHEMBL1738578",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q96LD8"
       ],
@@ -13829,6 +14273,8 @@
       "target": "Histone-lysine N-methyltransferase NSD2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3108645",
+      "assay_chembl_id": "CHEMBL3214944",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O96028"
       ],
@@ -13840,6 +14286,8 @@
       "target": "Caspase-3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2334",
+      "assay_chembl_id": "CHEMBL1738414",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P42574"
       ],
@@ -13851,6 +14299,8 @@
       "target": "Serine/threonine-protein phosphatase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293265",
+      "assay_chembl_id": "CHEMBL1614451",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9BPW0"
       ],
@@ -13862,6 +14312,8 @@
       "target": "Apoptotic protease-activating factor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1795093",
+      "assay_chembl_id": "CHEMBL1794383",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O14727"
       ],
@@ -13873,6 +14325,8 @@
       "target": "Lethal(3)malignant brain tumor-like protein 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1287622",
+      "assay_chembl_id": "CHEMBL1614280",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9Y468"
       ],
@@ -13884,6 +14338,8 @@
       "target": "Thioredoxin glutathione reductase",
       "organism": "Schistosoma mansoni",
       "target_chembl_id": "CHEMBL6110",
+      "assay_chembl_id": "CHEMBL1614161",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q962Y6"
       ],
@@ -13900,7 +14356,9 @@
       "type": "IC50",
       "target": "Sentrin-specific protease 6",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1741215"
+      "target_chembl_id": "CHEMBL1741215",
+      "assay_chembl_id": "CHEMBL1738502",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 4.4,
      "species": {
@@ -13988,6 +14446,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -13999,6 +14459,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -14099,6 +14561,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -14192,6 +14656,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL4723560",
+      "document_chembl_id": "CHEMBL4715859",
       "uniprot": [
        "P41145"
       ],
@@ -14203,6 +14669,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL5731814",
+      "document_chembl_id": "CHEMBL5725986",
       "uniprot": [
        "P35372"
       ],
@@ -14214,6 +14682,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4153",
+      "assay_chembl_id": "CHEMBL4396320",
+      "document_chembl_id": "CHEMBL4393719",
       "uniprot": [
        "Q60492"
       ],
@@ -14225,6 +14695,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL287",
+      "assay_chembl_id": "CHEMBL5116793",
+      "document_chembl_id": "CHEMBL5113446",
       "uniprot": [
        "Q99720"
       ],
@@ -14236,6 +14708,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL5360979",
+      "document_chembl_id": "CHEMBL5360528",
       "uniprot": [
        "P41143"
       ],
@@ -14247,6 +14721,8 @@
       "target": "Sigma intracellular receptor 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4105907",
+      "assay_chembl_id": "CHEMBL4616034",
+      "document_chembl_id": "CHEMBL4613307",
       "uniprot": [
        "Q5BJF2"
       ],
@@ -14258,6 +14734,8 @@
       "target": "Sigma intracellular receptor 2",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL4105864",
+      "assay_chembl_id": "CHEMBL5133627",
+      "document_chembl_id": "CHEMBL5131436",
       "uniprot": [
        "Q5U3Y7"
       ],
@@ -14274,7 +14752,9 @@
       "type": "Ki",
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL237"
+      "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL4723560",
+      "document_chembl_id": "CHEMBL4715859"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -14485,6 +14965,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -14496,6 +14978,8 @@
       "target": "Beta-lactamase",
       "organism": "Escherichia coli K-12",
       "target_chembl_id": "CHEMBL2026",
+      "assay_chembl_id": "CHEMBL1614530",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00811"
       ],
@@ -14507,6 +14991,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -14518,6 +15004,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1613910",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -14529,6 +15017,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -14540,6 +15030,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -14638,6 +15130,8 @@
       "target": "Acetylcholinesterase",
       "organism": "Electrophorus electricus",
       "target_chembl_id": "CHEMBL4078",
+      "assay_chembl_id": "CHEMBL5038091",
+      "document_chembl_id": "CHEMBL5036356",
       "uniprot": [
        "O42275"
       ],
@@ -14649,6 +15143,8 @@
       "target": "Acetylcholinesterase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL220",
+      "assay_chembl_id": "CHEMBL5038092",
+      "document_chembl_id": "CHEMBL5036356",
       "uniprot": [
        "P22303"
       ],
@@ -14660,6 +15156,8 @@
       "target": "Cholinesterase",
       "organism": "Equus caballus",
       "target_chembl_id": "CHEMBL5763",
+      "assay_chembl_id": "CHEMBL5038093",
+      "document_chembl_id": "CHEMBL5036356",
       "uniprot": [
        "P81908"
       ],
@@ -14676,7 +15174,9 @@
       "type": "Ki",
       "target": "Acetylcholinesterase",
       "organism": "Electrophorus electricus",
-      "target_chembl_id": "CHEMBL4078"
+      "target_chembl_id": "CHEMBL4078",
+      "assay_chembl_id": "CHEMBL5038091",
+      "document_chembl_id": "CHEMBL5036356"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -15081,6 +15581,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4153",
+      "assay_chembl_id": "CHEMBL4000618",
+      "document_chembl_id": "CHEMBL4000164",
       "uniprot": [
        "Q60492"
       ],
@@ -15092,6 +15594,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL4000642",
+      "document_chembl_id": "CHEMBL4000164",
       "uniprot": [
        "P33535"
       ],
@@ -15103,6 +15607,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL5110290",
+      "document_chembl_id": "CHEMBL5108017",
       "uniprot": [
        "P35372"
       ],
@@ -15114,6 +15620,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL269",
+      "assay_chembl_id": "CHEMBL4000614",
+      "document_chembl_id": "CHEMBL4000164",
       "uniprot": [
        "P33533"
       ],
@@ -15125,6 +15633,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL4000615",
+      "document_chembl_id": "CHEMBL4000164",
       "uniprot": [
        "P41144"
       ],
@@ -15141,7 +15651,9 @@
       "type": "Ki",
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Cavia porcellus",
-      "target_chembl_id": "CHEMBL4153"
+      "target_chembl_id": "CHEMBL4153",
+      "assay_chembl_id": "CHEMBL4000618",
+      "document_chembl_id": "CHEMBL4000164"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -15317,6 +15829,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL751061",
+      "document_chembl_id": "CHEMBL1128311",
       "uniprot": [
        "P33535"
       ],
@@ -15328,6 +15842,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL2161187",
+      "document_chembl_id": "CHEMBL2157939",
       "uniprot": [
        "P35372"
       ],
@@ -15339,6 +15855,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Bos taurus",
       "target_chembl_id": "CHEMBL3041",
+      "assay_chembl_id": "CHEMBL753773",
+      "document_chembl_id": "CHEMBL1125447",
       "uniprot": [
        "P79350"
       ],
@@ -15350,6 +15868,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
+      "assay_chembl_id": "CHEMBL751212",
+      "document_chembl_id": "CHEMBL1134717",
       "uniprot": [
        "P97266"
       ],
@@ -15361,6 +15881,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL2858",
+      "assay_chembl_id": "CHEMBL974076",
+      "document_chembl_id": "CHEMBL1149881",
       "uniprot": [
        "P42866"
       ],
@@ -15372,6 +15894,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL752593",
+      "document_chembl_id": "CHEMBL1128311",
       "uniprot": [
        "P41144"
       ],
@@ -15383,6 +15907,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL269",
+      "assay_chembl_id": "CHEMBL1785790",
+      "document_chembl_id": "CHEMBL1781976",
       "uniprot": [
        "P33533"
       ],
@@ -15394,6 +15920,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL1048559",
+      "document_chembl_id": "CHEMBL1153149",
       "uniprot": [
        "P41145"
       ],
@@ -15405,6 +15933,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL3707984",
+      "document_chembl_id": "CHEMBL3638770",
       "uniprot": [
        "P41143"
       ],
@@ -15416,6 +15946,8 @@
       "target": "Nociceptin receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL5492",
+      "assay_chembl_id": "CHEMBL853453",
+      "document_chembl_id": "CHEMBL1138973",
       "uniprot": [
        "P47748"
       ],
@@ -15432,7 +15964,9 @@
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL2161187",
+      "document_chembl_id": "CHEMBL2157939"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -15587,6 +16121,8 @@
       "target": "Fructose-bisphosphate aldolase",
       "organism": "Giardia intestinalis",
       "target_chembl_id": "CHEMBL1293234",
+      "assay_chembl_id": "CHEMBL1614275",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "A8B2U2"
       ],
@@ -15598,6 +16134,8 @@
       "target": "Replicative DNA helicase DnaB",
       "organism": "Mycobacterium tuberculosis",
       "target_chembl_id": "CHEMBL1741192",
+      "assay_chembl_id": "CHEMBL1794324",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P9WMR3"
       ],
@@ -15609,6 +16147,8 @@
       "target": "Protein RecA",
       "organism": "Mycobacterium tuberculosis",
       "target_chembl_id": "CHEMBL1741171",
+      "assay_chembl_id": "CHEMBL1794426",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P9WHJ3"
       ],
@@ -15620,6 +16160,8 @@
       "target": "Caspase-3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2334",
+      "assay_chembl_id": "CHEMBL1738414",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P42574"
       ],
@@ -15631,6 +16173,8 @@
       "target": "Sentrin-specific protease 6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1741215",
+      "assay_chembl_id": "CHEMBL1738502",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9GZR1"
       ],
@@ -15642,6 +16186,8 @@
       "target": "DNA repair protein RAD52 homolog",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362978",
+      "assay_chembl_id": "CHEMBL2354285",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P43351"
       ],
@@ -15653,6 +16199,8 @@
       "target": "Tyrosyl-DNA phosphodiesterase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2169736",
+      "assay_chembl_id": "CHEMBL3215006",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O95551"
       ],
@@ -15664,6 +16212,8 @@
       "target": "Sentrin-specific protease 7",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1741213",
+      "assay_chembl_id": "CHEMBL1738495",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9BQF6"
       ],
@@ -15675,6 +16225,8 @@
       "target": "Sentrin-specific protease 8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1741207",
+      "assay_chembl_id": "CHEMBL1738578",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q96LD8"
       ],
@@ -15686,6 +16238,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614421",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -15702,7 +16256,9 @@
       "type": "AC50",
       "target": "Replicative DNA helicase DnaB",
       "organism": "Mycobacterium tuberculosis",
-      "target_chembl_id": "CHEMBL1741192"
+      "target_chembl_id": "CHEMBL1741192",
+      "assay_chembl_id": "CHEMBL1794324",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 6.75,
      "species": {
@@ -16186,6 +16742,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL5733251",
+      "document_chembl_id": "CHEMBL5726743",
       "uniprot": [
        "P35372"
       ],
@@ -16197,6 +16755,8 @@
       "target": "Beta-arrestin-1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1795088",
+      "assay_chembl_id": "CHEMBL5736048",
+      "document_chembl_id": "CHEMBL5728106",
       "uniprot": [
        "P49407"
       ],
@@ -16208,6 +16768,8 @@
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985",
       "uniprot": [
        "Q96LB1"
       ],
@@ -16224,7 +16786,9 @@
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL5733251",
+      "document_chembl_id": "CHEMBL5726743"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -16313,6 +16877,8 @@
       "target": "Maltase-glucoamylase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2074",
+      "assay_chembl_id": "CHEMBL5244945",
+      "document_chembl_id": "CHEMBL5244222",
       "uniprot": [
        "O43451"
       ],
@@ -16324,6 +16890,8 @@
       "target": "Amine oxidase [flavin-containing] A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1951",
+      "assay_chembl_id": "CHEMBL827909",
+      "document_chembl_id": "CHEMBL1137053",
       "uniprot": [
        "P21397"
       ],
@@ -16340,7 +16908,9 @@
       "type": "IC50",
       "target": "Maltase-glucoamylase",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2074"
+      "target_chembl_id": "CHEMBL2074",
+      "assay_chembl_id": "CHEMBL5244945",
+      "document_chembl_id": "CHEMBL5244222"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -16547,6 +17117,8 @@
       "target": "Solute carrier family 22 member 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5685",
+      "assay_chembl_id": "CHEMBL4323354",
+      "document_chembl_id": "CHEMBL4321821",
       "uniprot": [
        "O15245"
       ],
@@ -16563,7 +17135,9 @@
       "type": "IC50",
       "target": "Solute carrier family 22 member 1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL5685"
+      "target_chembl_id": "CHEMBL5685",
+      "assay_chembl_id": "CHEMBL4323354",
+      "document_chembl_id": "CHEMBL4321821"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -16711,6 +17285,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL287",
+      "assay_chembl_id": "CHEMBL5738806",
+      "document_chembl_id": "CHEMBL5729499",
       "uniprot": [
        "Q99720"
       ],
@@ -16727,7 +17303,9 @@
       "type": "Ki",
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL287"
+      "target_chembl_id": "CHEMBL287",
+      "assay_chembl_id": "CHEMBL5738806",
+      "document_chembl_id": "CHEMBL5729499"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -16964,6 +17542,8 @@
       "target": "D(1A) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2056",
+      "assay_chembl_id": "CHEMBL2343280",
+      "document_chembl_id": "CHEMBL2331343",
       "uniprot": [
        "P21728"
       ],
@@ -16975,6 +17555,8 @@
       "target": "D(2) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL217",
+      "assay_chembl_id": "CHEMBL2343279",
+      "document_chembl_id": "CHEMBL2331343",
       "uniprot": [
        "P14416"
       ],
@@ -16991,7 +17573,9 @@
       "type": "Ki",
       "target": "D(1A) dopamine receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2056"
+      "target_chembl_id": "CHEMBL2056",
+      "assay_chembl_id": "CHEMBL2343280",
+      "document_chembl_id": "CHEMBL2331343"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -17180,6 +17764,8 @@
       "target": "RNA-directed RNA polymerase",
       "organism": "Hepacivirus hominis",
       "target_chembl_id": "CHEMBL4296320",
+      "assay_chembl_id": "CHEMBL750255",
+      "document_chembl_id": "CHEMBL1146656",
       "uniprot": [
        "O39930"
       ],
@@ -17196,7 +17782,9 @@
       "type": "IC50",
       "target": "RNA-directed RNA polymerase",
       "organism": "Hepacivirus hominis",
-      "target_chembl_id": "CHEMBL4296320"
+      "target_chembl_id": "CHEMBL4296320",
+      "assay_chembl_id": "CHEMBL750255",
+      "document_chembl_id": "CHEMBL1146656"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -17285,6 +17873,8 @@
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1614110",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10635"
       ],
@@ -17296,6 +17886,8 @@
       "target": "D(1A) dopamine receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2056",
+      "assay_chembl_id": "CHEMBL2343280",
+      "document_chembl_id": "CHEMBL2331343",
       "uniprot": [
        "P21728"
       ],
@@ -17307,6 +17899,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -17318,6 +17912,8 @@
       "target": "Cytochrome P450 2C19",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3622",
+      "assay_chembl_id": "CHEMBL1613777",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P33261"
       ],
@@ -17329,6 +17925,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -17340,6 +17938,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -17351,6 +17951,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1614108",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -17362,6 +17964,8 @@
       "target": "Caspase-1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4801",
+      "assay_chembl_id": "CHEMBL1614158",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P29466"
       ],
@@ -17373,6 +17977,8 @@
       "target": "Cytochrome P450 1A2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3356",
+      "assay_chembl_id": "CHEMBL1741322",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P05177"
       ],
@@ -17389,7 +17995,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL289"
+      "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1741321",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.5,
      "species": {
@@ -17561,6 +18169,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL750209",
+      "document_chembl_id": "CHEMBL1123470",
       "uniprot": [
        "P33535"
       ],
@@ -17572,6 +18182,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL269",
+      "assay_chembl_id": "CHEMBL754442",
+      "document_chembl_id": "CHEMBL1123470",
       "uniprot": [
        "P33533"
       ],
@@ -17583,6 +18195,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL3614",
+      "assay_chembl_id": "CHEMBL753910",
+      "document_chembl_id": "CHEMBL1123470",
       "uniprot": [
        "P34975"
       ],
@@ -17599,7 +18213,9 @@
       "type": "Kd",
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL270"
+      "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL750209",
+      "document_chembl_id": "CHEMBL1123470"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -17688,6 +18304,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL4360725",
+      "document_chembl_id": "CHEMBL4359826",
       "uniprot": [
        "P33535"
       ],
@@ -17699,6 +18317,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL4356647",
+      "document_chembl_id": "CHEMBL4354824",
       "uniprot": [
        "P35372"
       ],
@@ -17710,6 +18330,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL2858",
+      "assay_chembl_id": "CHEMBL2423623",
+      "document_chembl_id": "CHEMBL2417445",
       "uniprot": [
        "P42866"
       ],
@@ -17721,6 +18343,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL4360727",
+      "document_chembl_id": "CHEMBL4359826",
       "uniprot": [
        "P41144"
       ],
@@ -17732,6 +18356,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL269",
+      "assay_chembl_id": "CHEMBL4360726",
+      "document_chembl_id": "CHEMBL4359826",
       "uniprot": [
        "P33533"
       ],
@@ -17743,6 +18369,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL5291853",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P41145"
       ],
@@ -17754,6 +18382,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL3614",
+      "assay_chembl_id": "CHEMBL827207",
+      "document_chembl_id": "CHEMBL1144402",
       "uniprot": [
        "P34975"
       ],
@@ -17765,6 +18395,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL2423629",
+      "document_chembl_id": "CHEMBL2417445",
       "uniprot": [
        "P41143"
       ],
@@ -17776,6 +18408,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL4329",
+      "assay_chembl_id": "CHEMBL2423624",
+      "document_chembl_id": "CHEMBL2417445",
       "uniprot": [
        "P33534"
       ],
@@ -17787,6 +18421,8 @@
       "target": "Acetylcholinesterase",
       "organism": "Electrophorus electricus",
       "target_chembl_id": "CHEMBL4078",
+      "assay_chembl_id": "CHEMBL1251789",
+      "document_chembl_id": "CHEMBL1250431",
       "uniprot": [
        "O42275"
       ],
@@ -17803,7 +18439,9 @@
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL270"
+      "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL4360725",
+      "document_chembl_id": "CHEMBL4359826"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -17984,6 +18622,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL1019876",
+      "document_chembl_id": "CHEMBL1139291",
       "uniprot": [
        "P35372"
       ],
@@ -17995,6 +18635,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL1019878",
+      "document_chembl_id": "CHEMBL1139291",
       "uniprot": [
        "P41145"
       ],
@@ -18006,6 +18648,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL754207",
+      "document_chembl_id": "CHEMBL1124288",
       "uniprot": [
        "P33535"
       ],
@@ -18017,6 +18661,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL754624",
+      "document_chembl_id": "CHEMBL1124288",
       "uniprot": [
        "P41144"
       ],
@@ -18028,6 +18674,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL287",
+      "assay_chembl_id": "CHEMBL846627",
+      "document_chembl_id": "CHEMBL1125550",
       "uniprot": [
        "Q99720"
       ],
@@ -18039,6 +18687,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL1019877",
+      "document_chembl_id": "CHEMBL1139291",
       "uniprot": [
        "P41143"
       ],
@@ -18055,7 +18705,9 @@
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL1019876",
+      "document_chembl_id": "CHEMBL1139291"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -18150,6 +18802,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL753178",
+      "document_chembl_id": "CHEMBL1145019",
       "uniprot": [
        "P35372"
       ],
@@ -18161,6 +18815,8 @@
       "target": "Beta-1 adrenergic receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL213",
+      "assay_chembl_id": "CHEMBL5291740",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P08588"
       ],
@@ -18172,6 +18828,8 @@
       "target": "cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL241",
+      "assay_chembl_id": "CHEMBL5291898",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q14432"
       ],
@@ -18183,6 +18841,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL5291853",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P41145"
       ],
@@ -18194,6 +18854,8 @@
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985",
       "uniprot": [
        "Q96LB1"
       ],
@@ -18205,6 +18867,8 @@
       "target": "3',5'-cyclic-AMP phosphodiesterase 4D",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL288",
+      "assay_chembl_id": "CHEMBL5291858",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q08499"
       ],
@@ -18216,6 +18880,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL922697",
+      "document_chembl_id": "CHEMBL1144851",
       "uniprot": [
        "P41143"
       ],
@@ -18232,7 +18898,9 @@
       "type": "IC50",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL753178",
+      "document_chembl_id": "CHEMBL1145019"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -18360,6 +19028,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL754959",
+      "document_chembl_id": "CHEMBL1125499",
       "uniprot": [
        "P33535"
       ],
@@ -18371,6 +19041,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4153",
+      "assay_chembl_id": "CHEMBL4000641",
+      "document_chembl_id": "CHEMBL4000164",
       "uniprot": [
        "Q60492"
       ],
@@ -18382,6 +19054,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL5110290",
+      "document_chembl_id": "CHEMBL5108017",
       "uniprot": [
        "P35372"
       ],
@@ -18398,7 +19072,9 @@
       "type": "Ki",
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL270"
+      "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL754959",
+      "document_chembl_id": "CHEMBL1125499"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -18548,6 +19224,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL3602",
+      "assay_chembl_id": "CHEMBL809516",
+      "document_chembl_id": "CHEMBL1128738",
       "uniprot": [
        "Q9R0C9"
       ],
@@ -18564,7 +19242,9 @@
       "type": "IC50",
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL3602"
+      "target_chembl_id": "CHEMBL3602",
+      "assay_chembl_id": "CHEMBL809516",
+      "document_chembl_id": "CHEMBL1128738"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -18654,6 +19334,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL913687",
+      "document_chembl_id": "CHEMBL1141402",
       "uniprot": [
        "P35372"
       ],
@@ -18665,6 +19347,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL1776828",
+      "document_chembl_id": "CHEMBL1772956",
       "uniprot": [
        "P41145"
       ],
@@ -18676,6 +19360,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL755829",
+      "document_chembl_id": "CHEMBL1123470",
       "uniprot": [
        "P33535"
       ],
@@ -18687,6 +19373,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
+      "assay_chembl_id": "CHEMBL758225",
+      "document_chembl_id": "CHEMBL1134568",
       "uniprot": [
        "P97266"
       ],
@@ -18698,6 +19386,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL3614",
+      "assay_chembl_id": "CHEMBL753910",
+      "document_chembl_id": "CHEMBL1123470",
       "uniprot": [
        "P34975"
       ],
@@ -18709,6 +19399,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL269",
+      "assay_chembl_id": "CHEMBL4190751",
+      "document_chembl_id": "CHEMBL4190182",
       "uniprot": [
        "P33533"
       ],
@@ -18720,6 +19412,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL3790687",
+      "document_chembl_id": "CHEMBL3785048",
       "uniprot": [
        "P41144"
       ],
@@ -18731,6 +19425,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Bos taurus",
       "target_chembl_id": "CHEMBL3041",
+      "assay_chembl_id": "CHEMBL753769",
+      "document_chembl_id": "CHEMBL1124886",
       "uniprot": [
        "P79350"
       ],
@@ -18742,6 +19438,8 @@
       "target": "Nuclear factor NF-kappa-B p105 subunit",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3251",
+      "assay_chembl_id": "CHEMBL1613823",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P19838"
       ],
@@ -18753,6 +19451,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL2858",
+      "assay_chembl_id": "CHEMBL929826",
+      "document_chembl_id": "CHEMBL1143143",
       "uniprot": [
        "P42866"
       ],
@@ -18769,7 +19469,9 @@
       "type": "Kd",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL913687",
+      "document_chembl_id": "CHEMBL1141402"
      },
      "best_screening_pchembl": 8.0,
      "species": {
@@ -18946,6 +19648,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL1038965",
+      "document_chembl_id": "CHEMBL1156815",
       "uniprot": [
        "P41145"
       ],
@@ -18957,6 +19661,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL1799575",
+      "document_chembl_id": "CHEMBL1795257",
       "uniprot": [
        "P41144"
       ],
@@ -18968,6 +19674,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL1038966",
+      "document_chembl_id": "CHEMBL1156815",
       "uniprot": [
        "P35372"
       ],
@@ -18979,6 +19687,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL287",
+      "assay_chembl_id": "CHEMBL6088796",
+      "document_chembl_id": "CHEMBL6087421",
       "uniprot": [
        "Q99720"
       ],
@@ -18990,6 +19700,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
+      "assay_chembl_id": "CHEMBL1799577",
+      "document_chembl_id": "CHEMBL1795257",
       "uniprot": [
        "P97266"
       ],
@@ -19001,6 +19713,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL3602",
+      "assay_chembl_id": "CHEMBL809515",
+      "document_chembl_id": "CHEMBL1128387",
       "uniprot": [
        "Q9R0C9"
       ],
@@ -19012,6 +19726,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL754959",
+      "document_chembl_id": "CHEMBL1125499",
       "uniprot": [
        "P33535"
       ],
@@ -19023,6 +19739,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL1038967",
+      "document_chembl_id": "CHEMBL1156815",
       "uniprot": [
        "P41143"
       ],
@@ -19034,6 +19752,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4153",
+      "assay_chembl_id": "CHEMBL1008807",
+      "document_chembl_id": "CHEMBL1141702",
       "uniprot": [
        "Q60492"
       ],
@@ -19045,6 +19765,8 @@
       "target": "Sigma intracellular receptor 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4105907",
+      "assay_chembl_id": "CHEMBL6088797",
+      "document_chembl_id": "CHEMBL6087421",
       "uniprot": [
        "Q5BJF2"
       ],
@@ -19061,7 +19783,9 @@
       "type": "Ki",
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL237"
+      "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL1038965",
+      "document_chembl_id": "CHEMBL1156815"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -19384,6 +20108,8 @@
       "target": "Cholinesterase",
       "organism": "Equus caballus",
       "target_chembl_id": "CHEMBL5763",
+      "assay_chembl_id": "CHEMBL5038093",
+      "document_chembl_id": "CHEMBL5036356",
       "uniprot": [
        "P81908"
       ],
@@ -19395,6 +20121,8 @@
       "target": "Acetylcholinesterase",
       "organism": "Electrophorus electricus",
       "target_chembl_id": "CHEMBL4078",
+      "assay_chembl_id": "CHEMBL5038091",
+      "document_chembl_id": "CHEMBL5036356",
       "uniprot": [
        "O42275"
       ],
@@ -19411,7 +20139,9 @@
       "type": "Ki",
       "target": "Cholinesterase",
       "organism": "Equus caballus",
-      "target_chembl_id": "CHEMBL5763"
+      "target_chembl_id": "CHEMBL5763",
+      "assay_chembl_id": "CHEMBL5038093",
+      "document_chembl_id": "CHEMBL5036356"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -19655,6 +20385,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037",
       "uniprot": [
        "P35372"
       ],
@@ -19671,7 +20403,9 @@
       "type": "EC50",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -20074,6 +20808,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4153",
+      "assay_chembl_id": "CHEMBL3371720",
+      "document_chembl_id": "CHEMBL3352167",
       "uniprot": [
        "Q60492"
       ],
@@ -20085,6 +20821,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL287",
+      "assay_chembl_id": "CHEMBL801233",
+      "document_chembl_id": "CHEMBL1127639",
       "uniprot": [
        "Q99720"
       ],
@@ -20096,6 +20834,8 @@
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL3602",
+      "assay_chembl_id": "CHEMBL809515",
+      "document_chembl_id": "CHEMBL1128387",
       "uniprot": [
        "Q9R0C9"
       ],
@@ -20107,6 +20847,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL5360967",
+      "document_chembl_id": "CHEMBL5360528",
       "uniprot": [
        "P35372"
       ],
@@ -20118,6 +20860,8 @@
       "target": "Zinc finger protein 664",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4105757",
+      "assay_chembl_id": "CHEMBL4009147",
+      "document_chembl_id": "CHEMBL4007424",
       "uniprot": [
        "Q60493"
       ],
@@ -20129,6 +20873,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL754207",
+      "document_chembl_id": "CHEMBL1124288",
       "uniprot": [
        "P33535"
       ],
@@ -20140,6 +20886,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL5360966",
+      "document_chembl_id": "CHEMBL5360528",
       "uniprot": [
        "P41145"
       ],
@@ -20151,6 +20899,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL5360979",
+      "document_chembl_id": "CHEMBL5360528",
       "uniprot": [
        "P41143"
       ],
@@ -20162,6 +20912,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL754624",
+      "document_chembl_id": "CHEMBL1124288",
       "uniprot": [
        "P41144"
       ],
@@ -20173,6 +20925,8 @@
       "target": "Muscarinic acetylcholine receptor M1",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL276",
+      "assay_chembl_id": "CHEMBL749013",
+      "document_chembl_id": "CHEMBL1127555",
       "uniprot": [
        "P08482"
       ],
@@ -20189,7 +20943,9 @@
       "type": "Ki",
       "target": "Sigma non-opioid intracellular receptor 1",
       "organism": "Cavia porcellus",
-      "target_chembl_id": "CHEMBL4153"
+      "target_chembl_id": "CHEMBL4153",
+      "assay_chembl_id": "CHEMBL3371720",
+      "document_chembl_id": "CHEMBL3352167"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -20346,6 +21102,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037",
       "uniprot": [
        "P35372"
       ],
@@ -20357,6 +21115,8 @@
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985",
       "uniprot": [
        "Q96LB1"
       ],
@@ -20368,6 +21128,8 @@
       "target": "Lethal(3)malignant brain tumor-like protein 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1287622",
+      "assay_chembl_id": "CHEMBL1614280",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9Y468"
       ],
@@ -20384,7 +21146,9 @@
       "type": "EC50",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037"
      },
      "best_screening_pchembl": 4.5,
      "species": {
@@ -20978,6 +21742,8 @@
       "target": "Cytochrome P450 1A2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3356",
+      "assay_chembl_id": "CHEMBL1741322",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P05177"
       ],
@@ -20989,6 +21755,8 @@
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1614110",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10635"
       ],
@@ -21005,7 +21773,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 1A2",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3356"
+      "target_chembl_id": "CHEMBL3356",
+      "assay_chembl_id": "CHEMBL1741322",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 5.4,
      "species": {
@@ -21092,6 +21862,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037",
       "uniprot": [
        "P35372"
       ],
@@ -21108,7 +21880,9 @@
       "type": "EC50",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -21207,6 +21981,8 @@
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985",
       "uniprot": [
        "Q96LB1"
       ],
@@ -21223,7 +21999,9 @@
       "type": "EC50",
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL5849"
+      "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -21628,6 +22406,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1614108",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -21747,6 +22527,8 @@
       "target": "Lethal(3)malignant brain tumor-like protein 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1287622",
+      "assay_chembl_id": "CHEMBL1614280",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9Y468"
       ],
@@ -22118,6 +22900,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037",
       "uniprot": [
        "P35372"
       ],
@@ -22134,7 +22918,9 @@
       "type": "EC50",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL925795",
+      "document_chembl_id": "CHEMBL1147037"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -22881,6 +23667,8 @@
       "target": "Muscarinic acetylcholine receptor M4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1821",
+      "assay_chembl_id": "CHEMBL886704",
+      "document_chembl_id": "CHEMBL1139165",
       "uniprot": [
        "P08173"
       ],
@@ -22892,6 +23680,8 @@
       "target": "5-hydroxytryptamine receptor 7",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3155",
+      "assay_chembl_id": "CHEMBL886703",
+      "document_chembl_id": "CHEMBL1139165",
       "uniprot": [
        "P34969"
       ],
@@ -22908,7 +23698,9 @@
       "type": "Ki",
       "target": "Muscarinic acetylcholine receptor M4",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1821"
+      "target_chembl_id": "CHEMBL1821",
+      "assay_chembl_id": "CHEMBL886704",
+      "document_chembl_id": "CHEMBL1139165"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -22999,6 +23791,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614250",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -23010,6 +23804,8 @@
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985",
       "uniprot": [
        "Q96LB1"
       ],
@@ -23026,7 +23822,9 @@
       "type": "EC50",
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL5849"
+      "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985"
      },
      "best_screening_pchembl": 7.1,
      "species": {
@@ -23127,6 +23925,8 @@
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985",
       "uniprot": [
        "Q96LB1"
       ],
@@ -23143,7 +23943,9 @@
       "type": "EC50",
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL5849"
+      "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -23354,6 +24156,8 @@
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1614027",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P11712"
       ],
@@ -23365,6 +24169,8 @@
       "target": "Cytochrome P450 2C19",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3622",
+      "assay_chembl_id": "CHEMBL1613777",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P33261"
       ],
@@ -23376,6 +24182,8 @@
       "target": "Growth hormone secretagogue receptor type 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4616",
+      "assay_chembl_id": "CHEMBL5291803",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q92847"
       ],
@@ -23387,6 +24195,8 @@
       "target": "Type-1 angiotensin II receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL227",
+      "assay_chembl_id": "CHEMBL5291744",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P30556"
       ],
@@ -23398,6 +24208,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1614108",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -23409,6 +24221,8 @@
       "target": "Solute carrier family 22 member 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1743122",
+      "assay_chembl_id": "CHEMBL2320303",
+      "document_chembl_id": "CHEMBL2311273",
       "uniprot": [
        "O15244"
       ],
@@ -23420,6 +24234,8 @@
       "target": "Prostaglandin G/H synthase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL230",
+      "assay_chembl_id": "CHEMBL5291870",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P35354"
       ],
@@ -23431,6 +24247,8 @@
       "target": "Beta-1 adrenergic receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL213",
+      "assay_chembl_id": "CHEMBL5291740",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P08588"
       ],
@@ -23442,6 +24260,8 @@
       "target": "5-hydroxytryptamine receptor 2A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL224",
+      "assay_chembl_id": "CHEMBL5291818",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P28223"
       ],
@@ -23453,6 +24273,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -23469,7 +24291,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3397"
+      "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1741325",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 6.9,
      "species": {
@@ -23945,6 +24769,8 @@
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985",
       "uniprot": [
        "Q96LB1"
       ],
@@ -23961,7 +24787,9 @@
       "type": "EC50",
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL5849"
+      "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -25155,6 +25983,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL753178",
+      "document_chembl_id": "CHEMBL1145019",
       "uniprot": [
        "P35372"
       ],
@@ -25166,6 +25996,8 @@
       "target": "Beta-1 adrenergic receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL213",
+      "assay_chembl_id": "CHEMBL5291740",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P08588"
       ],
@@ -25177,6 +26009,8 @@
       "target": "cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL241",
+      "assay_chembl_id": "CHEMBL5291898",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q14432"
       ],
@@ -25188,6 +26022,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL5291853",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "P41145"
       ],
@@ -25199,6 +26035,8 @@
       "target": "Mas-related G-protein coupled receptor member X2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5849",
+      "assay_chembl_id": "CHEMBL5665202",
+      "document_chembl_id": "CHEMBL5661985",
       "uniprot": [
        "Q96LB1"
       ],
@@ -25210,6 +26048,8 @@
       "target": "3',5'-cyclic-AMP phosphodiesterase 4D",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL288",
+      "assay_chembl_id": "CHEMBL5291858",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "Q08499"
       ],
@@ -25221,6 +26061,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL922697",
+      "document_chembl_id": "CHEMBL1144851",
       "uniprot": [
        "P41143"
       ],
@@ -25237,7 +26079,9 @@
       "type": "IC50",
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL233"
+      "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL753178",
+      "document_chembl_id": "CHEMBL1145019"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -27343,6 +28187,8 @@
       "target": "Matrix metalloproteinase-9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL321",
+      "assay_chembl_id": "CHEMBL2338833",
+      "document_chembl_id": "CHEMBL2331288",
       "uniprot": [
        "P14780"
       ],
@@ -27354,6 +28200,8 @@
       "target": "72 kDa type IV collagenase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL333",
+      "assay_chembl_id": "CHEMBL2338837",
+      "document_chembl_id": "CHEMBL2331288",
       "uniprot": [
        "P08253"
       ],
@@ -27365,6 +28213,8 @@
       "target": "Catechol O-methyltransferase",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL2372",
+      "assay_chembl_id": "CHEMBL4432181",
+      "document_chembl_id": "CHEMBL4431327",
       "uniprot": [
        "P22734"
       ],
@@ -27376,6 +28226,8 @@
       "target": "Type-1 angiotensin II receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL227",
+      "assay_chembl_id": "CHEMBL5032542",
+      "document_chembl_id": "CHEMBL5032489",
       "uniprot": [
        "P30556"
       ],
@@ -27387,6 +28239,8 @@
       "target": "Nuclear factor NF-kappa-B p105 subunit",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3251",
+      "assay_chembl_id": "CHEMBL1613823",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P19838"
       ],
@@ -27398,6 +28252,8 @@
       "target": "Interstitial collagenase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL332",
+      "assay_chembl_id": "CHEMBL2338838",
+      "document_chembl_id": "CHEMBL2331288",
       "uniprot": [
        "P03956"
       ],
@@ -27409,6 +28265,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -27420,6 +28278,8 @@
       "target": "Tyrosyl-DNA phosphodiesterase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1075138",
+      "assay_chembl_id": "CHEMBL1614364",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9NUW8"
       ],
@@ -27431,6 +28291,8 @@
       "target": "Carbonic anhydrase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL205",
+      "assay_chembl_id": "CHEMBL1074266",
+      "document_chembl_id": "CHEMBL1157641",
       "uniprot": [
        "P00918"
       ],
@@ -27442,6 +28304,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -27458,7 +28322,9 @@
       "type": "IC50",
       "target": "Matrix metalloproteinase-9",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL321"
+      "target_chembl_id": "CHEMBL321",
+      "assay_chembl_id": "CHEMBL2338833",
+      "document_chembl_id": "CHEMBL2331288"
      },
      "best_screening_pchembl": 6.85,
      "species": {
@@ -27600,6 +28466,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -27611,6 +28479,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614361",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -27622,6 +28492,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614456",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -27633,6 +28505,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -27644,6 +28518,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -27655,6 +28531,8 @@
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1614027",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P11712"
       ],
@@ -27666,6 +28544,8 @@
       "target": "4'-phosphopantetheinyl transferase ffp",
       "organism": "Bacillus subtilis",
       "target_chembl_id": "CHEMBL1293248",
+      "assay_chembl_id": "CHEMBL1614174",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9F4F7"
       ],
@@ -27682,7 +28562,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3397"
+      "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1741325",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.3,
      "species": {
@@ -27936,6 +28818,8 @@
       "target": "Aldo-keto reductase family 1 member B1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1900",
+      "assay_chembl_id": "CHEMBL3056509",
+      "document_chembl_id": "CHEMBL3045846",
       "uniprot": [
        "P15121"
       ],
@@ -27947,6 +28831,8 @@
       "target": "Carbonic anhydrase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL205",
+      "assay_chembl_id": "CHEMBL1074266",
+      "document_chembl_id": "CHEMBL1157641",
       "uniprot": [
        "P00918"
       ],
@@ -27958,6 +28844,8 @@
       "target": "Carbonic anhydrase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL261",
+      "assay_chembl_id": "CHEMBL1074265",
+      "document_chembl_id": "CHEMBL1157641",
       "uniprot": [
        "P00915"
       ],
@@ -27969,6 +28857,8 @@
       "target": "Tyrosinase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1973",
+      "assay_chembl_id": "CHEMBL4723095",
+      "document_chembl_id": "CHEMBL4715852",
       "uniprot": [
        "P14679"
       ],
@@ -27980,6 +28870,8 @@
       "target": "Estrogen receptor beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL242",
+      "assay_chembl_id": "CHEMBL2384639",
+      "document_chembl_id": "CHEMBL2380210",
       "uniprot": [
        "Q92731"
       ],
@@ -27991,6 +28883,8 @@
       "target": "Carbonic anhydrase 7",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2326",
+      "assay_chembl_id": "CHEMBL1074272",
+      "document_chembl_id": "CHEMBL1157641",
       "uniprot": [
        "P43166"
       ],
@@ -28002,6 +28896,8 @@
       "target": "Carbonic anhydrase 9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3594",
+      "assay_chembl_id": "CHEMBL1074273",
+      "document_chembl_id": "CHEMBL1157641",
       "uniprot": [
        "Q16790"
       ],
@@ -28013,6 +28909,8 @@
       "target": "Carbonic anhydrase 5A, mitochondrial",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4789",
+      "assay_chembl_id": "CHEMBL1074269",
+      "document_chembl_id": "CHEMBL1157641",
       "uniprot": [
        "P35218"
       ],
@@ -28024,6 +28922,8 @@
       "target": "Carbonic anhydrase 14",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3510",
+      "assay_chembl_id": "CHEMBL1074276",
+      "document_chembl_id": "CHEMBL1157641",
       "uniprot": [
        "Q9ULX7"
       ],
@@ -28035,6 +28935,8 @@
       "target": "Carbonic anhydrase 6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3025",
+      "assay_chembl_id": "CHEMBL1074271",
+      "document_chembl_id": "CHEMBL1157641",
       "uniprot": [
        "P23280"
       ],
@@ -28051,7 +28953,9 @@
       "type": "IC50",
       "target": "Aldo-keto reductase family 1 member B1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1900"
+      "target_chembl_id": "CHEMBL1900",
+      "assay_chembl_id": "CHEMBL3056509",
+      "document_chembl_id": "CHEMBL3045846"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -28523,6 +29427,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -28534,6 +29440,8 @@
       "target": "Ferritin light chain",
       "organism": "Equus caballus",
       "target_chembl_id": "CHEMBL1293254",
+      "assay_chembl_id": "CHEMBL1614249",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02791"
       ],
@@ -28545,6 +29453,8 @@
       "target": "15-hydroxyprostaglandin dehydrogenase [NAD(+)]",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293255",
+      "assay_chembl_id": "CHEMBL1614038",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15428"
       ],
@@ -28556,6 +29466,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -28567,6 +29479,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1613910",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -28578,6 +29492,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -28589,6 +29505,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -28600,6 +29518,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -28825,6 +29745,8 @@
       "target": "Retinol-binding protein 4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3100",
+      "assay_chembl_id": "CHEMBL5522710",
+      "document_chembl_id": "CHEMBL5518239",
       "uniprot": [
        "P02753"
       ],
@@ -28836,6 +29758,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -28847,6 +29771,8 @@
       "target": "Beta-lactoglobulin",
       "organism": "Bos taurus",
       "target_chembl_id": "CHEMBL1075053",
+      "assay_chembl_id": "CHEMBL1042582",
+      "document_chembl_id": "CHEMBL1156781",
       "uniprot": [
        "P02754"
       ],
@@ -28858,6 +29784,8 @@
       "target": "Amyloid-beta precursor protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2487",
+      "assay_chembl_id": "CHEMBL4700570",
+      "document_chembl_id": "CHEMBL4699438",
       "uniprot": [
        "P05067"
       ],
@@ -28869,6 +29797,8 @@
       "target": "Alpha-synuclein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL6152",
+      "assay_chembl_id": "CHEMBL4700552",
+      "document_chembl_id": "CHEMBL4699438",
       "uniprot": [
        "P37840"
       ],
@@ -28880,6 +29810,8 @@
       "target": "Nuclear receptor subfamily 1 group I member 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3401",
+      "assay_chembl_id": "CHEMBL5291846",
+      "document_chembl_id": "CHEMBL5291721",
       "uniprot": [
        "O75469"
       ],
@@ -28891,6 +29823,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -28902,6 +29836,8 @@
       "target": "Ubiquitin carboxyl-terminal hydrolase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293227",
+      "assay_chembl_id": "CHEMBL1614331",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O75604"
       ],
@@ -28913,6 +29849,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -28924,6 +29862,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -28940,7 +29880,9 @@
       "type": "Ki",
       "target": "Retinol-binding protein 4",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3100"
+      "target_chembl_id": "CHEMBL3100",
+      "assay_chembl_id": "CHEMBL5522710",
+      "document_chembl_id": "CHEMBL5518239"
      },
      "best_screening_pchembl": 7.5,
      "species": {
@@ -29408,6 +30350,8 @@
       "target": "Beta-lactamase",
       "organism": "Escherichia coli K-12",
       "target_chembl_id": "CHEMBL2026",
+      "assay_chembl_id": "CHEMBL1614530",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00811"
       ],
@@ -29509,6 +30453,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL750412",
+      "document_chembl_id": "CHEMBL1134447",
       "uniprot": [
        "P41143"
       ],
@@ -29520,6 +30466,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL751989",
+      "document_chembl_id": "CHEMBL1134447",
       "uniprot": [
        "P41145"
       ],
@@ -29531,6 +30479,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL757060",
+      "document_chembl_id": "CHEMBL1134447",
       "uniprot": [
        "P35372"
       ],
@@ -29547,7 +30497,9 @@
       "type": "IC50",
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL236"
+      "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL750412",
+      "document_chembl_id": "CHEMBL1134447"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -29700,6 +30652,8 @@
       "target": "cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4409",
+      "assay_chembl_id": "CHEMBL5128088",
+      "document_chembl_id": "CHEMBL5126533",
       "uniprot": [
        "Q9Y233"
       ],
@@ -29711,6 +30665,8 @@
       "target": "Fructose-bisphosphate aldolase",
       "organism": "Giardia intestinalis",
       "target_chembl_id": "CHEMBL1293234",
+      "assay_chembl_id": "CHEMBL1614275",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "A8B2U2"
       ],
@@ -29722,6 +30678,8 @@
       "target": "RecQ-like DNA helicase BLM",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293237",
+      "assay_chembl_id": "CHEMBL1614522",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P54132"
       ],
@@ -29733,6 +30691,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1614108",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -29744,6 +30704,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -29755,6 +30717,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -29766,6 +30730,8 @@
       "target": "Protein RecA",
       "organism": "Mycobacterium tuberculosis",
       "target_chembl_id": "CHEMBL1741171",
+      "assay_chembl_id": "CHEMBL1794426",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P9WHJ3"
       ],
@@ -29777,6 +30743,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -29788,6 +30756,8 @@
       "target": "Alpha-galactosidase A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2524",
+      "assay_chembl_id": "CHEMBL1614217",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P06280"
       ],
@@ -29799,6 +30769,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1614521",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -29815,7 +30787,9 @@
       "type": "IC50",
       "target": "cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL4409"
+      "target_chembl_id": "CHEMBL4409",
+      "assay_chembl_id": "CHEMBL5128088",
+      "document_chembl_id": "CHEMBL5126533"
      },
      "best_screening_pchembl": 6.3,
      "species": {
@@ -29927,6 +30901,8 @@
       "target": "cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4409",
+      "assay_chembl_id": "CHEMBL5128088",
+      "document_chembl_id": "CHEMBL5126533",
       "uniprot": [
        "Q9Y233"
       ],
@@ -29938,6 +30914,8 @@
       "target": "Fructose-bisphosphate aldolase",
       "organism": "Giardia intestinalis",
       "target_chembl_id": "CHEMBL1293234",
+      "assay_chembl_id": "CHEMBL1614275",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "A8B2U2"
       ],
@@ -29949,6 +30927,8 @@
       "target": "RecQ-like DNA helicase BLM",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293237",
+      "assay_chembl_id": "CHEMBL1614522",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P54132"
       ],
@@ -29960,6 +30940,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1614108",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -29971,6 +30953,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -29982,6 +30966,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -29993,6 +30979,8 @@
       "target": "Protein RecA",
       "organism": "Mycobacterium tuberculosis",
       "target_chembl_id": "CHEMBL1741171",
+      "assay_chembl_id": "CHEMBL1794426",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P9WHJ3"
       ],
@@ -30004,6 +30992,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -30015,6 +31005,8 @@
       "target": "Alpha-galactosidase A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2524",
+      "assay_chembl_id": "CHEMBL1614217",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P06280"
       ],
@@ -30026,6 +31018,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1614521",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -30042,7 +31036,9 @@
       "type": "IC50",
       "target": "cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL4409"
+      "target_chembl_id": "CHEMBL4409",
+      "assay_chembl_id": "CHEMBL5128088",
+      "document_chembl_id": "CHEMBL5126533"
      },
      "best_screening_pchembl": 6.3,
      "species": {
@@ -30340,6 +31336,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -30351,6 +31349,8 @@
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1614110",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10635"
       ],
@@ -30367,7 +31367,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL289"
+      "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1741321",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 6.5,
      "species": {
@@ -30494,6 +31496,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL751061",
+      "document_chembl_id": "CHEMBL1128311",
       "uniprot": [
        "P33535"
       ],
@@ -30505,6 +31509,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL233",
+      "assay_chembl_id": "CHEMBL2161187",
+      "document_chembl_id": "CHEMBL2157939",
       "uniprot": [
        "P35372"
       ],
@@ -30516,6 +31522,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Bos taurus",
       "target_chembl_id": "CHEMBL3041",
+      "assay_chembl_id": "CHEMBL753773",
+      "document_chembl_id": "CHEMBL1125447",
       "uniprot": [
        "P79350"
       ],
@@ -30527,6 +31535,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL4354",
+      "assay_chembl_id": "CHEMBL751212",
+      "document_chembl_id": "CHEMBL1134717",
       "uniprot": [
        "P97266"
       ],
@@ -30538,6 +31548,8 @@
       "target": "Mu-type opioid receptor",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL2858",
+      "assay_chembl_id": "CHEMBL974076",
+      "document_chembl_id": "CHEMBL1149881",
       "uniprot": [
        "P42866"
       ],
@@ -30549,6 +31561,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL3952",
+      "assay_chembl_id": "CHEMBL752593",
+      "document_chembl_id": "CHEMBL1128311",
       "uniprot": [
        "P41144"
       ],
@@ -30560,6 +31574,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL269",
+      "assay_chembl_id": "CHEMBL1785790",
+      "document_chembl_id": "CHEMBL1781976",
       "uniprot": [
        "P33533"
       ],
@@ -30571,6 +31587,8 @@
       "target": "Kappa-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL237",
+      "assay_chembl_id": "CHEMBL1048559",
+      "document_chembl_id": "CHEMBL1153149",
       "uniprot": [
        "P41145"
       ],
@@ -30582,6 +31600,8 @@
       "target": "Nociceptin receptor",
       "organism": "Cavia porcellus",
       "target_chembl_id": "CHEMBL5492",
+      "assay_chembl_id": "CHEMBL853453",
+      "document_chembl_id": "CHEMBL1138973",
       "uniprot": [
        "P47748"
       ],
@@ -30593,6 +31613,8 @@
       "target": "Delta-type opioid receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL236",
+      "assay_chembl_id": "CHEMBL1678400",
+      "document_chembl_id": "CHEMBL1671784",
       "uniprot": [
        "P41143"
       ],
@@ -30609,7 +31631,9 @@
       "type": "IC50",
       "target": "Mu-type opioid receptor",
       "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL270"
+      "target_chembl_id": "CHEMBL270",
+      "assay_chembl_id": "CHEMBL751061",
+      "document_chembl_id": "CHEMBL1128311"
      },
      "best_screening_pchembl": null,
      "species": {

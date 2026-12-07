@@ -1324,6 +1324,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -1335,6 +1337,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -1346,6 +1350,8 @@
       "target": "Thyroid hormone receptor beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1947",
+      "assay_chembl_id": "CHEMBL1613776",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10828"
       ],
@@ -1362,7 +1368,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 5.15,
      "species": {
@@ -1643,6 +1651,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -1659,7 +1669,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -1790,6 +1802,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -1801,6 +1815,8 @@
       "target": "Aromatase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1978",
+      "assay_chembl_id": "CHEMBL1693773",
+      "document_chembl_id": "CHEMBL1687868",
       "uniprot": [
        "P11511"
       ],
@@ -1817,7 +1833,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -2113,6 +2131,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -2129,7 +2149,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -2345,6 +2367,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -2356,6 +2380,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -2367,6 +2393,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -2378,6 +2406,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -2389,6 +2419,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -2405,7 +2437,9 @@
       "type": "IC50",
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2073690"
+      "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326"
      },
      "best_screening_pchembl": 6.2,
      "species": {
@@ -2821,6 +2855,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -2832,6 +2868,8 @@
       "target": "Solute carrier organic anion transporter family member 1A4",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL1781860",
+      "assay_chembl_id": "CHEMBL2077473",
+      "document_chembl_id": "CHEMBL2073842",
       "uniprot": [
        "O35913"
       ],
@@ -2843,6 +2881,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1741186",
+      "assay_chembl_id": "CHEMBL3375302",
+      "document_chembl_id": "CHEMBL3352095",
       "uniprot": [
        "P51449"
       ],
@@ -2854,6 +2894,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -2865,6 +2907,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -2876,6 +2920,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -2887,6 +2933,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1807",
+      "assay_chembl_id": "CHEMBL3595969",
+      "document_chembl_id": "CHEMBL3593198",
       "uniprot": [
        "P05023"
       ],
@@ -2898,6 +2946,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -2909,6 +2959,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL857543",
+      "document_chembl_id": "CHEMBL1130193",
       "uniprot": [
        "P50997"
       ],
@@ -2920,6 +2972,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -2936,7 +2990,9 @@
       "type": "Ki",
       "target": "Solute carrier organic anion transporter family member 1A4",
       "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL1781860"
+      "target_chembl_id": "CHEMBL1781860",
+      "assay_chembl_id": "CHEMBL2077473",
+      "document_chembl_id": "CHEMBL2073842"
      },
      "best_screening_pchembl": 7.5,
      "species": {
@@ -3122,6 +3178,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -3408,6 +3466,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -3424,7 +3484,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -3807,6 +3869,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024",
       "uniprot": [
        "P50997"
       ],
@@ -3818,6 +3882,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -3829,6 +3895,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -3840,6 +3908,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -3851,6 +3921,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -3862,6 +3934,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -3873,6 +3947,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -3884,6 +3960,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -3895,6 +3973,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -3906,6 +3986,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -3922,7 +4004,9 @@
       "type": "IC50",
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
-      "target_chembl_id": "CHEMBL4838"
+      "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024"
      },
      "best_screening_pchembl": 7.7,
      "species": {
@@ -4259,6 +4343,8 @@
       "target": "Solute carrier organic anion transporter family member 1B3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1743121",
+      "assay_chembl_id": "CHEMBL3039493",
+      "document_chembl_id": "CHEMBL3039007",
       "uniprot": [
        "Q9NPD5"
       ],
@@ -4270,6 +4356,8 @@
       "target": "Solute carrier organic anion transporter family member 1B1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1697668",
+      "assay_chembl_id": "CHEMBL3039490",
+      "document_chembl_id": "CHEMBL3039007",
       "uniprot": [
        "Q9Y6L6"
       ],
@@ -4281,6 +4369,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -4297,7 +4387,9 @@
       "type": "Ki",
       "target": "Solute carrier organic anion transporter family member 1B3",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1743121"
+      "target_chembl_id": "CHEMBL1743121",
+      "assay_chembl_id": "CHEMBL3039493",
+      "document_chembl_id": "CHEMBL3039007"
      },
      "best_screening_pchembl": 4.5,
      "species": {
@@ -4454,6 +4546,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -4465,6 +4559,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -4476,6 +4572,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -4487,6 +4585,8 @@
       "target": "Geminin",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293278",
+      "assay_chembl_id": "CHEMBL1613941",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O75496"
       ],
@@ -4498,6 +4598,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -4509,6 +4611,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -4520,6 +4624,8 @@
       "target": "Krueppel-like factor 5",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293249",
+      "assay_chembl_id": "CHEMBL1613906",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q13887"
       ],
@@ -4531,6 +4637,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -4542,6 +4650,8 @@
       "target": "Voltage-gated inwardly rectifying potassium channel KCNH2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL240",
+      "assay_chembl_id": "CHEMBL4037368",
+      "document_chembl_id": "CHEMBL4033781",
       "uniprot": [
        "Q12809"
       ],
@@ -4553,6 +4663,8 @@
       "target": "Beta-lactamase",
       "organism": "Escherichia coli K-12",
       "target_chembl_id": "CHEMBL2026",
+      "assay_chembl_id": "CHEMBL1614530",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00811"
       ],
@@ -4569,7 +4681,9 @@
       "type": "IC50",
       "target": "Krueppel-like factor 5",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1293249"
+      "target_chembl_id": "CHEMBL1293249",
+      "assay_chembl_id": "CHEMBL1613906",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.5,
      "species": {
@@ -4943,6 +5057,8 @@
       "target": "Potassium-transporting ATPase alpha chain 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2933",
+      "assay_chembl_id": "CHEMBL751505",
+      "document_chembl_id": "CHEMBL1131606",
       "uniprot": [
        "P54707"
       ],
@@ -4954,6 +5070,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL857543",
+      "document_chembl_id": "CHEMBL1130193",
       "uniprot": [
        "P50997"
       ],
@@ -4965,6 +5083,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -4976,6 +5096,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -4987,6 +5109,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -5003,7 +5127,9 @@
       "type": "IC50",
       "target": "Potassium-transporting ATPase alpha chain 2",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2933"
+      "target_chembl_id": "CHEMBL2933",
+      "assay_chembl_id": "CHEMBL751505",
+      "document_chembl_id": "CHEMBL1131606"
      },
      "best_screening_pchembl": 5.9,
      "species": {
@@ -5099,6 +5225,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -5110,6 +5238,8 @@
       "target": "Lysine-specific histone demethylase 1A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL6136",
+      "assay_chembl_id": "CHEMBL6079969",
+      "document_chembl_id": "CHEMBL6078646",
       "uniprot": [
        "O60341"
       ],
@@ -5126,7 +5256,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -5620,6 +5752,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -5636,7 +5770,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -5766,6 +5902,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024",
       "uniprot": [
        "P50997"
       ],
@@ -5777,6 +5915,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -5788,6 +5928,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -5799,6 +5941,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -5810,6 +5954,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -5821,6 +5967,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -5832,6 +5980,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -5843,6 +5993,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -5854,6 +6006,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -5865,6 +6019,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614421",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -5881,7 +6037,9 @@
       "type": "IC50",
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
-      "target_chembl_id": "CHEMBL4838"
+      "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024"
      },
      "best_screening_pchembl": 7.5,
      "species": {
@@ -5979,6 +6137,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -5995,7 +6155,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -6339,6 +6501,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -6350,6 +6514,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -6361,6 +6527,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1614108",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -6372,6 +6540,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -6383,6 +6553,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -6645,6 +6817,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -6656,6 +6830,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -6667,6 +6843,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614456",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -6678,6 +6856,8 @@
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1614110",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10635"
       ],
@@ -6689,6 +6869,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -6700,6 +6882,8 @@
       "target": "Nuclear factor NF-kappa-B p105 subunit",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3251",
+      "assay_chembl_id": "CHEMBL1613823",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P19838"
       ],
@@ -6711,6 +6895,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -6722,6 +6908,8 @@
       "target": "Geminin",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293278",
+      "assay_chembl_id": "CHEMBL1613941",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O75496"
       ],
@@ -6733,6 +6921,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614361",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -6744,6 +6934,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -6760,7 +6952,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL289"
+      "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1741321",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 8.0,
      "species": {
@@ -6960,6 +7154,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -6971,6 +7167,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -6982,6 +7180,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1614108",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -6993,6 +7193,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -7004,6 +7206,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -7226,6 +7430,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -7237,6 +7443,8 @@
       "target": "Potassium-transporting ATPase alpha chain 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2933",
+      "assay_chembl_id": "CHEMBL751505",
+      "document_chembl_id": "CHEMBL1131606",
       "uniprot": [
        "P54707"
       ],
@@ -7248,6 +7456,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -7259,6 +7469,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614456",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -7270,6 +7482,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL857543",
+      "document_chembl_id": "CHEMBL1130193",
       "uniprot": [
        "P50997"
       ],
@@ -7281,6 +7495,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -7292,6 +7508,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614361",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -7303,6 +7521,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -7314,6 +7534,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -7325,6 +7547,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -7341,7 +7565,9 @@
       "type": "IC50",
       "target": "Potassium-transporting ATPase alpha chain 2",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2933"
+      "target_chembl_id": "CHEMBL2933",
+      "assay_chembl_id": "CHEMBL751505",
+      "document_chembl_id": "CHEMBL1131606"
      },
      "best_screening_pchembl": 7.75,
      "species": {
@@ -7493,6 +7719,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614361",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -7504,6 +7732,8 @@
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P17948"
       ],
@@ -7515,6 +7745,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -7526,6 +7758,8 @@
       "target": "Melanocortin receptor 5",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4608",
+      "assay_chembl_id": "CHEMBL1909168",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P33032"
       ],
@@ -7537,6 +7771,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -7548,6 +7784,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -7559,6 +7797,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -7570,6 +7810,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614399",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -7581,6 +7823,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -7592,6 +7836,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -7608,7 +7854,9 @@
       "type": "Ki",
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1868"
+      "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046"
      },
      "best_screening_pchembl": 6.3,
      "species": {
@@ -7945,6 +8193,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -7956,6 +8206,8 @@
       "target": "Hemoglobin subunit beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4331",
+      "assay_chembl_id": "CHEMBL1613976",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P68871"
       ],
@@ -7967,6 +8219,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -7978,6 +8232,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -7989,6 +8245,8 @@
       "target": "Ubiquitin carboxyl-terminal hydrolase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293227",
+      "assay_chembl_id": "CHEMBL1614331",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O75604"
       ],
@@ -8000,6 +8258,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -8011,6 +8271,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614421",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -8126,6 +8388,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -8137,6 +8401,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -8148,6 +8414,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1614108",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -8159,6 +8427,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -8170,6 +8440,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -8270,6 +8542,8 @@
       "target": "Neutrophil elastase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL248",
+      "assay_chembl_id": "CHEMBL675351",
+      "document_chembl_id": "CHEMBL1125455",
       "uniprot": [
        "P08246"
       ],
@@ -8281,6 +8555,8 @@
       "target": "Cathepsin G",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4071",
+      "assay_chembl_id": "CHEMBL661880",
+      "document_chembl_id": "CHEMBL1125455",
       "uniprot": [
        "P08311"
       ],
@@ -8297,7 +8573,9 @@
       "type": "IC50",
       "target": "Neutrophil elastase",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL248"
+      "target_chembl_id": "CHEMBL248",
+      "assay_chembl_id": "CHEMBL675351",
+      "document_chembl_id": "CHEMBL1125455"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -8618,6 +8896,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024",
       "uniprot": [
        "P50997"
       ],
@@ -8629,6 +8909,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -8640,6 +8922,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -8651,6 +8935,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -8662,6 +8948,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -8673,6 +8961,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -8684,6 +8974,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -8695,6 +8987,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -8706,6 +9000,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -8717,6 +9013,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -8733,7 +9031,9 @@
       "type": "IC50",
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
-      "target_chembl_id": "CHEMBL4838"
+      "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024"
      },
      "best_screening_pchembl": 7.7,
      "species": {
@@ -9049,6 +9349,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614421",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -9060,6 +9362,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -9404,6 +9708,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -9415,6 +9721,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -9426,6 +9734,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -9437,6 +9747,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -9448,6 +9760,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -9459,6 +9773,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -9470,6 +9786,8 @@
       "target": "Thyroid hormone receptor beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1947",
+      "assay_chembl_id": "CHEMBL1613776",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10828"
       ],
@@ -9486,7 +9804,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.4,
      "species": {
@@ -9633,6 +9953,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614421",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -9644,6 +9966,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -9746,6 +10070,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614361",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -9757,6 +10083,8 @@
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P17948"
       ],
@@ -9768,6 +10096,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -9779,6 +10109,8 @@
       "target": "Melanocortin receptor 5",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4608",
+      "assay_chembl_id": "CHEMBL1909168",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P33032"
       ],
@@ -9790,6 +10122,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -9801,6 +10135,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -9812,6 +10148,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -9823,6 +10161,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614399",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -9834,6 +10174,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -9845,6 +10187,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -9861,7 +10205,9 @@
       "type": "Ki",
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1868"
+      "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046"
      },
      "best_screening_pchembl": 6.3,
      "species": {
@@ -10137,6 +10483,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -10153,7 +10501,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -10417,6 +10767,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -10428,6 +10780,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -10439,6 +10793,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -10450,6 +10806,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -10461,6 +10819,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -10472,6 +10832,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -10483,6 +10845,8 @@
       "target": "Thyroid hormone receptor beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1947",
+      "assay_chembl_id": "CHEMBL1613776",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10828"
       ],
@@ -10499,7 +10863,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.4,
      "species": {
@@ -11206,6 +11572,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -11217,6 +11585,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -11228,6 +11598,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -11239,6 +11611,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -11250,6 +11624,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -11261,6 +11637,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -11272,6 +11650,8 @@
       "target": "Thyroid hormone receptor beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1947",
+      "assay_chembl_id": "CHEMBL1613776",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10828"
       ],
@@ -11288,7 +11668,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.4,
      "species": {
@@ -11415,6 +11797,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -11431,7 +11815,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -11535,6 +11921,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024",
       "uniprot": [
        "P50997"
       ],
@@ -11546,6 +11934,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -11557,6 +11947,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -11568,6 +11960,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -11579,6 +11973,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -11590,6 +11986,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -11601,6 +11999,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -11612,6 +12012,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -11623,6 +12025,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -11634,6 +12038,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -11650,7 +12056,9 @@
       "type": "IC50",
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
-      "target_chembl_id": "CHEMBL4838"
+      "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024"
      },
      "best_screening_pchembl": 7.7,
      "species": {
@@ -12152,6 +12560,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614361",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -12163,6 +12573,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -12174,6 +12586,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -12185,6 +12599,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -12196,6 +12612,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -12207,6 +12625,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614399",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -12218,6 +12638,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -12229,6 +12651,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -12240,6 +12664,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -12450,6 +12876,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -12466,7 +12894,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -14187,6 +14617,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1741186",
+      "assay_chembl_id": "CHEMBL4136966",
+      "document_chembl_id": "CHEMBL4130622",
       "uniprot": [
        "P51449"
       ],
@@ -14198,6 +14630,8 @@
       "target": "Oxysterol-binding protein 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5465343",
+      "assay_chembl_id": "CHEMBL5320825",
+      "document_chembl_id": "CHEMBL5316358",
       "uniprot": [
        "Q969R2"
       ],
@@ -14209,6 +14643,8 @@
       "target": "Oxysterol-binding protein 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4523203",
+      "assay_chembl_id": "CHEMBL5320824",
+      "document_chembl_id": "CHEMBL5316358",
       "uniprot": [
        "P22059"
       ],
@@ -14220,6 +14656,8 @@
       "target": "Cholesterol 24-hydroxylase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4523510",
+      "assay_chembl_id": "CHEMBL4417816",
+      "document_chembl_id": "CHEMBL4417626",
       "uniprot": [
        "Q9Y6A2"
       ],
@@ -14231,6 +14669,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -14242,6 +14682,8 @@
       "target": "ATP-dependent translocase ABCB1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4302",
+      "assay_chembl_id": "CHEMBL2075511",
+      "document_chembl_id": "CHEMBL2073853",
       "uniprot": [
        "P08183"
       ],
@@ -14253,6 +14695,8 @@
       "target": "Ubiquitin carboxyl-terminal hydrolase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293227",
+      "assay_chembl_id": "CHEMBL1614331",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O75604"
       ],
@@ -14269,7 +14713,9 @@
       "type": "EC50",
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1741186"
+      "target_chembl_id": "CHEMBL1741186",
+      "assay_chembl_id": "CHEMBL4136966",
+      "document_chembl_id": "CHEMBL4130622"
      },
      "best_screening_pchembl": 5.2,
      "species": {
@@ -14583,6 +15029,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -14594,6 +15042,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -14605,6 +15055,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -14616,6 +15068,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -14627,6 +15081,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -14638,6 +15094,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -14649,6 +15107,8 @@
       "target": "Thyroid hormone receptor beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1947",
+      "assay_chembl_id": "CHEMBL1613776",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10828"
       ],
@@ -14665,7 +15125,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.4,
      "species": {
@@ -15026,6 +15488,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -15037,6 +15501,8 @@
       "target": "Hemoglobin subunit beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4331",
+      "assay_chembl_id": "CHEMBL1613976",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P68871"
       ],
@@ -15048,6 +15514,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -15059,6 +15527,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -15070,6 +15540,8 @@
       "target": "Ubiquitin carboxyl-terminal hydrolase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293227",
+      "assay_chembl_id": "CHEMBL1614331",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O75604"
       ],
@@ -15081,6 +15553,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -15092,6 +15566,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614421",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -15228,6 +15704,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -15244,7 +15722,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -15918,6 +16398,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614361",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -15929,6 +16411,8 @@
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P17948"
       ],
@@ -15940,6 +16424,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -15951,6 +16437,8 @@
       "target": "Melanocortin receptor 5",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4608",
+      "assay_chembl_id": "CHEMBL1909168",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P33032"
       ],
@@ -15962,6 +16450,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -15973,6 +16463,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -15984,6 +16476,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -15995,6 +16489,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614399",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -16006,6 +16502,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -16017,6 +16515,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -16033,7 +16533,9 @@
       "type": "Ki",
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1868"
+      "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046"
      },
      "best_screening_pchembl": 6.3,
      "species": {
@@ -16518,6 +17020,8 @@
       "target": "4'-phosphopantetheinyl transferase ffp",
       "organism": "Bacillus subtilis",
       "target_chembl_id": "CHEMBL1293248",
+      "assay_chembl_id": "CHEMBL1614174",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9F4F7"
       ],
@@ -16529,6 +17033,8 @@
       "target": "DNA polymerase beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2392",
+      "assay_chembl_id": "CHEMBL993810",
+      "document_chembl_id": "CHEMBL1147248",
       "uniprot": [
        "P06746"
       ],
@@ -16545,7 +17051,9 @@
       "type": "IC50",
       "target": "DNA polymerase beta",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2392"
+      "target_chembl_id": "CHEMBL2392",
+      "assay_chembl_id": "CHEMBL993810",
+      "document_chembl_id": "CHEMBL1147248"
      },
      "best_screening_pchembl": 4.5,
      "species": {
@@ -17090,6 +17598,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -17101,6 +17611,8 @@
       "target": "Lysine-specific histone demethylase 1A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL6136",
+      "assay_chembl_id": "CHEMBL6079969",
+      "document_chembl_id": "CHEMBL6078646",
       "uniprot": [
        "O60341"
       ],
@@ -17117,7 +17629,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -18149,6 +18663,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -18160,6 +18676,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -18171,6 +18689,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1614108",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -18182,6 +18702,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -18193,6 +18715,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -18611,6 +19135,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -18622,6 +19148,8 @@
       "target": "Ferritin light chain",
       "organism": "Equus caballus",
       "target_chembl_id": "CHEMBL1293254",
+      "assay_chembl_id": "CHEMBL1614249",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02791"
       ],
@@ -18633,6 +19161,8 @@
       "target": "15-hydroxyprostaglandin dehydrogenase [NAD(+)]",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293255",
+      "assay_chembl_id": "CHEMBL1614038",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15428"
       ],
@@ -18644,6 +19174,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -18655,6 +19187,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1613910",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -18666,6 +19200,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -18677,6 +19213,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -18688,6 +19226,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -18794,6 +19334,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614361",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -18805,6 +19347,8 @@
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P17948"
       ],
@@ -18816,6 +19360,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -18827,6 +19373,8 @@
       "target": "Melanocortin receptor 5",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4608",
+      "assay_chembl_id": "CHEMBL1909168",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P33032"
       ],
@@ -18838,6 +19386,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -18849,6 +19399,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -18860,6 +19412,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -18871,6 +19425,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614399",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -18882,6 +19438,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -18893,6 +19451,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -18909,7 +19469,9 @@
       "type": "Ki",
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1868"
+      "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046"
      },
      "best_screening_pchembl": 6.3,
      "species": {
@@ -19078,6 +19640,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -19089,6 +19653,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614361",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -19100,6 +19666,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614456",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -19111,6 +19679,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -19122,6 +19692,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -19133,6 +19705,8 @@
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1614027",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P11712"
       ],
@@ -19144,6 +19718,8 @@
       "target": "4'-phosphopantetheinyl transferase ffp",
       "organism": "Bacillus subtilis",
       "target_chembl_id": "CHEMBL1293248",
+      "assay_chembl_id": "CHEMBL1614174",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9F4F7"
       ],
@@ -19160,7 +19736,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3397"
+      "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1741325",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.3,
      "species": {
@@ -19247,6 +19825,8 @@
       "target": "Matrix metalloproteinase-9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL321",
+      "assay_chembl_id": "CHEMBL2338833",
+      "document_chembl_id": "CHEMBL2331288",
       "uniprot": [
        "P14780"
       ],
@@ -19258,6 +19838,8 @@
       "target": "72 kDa type IV collagenase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL333",
+      "assay_chembl_id": "CHEMBL2338837",
+      "document_chembl_id": "CHEMBL2331288",
       "uniprot": [
        "P08253"
       ],
@@ -19269,6 +19851,8 @@
       "target": "Catechol O-methyltransferase",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL2372",
+      "assay_chembl_id": "CHEMBL4432181",
+      "document_chembl_id": "CHEMBL4431327",
       "uniprot": [
        "P22734"
       ],
@@ -19280,6 +19864,8 @@
       "target": "Type-1 angiotensin II receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL227",
+      "assay_chembl_id": "CHEMBL5032542",
+      "document_chembl_id": "CHEMBL5032489",
       "uniprot": [
        "P30556"
       ],
@@ -19291,6 +19877,8 @@
       "target": "Nuclear factor NF-kappa-B p105 subunit",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3251",
+      "assay_chembl_id": "CHEMBL1613823",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P19838"
       ],
@@ -19302,6 +19890,8 @@
       "target": "Interstitial collagenase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL332",
+      "assay_chembl_id": "CHEMBL2338838",
+      "document_chembl_id": "CHEMBL2331288",
       "uniprot": [
        "P03956"
       ],
@@ -19313,6 +19903,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -19324,6 +19916,8 @@
       "target": "Tyrosyl-DNA phosphodiesterase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1075138",
+      "assay_chembl_id": "CHEMBL1614364",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9NUW8"
       ],
@@ -19335,6 +19929,8 @@
       "target": "Carbonic anhydrase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL205",
+      "assay_chembl_id": "CHEMBL1074266",
+      "document_chembl_id": "CHEMBL1157641",
       "uniprot": [
        "P00918"
       ],
@@ -19346,6 +19942,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -19362,7 +19960,9 @@
       "type": "IC50",
       "target": "Matrix metalloproteinase-9",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL321"
+      "target_chembl_id": "CHEMBL321",
+      "assay_chembl_id": "CHEMBL2338833",
+      "document_chembl_id": "CHEMBL2331288"
      },
      "best_screening_pchembl": 6.85,
      "species": {
@@ -19462,6 +20062,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024",
       "uniprot": [
        "P50997"
       ],
@@ -19473,6 +20075,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -19484,6 +20088,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -19495,6 +20101,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -19506,6 +20114,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -19517,6 +20127,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -19528,6 +20140,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -19539,6 +20153,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -19550,6 +20166,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -19561,6 +20179,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -19577,7 +20197,9 @@
       "type": "IC50",
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
-      "target_chembl_id": "CHEMBL4838"
+      "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024"
      },
      "best_screening_pchembl": 7.7,
      "species": {
