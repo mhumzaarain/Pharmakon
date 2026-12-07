@@ -1131,7 +1131,7 @@ def _unaccounted_for(routes: list[tuple[str, str]]) -> list[tuple[str, str]]:
 
 def test_every_route_the_spec_names_is_built_or_declared_deferred():
     routes = _spec_routes()
-    assert len(routes) >= 9, f"read only {len(routes)} routes out of the spec's table"
+    assert len(routes) == 16, f"read {len(routes)} routes; the spec table is expected to hold 16"
     assert ("GET", "/") in routes and ("POST", "/search") in routes
     assert _unaccounted_for(routes) == []
 
