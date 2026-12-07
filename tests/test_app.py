@@ -1056,23 +1056,40 @@ def test_the_template_guard_catches_each_way_round_it(injection):
 # So: every route the spec names is either registered on `app` or listed below
 # as deliberately deferred, with the spec line that defers it. A route that is
 # neither fails this test, which is what a missing search box should have done.
-SPEC = ROOT / "docs" / "superpowers" / "specs" / "2026-12-05-pharmakon-ui-design.md"
+SPEC = ROOT / "docs" / "superpowers" / "specs" / "2026-12-07-pharmakon-live-search-design.md"
 SPEC_ROUTE = re.compile(r"^(GET|POST)\s+(\S+)", re.MULTILINE)
 
-# Phase 3, each with the spec's own line for it. Build order (spec:532-535) puts
-# "tiers 2 and 3 plus the alias table", "compound search" and the live run in
-# phase 3; `/` must not touch the network, and every one of these needs it.
+# Deferred to a later plan, each with the new spec's own line for the route and
+# its build-order row (spec:460-465) for the plan that owns it. Plan 3
+# (`compound-live`) is the first to run the chain inside the server, plan 4
+# (`plant-names`) adds the alias table and tiers 2-3, plan 5 (`plant-jobs`) adds
+# the job machinery; `/` must not touch the network, and every route here needs it.
 DEFERRED = {
-    ("GET", "/disambiguate"):
-        "spec:401 tier 3 candidate list; tiers 2-3 are phase 3 (spec:532-534), and the "
-        "disambiguation they feed needs GBIF",
-    ("POST", "/run"):
-        "spec:402 starts a chain run; a live run is phase 3 (spec:528-535) and is the one "
-        "thing on this page that would touch the network",
-    ("GET", "/events/{}"):
-        "spec:403 the SSE progress stream of that run, so it is deferred with it",
     ("GET", "/compound"):
-        "spec:404 compound search across committed results; phase 3 (spec:535), and Task 15",
+        "spec:439 a compound from disk if known, else live via ChEMBL; plan 3 "
+        "`compound-live` (spec:462)",
+    ("POST", "/keep"):
+        "spec:446 keep a live result; plan 3 `compound-live` (spec:462)",
+    ("POST", "/discard"):
+        "spec:447 delete a kept or temporary result; plan 3 `compound-live` (spec:462)",
+    ("GET", "/kept/{}"):
+        "spec:448 a kept result, plant or compound; plan 3 `compound-live` (spec:462)",
+    ("GET", "/disambiguate"):
+        "spec:438 candidate list when a name matches several; tiers 2-3 are plan 4 "
+        "`plant-names` (spec:463)",
+    ("POST", "/run"):
+        "spec:440 starts a plant run and returns a job id; plan 5 `plant-jobs` (spec:464)",
+    ("GET", "/run/{}"):
+        "spec:441 the job page, its status and database sequence; plan 5 `plant-jobs` "
+        "(spec:464)",
+    ("GET", "/events/{}"):
+        "spec:442 live progress stream for the job page; plan 5 `plant-jobs` (spec:464)",
+    ("POST", "/run/{}/confirm"):
+        "spec:443 pass the cost gate; plan 5 `plant-jobs` (spec:464)",
+    ("POST", "/run/{}/cancel"):
+        "spec:444 cancel a job; plan 5 `plant-jobs` (spec:464)",
+    ("GET", "/runs"):
+        "spec:445 every job, newest first; plan 5 `plant-jobs` (spec:464)",
 }
 
 
