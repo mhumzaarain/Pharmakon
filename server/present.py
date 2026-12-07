@@ -111,9 +111,11 @@ VERDICTS = {
     "PROBABLY AN ASSAY ARTIFACT": "looks active, but the evidence is the kind that misleads",
     "MEASURED, NOT ACTIVE": "it was measured and it was weak -- a result, not an absence",
     "PRECURSOR TO A KNOWN DRUG": "nothing quantified on it; its skeleton family contains a drug",
-    "NO POTENCY MEASURED, DRUG-LIKE": "drug-shaped, and no potency number exists anywhere for it",
+    "NO POTENCY MEASURED, DRUG-LIKE":
+        "drug-shaped, with no single-protein potency value on record — not absence of effect",
     "NO POTENCY MEASURED, NOT DRUG-LIKE":
-        "no potency number, and the shape is not promising either",
+        "no single-protein potency value on record — not absence of effect, but the shape "
+        "is not promising",
     "NO VERDICT": "a database did not answer -- an outage, not a finding",
 }
 
