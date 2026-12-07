@@ -130,9 +130,15 @@ def test_the_shared_vocabulary_is_one_definition_not_two_copies():
     from server import present
     assert chain.SCREENING_TYPE is present.SCREENING_TYPE
     assert chain.NO_DATA_SENTENCES is present.NO_DATA_SENTENCES
+    assert chain.NO_POTENCY_REASONS is present.NO_POTENCY_REASONS
     assert chain.VERDICTS is present.VERDICTS
     assert chain.DASH is present.DASH
     assert chain.label is present.label
+    # The two no-data tables are keyed on the same four `activity.state` values
+    # and a reader gets one of each on the same row. Asserted so a fifth state
+    # declared in one cannot ship missing from the other -- which would be a
+    # KeyError in a chain run, from the loud raise each lookup makes.
+    assert set(present.NO_POTENCY_REASONS) == set(present.NO_DATA_SENTENCES)
 
 
 # --------------------------------------- no Python object reaches a reader

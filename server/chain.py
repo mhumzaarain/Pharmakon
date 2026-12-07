@@ -918,30 +918,12 @@ def _no_data_phrase(m: dict) -> str:
     return f"{records} activity records exist and none of them is against a single protein"
 
 
-# The four kinds of nothing, as a few words per row. Keyed off the same
-# `activity["state"]` as NO_DATA_SENTENCES; the table says which of the four a
-# no-potency row is, so the verdict string need not.
-#
-# Every row keeps its scope. `no ChEMBL record` is the state with the WEAKEST
-# evidence of all four -- one database does not hold the structure -- and a bare
-# "never tested" would be the strongest claim of the four: it says nobody
-# anywhere has ever tested the compound, which this tool has not established and
-# cannot. Absence from ChEMBL is not absence from the world, and the caveat
-# printed on the same row already says "absence of data, not absence of effect".
-# 175 of the 287 committed no-potency rows (93 poppy, 82 foxglove) are this one
-# state, so the unscoped version was the most-printed sentence in both files.
-#
-# The spec's own table at spec:195 specified the bare string and is amended with
-# this change: the spec's governing rule -- never claim an absence the tool has
-# not established -- outranks its own illustrative copy, and spec:200 already
-# forbids the section heading from saying "never tested".
-NO_POTENCY_REASONS = {
-    "no ChEMBL record": "not in ChEMBL — never tested there",
-    "in ChEMBL, nothing measured": "in ChEMBL, never tested",
-    "measured": "tested, no potency number recorded",
-    "records exist, none on a single protein":
-        "tested, but never against a single named protein",
-}
+# The four kinds of nothing, as a few words per row. The table is present.py's,
+# beside NO_DATA_SENTENCES and keyed on exactly the same `activity["state"]`
+# values, with the rest of the reader-facing copy; it is re-exported here
+# because this file's `no_potency_reason` is what reads it to put the reason on
+# a row.
+NO_POTENCY_REASONS = present.NO_POTENCY_REASONS
 
 
 def no_potency_reason(m: dict) -> str:

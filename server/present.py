@@ -208,6 +208,34 @@ NO_DATA_SENTENCES: dict[str, tuple[str, str]] = {
 # fifth pair declared there is covered here without being mentioned here.
 PAIRED_CAVEAT_LEADS = {caveat: lead for lead, caveat in NO_DATA_SENTENCES.values()}
 
+# The same four kinds of nothing, as a few words per row rather than a sentence:
+# the per-row reason a NO POTENCY MEASURED verdict has no potency. Keyed on
+# exactly the same `activity["state"]` values as the table above, which a test
+# asserts, so the two can never drift apart on keys; it is deliberately here,
+# next to them, because a reader reads one of each on the same row.
+# chain.no_potency_reason reads this table, and chain.py re-exports it.
+#
+# Every row keeps its scope. `no ChEMBL record` is the state with the WEAKEST
+# evidence of all four -- one database does not hold the structure -- and a bare
+# "never tested" would be the strongest claim of the four: it says nobody
+# anywhere has ever tested the compound, which this tool has not established and
+# cannot. Absence from ChEMBL is not absence from the world, and the caveat
+# printed on the same row already says "absence of data, not absence of effect".
+# 175 of the 287 committed no-potency rows (93 poppy, 82 foxglove) are this one
+# state, so the unscoped version was the most-printed sentence in both files.
+#
+# The spec's own table at spec:195 specified the bare string and was amended
+# with this change: the spec's governing rule -- never claim an absence the tool
+# has not established -- outranks its own illustrative copy, and spec:200
+# already forbids the section heading from saying "never tested".
+NO_POTENCY_REASONS: dict[str, str] = {
+    "no ChEMBL record": "not in ChEMBL — never tested there",
+    "in ChEMBL, nothing measured": "in ChEMBL, never tested",
+    "measured": "tested, no potency number recorded",
+    "records exist, none on a single protein":
+        "tested, but never against a single named protein",
+}
+
 # A compound that never reached ChEMBL. Not "nothing measured" and not an
 # outage: this tool chose not to ask, and says so.
 STATE_FILTERED_OUT = "not looked up (filtered out)"
