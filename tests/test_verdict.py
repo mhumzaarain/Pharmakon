@@ -2,9 +2,9 @@
 import collections
 
 import pytest
-from conftest import find
+from conftest import c_with_state, find
 
-from server import present
+from server import chain, present
 from server.chain import (
     MARK_EXEMPT_VERDICTS,
     NO_DATA_SENTENCES,
@@ -16,6 +16,10 @@ from server.chain import (
     _no_data_sentences,
     verdict,
 )
+
+DRUG_LIKE = "NO POTENCY MEASURED, DRUG-LIKE"
+NOT_DRUG_LIKE = "NO POTENCY MEASURED, NOT DRUG-LIKE"
+NO_POTENCY = {DRUG_LIKE, NOT_DRUG_LIKE}
 
 MORPHINE_FORM = {"chembl_id": "CHEMBL70", "first_approval": 1984,
                  "pref_name": "MORPHINE", "max_phase": 4.0}
@@ -33,14 +37,14 @@ def test_verdicts_table_names():
     assert list(VERDICTS) == [
         "APPROVED DRUG", "MEASURED ACTIVITY, NOT A DRUG", "SKELETON HAS MEASURED ACTIVITY",
         "PROBABLY AN ASSAY ARTIFACT", "MEASURED, NOT ACTIVE", "PRECURSOR TO A KNOWN DRUG",
-        "NOTHING MEASURED", "NO VERDICT"]
+        "NO POTENCY MEASURED, DRUG-LIKE", "NO POTENCY MEASURED, NOT DRUG-LIKE", "NO VERDICT"]
 
 
 def test_every_verdict_string_verdict_can_return_is_in_the_table():
     """The table is what the CLI and the page look a verdict up in. A verdict
     string missing from it renders as a bare label with no gloss."""
     assert "NO VERDICT" in VERDICTS
-    assert len(VERDICTS) == 8
+    assert len(VERDICTS) == 9
 
 
 def test_approved_drug_requires_exact_match(compound):
@@ -89,7 +93,8 @@ def test_pains_without_potency_values_is_not_an_artifact(compound):
     """The artifact test only fires when something was quantified."""
     c = compound(pains=["catechol_A(92)"], proteins_tested=1, proteins_with_potency=0,
                  proteins_at_1uM_or_better=0, best=[])
-    assert verdict(c, {})["verdict"] == "NOTHING MEASURED"
+    # A PAINS match with nothing quantified is NOT DRUG-LIKE, never an artifact.
+    assert verdict(c, {})["verdict"] == NOT_DRUG_LIKE
 
 
 def test_approved_drug_outranks_the_artifact_heuristic(compound):
@@ -352,20 +357,21 @@ def test_tested_without_a_potency_value_is_not_called_measured(compound):
     c = compound(proteins_tested=1, proteins_with_potency=0,
                  proteins_at_1uM_or_better=0, best=[])
     v = verdict(c, {})
-    assert v["verdict"] == "NOTHING MEASURED"
+    assert v["verdict"] == DRUG_LIKE  # default fixture: QED 0.7, no violations, no PAINS
     assert "not one record carries a potency value" in " ".join(v["because"])
 
 
 def test_no_chembl_record_is_nothing_measured(compound):
     c = compound(match="not in ChEMBL", state="no ChEMBL record", best=[])
     v = verdict(c, {})
-    assert v["verdict"] == "NOTHING MEASURED"
+    assert v["verdict"] == DRUG_LIKE  # default fixture: QED 0.7, no violations, no PAINS
     assert v["because"][0] == "no ChEMBL record"
 
 
 def test_nothing_measured_notes_drug_like_shape_when_qed_high(compound):
     c = compound(state="no ChEMBL record", qed=0.5, viol=1, best=[])
     v = verdict(c, {})
+    assert v["verdict"] == NOT_DRUG_LIKE  # QED 0.5 but one Lipinski violation
     # "1 Lipinski violations" until the agreement helper; the count and its noun
     # agree now, here as everywhere a number meets a word.
     assert v["because"][1] == "drug-like shape: QED 0.5, 1 Lipinski violation"
@@ -379,7 +385,10 @@ def test_nothing_measured_notes_drug_like_shape_when_qed_high(compound):
     assert v["caveats"] == ["absence of data, not absence of effect: nobody has looked"]
     tested = verdict(compound(proteins_tested=2, proteins_with_potency=0,
                               proteins_at_1uM_or_better=0, best=[]), {})
-    assert tested["verdict"] == v["verdict"] == "NOTHING MEASURED"
+    # `v` has a Lipinski violation (NOT DRUG-LIKE); `tested` is the default drug-like
+    # fixture. Both are no-potency rows whichever side of the split they land on.
+    assert tested["verdict"] == DRUG_LIKE
+    assert v["verdict"] in NO_POTENCY
     assert tested["caveats"] != v["caveats"]
     assert "nobody has looked" not in tested["caveats"][0]
 
@@ -400,7 +409,7 @@ def test_precursor_when_skeleton_family_holds_a_drug(compound):
 
 def test_unmeasured_compound_in_other_family_is_not_a_precursor(compound):
     c = compound(identifier="CNP0000009.0", state="no ChEMBL record", best=[])
-    assert verdict(c, {"CNP0144618": "morphine (CHEMBL70)"})["verdict"] == "NOTHING MEASURED"
+    assert verdict(c, {"CNP0144618": "morphine (CHEMBL70)"})["verdict"] == DRUG_LIKE
 
 
 def test_strong_activity_in_a_drug_family_is_flagged_not_a_new_lead(compound):
@@ -576,7 +585,8 @@ EVERY_VERDICT = [
     ("PRECURSOR TO A KNOWN DRUG",
      {"identifier": "CNP0144618.4", "proteins_tested": 1, "proteins_with_potency": 0,
       "proteins_at_1uM_or_better": 0, "best": []}, MORPHINE_FAMILY),
-    ("NOTHING MEASURED", {"match": "not in ChEMBL", "state": "no ChEMBL record"}, {}),
+    (DRUG_LIKE, {"match": "not in ChEMBL", "state": "no ChEMBL record"}, {}),
+    (NOT_DRUG_LIKE, {"match": "not in ChEMBL", "state": "no ChEMBL record", "qed": 0.3}, {}),
     ("NO VERDICT", {"state": "ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')"}, {}),
 ]
 
@@ -640,7 +650,7 @@ def test_no_headline_claims_a_compound_will_work_as_a_drug(compound):
 
 def test_no_data_and_no_activity_and_an_outage_are_three_different_sentences(compound):
     got = _headlines(compound)
-    no_data, no_activity = got["NOTHING MEASURED"], got["MEASURED, NOT ACTIVE"]
+    no_data, no_activity = got[DRUG_LIKE], got["MEASURED, NOT ACTIVE"]
     outage = got["NO VERDICT"]
     assert len({no_data, no_activity, outage}) == 3
     assert "not in ChEMBL" in no_data and "no activity" in no_data
@@ -777,7 +787,7 @@ def test_tested_without_a_number_is_not_called_no_data(compound):
     c = compound(proteins_tested=2, proteins_with_potency=0, proteins_at_1uM_or_better=0,
                  best=[])
     v = verdict(c, {})
-    assert v["verdict"] == "NOTHING MEASURED"  # the verdict string does not move
+    assert v["verdict"] == DRUG_LIKE
     assert v["headline"] == ("Tested, with no number reported \u2014 2 single-protein targets "
                             "tested and not one record carries a potency value.")
     assert "No data" not in v["headline"]
@@ -808,7 +818,7 @@ def test_no_poppy_compound_that_was_tested_is_told_it_has_no_data(poppy):
         if not isinstance(c.get("verdict"), dict):
             continue
         v = verdict(c, ds)
-        if v["verdict"] != "NOTHING MEASURED":
+        if v["verdict"] not in NO_POTENCY:
             continue
         state = c["activity"]["state"]
         lead, caveat = NO_DATA_SENTENCES[state]
@@ -831,7 +841,7 @@ def test_the_caveat_agrees_with_the_headline_beside_it(compound):
     c = compound(proteins_tested=2, proteins_with_potency=0, proteins_at_1uM_or_better=0,
                  best=[])
     v = verdict(c, {})
-    assert v["verdict"] == "NOTHING MEASURED"
+    assert v["verdict"] == DRUG_LIKE
     assert v["caveats"] == ["a missing number is not absence of effect: somebody looked, "
                             "and no record reports a potency value"]
     assert "2 single-protein targets tested" in v["headline"]
@@ -900,7 +910,7 @@ def test_verdict_emits_the_declared_pair_for_every_state(compound, state):
     c = compound(state=state, proteins_tested=2, proteins_with_potency=0,
                  proteins_at_1uM_or_better=0, records_all=3, best=[])
     v = verdict(c, {})
-    assert v["verdict"] == "NOTHING MEASURED"
+    assert v["verdict"] == DRUG_LIKE
     assert v["headline"].startswith(lead + " \u2014 ")
     assert v["caveats"][-1] == caveat
 
@@ -927,7 +937,7 @@ def test_no_poppy_compound_with_records_is_told_nobody_has_looked(poppy):
         if not isinstance(c.get("verdict"), dict):
             continue
         v = verdict(c, ds)
-        if v["verdict"] != "NOTHING MEASURED":
+        if v["verdict"] not in NO_POTENCY:
             continue
         caveat = v["caveats"][-1]
         if c["activity"]["state"] == "no ChEMBL record":
@@ -1186,7 +1196,7 @@ def test_the_exempt_verdicts_are_exactly_the_two_the_rule_names():
     assert EXEMPT <= set(VERDICTS)
     # And six verdicts are left to carry it, which is what makes the sweeps below
     # cover something.
-    assert len(set(VERDICTS) - EXEMPT) == 6
+    assert len(set(VERDICTS) - EXEMPT) == 7
 
 
 @pytest.mark.parametrize("plant", ["poppy", "foxglove"])
@@ -1254,7 +1264,8 @@ MARK_BRANCHES = {
     "MEASURED ACTIVITY, NOT A DRUG": {},
     "SKELETON HAS MEASURED ACTIVITY": {"match": "connectivity class"},
     "PRECURSOR TO A KNOWN DRUG": {"state": "in ChEMBL, nothing measured"},
-    "NOTHING MEASURED": {"state": "in ChEMBL, nothing measured"},
+    DRUG_LIKE: {"state": "in ChEMBL, nothing measured"},
+    NOT_DRUG_LIKE: {"state": "in ChEMBL, nothing measured", "pains": ["catechol_A(92)"]},
 }
 
 
@@ -1265,7 +1276,7 @@ def test_every_branch_that_can_carry_the_mark_does_carry_it(compound, expected):
     C2 was latent -- zero instances in either committed plant -- so the committed
     sweep above cannot see it, and the next plant run would have shipped it. The
     two branches that had never applied the mark are the last two entries here,
-    and both failed this before the fix: NOTHING MEASURED with an own-class
+    and both failed this before the fix: NO POTENCY MEASURED with an own-class
     witness returned a headline saying nothing whatever about the family.
     """
     over = dict(MARK_BRANCHES[expected])
@@ -1327,11 +1338,16 @@ def test_the_mark_is_applied_after_the_branch_table_and_not_inside_it():
     # values reads the shared list or the mark.
     forbidden = {"caveats", "not_a_new_lead", "mark"}
     returns = [n for n in ast.walk(inner[0]) if isinstance(n, ast.Return)]
-    assert len(returns) == len(VERDICTS), len(returns)   # one per verdict, NO VERDICT included
+    # One per verdict, NO VERDICT included -- except that the two no-potency
+    # verdicts share one return, which chooses between them on drug-likeness.
+    assert len(returns) == len(VERDICTS) - 1, len(returns)
     for node in returns:
         assert isinstance(node.value, ast.Dict), ast.dump(node)
         keys = [k.value for k in node.value.keys]
-        assert keys == ["verdict", "headline", "because", "caveats"], keys
+        base = ["verdict", "headline", "because", "caveats"]
+        # The one return that carries a per-row reason is the no-potency one.
+        assert keys in (base, ["verdict", "no_potency_reason", "headline", "because",
+                               "caveats"]), keys
         value = node.value.values[keys.index("caveats")]
         names = {n.id for n in ast.walk(value) if isinstance(n, ast.Name)}
         assert not names & forbidden, (keys, sorted(names))
@@ -1442,3 +1458,55 @@ def test_no_outage_row_in_either_plant_carries_a_caveat_about_evidence(poppy, fo
     # Stated as the measurement it is: if a future run ships an outage row, this
     # test starts checking it, and the count below says it was not checking one.
     assert len(rows) == 0, f"{len(rows)} outage rows now ship; the loop above now tests them"
+
+
+REASONS = {
+    "no ChEMBL record": "never tested",
+    "in ChEMBL, nothing measured": "in ChEMBL, never tested",
+    "measured": "tested, no potency number recorded",
+    "records exist, none on a single protein":
+        "tested, but never against a single named protein",
+}
+
+
+@pytest.mark.parametrize("state,expected", sorted(REASONS.items()))
+def test_no_potency_reason_covers_the_four_states(state, expected):
+    assert chain.no_potency_reason({"state": state}) == expected
+
+
+def test_no_potency_reason_refuses_an_unclassified_state():
+    with pytest.raises(KeyError, match="no potency"):
+        chain.no_potency_reason({"state": "something nobody declared"})
+
+
+def test_drug_like_split_and_reason_on_the_row():
+    c = c_with_state("no ChEMBL record")
+    c["drug_likeness"] = {"qed": 0.5, "lipinski_violations": 0, "pains": []}
+    v = chain.verdict(c, {})
+    assert v["verdict"] == "NO POTENCY MEASURED, DRUG-LIKE"
+    assert v["no_potency_reason"] == "never tested"
+
+
+@pytest.mark.parametrize("dl", [
+    {"qed": 0.4999, "lipinski_violations": 0, "pains": []},
+    {"qed": 0.9, "lipinski_violations": 1, "pains": []},
+    {"qed": 0.9, "lipinski_violations": 0, "pains": ["quinone_A(370)"]},
+])
+def test_not_drug_like_when_any_criterion_fails(dl):
+    c = c_with_state("measured")
+    c["drug_likeness"] = dl
+    v = chain.verdict(c, {})
+    assert v["verdict"] == "NO POTENCY MEASURED, NOT DRUG-LIKE"
+    assert v["no_potency_reason"] == "tested, no potency number recorded"
+
+
+def test_a_pains_row_with_no_number_is_never_called_an_artifact():
+    c = c_with_state("no ChEMBL record")
+    c["drug_likeness"] = {"qed": 0.9, "lipinski_violations": 0,
+                          "pains": ["quinone_A(370)"]}
+    assert chain.verdict(c, {})["verdict"] != "PROBABLY AN ASSAY ARTIFACT"
+
+
+def test_an_outage_row_is_not_swept_into_either_new_bucket():
+    c = c_with_state("ChEMBL DID NOT ANSWER (unknown, not 'nothing measured')")
+    assert chain.verdict(c, {})["verdict"] == "NO VERDICT"

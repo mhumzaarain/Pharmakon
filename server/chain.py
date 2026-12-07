@@ -139,6 +139,7 @@ def answered(data: dict | None, key: str) -> bool:
     return isinstance(data, dict) and key in data
 
 
+
 # --------------------------------------------------------------------- step 1
 def step1_gbif(name: str) -> dict:
     data = fetch("1", "GBIF", f"{GBIF_MATCH}?name={urllib.parse.quote(name)}")
@@ -860,6 +861,31 @@ def _no_data_phrase(m: dict) -> str:
     return f"{records} activity records exist and none of them is against a single protein"
 
 
+# The four kinds of nothing, as a few words per row. Keyed off the same
+# `activity["state"]` as NO_DATA_SENTENCES; the table says which of the four a
+# no-potency row is, so the verdict string need not.
+NO_POTENCY_REASONS = {
+    "no ChEMBL record": "never tested",
+    "in ChEMBL, nothing measured": "in ChEMBL, never tested",
+    "measured": "tested, no potency number recorded",
+    "records exist, none on a single protein":
+        "tested, but never against a single named protein",
+}
+
+
+def no_potency_reason(m: dict) -> str:
+    """The short per-row reason a no-potency row has no potency, for one activity dict.
+
+    An unclassified state raises, as _no_data_sentences does: a loud KeyError is
+    cheaper than a plausible reason about data nobody has classified.
+    """
+    state = m["state"]
+    if state not in NO_POTENCY_REASONS:
+        raise KeyError(f"activity state {state!r} has no entry in NO_POTENCY_REASONS: "
+                       f"declare which kind of no potency it is")
+    return NO_POTENCY_REASONS[state]
+
+
 def _approved_drug_in_own_class(m: dict) -> str | None:
     """The approved drug in THIS compound's own ChEMBL connectivity class, named
     from its own forms, or None.
@@ -1240,11 +1266,15 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                     "caveats": ["shared skeleton is not a synthetic or biosynthetic route; "
                                 "it only says the two are the same structure family"]}
 
-        return {"verdict": "NOTHING MEASURED",
-                # The verdict string stays NOTHING MEASURED -- the tested/quantified/
-                # potent split above is deliberate and nothing was quantified -- but
-                # the sentence a reader sees first has to say which kind of nothing it
-                # is, and its caveat comes from the same lookup so the two agree.
+        # Drug-like is the three stored criteria and nothing else. A PAINS match here
+        # means NOT DRUG-LIKE, never an artifact: nothing looked active.
+        drug_like = (d["lipinski_violations"] == 0 and not d["pains"] and d["qed"] >= 0.5)
+        return {"verdict": ("NO POTENCY MEASURED, DRUG-LIKE" if drug_like
+                            else "NO POTENCY MEASURED, NOT DRUG-LIKE"),
+                "no_potency_reason": no_potency_reason(m),
+                # The verdict is split by drug-likeness; the sentence a reader sees
+                # first has to say which kind of nothing it is, and its caveat comes
+                # from the same lookup so the two agree.
                 "headline": f"{lead} {DASH} {phrase}.",
                 "because": [nothing] + ([
                     f"drug-like shape: QED {d['qed']}, "
