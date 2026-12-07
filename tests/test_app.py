@@ -214,7 +214,7 @@ def _without_comments(source: str) -> str:
 
 
 def test_the_schema_constant_is_version_two():
-    assert SCHEMA == "pharmakon/result/2"
+    assert SCHEMA == "pharmakon/result/3"
 
 
 def test_a_schema_1_file_is_refused_not_half_rendered(tmp_path):

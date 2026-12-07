@@ -100,6 +100,10 @@ ASSAY_CLASSES = ("quantified", "screening", UNDECLARED)
 # QUANTIFIED. That is the distinction the verdict strings themselves keep -- see
 # chain.verdict's tested / quantified / potent split -- and the "not absence of
 # effect" half, which is the load-bearing half, is kept in both.
+#
+# Schema 3 is the split that comment anticipated: NOTHING MEASURED became two
+# verdicts by drug-likeness, and the per-row `no_potency_reason` carries which of
+# the four kinds of nothing a row is, so no gloss may claim "never tested".
 VERDICTS = {
     "APPROVED DRUG": "this exact structure is an approved drug",
     "MEASURED ACTIVITY, NOT A DRUG": "drug-like, with real measured activity, not developed",
@@ -107,7 +111,9 @@ VERDICTS = {
     "PROBABLY AN ASSAY ARTIFACT": "looks active, but the evidence is the kind that misleads",
     "MEASURED, NOT ACTIVE": "it was measured and it was weak -- a result, not an absence",
     "PRECURSOR TO A KNOWN DRUG": "nothing quantified on it; its skeleton family contains a drug",
-    "NOTHING MEASURED": "nothing quantified; a missing number is not absence of effect",
+    "NO POTENCY MEASURED, DRUG-LIKE": "drug-shaped, and no potency number exists anywhere for it",
+    "NO POTENCY MEASURED, NOT DRUG-LIKE":
+        "no potency number, and the shape is not promising either",
     "NO VERDICT": "a database did not answer -- an outage, not a finding",
 }
 

@@ -140,8 +140,9 @@ def test_counts_prose_is_deterministic_and_never_a_dict_repr():
     assert present.counts_prose({"B": 1, "C": 3, "A": 1}) == "3 C, 1 A, 1 B"
     assert present.counts_prose({}) == "nothing"
     # "; " where a name holds a comma of its own, so the separators stay legible.
-    assert present.counts_prose({"MEASURED, NOT ACTIVE": 2, "NOTHING MEASURED": 9},
-                                separator="; ") == "9 NOTHING MEASURED; 2 MEASURED, NOT ACTIVE"
+    assert present.counts_prose({"MEASURED, NOT ACTIVE": 2, "NO POTENCY MEASURED, DRUG-LIKE": 9},
+                                separator="; ") == (
+        "9 NO POTENCY MEASURED, DRUG-LIKE; 2 MEASURED, NOT ACTIVE")
 
 
 def test_the_three_count_mappings_read_as_prose(poppy):
@@ -156,10 +157,13 @@ def test_the_three_count_mappings_read_as_prose(poppy):
     for line in (by_type, tally, excluded):
         assert "{" not in line and "'" not in line   # a dict repr shows both
     assert "439 SINGLE PROTEIN, 160 CELL-LINE" in by_type
-    assert tally.startswith("across all 259 survivors: 161 NOTHING MEASURED; ")
+    assert tally.startswith(
+        "across all 259 survivors: 105 NO POTENCY MEASURED, DRUG-LIKE; "
+        "56 NO POTENCY MEASURED, NOT DRUG-LIKE; ")
     assert "1607 ORGANISM" in excluded
     # The numbers stay available as numbers, so nothing has to parse the prose.
-    assert view["verdicts"]["tally"]["NOTHING MEASURED"] == 161
+    assert view["verdicts"]["tally"]["NO POTENCY MEASURED, DRUG-LIKE"] == 105
+    assert view["verdicts"]["tally"]["NO POTENCY MEASURED, NOT DRUG-LIKE"] == 56
 
 
 def test_no_count_mapping_anywhere_in_the_plant_view_is_a_dict_repr(poppy):
@@ -718,7 +722,7 @@ def test_the_four_kinds_of_nothing_all_read_differently():
 
 
 def test_a_caveat_is_dropped_only_where_the_headline_states_it_itself():
-    """The paired caveat of a NOTHING MEASURED lead says what the lead says, so
+    """The paired caveat of a NO POTENCY MEASURED lead says what the lead says, so
     printing both is redundant; every other caveat is a qualifier the headline
     does NOT carry, and dropping one would leave a verdict unqualified."""
     lead, paired = present.NO_DATA_SENTENCES["no ChEMBL record"]
@@ -726,7 +730,7 @@ def test_a_caveat_is_dropped_only_where_the_headline_states_it_itself():
               "(morphine (CHEMBL70)), so this is a relative of a developed compound, not an "
               "untouched one")
     isomer = "cannot reach the top tier: which isomer this record refers to is unknown"
-    v = {"verdict": "NOTHING MEASURED",
+    v = {"verdict": "NO POTENCY MEASURED, DRUG-LIKE",
          "headline": f"{lead} {present.DASH} this structure is not in ChEMBL, so nothing has "
                      f"been measured on it.",
          "because": [], "caveats": [family, paired, isomer]}
@@ -739,7 +743,7 @@ def test_a_paired_caveat_beside_a_different_lead_is_kept():
     """
     _measured_lead, paired = present.NO_DATA_SENTENCES["no ChEMBL record"]
     other_lead, _ = present.NO_DATA_SENTENCES["measured"]
-    v = {"verdict": "NOTHING MEASURED",
+    v = {"verdict": "NO POTENCY MEASURED, DRUG-LIKE",
          "headline": f"{other_lead} {present.DASH} 3 single-protein targets tested and not one "
                      f"record carries a potency value.",
          "because": [], "caveats": [paired]}
@@ -758,7 +762,9 @@ def test_no_caveat_outside_the_four_pairs_is_ever_suppressed(poppy):
         kept += len(beside)
         dropped += [x for x in v["caveats"] if x not in beside]
     assert all(x in present.PAIRED_CAVEAT_LEADS for x in dropped)
-    assert len(dropped) == poppy["verdict_tally"]["NOTHING MEASURED"] == 161
+    assert len(dropped) == 161 == (
+        poppy["verdict_tally"]["NO POTENCY MEASURED, DRUG-LIKE"]
+        + poppy["verdict_tally"]["NO POTENCY MEASURED, NOT DRUG-LIKE"])
     # 132 until Task 12 demoted the artifact signal onto 7 MEASURED, NOT ACTIVE
     # rows (+7) and gave the 4 in a drug family the weaker family reading beside
     # the restored "NOT a new lead" mark (+4), then 148 when the final review's

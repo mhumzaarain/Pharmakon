@@ -1316,7 +1316,7 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
 RESULTS_DIR = ROOT / "data" / "results"
 # 2: every verdict carries a `headline`, and every activity dict ChEMBL answered
 # for carries the `aggregates` the verdict was computed from.
-SCHEMA = "pharmakon/result/2"
+SCHEMA = "pharmakon/result/3"
 DEFAULT_PLANT = "Papaver somniferum"
 
 
