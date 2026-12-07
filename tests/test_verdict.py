@@ -1460,8 +1460,12 @@ def test_no_outage_row_in_either_plant_carries_a_caveat_about_evidence(poppy, fo
     assert len(rows) == 0, f"{len(rows)} outage rows now ship; the loop above now tests them"
 
 
+# Written out, not imported: these four strings reach a reader, and a test that
+# imported the table would pass whatever the table said. Every one keeps its
+# scope -- absence from ChEMBL is not absence from the world, so the state with
+# the weakest evidence may not carry the strongest claim.
 REASONS = {
-    "no ChEMBL record": "never tested",
+    "no ChEMBL record": "not in ChEMBL — never tested there",
     "in ChEMBL, nothing measured": "in ChEMBL, never tested",
     "measured": "tested, no potency number recorded",
     "records exist, none on a single protein":
@@ -1484,7 +1488,7 @@ def test_drug_like_split_and_reason_on_the_row():
     c["drug_likeness"] = {"qed": 0.5, "lipinski_violations": 0, "pains": []}
     v = chain.verdict(c, {})
     assert v["verdict"] == "NO POTENCY MEASURED, DRUG-LIKE"
-    assert v["no_potency_reason"] == "never tested"
+    assert v["no_potency_reason"] == "not in ChEMBL — never tested there"
 
 
 @pytest.mark.parametrize("dl", [
