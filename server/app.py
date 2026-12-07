@@ -6,11 +6,15 @@
     GET  /plant/{slug}          that plant's verdicts, with the evidence underneath
     GET  /plant/{slug}/{id}     one compound of it, and what its verdict rests on
 
-The spec's route table names five more. They are phase 3, they need the
-network, and tests/test_app.py holds them in a named DEFERRED set with the spec
-line that defers each: a route that is neither registered here nor declared
-there fails the suite, which is the assertion whose absence let `/` ship with no
-search box at all.
+The spec's route table names sixteen routes; the five above are what this build
+registers, and the other eleven are deferred. They need the network, and they
+belong to three later plans: plan 3 `compound-live` (the compound routes and
+keep/discard), plan 4 `plant-names` (`/disambiguate`, with tiers 2-3) and plan 5
+`plant-jobs` (the job machinery). tests/test_app.py holds all eleven in a named
+DEFERRED set with the spec line that defers each, so a route that is neither
+registered here nor declared there fails the suite -- the assertion whose
+absence let `/` ship with no search box at all. "Five more" was right against
+the retired nine-route table and counted nothing in the current one.
 
 Start it with `uv run uvicorn server.app:app --port 8000`.
 
@@ -37,7 +41,7 @@ typed name against the entries `_available()` built from those files, and
 `urllib.parse.parse_qsl` reads the submitted form out of the request body --
 string handling, which is the only part of `urllib` reachable here. A name this
 build cannot resolve is answered with a sentence about this checkout, never a
-lookup: the tiers that would ask GBIF are phase 3 and are not here.
+lookup: the tiers that would ask GBIF are plan 4 `plant-names` and are not here.
 """
 
 from __future__ import annotations
@@ -171,11 +175,11 @@ async def search(request: Request) -> Response:
     """A typed plant name, resolved against the committed results and nothing else.
 
     The spec's `POST /search` is "a typed name -> tier 1/2/3 resolution". Tiers 2
-    and 3 and the curated alias table are phase 3 and need the network; what is
-    here is the tier that does not, and `names.resolve_committed` is the whole of
-    it. The `await` is for this request's own form body and nothing else: no
-    socket is opened, no chain step is imported, and the result files on disk are
-    the only thing consulted.
+    and 3 and the curated alias table are plan 4 `plant-names` and need the
+    network; what is here is the tier that does not, and
+    `names.resolve_committed` is the whole of it. The `await` is for this
+    request's own form body and nothing else: no socket is opened, no chain step
+    is imported, and the result files on disk are the only thing consulted.
 
     One exact match REDIRECTS, 303, rather than rendering the plant here. The
     bookmarked URL stays the one the page is served from, and the box does not

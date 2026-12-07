@@ -2,8 +2,8 @@
 
 The spec plans three tiers for this module: a curated alias table (tier 1), a
 GBIF `/species/match` lookup (tier 2) and a disambiguation list (tier 3). Tiers
-2 and 3 and the alias table are phase 3 work; this file holds the one tier that
-needs neither the network nor a file that does not exist yet:
+2 and 3 and the alias table are plan 4 `plant-names`; this file holds the one
+tier that needs neither the network nor a file that does not exist yet:
 
 **resolution against the plants that already have a committed result file.**
 

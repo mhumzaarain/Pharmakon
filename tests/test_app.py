@@ -438,7 +438,8 @@ def _several_search_page(monkeypatch, tmp_path) -> str:
 
 def _no_match_search_page(monkeypatch, tmp_path) -> str:
     """A common name, which is exactly what this build cannot resolve: the alias
-    table that would is phase 3, and GBIF resolves no common name at all."""
+    table that would is plan 4 `plant-names`, and GBIF resolves no common name at
+    all."""
     r = client.post("/search", data={"q": "opium poppy"}, follow_redirects=False)
     assert r.status_code == 200
     return r.text
