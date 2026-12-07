@@ -1,5 +1,5 @@
 QUERY  'Papaver somniferum'
-       read from a committed result file; no API calls were made   (result built on 2026-12-06; that is when this file was written, not when each database answered)
+       read from a committed result file; no API calls were made   (result built on 2026-12-07; that is when this file was written, not when each database answered)
 
 STEP 1  GBIF     is this an accepted plant name?
         Papaver somniferum L.  status=ACCEPTED  rank=SPECIES  match=EXACT (confidence 99)  family=Papaveraceae
@@ -37,17 +37,17 @@ STEP 4  UniProt  what are those proteins, exactly?
 
 SIDE BY SIDE  (two separate columns; they are never combined into one number)
 compound                 COCONUT id     | DRUG-LIKENESS: computed from structure                                      | ChEMBL    | evidence| MEASURED ACTIVITY: ChEMBL, single proteins only
-143-70-4                 CNP0144618.5   | QED 0.70  MW  285.3  logP   1.2  Ro5 violations 0  PAINS none               | phase 4.0*| skeleton|  54 proteins,  20 with potency,  17 at <=1uM; best pChEMBL 9.85 IC50 Mu-type opioid receptor
-      The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from an IC50 assay.
+143-70-4                 CNP0144618.5   | QED 0.70  MW  285.3  logP   1.2  Ro5 violations 0  PAINS none               | phase 4.0*| skeleton|  54 proteins,  20 with potency,  17 at <=1uM; best pChEMBL 9.85 Ki Mu-type opioid receptor
+      The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from a Ki assay.
       caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
       caveat: NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
       caveat: cannot reach the top tier: which isomer this record refers to is unknown
-Morphinan-3,6.alpha.-dio CNP0144618.0   | QED 0.70  MW  285.3  logP   1.2  Ro5 violations 0  PAINS none               | phase 4.0*| skeleton|  54 proteins,  20 with potency,  17 at <=1uM; best pChEMBL 9.85 IC50 Mu-type opioid receptor
-      The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from an IC50 assay.
+Morphinan-3,6.alpha.-dio CNP0144618.0   | QED 0.70  MW  285.3  logP   1.2  Ro5 violations 0  PAINS none               | phase 4.0*| skeleton|  54 proteins,  20 with potency,  17 at <=1uM; best pChEMBL 9.85 Ki Mu-type opioid receptor
+      The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from a Ki assay.
       caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
       caveat: NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
       caveat: cannot reach the top tier: which isomer this record refers to is unknown
-morphine                 CNP0144618.2   | QED 0.70  MW  285.3  logP   1.2  Ro5 violations 0  PAINS none               | phase 4.0 | compound|  48 proteins,  19 with potency,  16 at <=1uM; best pChEMBL 9.85 IC50 Mu-type opioid receptor
+morphine                 CNP0144618.2   | QED 0.70  MW  285.3  logP   1.2  Ro5 violations 0  PAINS none               | phase 4.0 | compound|  48 proteins,  19 with potency,  16 at <=1uM; best pChEMBL 9.85 Ki Mu-type opioid receptor
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1984.
 (+)-Pentazocine          CNP0261583.3   | QED 0.83  MW  285.4  logP  3.88  Ro5 violations 0  PAINS none               | phase 4.0*| skeleton|  29 proteins,  16 with potency,  15 at <=1uM; best pChEMBL 8.79 Ki Sigma non-opioid intracellular receptor 1
       The skeleton has measured activity, this isomer is unverified — measured across 11 ChEMBL forms sharing the CNP0261583 connectivity block: 29 single-protein targets, 16 with potency values, 15 at 1 uM or better; strongest pChEMBL 8.79 from a Ki assay.
@@ -141,7 +141,7 @@ Dihydromorphine          CNP0348443.1   | QED 0.76  MW  287.4  logP  1.42  Ro5 v
 PHENAZOCINE              CNP0080158.0   | QED 0.92  MW  321.5  logP  4.16  Ro5 violations 0  PAINS none               | phase 2.0 | compound|   3 proteins,   3 with potency,   3 at <=1uM; best pChEMBL 8.1 IC50 Mu-type opioid receptor
       Already investigated, not developed into a drug — 3 single-protein targets, 3 with potency values, 3 at 1 uM or better; strongest pChEMBL 8.1 from an IC50 assay.
       caveat: worth investigating. Not a claim that it works.
-Phenazocine, (-)-        CNP0080158.1   | QED 0.92  MW  321.5  logP  4.16  Ro5 violations 0  PAINS none               | phase -   | compound|   4 proteins,   3 with potency,   3 at <=1uM; best pChEMBL 9.7 Ki Mu-type opioid receptor
+Phenazocine, (-)-        CNP0080158.1   | QED 0.92  MW  321.5  logP  4.16  Ro5 violations 0  PAINS none               | phase -   | compound|   4 proteins,   3 with potency,   3 at <=1uM; best pChEMBL 9.7 Ki Sigma non-opioid intracellular receptor 1
       Already investigated, not developed into a drug — 4 single-protein targets, 3 with potency values, 3 at 1 uM or better; strongest pChEMBL 9.7 from a Ki assay.
       caveat: worth investigating. Not a claim that it works.
 (no name)                CNP0255341.1   | QED 0.65  MW  164.2  logP  1.49  Ro5 violations 0  PAINS none               | phase -   | compound|  40 proteins,  21 with potency,   2 at <=1uM; best pChEMBL 6.85 IC50 Aldo-keto reductase family 1 member B1
@@ -715,7 +715,7 @@ VERDICTS  top 20 rows
   1  143-70-4                 CNP0144618.5   skeleton  SKELETON HAS MEASURED ACTIVITY
      why: the CNP0144618 connectivity class has measured activity
           54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
-          strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+          strongest: pChEMBL 9.85 Ki against Mu-type opioid receptor [Homo sapiens]
           per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
      caveat: NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
@@ -723,7 +723,7 @@ VERDICTS  top 20 rows
   2  Morphinan-3,6.alpha.-dio CNP0144618.0   skeleton  SKELETON HAS MEASURED ACTIVITY
      why: the CNP0144618 connectivity class has measured activity
           54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
-          strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+          strongest: pChEMBL 9.85 Ki against Mu-type opioid receptor [Homo sapiens]
           per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
      caveat: COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
      caveat: NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
@@ -731,7 +731,7 @@ VERDICTS  top 20 rows
   3  morphine                 CNP0144618.2   compound  APPROVED DRUG
      why: ChEMBL max_phase 4.0, first approved 1984
           48 single proteins tested, 19 with a potency value, 16 at 1 uM or better
-          strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+          strongest: pChEMBL 9.85 Ki against Mu-type opioid receptor [Homo sapiens]
   4  (+)-Pentazocine          CNP0261583.3   skeleton  SKELETON HAS MEASURED ACTIVITY
      why: the CNP0261583 connectivity class has measured activity
           29 single proteins tested, 16 with a potency value, 15 at 1 uM or better
@@ -827,7 +827,7 @@ VERDICTS  top 20 rows
           drug-like shape: QED 0.93, 0 Lipinski violations
      caveat: worth investigating. Not a claim that it works.
 
-  across all 259 survivors: 161 NOTHING MEASURED; 32 MEASURED, NOT ACTIVE; 25 MEASURED ACTIVITY, NOT A DRUG; 13 PROBABLY AN ASSAY ARTIFACT; 13 SKELETON HAS MEASURED ACTIVITY; 10 APPROVED DRUG; 5 PRECURSOR TO A KNOWN DRUG
+  across all 259 survivors: 105 NO POTENCY MEASURED, DRUG-LIKE; 56 NO POTENCY MEASURED, NOT DRUG-LIKE; 32 MEASURED, NOT ACTIVE; 25 MEASURED ACTIVITY, NOT A DRUG; 13 PROBABLY AN ASSAY ARTIFACT; 13 SKELETON HAS MEASURED ACTIVITY; 10 APPROVED DRUG; 5 PRECURSOR TO A KNOWN DRUG
 
 WHERE THE NAMED COMPOUNDS LANDED
 
@@ -855,10 +855,10 @@ WHERE THE NAMED COMPOUNDS LANDED
   Morphinan-3,6.alpha.-diol, 7,8-didehydro-4,5.alpha.-epoxy-17-methyl-   CNP0144618.0   reported in 4 organisms
     COCONUT   BQJCRHHNABKAKU-UHFFFAOYSA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.0
     VERDICT   SKELETON HAS MEASURED ACTIVITY  -- the skeleton is active; this isomer is unverified
-      The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from an IC50 assay.
+      The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from a Ki assay.
       because   the CNP0144618 connectivity class has measured activity
       because   54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
-      because   strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+      because   strongest: pChEMBL 9.85 Ki against Mu-type opioid receptor [Homo sapiens]
       because   per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
       caveat    COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
       caveat    NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
@@ -877,12 +877,12 @@ WHERE THE NAMED COMPOUNDS LANDED
       top pChEMBL across the class ranges 9.49 to 9.85 -- read as a range, not as one compound's potency
       54 proteins tested; 20 with a potency value; 17 at 1 uM or better
       showing the strongest record for each of 10 proteins; 20 proteins carry a potency value, and 639 records exist on single-protein targets in all
-        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
-          UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
-            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
         pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL70
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
+        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
+          UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
         pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via ChEMBL form CHEMBL70
           UniProt P79350 OPRM_BOVIN  Mu-type opioid receptor  gene OPRM1  [Bos taurus]  reviewed  https://www.uniprot.org/uniprotkb/P79350
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
@@ -892,12 +892,12 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 8.9   IC50    Mu-type opioid receptor [Mus musculus] CHEMBL2858  via ChEMBL form CHEMBL70
           UniProt P42866 OPRM_MOUSE  Mu-type opioid receptor  gene Oprm1  [Mus musculus]  reviewed  https://www.uniprot.org/uniprotkb/P42866
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10842167, PubMed:16682964, PubMed:21422164, PubMed:22437502, PubMed:262
-        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via ChEMBL form CHEMBL70
-          UniProt P41144 OPRK_CAVPO  Kappa-type opioid receptor  gene OPRK1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P41144
-            function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
         pChEMBL 8.74  Ki      Delta-type opioid receptor [Rattus norvegicus] CHEMBL269  via ChEMBL form CHEMBL70
           UniProt P33533 OPRD_RAT  Delta-type opioid receptor  gene Oprd1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33533
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
+        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via ChEMBL form CHEMBL70
+          UniProt P41144 OPRK_CAVPO  Kappa-type opioid receptor  gene OPRK1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P41144
+            function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
         pChEMBL 8.16  Ki      Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via ChEMBL form CHEMBL70
           UniProt P41145 OPRK_HUMAN  Kappa-type opioid receptor  gene OPRK1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41145
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
@@ -913,10 +913,10 @@ WHERE THE NAMED COMPOUNDS LANDED
   143-70-4   CNP0144618.5   reported in 4 organisms
     COCONUT   BQJCRHHNABKAKU-NOSXKOESSA-N  https://coconut.naturalproducts.net/compounds/CNP0144618.5
     VERDICT   SKELETON HAS MEASURED ACTIVITY  -- the skeleton is active; this isomer is unverified
-      The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from an IC50 assay.
+      The skeleton has measured activity, this isomer is unverified — measured across 6 ChEMBL forms sharing the CNP0144618 connectivity block: 54 single-protein targets, 20 with potency values, 17 at 1 uM or better; strongest pChEMBL 9.85 from a Ki assay.
       because   the CNP0144618 connectivity class has measured activity
       because   54 single proteins tested, 20 with a potency value, 17 at 1 uM or better
-      because   strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+      because   strongest: pChEMBL 9.85 Ki against Mu-type opioid receptor [Homo sapiens]
       because   per form: CHEMBL1888905 top pChEMBL -; CHEMBL2133708 top pChEMBL -; CHEMBL2139208 top pChEMBL -; CHEMBL409938 top pChEMBL 9.49; CHEMBL5665374 top pChEMBL 9.49; CHEMBL70/MORPHINE top pChEMBL 9.85
       caveat    COCONUT's stereochemistry for this entry is not in ChEMBL; 6 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's
       caveat    NOT a new lead: skeleton family CNP0144618 already contains an approved drug (morphine (CHEMBL70)), so this is a relative of a developed compound, not an untouched one
@@ -935,12 +935,12 @@ WHERE THE NAMED COMPOUNDS LANDED
       top pChEMBL across the class ranges 9.49 to 9.85 -- read as a range, not as one compound's potency
       54 proteins tested; 20 with a potency value; 17 at 1 uM or better
       showing the strongest record for each of 10 proteins; 20 proteins carry a potency value, and 639 records exist on single-protein targets in all
-        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
-          UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
-            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
         pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL70
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
+        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
+          UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
         pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via ChEMBL form CHEMBL70
           UniProt P79350 OPRM_BOVIN  Mu-type opioid receptor  gene OPRM1  [Bos taurus]  reviewed  https://www.uniprot.org/uniprotkb/P79350
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
@@ -950,12 +950,12 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 8.9   IC50    Mu-type opioid receptor [Mus musculus] CHEMBL2858  via ChEMBL form CHEMBL70
           UniProt P42866 OPRM_MOUSE  Mu-type opioid receptor  gene Oprm1  [Mus musculus]  reviewed  https://www.uniprot.org/uniprotkb/P42866
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10842167, PubMed:16682964, PubMed:21422164, PubMed:22437502, PubMed:262
-        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via ChEMBL form CHEMBL70
-          UniProt P41144 OPRK_CAVPO  Kappa-type opioid receptor  gene OPRK1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P41144
-            function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
         pChEMBL 8.74  Ki      Delta-type opioid receptor [Rattus norvegicus] CHEMBL269  via ChEMBL form CHEMBL70
           UniProt P33533 OPRD_RAT  Delta-type opioid receptor  gene Oprd1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33533
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
+        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via ChEMBL form CHEMBL70
+          UniProt P41144 OPRK_CAVPO  Kappa-type opioid receptor  gene OPRK1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P41144
+            function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
         pChEMBL 8.16  Ki      Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via ChEMBL form CHEMBL70
           UniProt P41145 OPRK_HUMAN  Kappa-type opioid receptor  gene OPRK1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41145
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
@@ -1003,7 +1003,7 @@ WHERE THE NAMED COMPOUNDS LANDED
       Approved drug — an exact structure match to ChEMBL at max phase 4.0, first approved 1984.
       because   ChEMBL max_phase 4.0, first approved 1984
       because   48 single proteins tested, 19 with a potency value, 16 at 1 uM or better
-      because   strongest: pChEMBL 9.85 IC50 against Mu-type opioid receptor [Rattus norvegicus]
+      because   strongest: pChEMBL 9.85 Ki against Mu-type opioid receptor [Homo sapiens]
     DRUG-LIKENESS (computed from structure, RDKit; says nothing about activity)
       QED 0.70  MW 285.3  logP 1.2  Ro5 violations 0  PAINS none  HBD 2  HBA 4  TPSA 52.9  rotatable bonds 0
     MEASURED ACTIVITY (ChEMBL, single-protein targets only)
@@ -1012,12 +1012,12 @@ WHERE THE NAMED COMPOUNDS LANDED
       1685 activity records across 1 form; 584 of them on single-protein targets
       48 proteins tested; 19 with a potency value; 16 at 1 uM or better
       showing the strongest record for each of 10 proteins; 19 proteins carry a potency value, and 584 records exist on single-protein targets in all
-        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
-          UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
-            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
         pChEMBL 9.85  Ki      Mu-type opioid receptor [Homo sapiens] CHEMBL233  via ChEMBL form CHEMBL70
           UniProt P35372 OPRM_HUMAN  Mu-type opioid receptor  gene OPRM1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P35372
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10529478, PubMed:12589820, PubMed:7891175, PubMed:7905839, PubMed:79579
+        pChEMBL 9.85  IC50    Mu-type opioid receptor [Rattus norvegicus] CHEMBL270  via ChEMBL form CHEMBL70
+          UniProt P33535 OPRM_RAT  Mu-type opioid receptor  gene Oprm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33535
+            function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:11060299, PubMed:15944153, PubMed:16682964, PubMed:17384143, PubMed:179
         pChEMBL 9.3   Ki      Mu-type opioid receptor [Bos taurus] CHEMBL3041  via ChEMBL form CHEMBL70
           UniProt P79350 OPRM_BOVIN  Mu-type opioid receptor  gene OPRM1  [Bos taurus]  reviewed  https://www.uniprot.org/uniprotkb/P79350
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin. Receptor for natural and synthetic opioids including morphine, heroin, DAMGO, 
@@ -1027,12 +1027,12 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 8.9   IC50    Mu-type opioid receptor [Mus musculus] CHEMBL2858  via ChEMBL form CHEMBL70
           UniProt P42866 OPRM_MOUSE  Mu-type opioid receptor  gene Oprm1  [Mus musculus]  reviewed  https://www.uniprot.org/uniprotkb/P42866
             function: Receptor for endogenous opioids such as beta-endorphin and endomorphin (PubMed:10842167, PubMed:16682964, PubMed:21422164, PubMed:22437502, PubMed:262
-        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via ChEMBL form CHEMBL70
-          UniProt P41144 OPRK_CAVPO  Kappa-type opioid receptor  gene OPRK1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P41144
-            function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
         pChEMBL 8.74  Ki      Delta-type opioid receptor [Rattus norvegicus] CHEMBL269  via ChEMBL form CHEMBL70
           UniProt P33533 OPRD_RAT  Delta-type opioid receptor  gene Oprd1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P33533
             function: G protein-coupled receptor that functions as a receptor for endogenous enkephalins and for a subset of other opioids. Ligand binding causes a conforma
+        pChEMBL 8.74  IC50    Kappa-type opioid receptor [Cavia porcellus] CHEMBL3952  via ChEMBL form CHEMBL70
+          UniProt P41144 OPRK_CAVPO  Kappa-type opioid receptor  gene OPRK1  [Cavia porcellus]  reviewed  https://www.uniprot.org/uniprotkb/P41144
+            function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
         pChEMBL 8.16  Ki      Kappa-type opioid receptor [Homo sapiens] CHEMBL237  via ChEMBL form CHEMBL70
           UniProt P41145 OPRK_HUMAN  Kappa-type opioid receptor  gene OPRK1  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/P41145
             function: G protein-coupled opioid receptor that functions as a receptor for endogenous alpha-neoendorphins and dynorphins, but has low affinity for beta-endorp
@@ -1270,7 +1270,7 @@ WHERE THE NAMED COMPOUNDS LANDED
         pChEMBL 7.25  Potency Muscarinic acetylcholine receptor M1 [Rattus norvegicus] CHEMBL276  via ChEMBL form CHEMBL19224
           UniProt P08482 ACM1_RAT  Muscarinic acetylcholine receptor M1  gene Chrm1  [Rattus norvegicus]  reviewed  https://www.uniprot.org/uniprotkb/P08482
             function: The muscarinic acetylcholine receptor mediates various cellular responses, including inhibition of adenylate cyclase, breakdown of phosphoinositides a
-        pChEMBL 6.55  Ki      cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via ChEMBL form CHEMBL19224
+        pChEMBL 6.55  IC50    cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A [Homo sapiens] CHEMBL241  via ChEMBL form CHEMBL19224
           UniProt Q14432 PDE3A_HUMAN  cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A  gene PDE3A  [Homo sapiens]  reviewed  https://www.uniprot.org/uniprotkb/Q14432
             function: Cyclic nucleotide phosphodiesterase with specificity for the second messengers cAMP and cGMP, which are key regulators of many important physiological
         pChEMBL 6.38  Ki      cGMP-inhibited 3',5'-cyclic phosphodiesterase 3B [Homo sapiens] CHEMBL290  via ChEMBL form CHEMBL19224

@@ -130,9 +130,15 @@ def test_the_shared_vocabulary_is_one_definition_not_two_copies():
     from server import present
     assert chain.SCREENING_TYPE is present.SCREENING_TYPE
     assert chain.NO_DATA_SENTENCES is present.NO_DATA_SENTENCES
+    assert chain.NO_POTENCY_REASONS is present.NO_POTENCY_REASONS
     assert chain.VERDICTS is present.VERDICTS
     assert chain.DASH is present.DASH
     assert chain.label is present.label
+    # The two no-data tables are keyed on the same four `activity.state` values
+    # and a reader gets one of each on the same row. Asserted so a fifth state
+    # declared in one cannot ship missing from the other -- which would be a
+    # KeyError in a chain run, from the loud raise each lookup makes.
+    assert set(present.NO_POTENCY_REASONS) == set(present.NO_DATA_SENTENCES)
 
 
 # --------------------------------------- no Python object reaches a reader
@@ -140,8 +146,9 @@ def test_counts_prose_is_deterministic_and_never_a_dict_repr():
     assert present.counts_prose({"B": 1, "C": 3, "A": 1}) == "3 C, 1 A, 1 B"
     assert present.counts_prose({}) == "nothing"
     # "; " where a name holds a comma of its own, so the separators stay legible.
-    assert present.counts_prose({"MEASURED, NOT ACTIVE": 2, "NOTHING MEASURED": 9},
-                                separator="; ") == "9 NOTHING MEASURED; 2 MEASURED, NOT ACTIVE"
+    assert present.counts_prose({"MEASURED, NOT ACTIVE": 2, "NO POTENCY MEASURED, DRUG-LIKE": 9},
+                                separator="; ") == (
+        "9 NO POTENCY MEASURED, DRUG-LIKE; 2 MEASURED, NOT ACTIVE")
 
 
 def test_the_three_count_mappings_read_as_prose(poppy):
@@ -156,10 +163,13 @@ def test_the_three_count_mappings_read_as_prose(poppy):
     for line in (by_type, tally, excluded):
         assert "{" not in line and "'" not in line   # a dict repr shows both
     assert "439 SINGLE PROTEIN, 160 CELL-LINE" in by_type
-    assert tally.startswith("across all 259 survivors: 161 NOTHING MEASURED; ")
+    assert tally.startswith(
+        "across all 259 survivors: 105 NO POTENCY MEASURED, DRUG-LIKE; "
+        "56 NO POTENCY MEASURED, NOT DRUG-LIKE; ")
     assert "1607 ORGANISM" in excluded
     # The numbers stay available as numbers, so nothing has to parse the prose.
-    assert view["verdicts"]["tally"]["NOTHING MEASURED"] == 161
+    assert view["verdicts"]["tally"]["NO POTENCY MEASURED, DRUG-LIKE"] == 105
+    assert view["verdicts"]["tally"]["NO POTENCY MEASURED, NOT DRUG-LIKE"] == 56
 
 
 def test_no_count_mapping_anywhere_in_the_plant_view_is_a_dict_repr(poppy):
@@ -718,7 +728,7 @@ def test_the_four_kinds_of_nothing_all_read_differently():
 
 
 def test_a_caveat_is_dropped_only_where_the_headline_states_it_itself():
-    """The paired caveat of a NOTHING MEASURED lead says what the lead says, so
+    """The paired caveat of a NO POTENCY MEASURED lead says what the lead says, so
     printing both is redundant; every other caveat is a qualifier the headline
     does NOT carry, and dropping one would leave a verdict unqualified."""
     lead, paired = present.NO_DATA_SENTENCES["no ChEMBL record"]
@@ -726,7 +736,7 @@ def test_a_caveat_is_dropped_only_where_the_headline_states_it_itself():
               "(morphine (CHEMBL70)), so this is a relative of a developed compound, not an "
               "untouched one")
     isomer = "cannot reach the top tier: which isomer this record refers to is unknown"
-    v = {"verdict": "NOTHING MEASURED",
+    v = {"verdict": "NO POTENCY MEASURED, DRUG-LIKE",
          "headline": f"{lead} {present.DASH} this structure is not in ChEMBL, so nothing has "
                      f"been measured on it.",
          "because": [], "caveats": [family, paired, isomer]}
@@ -739,7 +749,7 @@ def test_a_paired_caveat_beside_a_different_lead_is_kept():
     """
     _measured_lead, paired = present.NO_DATA_SENTENCES["no ChEMBL record"]
     other_lead, _ = present.NO_DATA_SENTENCES["measured"]
-    v = {"verdict": "NOTHING MEASURED",
+    v = {"verdict": "NO POTENCY MEASURED, DRUG-LIKE",
          "headline": f"{other_lead} {present.DASH} 3 single-protein targets tested and not one "
                      f"record carries a potency value.",
          "because": [], "caveats": [paired]}
@@ -758,7 +768,9 @@ def test_no_caveat_outside_the_four_pairs_is_ever_suppressed(poppy):
         kept += len(beside)
         dropped += [x for x in v["caveats"] if x not in beside]
     assert all(x in present.PAIRED_CAVEAT_LEADS for x in dropped)
-    assert len(dropped) == poppy["verdict_tally"]["NOTHING MEASURED"] == 161
+    assert len(dropped) == 161 == (
+        poppy["verdict_tally"]["NO POTENCY MEASURED, DRUG-LIKE"]
+        + poppy["verdict_tally"]["NO POTENCY MEASURED, NOT DRUG-LIKE"])
     # 132 until Task 12 demoted the artifact signal onto 7 MEASURED, NOT ACTIVE
     # rows (+7) and gave the 4 in a drug family the weaker family reading beside
     # the restored "NOT a new lead" mark (+4), then 148 when the final review's
@@ -858,3 +870,22 @@ def test_a_uniprot_200_with_no_results_key_is_not_reported_as_obsolete(monkeypat
                 if "SINGLE PROTEIN targets asked about" in line)
     assert "2 NOT ANSWERED by UniProt (an outage, not a dead accession)" in line
     assert "NOT RESOLVED" not in line and "obsolete" not in line
+
+
+def _targets_line(result: dict) -> str:
+    return next(line for s in plant_view(result)["steps"] if s["key"] == "chembl"
+                for line in s["lines"] if line.startswith("distinct targets seen"))
+
+
+def test_unanswered_target_batches_are_disclosed_as_an_outage(poppy):
+    """A batch ChEMBL did not answer for leaves its targets out of the tally; the
+    line must say so, as an outage and not as targets that do not exist."""
+    result = dict(poppy, step3_chembl={**poppy["step3_chembl"], "targets_unanswered": 3})
+    line = _targets_line(result)
+    assert "3 target ids NOT ANSWERED by ChEMBL (an outage, not targets that do not exist)" in line
+
+
+def test_a_complete_target_lookup_says_nothing_about_unanswered(poppy):
+    assert "NOT ANSWERED" not in _targets_line(poppy)       # committed value is 0
+    old = {k: v for k, v in poppy["step3_chembl"].items() if k != "targets_unanswered"}
+    assert "NOT ANSWERED" not in _targets_line(dict(poppy, step3_chembl=old))   # pre-key file

@@ -83,8 +83,14 @@ def _by_id(result: dict, identifier: str) -> dict:
     return found[0]
 
 
+NO_POTENCY = ("NO POTENCY MEASURED, DRUG-LIKE", "NO POTENCY MEASURED, NOT DRUG-LIKE")
+
+
+NEVER_LOOKED = ("no ChEMBL record", "in ChEMBL, nothing measured")
+
+
 def _nothing_measured_states(poppy) -> dict:
-    """The four kinds of nothing behind poppy's 161 NOTHING MEASURED rows.
+    """The four kinds of nothing behind poppy's 161 NO POTENCY MEASURED rows.
 
     This is C5's whole substance: the verdict string is one word and the states
     under it are four different claims, only two of which mean nobody looked.
@@ -92,7 +98,7 @@ def _nothing_measured_states(poppy) -> dict:
     out: dict[str, int] = {}
     for c in poppy["compounds"]:
         v = c.get("verdict")
-        if isinstance(v, dict) and v["verdict"] == "NOTHING MEASURED":
+        if isinstance(v, dict) and v["verdict"] in NO_POTENCY:
             out[c["activity"]["state"]] = out.get(c["activity"]["state"], 0) + 1
     return out
 
@@ -106,9 +112,11 @@ def _claims(poppy, foxglove) -> list[tuple[str, str, tuple]]:
     """
     s2, s4 = poppy["step2_coconut"], poppy["step4_uniprot"]
     states = _nothing_measured_states(poppy)
-    nothing_measured = poppy["verdict_tally"]["NOTHING MEASURED"]
+    nothing_measured = sum(poppy["verdict_tally"][v] for v in NO_POTENCY)
     survivors = poppy["filter"]["survivors"]
     never_looked = states["no ChEMBL record"] + states["in ChEMBL, nothing measured"]
+    drug_like = [c for c in poppy["compounds"] if isinstance(c.get("verdict"), dict)
+                 and c["verdict"]["verdict"] == NO_POTENCY[0]]
     morphine, codeine = _by_name(poppy, "morphine"), _by_name(poppy, "codeine")
     papaverine = _by_name(poppy, "papaverine")
     m, c, pv = morphine["activity"], codeine["activity"], papaverine["activity"]
@@ -134,6 +142,11 @@ def _claims(poppy, foxglove) -> list[tuple[str, str, tuple]]:
          r"\| ChEMBL holds activity records, none of them against a single protein[^|]*\|"
          r"\s*(\d+)\s*\|",
          (states["records exist, none on a single protein"],)),
+        ("the drug-like rows, by whether anything was recorded",
+         r"Of the\s+(\d+)\s+drug-like\s+rows,\s+(\d+)\s+have\s+no\s+ChEMBL\s+record\s+or\s+"
+         r"activity\s+record\s+of\s+any\s+kind;\s+the\s+other\s+(\d+)\s+were\s+assayed",
+         (len(drug_like), sum(1 for c in drug_like if c["activity"]["state"] in NEVER_LOOKED),
+          sum(1 for c in drug_like if c["activity"]["state"] not in NEVER_LOOKED))),
         ("the split, stated in prose",
          r'So "never been tested against anything" is true of (\d+) of the (\d+) and false '
          r"of\nthe other (\d+)\.",
@@ -221,7 +234,7 @@ def test_every_numeric_claim_in_the_readme_matches_the_committed_data(poppy, fox
     assert unmatched == [], "README sentences this guard no longer finds:\n  " + "\n  ".join(
         unmatched)
     assert wrong == [], "README claims the data contradicts:\n  " + "\n  ".join(wrong)
-    assert len(claims) == 20, f"the claim table holds {len(claims)} claims"
+    assert len(claims) == 21, f"the claim table holds {len(claims)} claims"
 
 
 def test_the_readme_does_not_say_the_never_tested_thing_about_all_161(poppy):
@@ -241,7 +254,7 @@ def test_the_readme_does_not_say_the_never_tested_thing_about_all_161(poppy):
     """
     text = README.read_text("utf-8")
     states = _nothing_measured_states(poppy)
-    total = poppy["verdict_tally"]["NOTHING MEASURED"]
+    total = sum(poppy["verdict_tally"][v] for v in NO_POTENCY)
     never_looked = states["no ChEMBL record"] + states["in ChEMBL, nothing measured"]
     looked_at = total - never_looked
     assert looked_at > 0, "no row contradicts the claim, so this test checks nothing"
@@ -263,7 +276,8 @@ def test_the_readme_does_not_say_the_never_tested_thing_about_all_161(poppy):
     # And the gloss the README prints beside the verdict is the one present.py prints,
     # so the two cannot be reworded apart.
     from server import present
-    assert f"`NOTHING MEASURED` — {present.VERDICTS['NOTHING MEASURED']}" in text
+    for name in NO_POTENCY:
+        assert f"`{name}` — {present.VERDICTS[name]}" in text
 
 
 # ------------------------------------- the README's claims about the repository

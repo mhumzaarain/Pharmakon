@@ -192,7 +192,7 @@ the existing `activity.state` field; nothing new is computed:
 
 | `activity.state` | Row says | poppy drug-like | foxglove drug-like |
 |---|---|---|---|
-| `no ChEMBL record` | never tested | 55 | 8 |
+| `no ChEMBL record` | not in ChEMBL — never tested there | 55 | 8 |
 | `in ChEMBL, nothing measured` | in ChEMBL, never tested | 3 | 0 |
 | `measured` | tested, no potency number recorded | 29 | 1 |
 | `records exist, none on a single protein` | tested, but never against a single named protein | 18 | 3 |

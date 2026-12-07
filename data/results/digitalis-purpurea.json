@@ -1,7 +1,7 @@
 {
- "schema": "pharmakon/result/2",
+ "schema": "pharmakon/result/3",
  "query": "Digitalis purpurea",
- "retrieved": "2026-12-06",
+ "retrieved": "2026-12-07",
  "step1_gbif": {
   "ok": true,
   "match_type": "EXACT",
@@ -90,6 +90,7 @@
    "records exist, none on a single protein": 35
   },
   "targets_seen": 620,
+  "targets_unanswered": 0,
   "targets_by_type": {
    "SINGLE PROTEIN": 333,
    "CELL-LINE": 155,
@@ -142,8 +143,9 @@
   "gitoxin": "LKRDZKPBAOKJBT-CNPIRKNPSA-N"
  },
  "verdict_tally": {
-  "NOTHING MEASURED": 126,
+  "NO POTENCY MEASURED, NOT DRUG-LIKE": 114,
   "SKELETON HAS MEASURED ACTIVITY": 19,
+  "NO POTENCY MEASURED, DRUG-LIKE": 12,
   "PROBABLY AN ASSAY ARTIFACT": 12,
   "MEASURED, NOT ACTIVE": 10,
   "MEASURED ACTIVITY, NOT A DRUG": 5,
@@ -1295,7 +1297,7 @@
     "because": [
      "41 single proteins tested, 3 with a potency value, 1 at 1 uM or better",
      "strongest: pChEMBL 6.1 AC50 against Paired box protein Pax-8 [Homo sapiens]",
-     "drug-like shape: QED 0.1, 3 Lipinski violations"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "worth investigating. Not a claim that it works."
@@ -1323,6 +1325,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -1334,6 +1338,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -1345,6 +1351,8 @@
       "target": "Thyroid hormone receptor beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1947",
+      "assay_chembl_id": "CHEMBL1613776",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10828"
       ],
@@ -1361,7 +1369,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 5.15,
      "species": {
@@ -1504,11 +1514,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.19 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.19 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -1641,6 +1652,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -1657,7 +1670,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -1788,6 +1803,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -1799,6 +1816,8 @@
       "target": "Aromatase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1978",
+      "assay_chembl_id": "CHEMBL1693773",
+      "document_chembl_id": "CHEMBL1687868",
       "uniprot": [
        "P11511"
       ],
@@ -1815,7 +1834,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -1870,11 +1891,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.17 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.17 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -1993,11 +2015,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -2109,6 +2132,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -2125,7 +2150,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -2201,11 +2228,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -2340,6 +2368,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -2351,6 +2381,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -2362,6 +2394,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -2373,6 +2407,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -2384,6 +2420,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -2400,7 +2438,9 @@
       "type": "IC50",
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2073690"
+      "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326"
      },
      "best_screening_pchembl": 6.2,
      "species": {
@@ -2500,11 +2540,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -2581,7 +2622,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -2683,11 +2725,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 214 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.09 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.09 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -2813,6 +2856,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -2824,6 +2869,8 @@
       "target": "Solute carrier organic anion transporter family member 1A4",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL1781860",
+      "assay_chembl_id": "CHEMBL2077473",
+      "document_chembl_id": "CHEMBL2073842",
       "uniprot": [
        "O35913"
       ],
@@ -2835,6 +2882,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1741186",
+      "assay_chembl_id": "CHEMBL3375302",
+      "document_chembl_id": "CHEMBL3352095",
       "uniprot": [
        "P51449"
       ],
@@ -2846,6 +2895,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -2857,6 +2908,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -2868,6 +2921,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -2879,6 +2934,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1807",
+      "assay_chembl_id": "CHEMBL3595969",
+      "document_chembl_id": "CHEMBL3593198",
       "uniprot": [
        "P05023"
       ],
@@ -2890,6 +2947,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -2901,6 +2960,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL750866",
+      "document_chembl_id": "CHEMBL1133742",
       "uniprot": [
        "P50997"
       ],
@@ -2912,6 +2973,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -2928,7 +2991,9 @@
       "type": "Ki",
       "target": "Solute carrier organic anion transporter family member 1A4",
       "organism": "Rattus norvegicus",
-      "target_chembl_id": "CHEMBL1781860"
+      "target_chembl_id": "CHEMBL1781860",
+      "assay_chembl_id": "CHEMBL2077473",
+      "document_chembl_id": "CHEMBL2073842"
      },
      "best_screening_pchembl": 7.5,
      "species": {
@@ -2995,11 +3060,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -3113,6 +3179,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -3181,7 +3249,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -3241,11 +3310,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.11 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.11 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -3301,11 +3371,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -3396,6 +3467,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -3412,7 +3485,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -3464,11 +3539,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.15 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.15 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -3526,11 +3602,12 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.64, 0 Lipinski violations"
+     "not drug-like: PAINS match (quinone_A(370))"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -3586,7 +3663,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -3670,11 +3748,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 66 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.37 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.37 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -3791,6 +3870,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024",
       "uniprot": [
        "P50997"
       ],
@@ -3802,6 +3883,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -3813,6 +3896,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -3824,6 +3909,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -3835,6 +3922,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -3846,6 +3935,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -3857,6 +3948,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -3868,6 +3961,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -3879,6 +3974,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -3890,6 +3987,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -3906,7 +4005,9 @@
       "type": "IC50",
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
-      "target_chembl_id": "CHEMBL4838"
+      "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024"
      },
      "best_screening_pchembl": 7.7,
      "species": {
@@ -4036,11 +4137,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 11 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 11 single proteins, but not one record carries a potency value",
-     "QED 0.16 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.16 is low"
     ],
     "caveats": [
      "a missing number is not absence of effect: somebody looked, and no record reports a potency value"
@@ -4124,11 +4226,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.08 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.08 is low"
     ],
     "caveats": [
      "a missing number is not absence of effect: somebody looked, and no record reports a potency value"
@@ -4241,6 +4344,8 @@
       "target": "Solute carrier organic anion transporter family member 1B3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1743121",
+      "assay_chembl_id": "CHEMBL3039493",
+      "document_chembl_id": "CHEMBL3039007",
       "uniprot": [
        "Q9NPD5"
       ],
@@ -4252,6 +4357,8 @@
       "target": "Solute carrier organic anion transporter family member 1B1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1697668",
+      "assay_chembl_id": "CHEMBL3039490",
+      "document_chembl_id": "CHEMBL3039007",
       "uniprot": [
        "Q9Y6L6"
       ],
@@ -4263,6 +4370,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -4279,7 +4388,9 @@
       "type": "Ki",
       "target": "Solute carrier organic anion transporter family member 1B3",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1743121"
+      "target_chembl_id": "CHEMBL1743121",
+      "assay_chembl_id": "CHEMBL3039493",
+      "document_chembl_id": "CHEMBL3039007"
      },
      "best_screening_pchembl": 4.5,
      "species": {
@@ -4407,7 +4518,7 @@
     "because": [
      "158 single proteins tested, 12 with a potency value, 7 at 1 uM or better",
      "strongest: pChEMBL 7.5 Potency against Prelamin-A/C [Homo sapiens]",
-     "drug-like shape: QED 0.14, 3 Lipinski violations"
+     "not drug-like: 3 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "the highest-potency record is a screening 'Potency' readout; a developed assay for that target would carry more weight",
@@ -4436,6 +4547,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -4447,6 +4560,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -4458,6 +4573,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -4469,6 +4586,8 @@
       "target": "Geminin",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293278",
+      "assay_chembl_id": "CHEMBL1613941",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O75496"
       ],
@@ -4480,6 +4599,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -4491,6 +4612,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -4502,6 +4625,8 @@
       "target": "Krueppel-like factor 5",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293249",
+      "assay_chembl_id": "CHEMBL1613906",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q13887"
       ],
@@ -4513,6 +4638,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -4524,6 +4651,8 @@
       "target": "Voltage-gated inwardly rectifying potassium channel KCNH2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL240",
+      "assay_chembl_id": "CHEMBL4037368",
+      "document_chembl_id": "CHEMBL4033781",
       "uniprot": [
        "Q12809"
       ],
@@ -4535,6 +4664,8 @@
       "target": "Beta-lactamase",
       "organism": "Escherichia coli K-12",
       "target_chembl_id": "CHEMBL2026",
+      "assay_chembl_id": "CHEMBL1614530",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00811"
       ],
@@ -4551,7 +4682,9 @@
       "type": "IC50",
       "target": "Krueppel-like factor 5",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1293249"
+      "target_chembl_id": "CHEMBL1293249",
+      "assay_chembl_id": "CHEMBL1613906",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.5,
      "species": {
@@ -4615,11 +4748,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 9 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -4744,11 +4878,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -4829,11 +4964,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -4922,6 +5058,8 @@
       "target": "Potassium-transporting ATPase alpha chain 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2933",
+      "assay_chembl_id": "CHEMBL751505",
+      "document_chembl_id": "CHEMBL1131606",
       "uniprot": [
        "P54707"
       ],
@@ -4933,6 +5071,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL750866",
+      "document_chembl_id": "CHEMBL1133742",
       "uniprot": [
        "P50997"
       ],
@@ -4944,6 +5084,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -4955,6 +5097,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -4966,6 +5110,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -4982,7 +5128,9 @@
       "type": "IC50",
       "target": "Potassium-transporting ATPase alpha chain 2",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2933"
+      "target_chembl_id": "CHEMBL2933",
+      "assay_chembl_id": "CHEMBL751505",
+      "document_chembl_id": "CHEMBL1131606"
      },
      "best_screening_pchembl": 5.9,
      "species": {
@@ -5078,6 +5226,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -5089,6 +5239,8 @@
       "target": "Lysine-specific histone demethylase 1A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL6136",
+      "assay_chembl_id": "CHEMBL6079969",
+      "document_chembl_id": "CHEMBL6078646",
       "uniprot": [
        "O60341"
       ],
@@ -5105,7 +5257,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -5162,11 +5316,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.18 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.18 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -5224,11 +5379,12 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; PAINS match (catechol_A(92)); QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -5305,7 +5461,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -5432,7 +5589,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 70 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -5595,6 +5753,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -5611,7 +5771,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -5741,6 +5903,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024",
       "uniprot": [
        "P50997"
       ],
@@ -5752,6 +5916,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -5763,6 +5929,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -5774,6 +5942,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -5785,6 +5955,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -5796,6 +5968,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -5807,6 +5981,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -5818,6 +5994,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -5829,6 +6007,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -5840,6 +6020,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614421",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -5856,7 +6038,9 @@
       "type": "IC50",
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
-      "target_chembl_id": "CHEMBL4838"
+      "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024"
      },
      "best_screening_pchembl": 7.5,
      "species": {
@@ -5926,7 +6110,7 @@
     "because": [
      "7 single proteins tested, 1 with a potency value, 1 at 1 uM or better",
      "strongest: pChEMBL 6.46 AC50 against Paired box protein Pax-8 [Homo sapiens]",
-     "drug-like shape: QED 0.11, 3 Lipinski violations"
+     "not drug-like: 3 Lipinski violations; QED 0.11 is low"
     ],
     "caveats": [
      "worth investigating. Not a claim that it works."
@@ -5954,6 +6138,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -5970,7 +6156,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -6314,6 +6502,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -6325,6 +6515,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -6336,6 +6528,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1613886",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -6347,6 +6541,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -6358,6 +6554,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -6437,7 +6635,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -6497,11 +6696,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -6618,6 +6818,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -6629,6 +6831,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -6640,6 +6844,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1613803",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -6651,6 +6857,8 @@
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1614110",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10635"
       ],
@@ -6662,6 +6870,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -6673,6 +6883,8 @@
       "target": "Nuclear factor NF-kappa-B p105 subunit",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3251",
+      "assay_chembl_id": "CHEMBL1613823",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P19838"
       ],
@@ -6684,6 +6896,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -6695,6 +6909,8 @@
       "target": "Geminin",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293278",
+      "assay_chembl_id": "CHEMBL1613941",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O75496"
       ],
@@ -6706,6 +6922,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614281",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -6717,6 +6935,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -6733,7 +6953,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 2D6",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL289"
+      "target_chembl_id": "CHEMBL289",
+      "assay_chembl_id": "CHEMBL1741321",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 8.0,
      "species": {
@@ -6933,6 +7155,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -6944,6 +7168,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -6955,6 +7181,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1613886",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -6966,6 +7194,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -6977,6 +7207,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -7077,11 +7309,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -7198,6 +7431,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -7209,6 +7444,8 @@
       "target": "Potassium-transporting ATPase alpha chain 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2933",
+      "assay_chembl_id": "CHEMBL751505",
+      "document_chembl_id": "CHEMBL1131606",
       "uniprot": [
        "P54707"
       ],
@@ -7220,6 +7457,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -7231,6 +7470,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1613803",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -7242,6 +7483,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL750866",
+      "document_chembl_id": "CHEMBL1133742",
       "uniprot": [
        "P50997"
       ],
@@ -7253,6 +7496,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -7264,6 +7509,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614361",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -7275,6 +7522,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -7286,6 +7535,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -7297,6 +7548,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -7313,7 +7566,9 @@
       "type": "IC50",
       "target": "Potassium-transporting ATPase alpha chain 2",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2933"
+      "target_chembl_id": "CHEMBL2933",
+      "assay_chembl_id": "CHEMBL751505",
+      "document_chembl_id": "CHEMBL1131606"
      },
      "best_screening_pchembl": 7.75,
      "species": {
@@ -7465,6 +7720,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614281",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -7476,6 +7733,8 @@
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P17948"
       ],
@@ -7487,6 +7746,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -7498,6 +7759,8 @@
       "target": "Melanocortin receptor 5",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4608",
+      "assay_chembl_id": "CHEMBL1909168",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P33032"
       ],
@@ -7509,6 +7772,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -7520,6 +7785,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -7531,6 +7798,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -7542,6 +7811,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614399",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -7553,6 +7824,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -7564,6 +7837,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -7580,7 +7855,9 @@
       "type": "Ki",
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1868"
+      "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046"
      },
      "best_screening_pchembl": 6.3,
      "species": {
@@ -7652,7 +7929,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -7712,11 +7990,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.38 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.38 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -7772,11 +8051,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 9 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -7914,6 +8194,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -7925,6 +8207,8 @@
       "target": "Hemoglobin subunit beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4331",
+      "assay_chembl_id": "CHEMBL1613976",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P68871"
       ],
@@ -7936,6 +8220,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -7947,6 +8233,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -7958,6 +8246,8 @@
       "target": "Ubiquitin carboxyl-terminal hydrolase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293227",
+      "assay_chembl_id": "CHEMBL1614331",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O75604"
       ],
@@ -7969,6 +8259,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -7980,6 +8272,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614421",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -8095,6 +8389,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -8106,6 +8402,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -8117,6 +8415,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1613886",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -8128,6 +8428,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -8139,6 +8441,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -8239,6 +8543,8 @@
       "target": "Neutrophil elastase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL248",
+      "assay_chembl_id": "CHEMBL675351",
+      "document_chembl_id": "CHEMBL1125455",
       "uniprot": [
        "P08246"
       ],
@@ -8250,6 +8556,8 @@
       "target": "Cathepsin G",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4071",
+      "assay_chembl_id": "CHEMBL661880",
+      "document_chembl_id": "CHEMBL1125455",
       "uniprot": [
        "P08311"
       ],
@@ -8266,7 +8574,9 @@
       "type": "IC50",
       "target": "Neutrophil elastase",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL248"
+      "target_chembl_id": "CHEMBL248",
+      "assay_chembl_id": "CHEMBL675351",
+      "document_chembl_id": "CHEMBL1125455"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -8404,7 +8714,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -8464,11 +8775,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 4 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -8585,6 +8897,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024",
       "uniprot": [
        "P50997"
       ],
@@ -8596,6 +8910,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -8607,6 +8923,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -8618,6 +8936,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -8629,6 +8949,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -8640,6 +8962,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -8651,6 +8975,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -8662,6 +8988,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -8673,6 +9001,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -8684,6 +9014,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -8700,7 +9032,9 @@
       "type": "IC50",
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
-      "target_chembl_id": "CHEMBL4838"
+      "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024"
      },
      "best_screening_pchembl": 7.7,
      "species": {
@@ -8809,7 +9143,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
@@ -8895,7 +9230,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
@@ -9014,6 +9350,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614421",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -9025,6 +9363,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -9102,11 +9442,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -9162,11 +9503,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 9 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -9270,7 +9612,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -9366,6 +9709,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -9377,6 +9722,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -9388,6 +9735,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -9399,6 +9748,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -9410,6 +9761,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -9421,6 +9774,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -9432,6 +9787,8 @@
       "target": "Thyroid hormone receptor beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1947",
+      "assay_chembl_id": "CHEMBL1613776",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10828"
       ],
@@ -9448,7 +9805,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.4,
      "species": {
@@ -9595,6 +9954,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614421",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -9606,6 +9967,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -9708,6 +10071,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614281",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -9719,6 +10084,8 @@
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P17948"
       ],
@@ -9730,6 +10097,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -9741,6 +10110,8 @@
       "target": "Melanocortin receptor 5",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4608",
+      "assay_chembl_id": "CHEMBL1909168",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P33032"
       ],
@@ -9752,6 +10123,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -9763,6 +10136,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -9774,6 +10149,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -9785,6 +10162,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614399",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -9796,6 +10175,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -9807,6 +10188,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -9823,7 +10206,9 @@
       "type": "Ki",
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1868"
+      "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046"
      },
      "best_screening_pchembl": 6.3,
      "species": {
@@ -9895,11 +10280,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.33 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.33 is low"
     ],
     "caveats": [
      "a missing number is not absence of effect: somebody looked, and no record reports a potency value"
@@ -10098,6 +10484,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -10114,7 +10502,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -10182,11 +10572,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 8 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.08 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.08 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -10280,11 +10671,12 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.74, 0 Lipinski violations"
+     "not drug-like: PAINS match (quinone_A(370))"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -10376,6 +10768,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -10387,6 +10781,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -10398,6 +10794,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -10409,6 +10807,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -10420,6 +10820,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -10431,6 +10833,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -10442,6 +10846,8 @@
       "target": "Thyroid hormone receptor beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1947",
+      "assay_chembl_id": "CHEMBL1613776",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10828"
       ],
@@ -10458,7 +10864,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.4,
      "species": {
@@ -10550,11 +10958,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -10637,11 +11046,12 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; PAINS match (catechol_A(92)); QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -10697,11 +11107,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.59, 1 Lipinski violation"
+     "not drug-like: 1 Lipinski violation"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -10757,11 +11168,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 214 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.09 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.09 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -10854,11 +11266,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.11 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.11 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -10914,11 +11327,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.13 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.13 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -11001,11 +11415,12 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.54, 0 Lipinski violations"
+     "not drug-like: PAINS match (quinone_A(370))"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -11061,7 +11476,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -11157,6 +11573,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -11168,6 +11586,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -11179,6 +11599,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -11190,6 +11612,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -11201,6 +11625,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -11212,6 +11638,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -11223,6 +11651,8 @@
       "target": "Thyroid hormone receptor beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1947",
+      "assay_chembl_id": "CHEMBL1613776",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10828"
       ],
@@ -11239,7 +11669,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.4,
      "species": {
@@ -11366,6 +11798,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -11382,7 +11816,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -11486,6 +11922,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024",
       "uniprot": [
        "P50997"
       ],
@@ -11497,6 +11935,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -11508,6 +11948,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -11519,6 +11961,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -11530,6 +11974,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -11541,6 +11987,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -11552,6 +12000,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -11563,6 +12013,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -11574,6 +12026,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -11585,6 +12039,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -11601,7 +12057,9 @@
       "type": "IC50",
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
-      "target_chembl_id": "CHEMBL4838"
+      "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024"
      },
      "best_screening_pchembl": 7.7,
      "species": {
@@ -11712,11 +12170,12 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.72, 0 Lipinski violations"
+     "not drug-like: PAINS match (quinone_A(370))"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -11772,11 +12231,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 3 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.33 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.33 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -11860,11 +12320,12 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; PAINS match (catechol_A(92)); QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -11920,11 +12381,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.33 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.33 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -12005,7 +12467,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -12098,6 +12561,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614281",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -12109,6 +12574,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -12120,6 +12587,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -12131,6 +12600,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -12142,6 +12613,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -12153,6 +12626,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614399",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -12164,6 +12639,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -12175,6 +12652,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -12186,6 +12665,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -12252,11 +12733,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 9 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -12395,6 +12877,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -12411,7 +12895,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -12479,11 +12965,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.11 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.11 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12541,11 +13028,12 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.05 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; PAINS match (catechol_A(92)); QED 0.05 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12601,11 +13089,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12661,11 +13150,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.36 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.36 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12721,11 +13211,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12781,11 +13272,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.33 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.33 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -12841,11 +13333,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 21 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.47 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.47 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -12952,11 +13445,12 @@
     ]
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.05 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; PAINS match (catechol_A(92)); QED 0.05 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13012,11 +13506,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13072,11 +13567,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13218,11 +13714,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.22 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.22 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -13315,11 +13812,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.26 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.26 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13375,11 +13873,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.37 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.37 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13435,11 +13934,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -13532,11 +14032,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.38 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.38 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13592,11 +14093,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.16 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.16 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13652,11 +14154,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 14 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.3 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.3 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -13750,11 +14253,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 2 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.38 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.38 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -13835,11 +14339,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13895,11 +14400,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.37 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.37 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -13955,11 +14461,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14015,11 +14522,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.4 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.4 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14110,6 +14618,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1741186",
+      "assay_chembl_id": "CHEMBL4136966",
+      "document_chembl_id": "CHEMBL4130622",
       "uniprot": [
        "P51449"
       ],
@@ -14121,6 +14631,8 @@
       "target": "Oxysterol-binding protein 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL5465343",
+      "assay_chembl_id": "CHEMBL5320825",
+      "document_chembl_id": "CHEMBL5316358",
       "uniprot": [
        "Q969R2"
       ],
@@ -14132,6 +14644,8 @@
       "target": "Oxysterol-binding protein 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4523203",
+      "assay_chembl_id": "CHEMBL5320824",
+      "document_chembl_id": "CHEMBL5316358",
       "uniprot": [
        "P22059"
       ],
@@ -14143,6 +14657,8 @@
       "target": "Cholesterol 24-hydroxylase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4523510",
+      "assay_chembl_id": "CHEMBL4417816",
+      "document_chembl_id": "CHEMBL4417626",
       "uniprot": [
        "Q9Y6A2"
       ],
@@ -14154,6 +14670,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -14165,6 +14683,8 @@
       "target": "ATP-dependent translocase ABCB1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4302",
+      "assay_chembl_id": "CHEMBL2075511",
+      "document_chembl_id": "CHEMBL2073853",
       "uniprot": [
        "P08183"
       ],
@@ -14176,6 +14696,8 @@
       "target": "Ubiquitin carboxyl-terminal hydrolase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293227",
+      "assay_chembl_id": "CHEMBL1614331",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O75604"
       ],
@@ -14192,7 +14714,9 @@
       "type": "EC50",
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1741186"
+      "target_chembl_id": "CHEMBL1741186",
+      "assay_chembl_id": "CHEMBL4136966",
+      "document_chembl_id": "CHEMBL4130622"
      },
      "best_screening_pchembl": 5.2,
      "species": {
@@ -14287,11 +14811,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.28 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.28 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14347,11 +14872,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.16 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.16 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14407,11 +14933,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.38 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.38 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14503,6 +15030,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -14514,6 +15043,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -14525,6 +15056,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -14536,6 +15069,8 @@
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q06710"
       ],
@@ -14547,6 +15082,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -14558,6 +15095,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -14569,6 +15108,8 @@
       "target": "Thyroid hormone receptor beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1947",
+      "assay_chembl_id": "CHEMBL1613776",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10828"
       ],
@@ -14585,7 +15126,9 @@
       "type": "AC50",
       "target": "Paired box protein Pax-8",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2362980"
+      "target_chembl_id": "CHEMBL2362980",
+      "assay_chembl_id": "CHEMBL2354301",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.4,
      "species": {
@@ -14677,11 +15220,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.4 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.4 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14737,11 +15281,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 126 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.33 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.33 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -14849,11 +15394,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.35 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.35 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -14943,6 +15489,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -14954,6 +15502,8 @@
       "target": "Hemoglobin subunit beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4331",
+      "assay_chembl_id": "CHEMBL1613976",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P68871"
       ],
@@ -14965,6 +15515,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -14976,6 +15528,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -14987,6 +15541,8 @@
       "target": "Ubiquitin carboxyl-terminal hydrolase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293227",
+      "assay_chembl_id": "CHEMBL1614331",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O75604"
       ],
@@ -14998,6 +15554,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -15009,6 +15567,8 @@
       "target": "Microtubule-associated protein tau",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293224",
+      "assay_chembl_id": "CHEMBL1614421",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P10636"
       ],
@@ -15145,6 +15705,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -15161,7 +15723,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -15213,11 +15777,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15273,11 +15838,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15333,11 +15899,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.39 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.39 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15393,11 +15960,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.38 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.38 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15453,11 +16021,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 3 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 3 single proteins, but not one record carries a potency value",
-     "QED 0.28 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.28 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -15550,11 +16119,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.26 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.26 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15610,11 +16180,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.3 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.3 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15670,11 +16241,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.3 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.3 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15730,11 +16302,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.58, 1 Lipinski violation"
+     "not drug-like: 1 Lipinski violation"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -15826,6 +16399,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614281",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -15837,6 +16412,8 @@
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P17948"
       ],
@@ -15848,6 +16425,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -15859,6 +16438,8 @@
       "target": "Melanocortin receptor 5",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4608",
+      "assay_chembl_id": "CHEMBL1909168",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P33032"
       ],
@@ -15870,6 +16451,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -15881,6 +16464,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -15892,6 +16477,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -15903,6 +16490,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614399",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -15914,6 +16503,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -15925,6 +16516,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -15941,7 +16534,9 @@
       "type": "Ki",
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1868"
+      "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046"
      },
      "best_screening_pchembl": 6.3,
      "species": {
@@ -16013,11 +16608,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16073,11 +16669,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 9 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 3 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -16181,11 +16778,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 7 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.15 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.15 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -16267,11 +16865,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.3 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.3 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16327,7 +16926,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -16421,6 +17021,8 @@
       "target": "4'-phosphopantetheinyl transferase ffp",
       "organism": "Bacillus subtilis",
       "target_chembl_id": "CHEMBL1293248",
+      "assay_chembl_id": "CHEMBL1614174",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9F4F7"
       ],
@@ -16432,6 +17034,8 @@
       "target": "DNA polymerase beta",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2392",
+      "assay_chembl_id": "CHEMBL993810",
+      "document_chembl_id": "CHEMBL1147248",
       "uniprot": [
        "P06746"
       ],
@@ -16448,7 +17052,9 @@
       "type": "IC50",
       "target": "DNA polymerase beta",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL2392"
+      "target_chembl_id": "CHEMBL2392",
+      "assay_chembl_id": "CHEMBL993810",
+      "document_chembl_id": "CHEMBL1147248"
      },
      "best_screening_pchembl": 4.5,
      "species": {
@@ -16564,11 +17170,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.31 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.31 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16624,11 +17231,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.08 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.08 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16684,11 +17292,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 7 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.29 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.29 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -16771,11 +17380,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.09 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.09 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16831,7 +17441,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -16891,11 +17502,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -16987,6 +17599,8 @@
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314",
       "uniprot": [
        "P17252"
       ],
@@ -16998,6 +17612,8 @@
       "target": "Lysine-specific histone demethylase 1A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL6136",
+      "assay_chembl_id": "CHEMBL6079969",
+      "document_chembl_id": "CHEMBL6078646",
       "uniprot": [
        "O60341"
       ],
@@ -17014,7 +17630,9 @@
       "type": "IC50",
       "target": "Protein kinase C alpha type",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL299"
+      "target_chembl_id": "CHEMBL299",
+      "assay_chembl_id": "CHEMBL997396",
+      "document_chembl_id": "CHEMBL1151314"
      },
      "best_screening_pchembl": null,
      "species": {
@@ -17071,7 +17689,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -17131,7 +17750,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -17191,11 +17811,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.46 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.46 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -17276,11 +17897,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.46 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.46 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -17336,11 +17958,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.07 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.07 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -17396,11 +18019,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 2 single-protein targets tested and not one record carries a potency value.",
     "because": [
      "tested against 2 single proteins, but not one record carries a potency value",
-     "QED 0.32 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.32 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 4 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -17515,7 +18139,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -17575,11 +18200,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.43 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.43 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -17673,11 +18299,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.3 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.3 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -17756,11 +18383,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.09 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.09 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -17816,11 +18444,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.09 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.09 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -17876,11 +18505,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.26 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.26 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -17936,11 +18566,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.47 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.47 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -18033,6 +18664,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -18044,6 +18677,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -18055,6 +18690,8 @@
       "target": "Cytochrome P450 3A4",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL340",
+      "assay_chembl_id": "CHEMBL1613886",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P08684"
       ],
@@ -18066,6 +18703,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -18077,6 +18716,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -18156,11 +18797,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.56, 1 Lipinski violation"
+     "not drug-like: 1 Lipinski violation"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -18216,11 +18858,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.47 is low; shape is not promising either"
+     "not drug-like: 1 Lipinski violation; QED 0.47 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -18276,11 +18919,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.13 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.13 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -18336,7 +18980,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -18396,11 +19041,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "drug-like shape: QED 0.56, 1 Lipinski violation"
+     "not drug-like: 1 Lipinski violation"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -18490,6 +19136,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -18501,6 +19149,8 @@
       "target": "Ferritin light chain",
       "organism": "Equus caballus",
       "target_chembl_id": "CHEMBL1293254",
+      "assay_chembl_id": "CHEMBL1614249",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02791"
       ],
@@ -18512,6 +19162,8 @@
       "target": "15-hydroxyprostaglandin dehydrogenase [NAD(+)]",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293255",
+      "assay_chembl_id": "CHEMBL1614038",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15428"
       ],
@@ -18523,19 +19175,10 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
-      ],
-      "form": "CHEMBL320295"
-     },
-     {
-      "pchembl": 4.6,
-      "type": "Potency",
-      "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
-      "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL4159",
-      "uniprot": [
-       "Q99714"
       ],
       "form": "CHEMBL320295"
      },
@@ -18545,8 +19188,23 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
+      ],
+      "form": "CHEMBL320295"
+     },
+     {
+      "pchembl": 4.6,
+      "type": "Potency",
+      "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
+      "organism": "Homo sapiens",
+      "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1613910",
+      "document_chembl_id": "CHEMBL1201862",
+      "uniprot": [
+       "Q99714"
       ],
       "form": "CHEMBL320295"
      },
@@ -18556,6 +19214,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -18567,6 +19227,8 @@
       "target": "Polyunsaturated fatty acid lipoxygenase ALOX15",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2903",
+      "assay_chembl_id": "CHEMBL1614240",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16050"
       ],
@@ -18673,6 +19335,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614281",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -18684,6 +19348,8 @@
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P17948"
       ],
@@ -18695,6 +19361,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -18706,6 +19374,8 @@
       "target": "Melanocortin receptor 5",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4608",
+      "assay_chembl_id": "CHEMBL1909168",
+      "document_chembl_id": "CHEMBL1909046",
       "uniprot": [
        "P33032"
       ],
@@ -18717,6 +19387,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -18728,6 +19400,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614441",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -18739,6 +19413,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -18750,6 +19426,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1614399",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -18761,6 +19439,8 @@
       "target": "Aldehyde dehydrogenase 1A1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3577",
+      "assay_chembl_id": "CHEMBL1614458",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P00352"
       ],
@@ -18772,6 +19452,8 @@
       "target": "Mitogen-activated protein kinase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4040",
+      "assay_chembl_id": "CHEMBL1613808",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P28482"
       ],
@@ -18788,7 +19470,9 @@
       "type": "Ki",
       "target": "Vascular endothelial growth factor receptor 1",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL1868"
+      "target_chembl_id": "CHEMBL1868",
+      "assay_chembl_id": "CHEMBL1909118",
+      "document_chembl_id": "CHEMBL1909046"
      },
      "best_screening_pchembl": 6.3,
      "species": {
@@ -18860,7 +19544,8 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
@@ -18956,6 +19641,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -18967,6 +19654,8 @@
       "target": "Thyrotropin receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1963",
+      "assay_chembl_id": "CHEMBL1614281",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P16473"
       ],
@@ -18978,6 +19667,8 @@
       "target": "Hypoxia-inducible factor 1-alpha",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4261",
+      "assay_chembl_id": "CHEMBL1613803",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16665"
       ],
@@ -18989,6 +19680,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -19000,6 +19693,8 @@
       "target": "Lethal factor",
       "organism": "Bacillus anthracis",
       "target_chembl_id": "CHEMBL4372",
+      "assay_chembl_id": "CHEMBL1613797",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P15917"
       ],
@@ -19011,6 +19706,8 @@
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1614027",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P11712"
       ],
@@ -19022,6 +19719,8 @@
       "target": "4'-phosphopantetheinyl transferase ffp",
       "organism": "Bacillus subtilis",
       "target_chembl_id": "CHEMBL1293248",
+      "assay_chembl_id": "CHEMBL1614174",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9F4F7"
       ],
@@ -19038,7 +19737,9 @@
       "type": "AC50",
       "target": "Cytochrome P450 2C9",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL3397"
+      "target_chembl_id": "CHEMBL3397",
+      "assay_chembl_id": "CHEMBL1741325",
+      "document_chembl_id": "CHEMBL1201862"
      },
      "best_screening_pchembl": 7.3,
      "species": {
@@ -19125,6 +19826,8 @@
       "target": "Matrix metalloproteinase-9",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL321",
+      "assay_chembl_id": "CHEMBL2338833",
+      "document_chembl_id": "CHEMBL2331288",
       "uniprot": [
        "P14780"
       ],
@@ -19136,6 +19839,8 @@
       "target": "72 kDa type IV collagenase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL333",
+      "assay_chembl_id": "CHEMBL2338837",
+      "document_chembl_id": "CHEMBL2331288",
       "uniprot": [
        "P08253"
       ],
@@ -19147,6 +19852,8 @@
       "target": "Catechol O-methyltransferase",
       "organism": "Rattus norvegicus",
       "target_chembl_id": "CHEMBL2372",
+      "assay_chembl_id": "CHEMBL4432181",
+      "document_chembl_id": "CHEMBL4431327",
       "uniprot": [
        "P22734"
       ],
@@ -19158,6 +19865,8 @@
       "target": "Type-1 angiotensin II receptor",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL227",
+      "assay_chembl_id": "CHEMBL5032542",
+      "document_chembl_id": "CHEMBL5032489",
       "uniprot": [
        "P30556"
       ],
@@ -19169,6 +19878,8 @@
       "target": "Nuclear factor NF-kappa-B p105 subunit",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL3251",
+      "assay_chembl_id": "CHEMBL1613823",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P19838"
       ],
@@ -19180,6 +19891,8 @@
       "target": "Interstitial collagenase",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL332",
+      "assay_chembl_id": "CHEMBL2338838",
+      "document_chembl_id": "CHEMBL2331288",
       "uniprot": [
        "P03956"
       ],
@@ -19191,6 +19904,8 @@
       "target": "Lysine-specific demethylase 4E",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293226",
+      "assay_chembl_id": "CHEMBL1613914",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "B2RXH2"
       ],
@@ -19202,6 +19917,8 @@
       "target": "Tyrosyl-DNA phosphodiesterase 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1075138",
+      "assay_chembl_id": "CHEMBL1614364",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q9NUW8"
       ],
@@ -19213,6 +19930,8 @@
       "target": "Carbonic anhydrase 2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL205",
+      "assay_chembl_id": "CHEMBL1074266",
+      "document_chembl_id": "CHEMBL1157641",
       "uniprot": [
        "P00918"
       ],
@@ -19224,6 +19943,8 @@
       "target": "3-hydroxyacyl-CoA dehydrogenase type-2",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4159",
+      "assay_chembl_id": "CHEMBL1614227",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q99714"
       ],
@@ -19240,7 +19961,9 @@
       "type": "IC50",
       "target": "Matrix metalloproteinase-9",
       "organism": "Homo sapiens",
-      "target_chembl_id": "CHEMBL321"
+      "target_chembl_id": "CHEMBL321",
+      "assay_chembl_id": "CHEMBL2338833",
+      "document_chembl_id": "CHEMBL2331288"
      },
      "best_screening_pchembl": 6.85,
      "species": {
@@ -19340,6 +20063,8 @@
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
       "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024",
       "uniprot": [
        "P50997"
       ],
@@ -19351,6 +20076,8 @@
       "target": "Cellular tumor antigen p53",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4096",
+      "assay_chembl_id": "CHEMBL1613992",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P04637"
       ],
@@ -19362,6 +20089,8 @@
       "target": "Solute carrier organic anion transporter family member 4C1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL2073690",
+      "assay_chembl_id": "CHEMBL2075764",
+      "document_chembl_id": "CHEMBL2074326",
       "uniprot": [
        "Q6ZQN7"
       ],
@@ -19373,6 +20102,8 @@
       "target": "Ras-related protein Rab-9A",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293294",
+      "assay_chembl_id": "CHEMBL1613838",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51151"
       ],
@@ -19384,6 +20115,8 @@
       "target": "NPC intracellular cholesterol transporter 1",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293277",
+      "assay_chembl_id": "CHEMBL1614342",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "O15118"
       ],
@@ -19395,6 +20128,8 @@
       "target": "Signal transducer and activator of transcription 3",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL4026",
+      "assay_chembl_id": "CHEMBL1614133",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P40763"
       ],
@@ -19406,6 +20141,8 @@
       "target": "Prelamin-A/C",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293235",
+      "assay_chembl_id": "CHEMBL1614544",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P02545"
       ],
@@ -19417,6 +20154,8 @@
       "target": "Survival motor neuron protein",
       "organism": "Homo sapiens",
       "target_chembl_id": "CHEMBL1293232",
+      "assay_chembl_id": "CHEMBL1613842",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "Q16637"
       ],
@@ -19428,6 +20167,8 @@
       "target": "Nuclear receptor ROR-gamma",
       "organism": "Mus musculus",
       "target_chembl_id": "CHEMBL1293231",
+      "assay_chembl_id": "CHEMBL1614087",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P51450"
       ],
@@ -19439,6 +20180,8 @@
       "target": "Cruzipain",
       "organism": "Trypanosoma cruzi",
       "target_chembl_id": "CHEMBL3563",
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
       "uniprot": [
        "P25779"
       ],
@@ -19455,7 +20198,9 @@
       "type": "IC50",
       "target": "Sodium/potassium-transporting ATPase subunit alpha-1",
       "organism": "Canis lupus familiaris",
-      "target_chembl_id": "CHEMBL4838"
+      "target_chembl_id": "CHEMBL4838",
+      "assay_chembl_id": "CHEMBL669632",
+      "document_chembl_id": "CHEMBL1130024"
      },
      "best_screening_pchembl": 7.7,
      "species": {
@@ -19564,11 +20309,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "not in ChEMBL — never tested there",
     "headline": "No data, which is not the same as no activity — this structure is not in ChEMBL, so nothing has been measured on it.",
     "because": [
      "no ChEMBL record",
-     "QED 0.18 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.18 is low"
     ],
     "caveats": [
      "absence of data, not absence of effect: nobody has looked"
@@ -19624,11 +20370,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 5 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.14 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.14 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 2 forms share the connectivity block and the evidence below is the range across all of them, not one isomer's",
@@ -19721,11 +20468,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — 4 activity records exist and none of them is against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.22 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.22 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -19805,11 +20553,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, but never against a single named protein",
     "headline": "Tested, but only against targets this tool does not count — the one activity record ChEMBL holds is not against a single protein.",
     "because": [
      "records exist, none on a single protein",
-     "QED 0.13 is low; shape is not promising either"
+     "not drug-like: 2 Lipinski violations; QED 0.13 is low"
     ],
     "caveats": [
      "not absence of effect: the records ChEMBL holds are against targets that are not single proteins, which this tool does not count"
@@ -19889,11 +20638,12 @@
     "pains": []
    },
    "verdict": {
-    "verdict": "NOTHING MEASURED",
+    "verdict": "NO POTENCY MEASURED, NOT DRUG-LIKE",
+    "no_potency_reason": "tested, no potency number recorded",
     "headline": "Tested, with no number reported — 1 single-protein target tested and not one record carries a potency value.",
     "because": [
      "tested against 1 single protein, but not one record carries a potency value",
-     "QED 0.1 is low; shape is not promising either"
+     "not drug-like: 3 Lipinski violations; QED 0.1 is low"
     ],
     "caveats": [
      "COCONUT's stereochemistry for this entry is not in ChEMBL; 1 form shares the connectivity block and the evidence below is the range across all of them, not one isomer's",

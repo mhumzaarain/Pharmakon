@@ -30,8 +30,11 @@ the two are reported as separate columns and never combined.
 ### 161 of 259 compounds have no single-protein potency value
 
 That is the real finding about natural-product screening, and it is reported as
-its own verdict — `NOTHING MEASURED`, which says a number is missing, not that
-the compound is inactive. "No single-protein potency value" and not "no potency
+its own pair of verdicts — `NO POTENCY MEASURED, DRUG-LIKE` (105) and
+`NO POTENCY MEASURED, NOT DRUG-LIKE` (56) — which say that no potency number
+exists, not that the compound is inactive. Of the 105 drug-like rows, 58 have no
+ChEMBL record or activity record of any kind; the other 47 were assayed, and each
+row's own reason says how. "No single-protein potency value" and not "no potency
 value on record": the last 32 rows below have activity records in ChEMBL, and
 what this tool will not do is read a number measured against a cell line, a
 tissue or an unspecified target as potency against a protein. Those rows may
@@ -56,7 +59,8 @@ this page to the committed data, this split included.
 
 | Verdict | Count |
 |---|---|
-| `NOTHING MEASURED` — nothing quantified; a missing number is not absence of effect | **161** |
+| `NO POTENCY MEASURED, DRUG-LIKE` — drug-shaped, with no single-protein potency value on record — not absence of effect | **105** |
+| `NO POTENCY MEASURED, NOT DRUG-LIKE` — no single-protein potency value on record — not absence of effect, but the shape is not promising | **56** |
 | `MEASURED, NOT ACTIVE` — tested, and it was weak | 32 |
 | `MEASURED ACTIVITY, NOT A DRUG` — worth investigating | 25 |
 | `PROBABLY AN ASSAY ARTIFACT` — looks active, evidence is the misleading kind | 13 |
@@ -319,7 +323,8 @@ These are the reason the tool exists, not a disclaimer bolted on.
 | `PROBABLY AN ASSAY ARTIFACT` | 1 µM reached, **and** PAINS, screening-only, or 20+ potent |
 | `MEASURED, NOT ACTIVE` | potency values exist, none reaches 1 µM |
 | `PRECURSOR TO A KNOWN DRUG` | nothing quantified on it, skeleton family has a `max_phase` 4 entry |
-| `NOTHING MEASURED` | no ChEMBL record, or no single-protein potency value |
+| `NO POTENCY MEASURED, DRUG-LIKE` | no ChEMBL record, or no single-protein potency value; no Lipinski violation, no PAINS match, QED 0.5 or above |
+| `NO POTENCY MEASURED, NOT DRUG-LIKE` | the same absence of a potency number, and at least one of those three drug-likeness tests fails |
 
 `NO VERDICT` is separate: the chain could not get an answer from ChEMBL. An
 outage, not a finding.

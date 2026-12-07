@@ -139,6 +139,17 @@ def answered(data: dict | None, key: str) -> bool:
     return isinstance(data, dict) and key in data
 
 
+# UniChem's documented not-found answer: HTTP 200 and this exact body, with no
+# `sources` key. It says UniChem has no entry for the key, which is the same
+# finding as `sources: []`.
+UNICHEM_NOT_FOUND = {"response": "Not found"}
+
+
+def unichem_found_nothing(data: dict | None) -> bool:
+    """UniChem's documented not-found body: an answer, not an outage."""
+    return data == UNICHEM_NOT_FOUND
+
+
 # --------------------------------------------------------------------- step 1
 def step1_gbif(name: str) -> dict:
     data = fetch("1", "GBIF", f"{GBIF_MATCH}?name={urllib.parse.quote(name)}")
@@ -382,6 +393,14 @@ def step3_molecules(compounds: list[dict]) -> None:
             continue
         data = fetch("3b", "UniChem", UNICHEM_CONNECTIVITY,
                      {"type": "inchikey", "compound": key, "searchComponents": False})
+        if unichem_found_nothing(data):
+            # UniChem answered: it has no entry for this key. Same finding as
+            # `sources: []`, so the key contributes no forms and ends at
+            # "not in ChEMBL". C4 below was right that an unrecognisable body is
+            # an outage and wrong to sweep this one documented answer in with it;
+            # every OTHER body lacking `sources` still takes the outage path.
+            loose[key] = []
+            continue
         if data is None or not answered(data, "sources"):
             # Review C4. `data is None` was handled; a 200 whose body does not
             # contain the key was not, and it collapsed two different claims --
@@ -469,12 +488,16 @@ def step3_activities(compounds: list[dict]) -> None:
             form.update(done[mid])
 
 
-def step3_targets(compounds: list[dict]) -> dict[str, dict]:
-    """Look up the type of every target seen, so non-proteins can be excluded."""
+def step3_targets(compounds: list[dict]) -> tuple[dict[str, dict], list[str]]:
+    """Look up the type of every target seen, so non-proteins can be excluded.
+
+    Returns the targets, and the ids of every batch that did not answer, so a
+    half-failed run can be told from a good one."""
     ids = sorted({a["target_chembl_id"] for c in compounds
                   for form in c["chembl"]["forms"] for a in form.get("activities", [])
                   if a.get("target_chembl_id")})
     targets: dict[str, dict] = {}
+    unanswered: list[str] = []
     for i in range(0, len(ids), 40):
         batch = ids[i:i + 40]
         data = fetch("3d", "ChEMBL", f"{CHEMBL}/target.json?limit=100"
@@ -484,12 +507,14 @@ def step3_targets(compounds: list[dict]) -> dict[str, dict]:
             # and _form_stats then marks every form referencing one unanswered,
             # which becomes NO VERDICT for that compound. That is the protection;
             # what it does not cover is step4_uniprot asking about fewer
-            # accessions, so the page's protein tally reads complete (review I2,
-            # left open and recorded in the fix report).
+            # accessions. The ids are returned and counted in the result file
+            # (step3_chembl.targets_unanswered), and present.py discloses the
+            # count on the page's step 3 line (review I2: recorded and disclosed).
+            unanswered.extend(batch)
             continue
         for t in data["targets"]:
             targets[t["target_chembl_id"]] = t
-    return targets
+    return targets, unanswered
 
 
 def _zero_aggregates() -> dict:
@@ -509,11 +534,42 @@ def _zero_aggregates() -> dict:
             "class_contains_approved_drug": False}
 
 
-def _citation(pchembl: float, standard_type: str | None, target: dict) -> dict:
+def _citation(pchembl: float, standard_type: str | None, target: dict,
+              activity: dict) -> dict:
     """One potency value with everything needed to cite it. A bare number cannot
-    justify a verdict; the target and the organism are part of the claim."""
+    justify a verdict; the target and the organism are part of the claim, and
+    the assay and the paper are what a reader opens to check it. Both ids were
+    already fetched (ACTIVITY_FIELDS); a record without one gives None."""
     return {"pchembl": pchembl, "type": standard_type, "target": target["pref_name"],
-            "organism": target["organism"], "target_chembl_id": target["target_chembl_id"]}
+            "organism": target["organism"], "target_chembl_id": target["target_chembl_id"],
+            "assay_chembl_id": activity.get("assay_chembl_id"),
+            "document_chembl_id": activity.get("document_chembl_id")}
+
+
+def _rank_key(won: tuple) -> tuple:
+    """Where one winning record sorts: strongest first, and a total order.
+
+    Deterministic on purpose, in the style of _approved_drug_in_own_class:
+    highest pChEMBL first, then the lowest ChEMBL assay id among equals, then the
+    target id. A strict `p > best[0]` left the tie to whichever record ChEMBL
+    returned first, and `sorted(key=-p)` is stable, so its order on a tie was
+    response order too.
+
+    That was invisible while a citation was a bare number -- same value, same
+    target -- and is not invisible now that it carries the assay and the paper.
+    Measured over the cache: 85 of the 704 committed citations (61 poppy, 24
+    foxglove) are one of several records tied at their target's maximum, and 35
+    of those ties span two or more DOCUMENTS -- foxglove's `CNP0166169.1` and
+    `CNP0229114.3` at 6.3 against CHEMBL4838 are the sharp case. The file names
+    one tied record as the source, so the choice has to be reproducible from the
+    same cache rather than taken from the order a response happened to arrive in.
+    """
+    p, _typ, t, a = won
+    assay = a.get("assay_chembl_id")
+    # A record with no assay id sorts LAST among equals, not first: an empty
+    # string would sort below every real id and so would hand every tie to the
+    # one citation a reader cannot open.
+    return (-p, assay is None, assay or "", t["target_chembl_id"])
 
 
 def _form_stats(form: dict, targets: dict[str, dict]) -> dict:
@@ -556,31 +612,37 @@ def _form_stats(form: dict, targets: dict[str, dict]) -> dict:
         assay_type_counts[bucket] += 1
         if a.get("pchembl_value"):
             p = float(a["pchembl_value"])
-            if tid not in best or p > best[tid][0]:
-                best[tid] = (p, typ, t)
+            # The winning record, not just its number: the citation's assay and
+            # paper come from it. Compared on _rank_key, so a tie at the maximum
+            # is broken explicitly rather than by response order.
+            won = (p, typ, t, a)
+            if tid not in best or _rank_key(won) < _rank_key(best[tid]):
+                best[tid] = won
             if bucket == "screening":
                 screening_pchembls.append(p)
             elif bucket == "quantified" and (tid not in best_quantified
-                                             or p > best_quantified[tid][0]):
-                best_quantified[tid] = (p, typ, t)
-    ranked = sorted(best.values(), key=lambda v: -v[0])
+                                             or _rank_key(won) < _rank_key(best_quantified[tid])):
+                best_quantified[tid] = won
+    ranked = sorted(best.values(), key=_rank_key)
     out.update({
         "answered": True,
         "records_all": len(acts),
         "records_single_protein": len(protein_acts),
         "proteins_tested": sorted({t["target_chembl_id"] for _a, t in protein_acts}),
-        "best_by_target": {t["target_chembl_id"]: (p, typ) for p, typ, t in ranked},
-        "best_quantified_by_target": {t["target_chembl_id"]: _citation(p, typ, t)
-                                      for p, typ, t in best_quantified.values()},
+        "best_by_target": {t["target_chembl_id"]: (p, typ) for p, typ, t, _a in ranked},
+        "best_quantified_by_target": {t["target_chembl_id"]: _citation(p, typ, t, a)
+                                      for p, typ, t, a in best_quantified.values()},
         "top_screening_pchembl": max(screening_pchembls, default=None),
         "species_by_target": species_by_target,
         "assay_type_counts": dict(assay_type_counts),
         "top_pchembl": ranked[0][0] if ranked else None,
         "ranked": [{"pchembl": p, "type": typ, "target": t["pref_name"],
                     "organism": t["organism"], "target_chembl_id": t["target_chembl_id"],
+                    "assay_chembl_id": a.get("assay_chembl_id"),
+                    "document_chembl_id": a.get("document_chembl_id"),
                     "uniprot": [k["accession"] for k in t.get("target_components", [])
                                 if k.get("accession")]}
-                   for p, typ, t in ranked],
+                   for p, typ, t, a in ranked],
         "excluded_target_types": dict(type_counts),
     })
     return out
@@ -860,6 +922,50 @@ def _no_data_phrase(m: dict) -> str:
     return f"{records} activity records exist and none of them is against a single protein"
 
 
+# The four kinds of nothing, as a few words per row. The table is present.py's,
+# beside NO_DATA_SENTENCES and keyed on exactly the same `activity["state"]`
+# values, with the rest of the reader-facing copy; it is re-exported here
+# because this file's `no_potency_reason` is what reads it to put the reason on
+# a row.
+NO_POTENCY_REASONS = present.NO_POTENCY_REASONS
+
+
+def no_potency_reason(m: dict) -> str:
+    """The short per-row reason a no-potency row has no potency, for one activity dict.
+
+    An unclassified state raises, as _no_data_sentences does: a loud KeyError is
+    cheaper than a plausible reason about data nobody has classified.
+    """
+    state = m["state"]
+    if state not in NO_POTENCY_REASONS:
+        raise KeyError(f"activity state {state!r} has no entry in NO_POTENCY_REASONS: "
+                       f"declare which kind of no potency it is")
+    return NO_POTENCY_REASONS[state]
+
+
+def _drug_likeness_because(d: dict, drug_like: bool) -> list[str]:
+    """The `because` line about shape for a no-potency row, selected on the same
+    predicate the verdict uses, and naming whichever criterion disqualified it.
+
+    The verdict keys on all three criteria; a line keyed on QED alone called a
+    PAINS-matching row "drug-like shape" beneath a NOT DRUG-LIKE verdict.
+    """
+    if drug_like:
+        return [f"drug-like shape: QED {d['qed']}, "
+                f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"]
+    low_qed = d["qed"] < 0.5
+    if low_qed and d["lipinski_violations"] == 0 and not d["pains"]:
+        return [f"QED {d['qed']} is low; shape is not promising either"]
+    why = []
+    if d["lipinski_violations"]:
+        why.append(present.agree(d["lipinski_violations"], "Lipinski violation"))
+    if d["pains"]:
+        why.append(f"PAINS match ({', '.join(d['pains'])})")
+    if low_qed:
+        why.append(f"QED {d['qed']} is low")
+    return ["not drug-like: " + "; ".join(why)]
+
+
 def _approved_drug_in_own_class(m: dict) -> str | None:
     """The approved drug in THIS compound's own ChEMBL connectivity class, named
     from its own forms, or None.
@@ -1033,6 +1139,14 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
     # computed between the two, and the approval branch therefore tested
     # `measured` -- a weaker claim than either branch means. See R-W3 below.
     strong = measured and m["proteins_at_1uM_or_better"] > 0
+    # Drug-like is the three stored criteria and nothing else, and it is computed
+    # HERE, above the branch table, for the same reason `strong` is: two branches
+    # need it. The MEASURED ACTIVITY, NOT A DRUG branch said "drug-like shape"
+    # keyed on nothing at all, so three committed rows -- CNP0280265.1 (QED 0.1,
+    # 3 Lipinski violations), CNP0329233.2 and CNP0150344.1 -- carried that
+    # sentence on a page about a compound this build calls not drug-like. One
+    # predicate, read by both branches, cannot disagree with itself.
+    drug_like = (d["lipinski_violations"] == 0 and not d["pains"] and d["qed"] >= 0.5)
 
     def chosen() -> dict:
         """Which verdict this compound earns, and the caveats THAT verdict adds.
@@ -1196,9 +1310,10 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                     "headline": f"Already investigated, not developed into a drug {DASH} "
                                 f"{counts}, {p} at 1 uM or better"
                                 + (f"; {strongest}." if strongest else "."),
-                    "because": because + [
-                        f"drug-like shape: QED {d['qed']}, "
-                        f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"],
+                    # The same helper, on the same predicate, as the no-potency
+                    # branch below: a row that is not drug-like names its
+                    # disqualifier instead of being told it has drug-like shape.
+                    "because": because + _drug_likeness_because(d, drug_like),
                     "caveats": ["worth investigating. Not a claim that it works."]}
 
         if strong:  # connectivity class only: skeleton level, never compound level
@@ -1240,17 +1355,17 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
                     "caveats": ["shared skeleton is not a synthetic or biosynthetic route; "
                                 "it only says the two are the same structure family"]}
 
-        return {"verdict": "NOTHING MEASURED",
-                # The verdict string stays NOTHING MEASURED -- the tested/quantified/
-                # potent split above is deliberate and nothing was quantified -- but
-                # the sentence a reader sees first has to say which kind of nothing it
-                # is, and its caveat comes from the same lookup so the two agree.
+        # `drug_like` is the three stored criteria and nothing else, computed once
+        # above this table. A PAINS match here means NOT DRUG-LIKE, never an
+        # artifact: nothing looked active.
+        return {"verdict": ("NO POTENCY MEASURED, DRUG-LIKE" if drug_like
+                            else "NO POTENCY MEASURED, NOT DRUG-LIKE"),
+                "no_potency_reason": no_potency_reason(m),
+                # The verdict is split by drug-likeness; the sentence a reader sees
+                # first has to say which kind of nothing it is, and its caveat comes
+                # from the same lookup so the two agree.
                 "headline": f"{lead} {DASH} {phrase}.",
-                "because": [nothing] + ([
-                    f"drug-like shape: QED {d['qed']}, "
-                    f"{present.agree(d['lipinski_violations'], 'Lipinski violation')}"]
-                    if d["qed"] >= 0.5 else
-                    [f"QED {d['qed']} is low; shape is not promising either"]),
+                "because": [nothing] + _drug_likeness_because(d, drug_like),
                 "caveats": [no_data_caveat]}
 
     # The single exit. The shared caveats, then the family mark unless this
@@ -1284,19 +1399,34 @@ def verdict(c: dict, drug_skeletons: dict[str, str]) -> dict:
 # identifiers behind them -- never the raw API responses, which live in
 # .cache/ and are deliberately NOT committed.
 RESULTS_DIR = ROOT / "data" / "results"
+# What each version added, so a file's version says what a reader can expect of
+# it and `load_result` has something to refuse against:
 # 2: every verdict carries a `headline`, and every activity dict ChEMBL answered
 # for carries the `aggregates` the verdict was computed from.
-SCHEMA = "pharmakon/result/2"
+# 3: `NOTHING MEASURED` is gone, split into `NO POTENCY MEASURED, DRUG-LIKE` and
+# `NO POTENCY MEASURED, NOT DRUG-LIKE`; every row carrying one of those two also
+# carries `no_potency_reason`, which says which of the four kinds of nothing it
+# is. Every activity citation -- in `best`, in `ranked` and in
+# `aggregates.best_quantified` -- carries `assay_chembl_id` and
+# `document_chembl_id`, so a number reaches the experiment and the paper behind
+# it. The run record carries `targets_unanswered`: a ChEMBL target batch that
+# did not answer is disclosed, not swallowed.
+SCHEMA = "pharmakon/result/3"
 DEFAULT_PLANT = "Papaver somniferum"
 
 
 class SchemaMismatch(Exception):
     """A result file this build cannot read.
 
-    Raised instead of rendering it. A schema-1 file has no `headline` and no
-    `aggregates`, so rendering it against schema-2 expectations would print
-    blanks where numbers belong -- and a page that shows a blank where a count
-    belongs is worse than one that refuses to load.
+    Raised instead of rendering it. Every earlier version is missing something
+    this build reads: a schema-1 file has no `headline` and no `aggregates`, and
+    a schema-2 file has no `no_potency_reason` on its no-potency rows and no
+    assay or document id on its citations. Rendering either against schema-3
+    expectations would print blanks where a number, a reason or a link to the
+    paper belongs -- and a page that shows a blank where a count belongs is worse
+    than one that refuses to load. The verdict strings moved too, so a schema-2
+    file would also show `NOTHING MEASURED`, a label this build no longer has a
+    gloss for.
     """
 
 
@@ -1344,6 +1474,7 @@ def _compound_record(c: dict) -> dict:
 
 def build_result(query: str, s1: dict, s2: dict, compounds: list[dict], survivors: list[dict],
                  targets: dict, s4: dict, drug_skeletons: dict,
+                 targets_unanswered: list[str],
                  resolved_names: dict[str, str] | None = None) -> dict:
     """Everything the renderer needs, and nothing that would bloat the repo."""
     referenced = {acc for c in survivors for b in c["activity"].get("best", [])
@@ -1389,6 +1520,7 @@ def build_result(query: str, s1: dict, s2: dict, compounds: list[dict], survivor
             "forms": sum(len(c["chembl"]["forms"]) for c in survivors),
             "activity_state": dict(Counter(c["activity"]["state"] for c in survivors)),
             "targets_seen": len(targets),
+            "targets_unanswered": len(targets_unanswered),
             "targets_by_type": dict(Counter(t["target_type"]
                                             for t in targets.values()).most_common()),
         },
@@ -1661,7 +1793,7 @@ def run_chain(name: str, show_names: list[str] | None = None) -> dict:
 
     step3_molecules(survivors)
     step3_activities(survivors)
-    targets = step3_targets(survivors)
+    targets, targets_unanswered = step3_targets(survivors)
     for c in survivors:
         c["activity"] = measured_activity(c["chembl"], targets)
     s4 = step4_uniprot(targets)
@@ -1680,7 +1812,8 @@ def run_chain(name: str, show_names: list[str] | None = None) -> dict:
         key = resolve_name(w)
         if key:
             resolved[w] = key
-    return build_result(name, s1, s2, compounds, survivors, targets, s4, drug_skeletons, resolved)
+    return build_result(name, s1, s2, compounds, survivors, targets, s4, drug_skeletons,
+                        targets_unanswered, resolved)
 
 
 def main() -> None:

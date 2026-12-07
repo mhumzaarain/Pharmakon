@@ -232,6 +232,7 @@ def test_ranked_entry_carries_target_name_organism_and_uniprot(form, act, target
     b = measured_activity(exact(form("CHEMBL70", [act("CHEMBL233", 8.0, "Ki")])), t)["best"][0]
     assert b == {"pchembl": 8.0, "type": "Ki", "target": "name of CHEMBL233",
                  "organism": "Rattus norvegicus", "target_chembl_id": "CHEMBL233",
+                 "assay_chembl_id": None, "document_chembl_id": None,
                  "uniprot": ["ACC_CHEMBL233"], "form": "CHEMBL70"}
 
 
@@ -424,3 +425,142 @@ def test_a_coconut_200_with_no_data_block_is_a_page_that_did_not_arrive(monkeypa
                  "data": [{"identifier": "CNP0000001.0"}]}})
     s2 = chain.step2_coconut("Papaver somniferum")
     assert s2["ok"] is True and [c["identifier"] for c in s2["compounds"]] == ["CNP0000001.0"]
+
+
+def test_unichem_not_found_is_a_negative_finding_not_an_outage(monkeypatch):
+    """{"response": "Not found"} means UniChem has no entry for this key.
+    It must reach "not in ChEMBL", never an outage state."""
+    from server import chain
+    monkeypatch.setattr(chain, "fetch", _fake_fetch({
+        ("3a", "ChEMBL"): {"molecules": []},
+        ("3b", "UniChem"): {"response": "Not found"},
+    }))
+    compounds = _molecules(KEY)
+    chain.step3_molecules(compounds)
+    assert compounds[0]["chembl"]["match"] == "not in ChEMBL"
+    assert measured_activity(compounds[0]["chembl"], {})["state"] == "no ChEMBL record"
+
+
+def test_a_body_with_neither_sources_nor_not_found_is_still_an_outage(monkeypatch):
+    """Only the one documented not-found body is an answer; anything else that
+    lacks `sources` stays an outage, so the two cases cannot be collapsed again."""
+    from server import chain
+    for body in ({"unexpected": 1}, {"response": "Not found", "extra": 1}, {}):
+        monkeypatch.setattr(chain, "fetch", _fake_fetch({
+            ("3a", "ChEMBL"): {"molecules": []},
+            ("3b", "UniChem"): body,
+        }))
+        compounds = _molecules(KEY)
+        chain.step3_molecules(compounds)
+        assert compounds[0]["chembl"] == {"match": "lookup failed", "evidence_level": None,
+                                          "forms": [], "database": "UniChem"}, body
+
+
+def test_citation_carries_the_assay_and_the_paper(form, act, targets):
+    a = act("CHEMBL233", 7.0, "Ki")
+    a["assay_chembl_id"] = "CHEMBL751234"
+    a["document_chembl_id"] = "CHEMBL1148466"
+    s = _form_stats(form("CHEMBL70", [a]), targets({"CHEMBL233": P}))
+    cite = s["ranked"][0]
+    assert cite["assay_chembl_id"] == "CHEMBL751234"
+    assert cite["document_chembl_id"] == "CHEMBL1148466"
+    quantified = s["best_quantified_by_target"]["CHEMBL233"]
+    assert quantified["assay_chembl_id"] == "CHEMBL751234"
+    assert quantified["document_chembl_id"] == "CHEMBL1148466"
+
+
+def test_a_record_missing_both_ids_yields_none_not_a_keyerror(form, act, targets):
+    s = _form_stats(form("CHEMBL70", [act("CHEMBL233", 7.0, "Ki")]),
+                    targets({"CHEMBL233": P}))
+    cite = s["ranked"][0]
+    assert cite["assay_chembl_id"] is None and cite["document_chembl_id"] is None
+    quantified = s["best_quantified_by_target"]["CHEMBL233"]
+    assert quantified["assay_chembl_id"] is None
+    assert quantified["document_chembl_id"] is None
+
+
+def _cited(target_id, pchembl, standard_type, assay, document):
+    """One activity record with its own assay and its own paper.
+
+    The `act` fixture takes neither id, and a citation test that cannot vary them
+    between two records on one target cannot see which record was cited.
+    """
+    return {"target_chembl_id": target_id, "standard_type": standard_type,
+            "pchembl_value": str(pchembl), "assay_chembl_id": assay,
+            "document_chembl_id": document}
+
+
+def test_the_citation_names_the_record_that_produced_the_number(form, targets):
+    """Two records on ONE target, so the ids can only come from one of them.
+
+    The reviewer's mutation -- store `acts[0]` instead of the winning record --
+    passed all 540 tests, because every existing citation test uses a single
+    record per target and cannot tell the winner from the form's first record.
+    Morphine's pChEMBL 9.85 IC50 would have been attributed to a *Relative molar
+    potency* record against a different target.
+    """
+    s = _form_stats(form("CHEMBL70", [
+        _cited("CHEMBL233", 6.0, "Ki", "CHEMBL_ASSAY_LOSER", "CHEMBL_DOC_LOSER"),
+        _cited("CHEMBL233", 9.85, "IC50", "CHEMBL_ASSAY_WINNER", "CHEMBL_DOC_WINNER"),
+    ]), targets({"CHEMBL233": P}))
+    cite = s["ranked"][0]
+    assert cite["pchembl"] == 9.85 and cite["type"] == "IC50"
+    assert cite["assay_chembl_id"] == "CHEMBL_ASSAY_WINNER"
+    assert cite["document_chembl_id"] == "CHEMBL_DOC_WINNER"
+
+
+def test_the_quantified_citation_names_the_quantified_winner(form, targets):
+    """The symmetric case: the strongest record on the target is a screening
+    readout, so the quantified map's winner is a DIFFERENT record from `best`'s.
+
+    `best_quantified_by_target` exists precisely because the two must stay apart;
+    its citation has to come from the record it actually reduced over, not from
+    the strongest record on the target and not from the form's first.
+    """
+    s = _form_stats(form("CHEMBL70", [
+        _cited("CHEMBL233", 5.0, "Ki", "CHEMBL_ASSAY_WEAK", "CHEMBL_DOC_WEAK"),
+        _cited("CHEMBL233", 9.5, "Potency", "CHEMBL_ASSAY_SCREEN", "CHEMBL_DOC_SCREEN"),
+        _cited("CHEMBL233", 7.0, "IC50", "CHEMBL_ASSAY_QUANT", "CHEMBL_DOC_QUANT"),
+    ]), targets({"CHEMBL233": P}))
+    assert s["ranked"][0]["assay_chembl_id"] == "CHEMBL_ASSAY_SCREEN"
+    quantified = s["best_quantified_by_target"]["CHEMBL233"]
+    assert quantified["pchembl"] == 7.0 and quantified["type"] == "IC50"
+    assert quantified["assay_chembl_id"] == "CHEMBL_ASSAY_QUANT"
+    assert quantified["document_chembl_id"] == "CHEMBL_DOC_QUANT"
+
+
+def test_a_tied_maximum_cites_the_same_record_whatever_the_response_order(form, targets):
+    """85 of the 704 committed citations are one of several records tied at the
+    target's maximum, and 35 of those ties span two or more papers.
+    Foxglove's `CNP0166169.1` at 6.3 against `CHEMBL4838` is the sharp case:
+    response order decided which paper the file named as the source, and a
+    regeneration could move it with no data change at all.
+    """
+    # The real pairs from that case, each assay with its own paper:
+    # CHEMBL857543 reported in CHEMBL1130193, CHEMBL750866 in CHEMBL1133742.
+    # CHEMBL750866 sorts below CHEMBL857543, so it is the winner, and the paper
+    # asserted below is its own -- which is what the shipped file names.
+    a = _cited("CHEMBL233", 6.3, "IC50", "CHEMBL857543", "CHEMBL1130193")
+    b = _cited("CHEMBL233", 6.3, "IC50", "CHEMBL750866", "CHEMBL1133742")
+    for order in ([a, b], [b, a]):
+        s = _form_stats(form("CHEMBL70", order), targets({"CHEMBL233": P}))
+        # Lowest assay id among equals, so the choice is reproducible -- and the
+        # paper comes from that record, not from whichever arrived first.
+        assert s["ranked"][0]["assay_chembl_id"] == "CHEMBL750866"
+        assert s["ranked"][0]["document_chembl_id"] == "CHEMBL1133742"
+        quantified = s["best_quantified_by_target"]["CHEMBL233"]
+        assert quantified["assay_chembl_id"] == "CHEMBL750866"
+        assert quantified["document_chembl_id"] == "CHEMBL1133742"
+
+
+def test_ranked_orders_tied_targets_the_same_way_whatever_the_response_order(form, targets):
+    """`ranked` is a stable sort on pChEMBL alone, so two TARGETS tied at the same
+    value came back in response order -- and `best[0]` is the record every
+    headline quotes as the strongest."""
+    a = _cited("CHEMBL233", 7.0, "IC50", "CHEMBL_ASSAY_A", "CHEMBL_DOC_A")
+    b = _cited("CHEMBL244", 7.0, "IC50", "CHEMBL_ASSAY_B", "CHEMBL_DOC_B")
+    t = targets({"CHEMBL233": P, "CHEMBL244": P})
+    for order in ([a, b], [b, a]):
+        s = _form_stats(form("CHEMBL70", order), t)
+        assert [r["assay_chembl_id"] for r in s["ranked"]] == ["CHEMBL_ASSAY_A",
+                                                               "CHEMBL_ASSAY_B"]

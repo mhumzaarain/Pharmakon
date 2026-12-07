@@ -6,6 +6,7 @@ and the two kinds of evidence -- a developed concentration-response assay and a
 screening readout -- have to stay apart. Drug-likeness and measured activity are
 never merged into one number anywhere here.
 """
+from server import chain
 from server.chain import measured_activity
 
 
@@ -98,7 +99,8 @@ def test_best_quantified_carries_the_whole_citation(form, act, targets):
     m = measured_activity(exact(form("CHEMBL70", [act("CHEMBL233", 8.0, "Ki")])), t)
     assert m["aggregates"]["best_quantified"] == {
         "pchembl": 8.0, "type": "Ki", "target": "name of CHEMBL233",
-        "organism": "Rattus norvegicus", "target_chembl_id": "CHEMBL233"}
+        "organism": "Rattus norvegicus", "target_chembl_id": "CHEMBL233",
+        "assay_chembl_id": None, "document_chembl_id": None}
 
 
 def test_best_quantified_and_screening_reduce_across_forms(form, act, targets):
@@ -292,7 +294,8 @@ def test_undeclared_on_the_same_target_does_not_displace_its_declared_best(
     m = measured_activity(exact(form("X", [act("A", 9.9, None), act("A", 6.5, "Ki")])), t)
     assert m["aggregates"]["best_quantified"] == {
         "pchembl": 6.5, "type": "Ki", "target": "name of A",
-        "organism": "Homo sapiens", "target_chembl_id": "A"}
+        "organism": "Homo sapiens", "target_chembl_id": "A",
+        "assay_chembl_id": None, "document_chembl_id": None}
 
 
 def test_assay_type_buckets_sum_to_the_single_protein_record_count(form, act, targets):
@@ -347,3 +350,23 @@ def test_negative_max_phase_is_not_an_approved_drug(form, act, targets):
     m = measured_activity(exact(form("X", [act("A", 9.0, "Ki")], max_phase="-1.0")), t)
     assert m["max_phase"] == -1.0
     assert m["aggregates"]["class_contains_approved_drug"] is False
+
+
+def test_a_failed_target_batch_is_reported_not_swallowed(monkeypatch):
+    monkeypatch.setattr(chain, "fetch", lambda *a, **k: None)
+    compounds = [{"chembl": {"forms": [{"activities":
+                 [{"target_chembl_id": "CHEMBL3397"}]}]}}]
+    targets, unanswered = chain.step3_targets(compounds)
+    assert targets == {}
+    assert unanswered == ["CHEMBL3397"]
+
+
+def test_the_result_file_states_how_many_targets_went_unanswered(poppy):
+    assert poppy["step3_chembl"]["targets_unanswered"] == 0
+
+
+def test_build_result_records_the_count_of_unanswered_targets():
+    result = chain.build_result(
+        "x", {}, {}, [], [], {}, {"asked_about": 0, "proteins": {}}, {},
+        ["CHEMBL1", "CHEMBL2"])
+    assert result["step3_chembl"]["targets_unanswered"] == 2
