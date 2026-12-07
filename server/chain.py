@@ -546,6 +546,28 @@ def _citation(pchembl: float, standard_type: str | None, target: dict,
             "document_chembl_id": activity.get("document_chembl_id")}
 
 
+def _rank_key(won: tuple) -> tuple:
+    """Where one winning record sorts: strongest first, and a total order.
+
+    Deterministic on purpose, in the style of _approved_drug_in_own_class:
+    highest pChEMBL first, then the lowest ChEMBL assay id among equals, then the
+    target id. A strict `p > best[0]` left the tie to whichever record ChEMBL
+    returned first, and `sorted(key=-p)` is stable, so its order on a tie was
+    response order too.
+
+    That was invisible while a citation was a bare number -- same value, same
+    target -- and is not invisible now that it carries the assay and the paper.
+    Measured over the cache: 85 of the 704 committed citations (61 poppy, 24
+    foxglove) are one of several records tied at their target's maximum, and 35
+    of those ties span two or more DOCUMENTS -- foxglove's `CNP0166169.1` and
+    `CNP0229114.3` at 6.3 against CHEMBL4838 are the sharp case. The file names
+    one tied record as the source, so the choice has to be reproducible from the
+    same cache rather than taken from the order a response happened to arrive in.
+    """
+    p, _typ, t, a = won
+    return (-p, a.get("assay_chembl_id") or "", t["target_chembl_id"])
+
+
 def _form_stats(form: dict, targets: dict[str, dict]) -> dict:
     """One ChEMBL entry's numbers over SINGLE PROTEIN targets only."""
     mol, acts = form["molecule"], form.get("activities")
@@ -586,14 +608,18 @@ def _form_stats(form: dict, targets: dict[str, dict]) -> dict:
         assay_type_counts[bucket] += 1
         if a.get("pchembl_value"):
             p = float(a["pchembl_value"])
-            if tid not in best or p > best[tid][0]:
-                best[tid] = (p, typ, t, a)
+            # The winning record, not just its number: the citation's assay and
+            # paper come from it. Compared on _rank_key, so a tie at the maximum
+            # is broken explicitly rather than by response order.
+            won = (p, typ, t, a)
+            if tid not in best or _rank_key(won) < _rank_key(best[tid]):
+                best[tid] = won
             if bucket == "screening":
                 screening_pchembls.append(p)
             elif bucket == "quantified" and (tid not in best_quantified
-                                             or p > best_quantified[tid][0]):
-                best_quantified[tid] = (p, typ, t, a)
-    ranked = sorted(best.values(), key=lambda v: -v[0])
+                                             or _rank_key(won) < _rank_key(best_quantified[tid])):
+                best_quantified[tid] = won
+    ranked = sorted(best.values(), key=_rank_key)
     out.update({
         "answered": True,
         "records_all": len(acts),

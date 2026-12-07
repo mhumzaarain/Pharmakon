@@ -477,3 +477,88 @@ def test_a_record_missing_both_ids_yields_none_not_a_keyerror(form, act, targets
     quantified = s["best_quantified_by_target"]["CHEMBL233"]
     assert quantified["assay_chembl_id"] is None
     assert quantified["document_chembl_id"] is None
+
+
+def _cited(target_id, pchembl, standard_type, assay, document):
+    """One activity record with its own assay and its own paper.
+
+    The `act` fixture takes neither id, and a citation test that cannot vary them
+    between two records on one target cannot see which record was cited.
+    """
+    return {"target_chembl_id": target_id, "standard_type": standard_type,
+            "pchembl_value": str(pchembl), "assay_chembl_id": assay,
+            "document_chembl_id": document}
+
+
+def test_the_citation_names_the_record_that_produced_the_number(form, targets):
+    """Two records on ONE target, so the ids can only come from one of them.
+
+    The reviewer's mutation -- store `acts[0]` instead of the winning record --
+    passed all 540 tests, because every existing citation test uses a single
+    record per target and cannot tell the winner from the form's first record.
+    Morphine's pChEMBL 9.85 IC50 would have been attributed to a *Relative molar
+    potency* record against a different target.
+    """
+    s = _form_stats(form("CHEMBL70", [
+        _cited("CHEMBL233", 6.0, "Ki", "CHEMBL_ASSAY_LOSER", "CHEMBL_DOC_LOSER"),
+        _cited("CHEMBL233", 9.85, "IC50", "CHEMBL_ASSAY_WINNER", "CHEMBL_DOC_WINNER"),
+    ]), targets({"CHEMBL233": P}))
+    cite = s["ranked"][0]
+    assert cite["pchembl"] == 9.85 and cite["type"] == "IC50"
+    assert cite["assay_chembl_id"] == "CHEMBL_ASSAY_WINNER"
+    assert cite["document_chembl_id"] == "CHEMBL_DOC_WINNER"
+
+
+def test_the_quantified_citation_names_the_quantified_winner(form, targets):
+    """The symmetric case: the strongest record on the target is a screening
+    readout, so the quantified map's winner is a DIFFERENT record from `best`'s.
+
+    `best_quantified_by_target` exists precisely because the two must stay apart;
+    its citation has to come from the record it actually reduced over, not from
+    the strongest record on the target and not from the form's first.
+    """
+    s = _form_stats(form("CHEMBL70", [
+        _cited("CHEMBL233", 5.0, "Ki", "CHEMBL_ASSAY_WEAK", "CHEMBL_DOC_WEAK"),
+        _cited("CHEMBL233", 9.5, "Potency", "CHEMBL_ASSAY_SCREEN", "CHEMBL_DOC_SCREEN"),
+        _cited("CHEMBL233", 7.0, "IC50", "CHEMBL_ASSAY_QUANT", "CHEMBL_DOC_QUANT"),
+    ]), targets({"CHEMBL233": P}))
+    assert s["ranked"][0]["assay_chembl_id"] == "CHEMBL_ASSAY_SCREEN"
+    quantified = s["best_quantified_by_target"]["CHEMBL233"]
+    assert quantified["pchembl"] == 7.0 and quantified["type"] == "IC50"
+    assert quantified["assay_chembl_id"] == "CHEMBL_ASSAY_QUANT"
+    assert quantified["document_chembl_id"] == "CHEMBL_DOC_QUANT"
+
+
+def test_a_tied_maximum_cites_the_same_record_whatever_the_response_order(form, targets):
+    """85 of the 704 committed citations are one of several records tied at the
+    target's maximum, and 35 of those ties span two or more papers.
+    Foxglove's `CNP0166169.1` at 6.3 against `CHEMBL4838` is the sharp case:
+    response order decided which paper the file named as the source, and a
+    regeneration could move it with no data change at all.
+    """
+    # Real ids from that case's two papers, and two assay ids whose order is
+    # plain by eye: CHEMBL750866 sorts below CHEMBL935121, so it is the winner.
+    a = _cited("CHEMBL233", 6.3, "IC50", "CHEMBL935121", "CHEMBL1133742")
+    b = _cited("CHEMBL233", 6.3, "IC50", "CHEMBL750866", "CHEMBL1130193")
+    for order in ([a, b], [b, a]):
+        s = _form_stats(form("CHEMBL70", order), targets({"CHEMBL233": P}))
+        # Lowest assay id among equals, so the choice is reproducible -- and the
+        # paper comes from that record, not from whichever arrived first.
+        assert s["ranked"][0]["assay_chembl_id"] == "CHEMBL750866"
+        assert s["ranked"][0]["document_chembl_id"] == "CHEMBL1130193"
+        quantified = s["best_quantified_by_target"]["CHEMBL233"]
+        assert quantified["assay_chembl_id"] == "CHEMBL750866"
+        assert quantified["document_chembl_id"] == "CHEMBL1130193"
+
+
+def test_ranked_orders_tied_targets_the_same_way_whatever_the_response_order(form, targets):
+    """`ranked` is a stable sort on pChEMBL alone, so two TARGETS tied at the same
+    value came back in response order -- and `best[0]` is the record every
+    headline quotes as the strongest."""
+    a = _cited("CHEMBL233", 7.0, "IC50", "CHEMBL_ASSAY_A", "CHEMBL_DOC_A")
+    b = _cited("CHEMBL244", 7.0, "IC50", "CHEMBL_ASSAY_B", "CHEMBL_DOC_B")
+    t = targets({"CHEMBL233": P, "CHEMBL244": P})
+    for order in ([a, b], [b, a]):
+        s = _form_stats(form("CHEMBL70", order), t)
+        assert [r["assay_chembl_id"] for r in s["ranked"]] == ["CHEMBL_ASSAY_A",
+                                                               "CHEMBL_ASSAY_B"]
